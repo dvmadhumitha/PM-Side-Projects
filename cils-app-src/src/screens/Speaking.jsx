@@ -11,6 +11,8 @@ import {
   speakLine,
   stopSpeech,
   Ai as isAiAvailable,
+  AiQuotaNote,
+  aiErrorText,
   F as countWords,
   Ji as TYPE_LABEL,
   Ni as requestAiEvaluation,
@@ -370,7 +372,8 @@ function SpeakingTask({ task, onClose }) {
           <button type="button" className="im-btn secondary" onClick={evaluateWithAi}>
             Valuta la mia produzione orale
           </button>
-          <span className="im-footer-hint">Punteggio CILS + correzioni, powered by Mistral AI</span>
+          <span className="im-footer-hint">Punteggio CILS + correzioni</span>
+          <AiQuotaNote />
         </div>
       )}
 
@@ -383,7 +386,7 @@ function SpeakingTask({ task, onClose }) {
       {aiResult && aiResult.error && (
         <div className="im-note warn im-sp-error" role="alert">
           <span>
-            {aiResult.error === 'rate-limit' ? 'Troppe richieste: riprova tra qualche secondo.' : 'Valutazione non riuscita: riprova.'}
+            {aiErrorText(aiResult.error)}
           </span>
           <button type="button" className="im-linkbtn" onClick={() => setAiResult(null)}>
             OK

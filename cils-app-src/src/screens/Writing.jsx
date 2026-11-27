@@ -9,6 +9,8 @@ import {
   recordAttempt,
   usePersistentState,
   Ai as isAiAvailable,
+  AiQuotaNote,
+  aiErrorText,
   Ci as saveWritingAttempt,
   Di as getAttemptCount,
   Ei as getBestScore,
@@ -119,10 +121,6 @@ const SENTENCE_RATING = {
   good: { label: 'Bene', tone: 'good', Icon: IconCheck },
   weak: { label: 'Debole', tone: 'fair', Icon: IconAlert },
   error: { label: 'Errore', tone: 'low', Icon: IconClose },
-};
-const AI_ERROR = {
-  'rate-limit': 'Troppe richieste: riprova tra qualche secondo.',
-  network: 'Errore di rete: controlla la connessione e riprova.',
 };
 
 function WordMeter({ count, target }) {
@@ -475,6 +473,7 @@ function WritingTask({ task, onClose }) {
     footer = (
       <div className="im-footer-stack">
         {hint && <span className="im-footer-hint">{hint}</span>}
+        {aiAvailable && <AiQuotaNote />}
         <button type="button" className="im-btn primary" disabled={wordCount < 3 || aiLoading} onClick={evaluate}>
           Valuta la mia risposta
         </button>
@@ -531,7 +530,7 @@ function WritingTask({ task, onClose }) {
 
       {aiError && (
         <div className="im-note warn im-wr-error" role="alert">
-          <span>{AI_ERROR[aiError] || 'Il servizio di valutazione non è al momento disponibile.'}</span>
+          <span>{aiErrorText(aiError, 'Il servizio di valutazione non è al momento disponibile.')}</span>
           <button type="button" className="im-linkbtn" onClick={() => setAiError(null)}>
             OK
           </button>

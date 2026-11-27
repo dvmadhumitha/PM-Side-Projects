@@ -8607,18 +8607,279 @@ function Oi() {
     history: t,
   }));
 }
-var ki = ``;
+/* ---- The AI examiner (Mistral), through the Allora gatekeeper ----------------
+ * The app never holds the Mistral key. Every AI request goes to a small server
+ * (a Cloudflare Worker; its code is allora-ai/worker.js in this repository)
+ * that keeps the key and allows each person 20 Mistral calls a day. A "person"
+ * is this phone or browser, remembered by a random id. Leave AI_ENDPOINT empty
+ * to switch every AI feature off. */
+var AI_ENDPOINT = ``;
+var AI_ID_KEY = `allora_ai_id`,
+  aiQuota = { remaining: null, limit: 20 },
+  aiQuotaListeners = new Set(),
+  aiQuotaAsked = !1;
+function aiPersonId() {
+  try {
+    let e = localStorage.getItem(AI_ID_KEY);
+    return (
+      e ||
+        ((e = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)),
+        localStorage.setItem(AI_ID_KEY, e)),
+      e
+    );
+  } catch {
+    return `anon-` + Math.random().toString(36).slice(2, 12);
+  }
+}
+function setAiQuota(e) {
+  e && typeof e.remaining == `number` && ((aiQuota = { remaining: e.remaining, limit: e.limit || 20 }), aiQuotaListeners.forEach((t) => t(aiQuota)));
+}
+async function refreshAiQuota() {
+  if (AI_ENDPOINT)
+    try {
+      let e = await fetch(AI_ENDPOINT + `/quota`, { headers: { 'X-Allora-Id': aiPersonId() } });
+      e.ok && setAiQuota(await e.json());
+    } catch {}
+}
+function useAiQuota() {
+  let [e, t] = (0, S.useState)(aiQuota);
+  return (
+    (0, S.useEffect)(
+      () => (aiQuotaListeners.add(t), aiQuotaAsked || ((aiQuotaAsked = !0), refreshAiQuota()), () => aiQuotaListeners.delete(t)),
+      [],
+    ),
+    e
+  );
+}
+function aiQuotaText(e, t) {
+  let n =
+    e.remaining == null
+      ? `${e.limit} chiamate AI al giorno`
+      : e.remaining === 0
+        ? `chiamate AI finite per oggi: domani ne avrai di nuovo ${e.limit}`
+        : `oggi ti restano ${e.remaining} chiamate AI su ${e.limit}`;
+  return `Mistral AI · ` + n + (t && e.remaining !== 0 ? ` · una conversazione ne usa circa ${t}` : ``);
+}
+function AiQuotaNote({ perSession: e }) {
+  let t = useAiQuota();
+  return (0, w.jsx)(`p`, { className: `ai-quota`, children: aiQuotaText(t, e) });
+}
+/* What to tell the learner when a request fails; `code` is the error's message. */
+function aiErrorText(e, t = `Valutazione non riuscita: riprova.`) {
+  return e === `limit`
+    ? `Hai usato le ${aiQuota.limit} chiamate AI di oggi: domani ne avrai di nuovo ${aiQuota.limit}.`
+    : e === `limit-all`
+      ? `L'esaminatore AI ha raggiunto il limite di oggi: riprova domani.`
+      : e === `rate-limit`
+        ? `Troppe richieste: riprova tra qualche secondo.`
+        : e === `network`
+          ? `Errore di rete: controlla la connessione e riprova.`
+          : t;
+}
+/* One Mistral call through the gatekeeper; returns the reply's text. */
+async function aiChat(e, { temperature: t = 0.6, json: n = !1, maxTokens: r } = {}) {
+  let i;
+  try {
+    i = await fetch(AI_ENDPOINT + `/chat`, {
+      method: `POST`,
+      headers: { 'Content-Type': `application/json`, 'X-Allora-Id': aiPersonId() },
+      body: JSON.stringify({ messages: e, temperature: t, json: n, max_tokens: r }),
+    });
+  } catch {
+    throw Error(`network`);
+  }
+  let a = await i.json().catch(() => ({}));
+  if ((setAiQuota(a), !i.ok))
+    throw Error(
+      a.error === `limit`
+        ? `limit`
+        : a.error === `network-limit` || (a.error === `busy` && i.status === 429)
+          ? `limit-all`
+          : a.error === `busy`
+            ? `rate-limit`
+            : `api-error`,
+    );
+  return a.content ?? ``;
+}
+/* Mistral's JSON reply, or null if it is not valid JSON. */
+function aiJson(e) {
+  try {
+    return JSON.parse(Ka(e));
+  } catch {
+    let t = String(e).match(/\{[\s\S]*\}/);
+    if (t)
+      try {
+        return JSON.parse(t[0]);
+      } catch {}
+    return null;
+  }
+}
+var aiScore5 = (e) => Math.max(1, Math.min(5, Math.round(Number(e) || 1))),
+  aiText = (e) => (typeof e == `string` ? e.trim() : ``),
+  aiList = (e) => (Array.isArray(e) ? e : []);
+function aiOutcome(e, t, n) {
+  return [`promosso`, `borderline`, `non promosso`].includes(e) ? e : t >= n ? `promosso` : t >= n - 0.5 ? `borderline` : `non promosso`;
+}
 function Ai() {
-  return !!ki;
+  return !!AI_ENDPOINT;
 }
+/* Marks a written answer like a CILS A2 writing examiner (the Writing screen). */
 async function ji(e, t) {
-  return { error: `no-key` };
+  let n;
+  try {
+    n = await aiChat(
+      [
+        {
+          role: `user`,
+          content: `You are a CILS A2 (integrazione) writing examiner. Mark this learner's text realistically: A2 is elementary, so small slips are normal; judge above all whether the message does the task clearly.
+
+Task (${t.type}, level ${Fi[t.level] || t.level}): ${t.prompt}
+Target length: ${t.wordTarget ? t.wordTarget.join(`–`) : `30–60`} words. The learner wrote ${F(e)} words.
+Useful phrases for this task: ${aiList(t.keyPhrases).join(`, `)}
+
+Learner's text:
+"""
+${e}
+"""
+
+Respond ONLY with valid JSON in exactly this shape:
+{
+  "cilsScore": <0-10, at most one decimal; 6 is a pass>,
+  "esito": "promosso" | "borderline" | "non promosso",
+  "verdict": "<one honest, encouraging sentence in English>",
+  "scores": { "adeguatezza": <1-5 task done>, "grammatica": <1-5>, "lessico": <1-5>, "ortografia": <1-5 spelling and punctuation> },
+  "corrected": "<the learner's whole text corrected, keeping their ideas and an A2 level>",
+  "sentences": [ { "original": "<one sentence exactly as written>", "corrected": "<that sentence corrected>", "rating": "good" | "weak" | "error", "mistakes": ["<short English explanation with the Italian fix>"] } ],
+  "strengths": ["<short specific point in English>"],
+  "tip": "<one concrete thing to practise next, in English>",
+  "overall": "<a natural A2 model version of the whole text, in Italian>"
 }
+Rules: one entry in "sentences" for every sentence, in order; "mistakes" is empty for good sentences; esito is promosso from 6, borderline from 5 to 5.9, non promosso below 5. If the text is not in Italian or ignores the task, give low scores and say so in the verdict.`,
+        },
+      ],
+      { temperature: 0.2, json: !0, maxTokens: 2e3 },
+    );
+  } catch (e) {
+    return { error: e.message };
+  }
+  let r = aiJson(n);
+  if (!r || r.cilsScore == null) return { error: `api-error` };
+  let i = Math.max(0, Math.min(10, Math.round(Number(r.cilsScore) * 10) / 10 || 0)),
+    a = r.scores || {};
+  return {
+    cilsScore: i,
+    esito: aiOutcome(r.esito, i, 6),
+    verdict: aiText(r.verdict),
+    scores: Object.fromEntries([`adeguatezza`, `grammatica`, `lessico`, `ortografia`].filter((e) => a[e] != null).map((e) => [e, aiScore5(a[e])])),
+    corrected: aiText(r.corrected),
+    sentences: aiList(r.sentences)
+      .filter((e) => e && aiText(e.original))
+      .map((e) => ({
+        original: aiText(e.original),
+        corrected: aiText(e.corrected),
+        rating: [`good`, `weak`, `error`].includes(e.rating) ? e.rating : aiList(e.mistakes).length ? `error` : `good`,
+        mistakes: aiList(e.mistakes).map(aiText).filter(Boolean),
+      })),
+    strengths: aiList(r.strengths).map(aiText).filter(Boolean),
+    tip: aiText(r.tip),
+    overall: aiText(r.overall),
+  };
+}
+/* Checks one English-to-Italian translation (the Traduzione screen). */
 async function Mi(e, t, n, r = ``) {
-  return { error: `no-key` };
+  let i;
+  try {
+    i = await aiChat(
+      [
+        {
+          role: `user`,
+          content: `You are checking an Italian learner's translation (CILS A2 level).
+English sentence: "${e}"
+Model translation: "${n}"
+Grammar point being practised: ${r || `general`}
+Learner's translation: "${t}"
+
+Judge meaning and grammar. Accept any natural, correct alternative (other word order, synonyms, a dropped subject pronoun). Ignore missing accents when the word is otherwise right, capital letters and final punctuation.
+
+Respond ONLY with valid JSON:
+{
+  "score": <0-10: 10 correct and natural; 8-9 correct with a tiny slip; 6-7 understandable with one real error; below 6 meaning or grammar broken>,
+  "verdict": "<2 to 4 words in Italian, such as Perfetta, Quasi perfetta, Da rivedere>",
+  "corrections": [ { "said": "<the learner's wrong words>", "better": "<the fix>", "why": "<short English reason>" } ],
+  "tip": "<one short English tip on the grammar point, or an empty string if the translation is perfect>"
 }
+"corrections" must be empty when the translation is correct.`,
+        },
+      ],
+      { temperature: 0.1, json: !0, maxTokens: 600 },
+    );
+  } catch (e) {
+    return { error: e.message };
+  }
+  let a = aiJson(i);
+  return !a || a.score == null
+    ? { error: `api-error` }
+    : {
+        score: Math.max(0, Math.min(10, Math.round(Number(a.score)) || 0)),
+        verdict: aiText(a.verdict),
+        corrections: aiList(a.corrections)
+          .filter((e) => e && aiText(e.said))
+          .map((e) => ({ said: aiText(e.said), better: aiText(e.better), why: aiText(e.why) })),
+        tip: aiText(a.tip),
+      };
+}
+/* Marks a spoken answer (a speech-to-text transcript) like a CILS A2 oral examiner (the Speaking screen). */
 async function Ni(e, t) {
-  return { error: `no-key` };
+  let n;
+  try {
+    n = await aiChat(
+      [
+        {
+          role: `user`,
+          content: `You are a CILS A2 (integrazione) oral examiner. The learner answered a speaking task. The text is a speech-to-text transcript (or typed), so ignore punctuation, capitals and accents and judge the Italian itself. A2 is elementary: be realistic and encouraging.
+
+Task (${t.type}): ${t.prompt}
+Cue shown to the learner: ${t.cue}
+Expected length when spoken: ${t.duration}
+Useful phrases: ${aiList(t.keyPhrases).join(`, `)}
+
+Transcript:
+"""
+${e}
+"""
+
+Respond ONLY with valid JSON in exactly this shape:
+{
+  "scores": { "contenuto": <1-5 covers what the task asks>, "lessico": <1-5>, "grammatica": <1-5>, "scorrevolezza": <1-5 fluency and linking of ideas> },
+  "esito": "promosso" | "borderline" | "non promosso",
+  "verdict": "<one honest, encouraging sentence in English>",
+  "corrections": [ { "said": "<the learner's words>", "better": "<correct, natural Italian>", "why": "<short English reason>" } ],
+  "tip": "<one concrete thing to do on the next attempt, in English>",
+  "overall": "<a natural A2 answer to the task in Italian, 3 to 5 sentences, close to what the learner wanted to say>"
+}
+Rules: at most 5 corrections, most important first; if there were no real errors, use corrections to show 1 or 2 richer ways to say their sentences. esito is promosso when the average score is 3 or more, borderline from 2.5 to 2.9, otherwise non promosso.`,
+        },
+      ],
+      { temperature: 0.2, json: !0, maxTokens: 1500 },
+    );
+  } catch (e) {
+    return { error: e.message };
+  }
+  let r = aiJson(n);
+  if (!r || !r.scores) return { error: `api-error` };
+  let i = Object.fromEntries([`contenuto`, `lessico`, `grammatica`, `scorrevolezza`].map((e) => [e, aiScore5(r.scores[e])])),
+    a = Object.values(i).reduce((e, t) => e + t, 0) / 4;
+  return {
+    scores: i,
+    esito: aiOutcome(r.esito, a, 3),
+    verdict: aiText(r.verdict),
+    corrections: aiList(r.corrections)
+      .filter((e) => e && aiText(e.said))
+      .slice(0, 5)
+      .map((e) => ({ said: aiText(e.said), better: aiText(e.better), why: aiText(e.why) })),
+    tip: aiText(r.tip),
+    overall: aiText(r.overall),
+  };
 }
 var Pi = { message: `Messaggio`, reply: `Risposta`, form: `Modulo`, email: `Email`, describe: `Descrizione` },
   Fi = { 1: `Facile`, 2: `A2 Core`, 3: `Avanzato` },
@@ -8968,11 +9229,7 @@ function Gi({ prompt: e, onBack: t }) {
         (0, w.jsxs)(`div`, {
           className: `wp-ai-error`,
           children: [
-            u === `rate-limit`
-              ? `Troppe richieste — riprova tra qualche secondo.`
-              : u === `network`
-                ? `Errore di rete — controlla la connessione e riprova.`
-                : `Il servizio di valutazione non è al momento disponibile.`,
+            aiErrorText(u, `Il servizio di valutazione non è al momento disponibile.`),
             (0, w.jsx)(`button`, { className: `btn ghost sm`, onClick: () => d(null), children: `OK` }),
           ],
         }),
@@ -9633,9 +9890,7 @@ function ea({ prompt: e, onBack: t }) {
         (0, w.jsxs)(`div`, {
           className: `wp-ai-error`,
           children: [
-            f.error === `rate-limit`
-              ? `Troppe richieste — riprova tra qualche secondo.`
-              : `Valutazione non riuscita — riprova.`,
+            aiErrorText(f.error, `Valutazione non riuscita — riprova.`),
             (0, w.jsx)(`button`, {
               className: `btn ghost sm`,
               onClick: () => p(null),
@@ -10229,7 +10484,7 @@ function oa({ set: e, onExit: t }) {
         (0, w.jsxs)(`div`, {
           className: `wp-ai-error`,
           children: [
-            c.error === `rate-limit` ? `Troppe richieste — riprova tra qualche secondo.` : `Errore di rete — riprova.`,
+            aiErrorText(c.error, `Errore di rete — riprova.`),
             (0, w.jsx)(`button`, { className: `btn ghost sm`, onClick: () => l(null), children: `OK` }),
           ],
         }),
@@ -10324,6 +10579,7 @@ function sa() {
             className: `instr`,
             children: `Traduci la frase inglese in italiano. L'esaminatore AI valuta la tua versione (accetta le varianti naturali), poi ti mostra la traduzione modello con la regola.`,
           }),
+          (0, w.jsx)(AiQuotaNote, {}),
           n
             ? (0, w.jsx)(oa, { set: n, onExit: () => t(null) }, n.id)
             : (0, w.jsx)(`div`, {
@@ -10579,7 +10835,7 @@ function _a({ onDone: e }) {
         }),
         (0, w.jsx)(`p`, {
           className: `gate-note`,
-          children: `No password, no spam, and your practice data never leaves this device.`,
+          children: `No password, no spam. Your practice data stays on this device; answers you send to the AI examiner go to Mistral for marking.`,
         }),
       ],
      }),
@@ -11447,10 +11703,9 @@ function za({ skillId: e, onGo: t }) {
       })
     : null;
 }
-var Ba = ``,
-  Va = `https://api.mistral.ai/v1/chat/completions`;
+/* The role-play uses the same gatekeeper as the other AI features (see aiChat). */
 function Ha() {
-  return !!Ba;
+  return Ai();
 }
 var Ua = examinerScenariosData,
   Wa = 7;
@@ -11473,21 +11728,19 @@ function Ka(e) {
     .replace(/```\s*$/i, ``)
     .trim();
 }
-async function qa(e, t = 0.6) {
-  let n = await fetch(Va, {
-    method: `POST`,
-    headers: { Authorization: `Bearer ${Ba}`, 'Content-Type': `application/json` },
-    body: JSON.stringify({ model: `mistral-small-latest`, messages: e, temperature: t }),
-  });
-  if (!n.ok) throw Error(n.status === 429 ? `rate-limit` : `api-error`);
-  return (await n.json())?.choices?.[0]?.message?.content ?? ``;
+async function qa(e, t = 0.6, n = {}) {
+  return aiChat(e, { temperature: t, ...n });
 }
 async function Ja(e, t) {
   return (
-    await qa([
-      { role: `system`, content: Ga(e) },
-      ...t.map((e) => ({ role: e.role === `examiner` ? `assistant` : `user`, content: e.text })),
-    ])
+    await qa(
+      [
+        { role: `system`, content: Ga(e) },
+        ...t.map((e) => ({ role: e.role === `examiner` ? `assistant` : `user`, content: e.text })),
+      ],
+      0.6,
+      { maxTokens: 400 },
+    )
   ).trim();
 }
 async function Ya(e, t) {
@@ -11540,6 +11793,7 @@ Rules: include one entry in "turns" for EVERY candidate answer in order; base ev
         },
       ],
       0.3,
+      { json: !0, maxTokens: 2500 },
     );
   return JSON.parse(Ka(r));
 }
@@ -11598,12 +11852,7 @@ function eo({ scenario: e, onExit: t }) {
       let t = await Ja(e, s);
       (r((e) => [...e, { role: `examiner`, text: t }]), a(`talk`), T(t));
     } catch (e) {
-      (y(
-        e.message === `rate-limit`
-          ? `Troppe richieste — aspetta qualche secondo e riprova.`
-          : `Errore di rete con l'esaminatore. Riprova.`,
-      ),
-        a(`error`));
+      (y(aiErrorText(e.message, `Errore di rete con l'esaminatore. Riprova.`)), a(`error`));
     }
   }
   let D = () => {
@@ -11629,8 +11878,8 @@ function eo({ scenario: e, onExit: t }) {
           r = Math.round((n.reduce((e, t) => e + t, 0) / n.length) * 2);
         At({ section: `conversazione`, taskId: e.id, score: r });
       }
-    } catch {
-      (y(`Valutazione non riuscita — riprova.`), a(`error`));
+    } catch (e) {
+      (y(aiErrorText(e.message, `Valutazione non riuscita — riprova.`)), a(`error`));
     }
   }
   if (i === `done` && g)
@@ -11967,6 +12216,7 @@ function to() {
                   className: `instr`,
                   children: `Come nella prova orale CILS: scegli una situazione, parla con l'esaminatore a voce, e alla fine ricevi una valutazione con consigli per migliorare.`,
                 }),
+                (0, w.jsx)(AiQuotaNote, { perSession: 8 }),
                 (0, w.jsx)(`div`, {
                   className: `es-grid`,
                   children: Ua.map((e) =>
@@ -13611,4 +13861,5 @@ export {
 };
 
 // Every top-level name, under its original short name (generated; see README).
-export { $a, $e, $i, $n, $r, $t, A, Aa, Ae, Ai, An, Ao, Ar, At, B, Ba, Be, Bi, Bn, Bo, Br, Bt, Ca, Ce, Ci, Cn, Co, Cr, Ct, D, Da, De, Di, Dn, Do, Dr, Dt, E, Ea, Ee, Ei, En, Eo, Er, Et, F, Fa, Fe, Fi, Fn, Fo, Fr, Ft, Ga, Ge, Gi, Gn, Go, Gr, Gt, H, Ha, He, Hi, Hn, Ho, Hr, Ht, I, Ia, Ie, Ii, In, Io, Ir, It, Ja, Je, Ji, Jn, Jo, Jr, Jt, Ka, Ke, Ki, Kn, Ko, Kr, Kt, L, La, Le, Li, Ln, Lo, Lr, Lt, M, Ma, Me, Mi, Mn, Mo, Mr, Mt, N, Na, Ne, Ni, Nn, No, Nr, Nt, O, Oa, Oe, Oi, On, Oo, Or, Ot, P, Pa, Pe, Pi, Pn, Po, Pr, Pt, Qa, Qe, Qi, Qn, Qr, Qt, R, Ra, Re, Ri, Rn, Ro, Rr, Rt, Sa, Se, Si, Sn, So, Sr, St, T, Ta, Te, Ti, Tn, To, Tr, Tt, Ua, Ue, Ui, Un, Uo, Ur, Ut, V, Va, Ve, Vi, Vn, Vo, Vr, Vt, Wa, We, Wi, Wn, Wo, Wr, Wt, Xa, Xe, Xi, Xn, Xr, Xt, Ya, Ye, Yi, Yn, Yo, Yr, Yt, Za, Ze, Zi, Zn, Zr, Zt, _a, _e, _i, _n, _o, _r, _t, a, aa, ae, ai, an, ao, ar, at, ba, be, bi, bn, bo, br, bt, c, ca, ce, ci, cn, co, cr, ct, d, da, de, di, dn, dr, dt, e, ea, ee, ei, en, eo, er, et, fa, fe, fi, fn, fo, fr, ft, ga, ge, gi, gn, go, gr, gt, ha, he, hi, hn, ho, hr, ht, i, ia, ie, ii, io, ir, it, j, ja, je, ji, jn, jo, jr, jt, k, ka, ke, ki, kn, ko, kr, kt, l, la, le, li, ln, lo, lr, lt, ma, me, mi, mn, mo, mr, mt, n, na, ne, ni, nn, no, nr, nt, o, oa, oe, oi, on, oo, or, ot, pa, pe, pi, pn, po, pr, pt, qa, qe, qi, qn, qo, qr, qt, r, ra, re, ri, rn, ro, rr, rt, s, sa, se, si, sn, so, sr, st, t, ta, te, ti, tn, to, tr, tt, u, ua, ue, ui, un, uo, ur, ut, va, ve, vi, vn, vo, vr, vt, wa, we, wi, wn, wo, wr, wt, xa, xe, xi, xn, xo, xr, xt, ya, ye, yi, yn, yo, yr, yt, z, za, ze, zi, zn, zo, zr, zt };
+export { $a, $e, $i, $n, $r, $t, A, Aa, Ae, Ai, An, Ao, Ar, At, B, Be, Bi, Bn, Bo, Br, Bt, Ca, Ce, Ci, Cn, Co, Cr, Ct, D, Da, De, Di, Dn, Do, Dr, Dt, E, Ea, Ee, Ei, En, Eo, Er, Et, F, Fa, Fe, Fi, Fn, Fo, Fr, Ft, Ga, Ge, Gi, Gn, Go, Gr, Gt, H, Ha, He, Hi, Hn, Ho, Hr, Ht, I, Ia, Ie, Ii, In, Io, Ir, It, Ja, Je, Ji, Jn, Jo, Jr, Jt, Ka, Ke, Ki, Kn, Ko, Kr, Kt, L, La, Le, Li, Ln, Lo, Lr, Lt, M, Ma, Me, Mi, Mn, Mo, Mr, Mt, N, Na, Ne, Ni, Nn, No, Nr, Nt, O, Oa, Oe, Oi, On, Oo, Or, Ot, P, Pa, Pe, Pi, Pn, Po, Pr, Pt, Qa, Qe, Qi, Qn, Qr, Qt, R, Ra, Re, Ri, Rn, Ro, Rr, Rt, Sa, Se, Si, Sn, So, Sr, St, T, Ta, Te, Ti, Tn, To, Tr, Tt, Ua, Ue, Ui, Un, Uo, Ur, Ut, V, Ve, Vi, Vn, Vo, Vr, Vt, Wa, We, Wi, Wn, Wo, Wr, Wt, Xa, Xe, Xi, Xn, Xr, Xt, Ya, Ye, Yi, Yn, Yo, Yr, Yt, Za, Ze, Zi, Zn, Zr, Zt, _a, _e, _i, _n, _o, _r, _t, a, aa, ae, ai, an, ao, ar, at, ba, be, bi, bn, bo, br, bt, c, ca, ce, ci, cn, co, cr, ct, d, da, de, di, dn, dr, dt, e, ea, ee, ei, en, eo, er, et, fa, fe, fi, fn, fo, fr, ft, ga, ge, gi, gn, go, gr, gt, ha, he, hi, hn, ho, hr, ht, i, ia, ie, ii, io, ir, it, j, ja, je, ji, jn, jo, jr, jt, k, ka, ke, kn, ko, kr, kt, l, la, le, li, ln, lo, lr, lt, ma, me, mi, mn, mo, mr, mt, n, na, ne, ni, nn, no, nr, nt, o, oa, oe, oi, on, oo, or, ot, pa, pe, pi, pn, po, pr, pt, qa, qe, qi, qn, qo, qr, qt, r, ra, re, ri, rn, ro, rr, rt, s, sa, se, si, sn, so, sr, st, t, ta, te, ti, tn, to, tr, tt, u, ua, ue, ui, un, uo, ur, ut, va, ve, vi, vn, vo, vr, vt, wa, we, wi, wn, wo, wr, wt, xa, xe, xi, xn, xo, xr, xt, ya, ye, yi, yn, yo, yr, yt, z, za, ze, zi, zn, zo, zr, zt };
+export { AiQuotaNote, aiErrorText };

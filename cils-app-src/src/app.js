@@ -8,6 +8,7 @@
  */
 import * as S from 'react';
 import { matchesModelAnswer } from './lib/answers.js';
+import { leaderLine, placeLabels, spreadDots } from './shell/label-layout.js';
 import * as w from 'react/jsx-runtime';
 import * as C from 'react-dom/client';
 import dailyExamClozeData from './data/daily-exam-cloze.json';
@@ -11134,8 +11135,9 @@ function Da(e) {
   }
   return t;
 }
-function Oa({ scene: e, children: t }) {
+function Oa({ scene: e, children: t, stageRef: n }) {
   return (0, w.jsxs)(`div`, {
+    ref: n,
     className: `pd-stage`,
     style: { aspectRatio: e.ratio || `10 / 7` },
     children: [
@@ -11147,40 +11149,207 @@ function Oa({ scene: e, children: t }) {
     ],
   });
 }
-function ka({ scene: e, showEn: t }) {
+// Below this photo width (phones), labels get compact and, when English is on,
+// the translations move to a word list under the photo.
+var PD_NARROW = 480;
+// The photo's size in px, kept up to date when the screen changes.
+function usePdBox(e) {
+  let [t, n] = (0, S.useState)(null);
+  return (
+    (0, S.useLayoutEffect)(() => {
+      let t = e.current;
+      if (!t) return;
+      let r = () => {
+        let e = t.clientWidth,
+          r = t.clientHeight;
+        n((t) => (t && t.w === e && t.h === r ? t : { w: e, h: r }));
+      };
+      if ((r(), typeof ResizeObserver > `u`)) return;
+      let i = new ResizeObserver(r);
+      return (i.observe(t), () => i.disconnect());
+    }, [e]),
+    t
+  );
+}
+function ka({ scene: e, showEn: t, foot: f }) {
   let [n, r] = (0, S.useState)(null),
     i = (e, t) => {
       (r((t) => (t === e ? null : e)), k() && j(t));
-    };
-  return (0, w.jsx)(Oa, {
-    scene: e,
-    children: e.objects.map((r, a) => {
-      let o = t || n === a,
-        s = r.dir || (r.y < 20 ? `down` : `up`),
-        c = r.ax ? ` ax-` + r.ax : ``;
-      return (0, w.jsxs)(
-        `button`,
-        {
-          className: `pd-pin ` + s + c + (n === a ? ` on` : ``),
-          style: { left: r.x + `%`, top: r.y + `%`, '--hue': e.hue },
-          onClick: () => i(a, r.it),
-          children: [
-            (0, w.jsxs)(`span`, {
-              className: `pd-pin-bubble`,
-              children: [
-                (0, w.jsx)(`span`, { className: `pd-label-it`, children: r.it }),
-                o && (0, w.jsx)(`span`, { className: `pd-label-en`, children: r.en }, n === a ? `a` : `b`),
-              ],
-            }),
-            (0, w.jsx)(`span`, { className: `pd-pin-dot` }),
-          ],
-        },
-        a,
-      );
-    }),
+    },
+    stage = (0, S.useRef)(null),
+    tags = (0, S.useRef)([]),
+    box = usePdBox(stage),
+    narrow = !!box && box.w < PD_NARROW,
+    enOnLabels = t && !narrow,
+    [spots, setSpots] = (0, S.useState)(null),
+    [active, setActive] = (0, S.useState)(null),
+    pins = (0, S.useMemo)(
+      () =>
+        box
+          ? spreadDots(
+              e.objects.map((t) => ({
+                x: (t.x / 100) * box.w,
+                y: (t.y / 100) * box.h,
+                side: t.dir || (t.y < 20 ? `down` : `up`),
+              })),
+              20,
+              box.w,
+              box.h,
+            )
+          : null,
+      [box, e.id],
+    );
+  // Place the labels once they are drawn, so their real sizes are known.
+  ((0, S.useLayoutEffect)(() => {
+    let t = stage.current;
+    if (!box || !pins || !t) return;
+    let n = e.objects.map((e, t) => {
+        let n = tags.current[t];
+        return { w: n ? n.offsetWidth : 0, h: n ? n.offsetHeight : 0 };
+      }),
+      r = t.querySelector(`.pd-credit`),
+      i = r ? [{ x: r.offsetLeft, y: r.offsetTop, w: r.offsetWidth, h: r.offsetHeight }] : [];
+    setSpots(placeLabels({ width: box.w, height: box.h, pins, sizes: n, obstacles: i }));
+  }, [box, pins, e.id, enOnLabels]),
+    // A tapped label grows to show the English: keep it inside the photo.
+    (0, S.useLayoutEffect)(() => {
+      if (n == null || !spots || !box) return void setActive(null);
+      let e = tags.current[n],
+        t = spots[n];
+      if (!e || !t) return;
+      let r = e.offsetWidth,
+        i = e.offsetHeight;
+      setActive({
+        x: Math.min(Math.max(t.x + t.w / 2 - r / 2, 4), box.w - 4 - r),
+        y: Math.min(Math.max(t.y, 4), box.h - 4 - i),
+        w: r,
+        h: i,
+      });
+    }, [n, spots, box]));
+  let lines =
+    spots &&
+    spots.map((e, t) => {
+      if (e.hidden && n !== t) return null;
+      let r = n === t && active ? active : e;
+      return leaderLine(pins[t], r);
+    });
+  return (0, w.jsxs)(w.Fragment, {
+    children: [
+      (0, w.jsx)(Oa, {
+        scene: e,
+        stageRef: stage,
+        children: [
+          lines &&
+            (0, w.jsx)(
+              `svg`,
+              {
+                className: `pd-leaders`,
+                width: box.w,
+                height: box.h,
+                'aria-hidden': `true`,
+                children: lines.map(
+                  (e, t) =>
+                    e &&
+                    (0, w.jsxs)(
+                      `g`,
+                      {
+                        children: [
+                          (0, w.jsx)(`line`, { className: `under`, x1: e[0], y1: e[1], x2: e[2], y2: e[3] }),
+                          (0, w.jsx)(`line`, { x1: e[0], y1: e[1], x2: e[2], y2: e[3] }),
+                        ],
+                      },
+                      t,
+                    ),
+                ),
+              },
+              `lines`,
+            ),
+          ...e.objects.map((t, r) => {
+            let a = spots && spots[r] && spots[r].hidden;
+            return (0, w.jsx)(
+              `button`,
+              {
+                className: `pd-pin` + (n === r ? ` on` : ``),
+                style: pins
+                  ? { left: pins[r].x + `px`, top: pins[r].y + `px`, '--hue': e.hue }
+                  : { left: t.x + `%`, top: t.y + `%`, '--hue': e.hue },
+                tabIndex: a ? 0 : -1,
+                'aria-hidden': a ? void 0 : `true`,
+                'aria-label': a ? t.it : void 0,
+                onClick: () => i(r, t.it),
+                children: (0, w.jsx)(`span`, { className: `pd-pin-dot` }),
+              },
+              `d` + r,
+            );
+          }),
+          ...e.objects.map((t, r) => {
+            let a = spots && spots[r],
+              o = a && (!a.hidden || n === r),
+              s = n === r && active ? active : a;
+            return (0, w.jsxs)(
+              `button`,
+              {
+                ref: (e) => {
+                  tags.current[r] = e;
+                },
+                className: `pd-tag` + (narrow ? ` compact` : ``) + (n === r ? ` on` : ``),
+                style: {
+                  left: (s ? s.x : 0) + `px`,
+                  top: (s ? s.y : 0) + `px`,
+                  visibility: o ? `visible` : `hidden`,
+                  '--hue': e.hue,
+                },
+                onClick: () => i(r, t.it),
+                children: [
+                  (0, w.jsx)(`span`, { className: `pd-label-it`, children: t.it }),
+                  (enOnLabels || n === r) &&
+                    (0, w.jsx)(`span`, { className: `pd-label-en`, children: t.en }, n === r ? `a` : `b`),
+                ],
+              },
+              `t` + r,
+            );
+          }),
+        ],
+      }),
+      f,
+      t &&
+        narrow &&
+        (0, w.jsx)(`ul`, {
+          className: `pd-wordlist`,
+          children: e.objects.map((t, r) =>
+            (0, w.jsx)(
+              `li`,
+              {
+                children: (0, w.jsxs)(`button`, {
+                  className: n === r ? `on` : ``,
+                  style: { '--hue': e.hue },
+                  onClick: () => i(r, t.it),
+                  children: [(0, w.jsx)(`b`, { children: t.it }), (0, w.jsx)(`span`, { children: t.en })],
+                }),
+              },
+              r,
+            ),
+          ),
+        }),
+    ],
   });
 }
 function Aa({ scene: e, onExit: t }) {
+  let stage = (0, S.useRef)(null),
+    box = usePdBox(stage),
+    narrow = !!box && box.w < PD_NARROW,
+    dots = (0, S.useMemo)(
+      () =>
+        box
+          ? spreadDots(
+              e.objects.map((e) => ({ x: (e.x / 100) * box.w, y: (e.y / 100) * box.h })),
+              narrow ? 30 : 36,
+              box.w,
+              box.h,
+            )
+          : null,
+      [box, e.id, narrow],
+    );
   let n = (0, S.useMemo)(() => Da(e.objects.map((e, t) => t)), [e.id]),
     [r, i] = (0, S.useState)(0),
     [a, o] = (0, S.useState)(0),
@@ -11256,12 +11425,16 @@ function Aa({ scene: e, onExit: t }) {
       }),
       (0, w.jsx)(Oa, {
         scene: e,
+        stageRef: stage,
         children: e.objects.map((t, n) =>
           (0, w.jsx)(
             `button`,
             {
-              className: `pd-dot` + (l === n ? ` correct` : ``) + (s === n ? ` wrong` : ``),
-              style: { left: t.x + `%`, top: t.y + `%`, '--hue': e.hue },
+              className:
+                `pd-dot` + (narrow ? ` compact` : ``) + (l === n ? ` correct` : ``) + (s === n ? ` wrong` : ``),
+              style: dots
+                ? { left: dots[n].x + `px`, top: dots[n].y + `px`, '--hue': e.hue }
+                : { left: t.x + `%`, top: t.y + `%`, '--hue': e.hue },
               onClick: () => h(n),
               children: l === n ? `✓` : ``,
             },
@@ -11337,22 +11510,25 @@ function ja({ scene: e, onBack: t, onPrev: n, onNext: r, prevScene: i, nextScene
         o === `explore` &&
           (0, w.jsxs)(w.Fragment, {
             children: [
-              (0, w.jsx)(ka, { scene: e, showEn: c }),
-              (0, w.jsxs)(`div`, {
-                className: `pd-explore-foot`,
-                children: [
-                  (0, w.jsxs)(`label`, {
-                    className: `pd-en-toggle`,
-                    children: [
-                      (0, w.jsx)(`input`, { type: `checkbox`, checked: c, onChange: (e) => l(e.target.checked) }),
-                      `Mostra traduzione inglese`,
-                    ],
-                  }),
-                  (0, w.jsx)(`span`, {
-                    className: `pd-hint`,
-                    children: `Tocca un'etichetta per ascoltare la pronuncia`,
-                  }),
-                ],
+              (0, w.jsx)(ka, {
+                scene: e,
+                showEn: c,
+                foot: (0, w.jsxs)(`div`, {
+                  className: `pd-explore-foot`,
+                  children: [
+                    (0, w.jsxs)(`label`, {
+                      className: `pd-en-toggle`,
+                      children: [
+                        (0, w.jsx)(`input`, { type: `checkbox`, checked: c, onChange: (e) => l(e.target.checked) }),
+                        `Mostra traduzione inglese`,
+                      ],
+                    }),
+                    (0, w.jsx)(`span`, {
+                      className: `pd-hint`,
+                      children: `Tocca un'etichetta o un punto per sentire la pronuncia`,
+                    }),
+                  ],
+                }),
               }),
             ],
           }),

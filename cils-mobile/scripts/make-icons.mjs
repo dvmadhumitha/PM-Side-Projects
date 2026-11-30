@@ -50,6 +50,17 @@ await png(1024, mark(), path.join(out, 'icon-only.png'));
 await png(1024, scaled(ADAPTIVE, letter()), path.join(out, 'icon-foreground.png'));
 await png(1024, ground(), path.join(out, 'icon-background.png'));
 
+// Android launch screen: the round icon Android 12+ shows in its own splash
+// (the launcher icon's visible circle), drawn by splash_screen.xml on the
+// window background too, at a fixed size so it is never stretched.
+await mkdir(path.join(root, 'android/app/src/main/res/drawable-nodpi'), { recursive: true });
+await png(
+  640,
+  `<defs><clipPath id="round"><circle cx="60" cy="60" r="60"/></clipPath></defs>` +
+    `<g clip-path="url(#round)">${ground()}${scaled(ADAPTIVE, letter())}</g>`,
+  path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_icon.png'),
+);
+
 // Splash: the app's paper background (deep green in dark mode), the icon in the middle.
 await sharp(Buffer.from(centred(2732, 0.17, COLORS.paper))).png().toFile(path.join(out, 'splash.png'));
 await sharp(Buffer.from(centred(2732, 0.17, COLORS.deep))).png().toFile(path.join(out, 'splash-dark.png'));
@@ -63,4 +74,5 @@ await png(192, mark({ radius: RADIUS }), path.join(web, 'icon-192.png'));
 await png(512, mark({ radius: RADIUS }), path.join(web, 'icon-512.png'));
 
 console.log('assets/: icon-only, icon-foreground, icon-background, splash, splash-dark');
+console.log('android res/drawable-nodpi/splash_icon.png (launch screen)');
 console.log('cils-app/icons/: favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png');

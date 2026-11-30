@@ -11149,8 +11149,7 @@ function Oa({ scene: e, children: t, stageRef: n }) {
     ],
   });
 }
-// Below this photo width (phones), labels get compact and, when English is on,
-// the translations move to a word list under the photo.
+// Below this photo width (phones), labels on the photo are compact.
 var PD_NARROW = 480;
 // The photo's size in px, kept up to date when the screen changes.
 function usePdBox(e) {
@@ -11171,18 +11170,69 @@ function usePdBox(e) {
     t
   );
 }
-function ka({ scene: e, showEn: t, foot: f }) {
+// Esplora. The photo stays clear: tapping an object (or its word in the list
+// below) lights it up and shows its name. "Mostra tutte le etichette" puts
+// every label on the photo instead, placed so that none covers another.
+var PD_ALL_KEY = `pd_show_all`;
+var PD_SPEAKER = (0, w.jsxs)(`svg`, {
+  viewBox: `0 0 24 24`,
+  width: 18,
+  height: 18,
+  fill: `none`,
+  stroke: `currentColor`,
+  strokeWidth: 2,
+  strokeLinecap: `round`,
+  strokeLinejoin: `round`,
+  'aria-hidden': `true`,
+  children: [
+    (0, w.jsx)(`path`, { d: `M11 5 6 9H2v6h4l5 4V5z` }),
+    (0, w.jsx)(`path`, { d: `M15.5 8.5a5 5 0 0 1 0 7` }),
+    (0, w.jsx)(`path`, { d: `M18.5 5.5a9 9 0 0 1 0 13` }),
+  ],
+});
+// The object nearest a tap, if one is within `limit` px.
+function pdNearest(e, t, n, r) {
+  let i = -1,
+    a = r;
+  return (
+    e.forEach((e, r) => {
+      let o = Math.hypot(e.x - t, e.y - n);
+      o < a && ((a = o), (i = r));
+    }),
+    i
+  );
+}
+function ka({ scene: e }) {
   let [n, r] = (0, S.useState)(null),
-    i = (e, t) => {
-      (r((t) => (t === e ? null : e)), k() && j(t));
-    },
     stage = (0, S.useRef)(null),
     tags = (0, S.useRef)([]),
+    card = (0, S.useRef)(null),
     box = usePdBox(stage),
     narrow = !!box && box.w < PD_NARROW,
-    enOnLabels = t && !narrow,
+    [all, setAll] = (0, S.useState)(() => {
+      try {
+        return localStorage.getItem(PD_ALL_KEY) === `1`;
+      } catch {
+        return !1;
+      }
+    }),
     [spots, setSpots] = (0, S.useState)(null),
-    [active, setActive] = (0, S.useState)(null),
+    [at, setAt] = (0, S.useState)(null),
+    say = (t) => {
+      k() && j(e.objects[t].it);
+    },
+    // Tapping the chosen object again closes its card.
+    choose = (e) => {
+      e === n ? r(null) : (r(e), say(e));
+    },
+    showAll = (e) => {
+      (setAll(e), r(null));
+      try {
+        localStorage.setItem(PD_ALL_KEY, e ? `1` : `0`);
+      } catch {
+        /* storage unavailable: the choice lasts for this visit */
+      }
+    },
     pins = (0, S.useMemo)(
       () =>
         box
@@ -11198,139 +11248,238 @@ function ka({ scene: e, showEn: t, foot: f }) {
             )
           : null,
       [box, e.id],
-    );
-  // Place the labels once they are drawn, so their real sizes are known.
+    ),
+    credit = () => {
+      let e = stage.current && stage.current.querySelector(`.pd-credit`);
+      return e ? [{ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }] : [];
+    };
+  // Every label on the photo: place them once drawn, so their sizes are known.
   ((0, S.useLayoutEffect)(() => {
-    let t = stage.current;
-    if (!box || !pins || !t) return;
-    let n = e.objects.map((e, t) => {
-        let n = tags.current[t];
-        return { w: n ? n.offsetWidth : 0, h: n ? n.offsetHeight : 0 };
-      }),
-      r = t.querySelector(`.pd-credit`),
-      i = r ? [{ x: r.offsetLeft, y: r.offsetTop, w: r.offsetWidth, h: r.offsetHeight }] : [];
-    setSpots(placeLabels({ width: box.w, height: box.h, pins, sizes: n, obstacles: i }));
-  }, [box, pins, e.id, enOnLabels]),
-    // A tapped label grows to show the English: keep it inside the photo.
-    (0, S.useLayoutEffect)(() => {
-      if (n == null || !spots || !box) return void setActive(null);
-      let e = tags.current[n],
-        t = spots[n];
-      if (!e || !t) return;
-      let r = e.offsetWidth,
-        i = e.offsetHeight;
-      setActive({
-        x: Math.min(Math.max(t.x + t.w / 2 - r / 2, 4), box.w - 4 - r),
-        y: Math.min(Math.max(t.y, 4), box.h - 4 - i),
-        w: r,
-        h: i,
-      });
-    }, [n, spots, box]));
-  let lines =
-    spots &&
-    spots.map((e, t) => {
-      if (e.hidden && n !== t) return null;
-      let r = n === t && active ? active : e;
-      return leaderLine(pins[t], r);
+    if (!all || !box || !pins) return;
+    let t = e.objects.map((e, t) => {
+      let n = tags.current[t];
+      return { w: n ? n.offsetWidth : 0, h: n ? n.offsetHeight : 0 };
     });
-  return (0, w.jsxs)(w.Fragment, {
-    children: [
-      (0, w.jsx)(Oa, {
-        scene: e,
-        stageRef: stage,
-        children: [
-          lines &&
-            (0, w.jsx)(
-              `svg`,
-              {
-                className: `pd-leaders`,
-                width: box.w,
-                height: box.h,
-                'aria-hidden': `true`,
-                children: lines.map(
-                  (e, t) =>
-                    e &&
-                    (0, w.jsxs)(
-                      `g`,
-                      {
-                        children: [
-                          (0, w.jsx)(`line`, { className: `under`, x1: e[0], y1: e[1], x2: e[2], y2: e[3] }),
-                          (0, w.jsx)(`line`, { x1: e[0], y1: e[1], x2: e[2], y2: e[3] }),
-                        ],
-                      },
-                      t,
-                    ),
+    setSpots(placeLabels({ width: box.w, height: box.h, pins, sizes: t, obstacles: credit() }));
+  }, [all, box, pins, e.id]),
+    // The chosen object's label or card: inside the photo, clear of the object.
+    (0, S.useLayoutEffect)(() => {
+      if (n == null || !box || !pins) return void setAt(null);
+      if (all) {
+        let e = tags.current[n],
+          t = spots && spots[n];
+        if (!e || !t) return;
+        let r = e.offsetWidth,
+          i = e.offsetHeight;
+        return void setAt({
+          x: Math.min(Math.max(t.x + t.w / 2 - r / 2, 4), box.w - 4 - r),
+          y: Math.min(Math.max(t.y, 4), box.h - 4 - i),
+          w: r,
+          h: i,
+        });
+      }
+      let e = card.current;
+      if (!e) return;
+      let t = e.offsetWidth,
+        r = e.offsetHeight,
+        i = pins[n],
+        a = placeLabels({
+          width: box.w,
+          height: box.h,
+          pins: [i],
+          sizes: [{ w: t, h: r }],
+          obstacles: [...credit(), { x: i.x - 34, y: i.y - 34, w: 68, h: 68 }],
+        })[0];
+      setAt({ x: a.x, y: a.y, w: t, h: r });
+    }, [n, all, spots, box, pins]));
+  let o = n == null ? null : e.objects[n],
+    photo;
+  if (all) {
+    let t = spots
+      ? e.objects.map((e, t) =>
+          n === t && at ? leaderLine(pins[t], at) : spots[t].hidden ? null : leaderLine(pins[t], spots[t]),
+        )
+      : null;
+    photo = [
+      t &&
+        (0, w.jsx)(
+          `svg`,
+          {
+            className: `pd-leaders`,
+            width: box.w,
+            height: box.h,
+            'aria-hidden': `true`,
+            children: t.map(
+              (e, t) =>
+                e &&
+                (0, w.jsxs)(
+                  `g`,
+                  {
+                    children: [
+                      (0, w.jsx)(`line`, { className: `under`, x1: e[0], y1: e[1], x2: e[2], y2: e[3] }),
+                      (0, w.jsx)(`line`, { x1: e[0], y1: e[1], x2: e[2], y2: e[3] }),
+                    ],
+                  },
+                  t,
                 ),
-              },
-              `lines`,
             ),
-          ...e.objects.map((t, r) => {
-            let a = spots && spots[r] && spots[r].hidden;
-            return (0, w.jsx)(
-              `button`,
-              {
-                className: `pd-pin` + (n === r ? ` on` : ``),
-                style: pins
-                  ? { left: pins[r].x + `px`, top: pins[r].y + `px`, '--hue': e.hue }
-                  : { left: t.x + `%`, top: t.y + `%`, '--hue': e.hue },
-                tabIndex: a ? 0 : -1,
-                'aria-hidden': a ? void 0 : `true`,
-                'aria-label': a ? t.it : void 0,
-                onClick: () => i(r, t.it),
-                children: (0, w.jsx)(`span`, { className: `pd-pin-dot` }),
+          },
+          `lines`,
+        ),
+      ...e.objects.map((t, i) => {
+        let a = spots && spots[i] && spots[i].hidden;
+        return (0, w.jsx)(
+          `button`,
+          {
+            className: `pd-pin` + (n === i ? ` on` : ``),
+            style: pins
+              ? { left: pins[i].x + `px`, top: pins[i].y + `px`, '--hue': e.hue }
+              : { left: t.x + `%`, top: t.y + `%`, '--hue': e.hue },
+            tabIndex: a ? 0 : -1,
+            'aria-hidden': a ? void 0 : `true`,
+            'aria-label': a ? t.it : void 0,
+            onClick: () => (r(n === i ? null : i), say(i)),
+            children: (0, w.jsx)(`span`, { className: `pd-pin-dot` }),
+          },
+          `d` + i,
+        );
+      }),
+      ...e.objects.map((t, i) => {
+        let a = spots && spots[i],
+          o = a && (!a.hidden || n === i),
+          s = n === i && at ? at : a;
+        return (0, w.jsxs)(
+          `button`,
+          {
+            ref: (e) => {
+              tags.current[i] = e;
+            },
+            className: `pd-tag` + (narrow ? ` compact` : ``) + (n === i ? ` on` : ``),
+            style: {
+              left: (s ? s.x : 0) + `px`,
+              top: (s ? s.y : 0) + `px`,
+              visibility: o ? `visible` : `hidden`,
+              '--hue': e.hue,
+            },
+            onClick: () => (r(n === i ? null : i), say(i)),
+            children: [
+              (0, w.jsx)(`span`, { className: `pd-label-it`, children: t.it }),
+              n === i && (0, w.jsx)(`span`, { className: `pd-label-en`, children: t.en }),
+            ],
+          },
+          `t` + i,
+        );
+      }),
+    ];
+  } else
+    photo = pins
+      ? [
+          (0, w.jsx)(
+            `button`,
+            {
+              className: `pd-hitlayer`,
+              tabIndex: -1,
+              'aria-hidden': `true`,
+              onClick: (e) => {
+                let t = e.currentTarget.getBoundingClientRect(),
+                  n = pdNearest(pins, e.clientX - t.left, e.clientY - t.top, 0.3 * t.width);
+                n < 0 ? r(null) : choose(n);
               },
-              `d` + r,
-            );
-          }),
-          ...e.objects.map((t, r) => {
-            let a = spots && spots[r],
-              o = a && (!a.hidden || n === r),
-              s = n === r && active ? active : a;
-            return (0, w.jsxs)(
+            },
+            `hit`,
+          ),
+          ...pins.map((e, t) =>
+            (0, w.jsx)(
+              `span`,
+              {
+                className: `pd-hint-ring`,
+                style: { left: e.x + `px`, top: e.y + `px`, animationDelay: 0.2 + t * 0.07 + `s` },
+              },
+              `h` + t,
+            ),
+          ),
+          o &&
+            (0, w.jsx)(
+              `span`,
+              {
+                className: `pd-dim`,
+                style: {
+                  background: `radial-gradient(circle at ${pins[n].x}px ${pins[n].y}px, transparent 0 30px, rgba(16, 12, 8, 0.5) 80px)`,
+                },
+              },
+              `dim` + n,
+            ),
+          o &&
+            (0, w.jsx)(`span`, { className: `pd-ring`, style: { left: pins[n].x + `px`, top: pins[n].y + `px` } }, `ring` + n),
+          o &&
+            (0, w.jsxs)(
               `button`,
               {
-                ref: (e) => {
-                  tags.current[r] = e;
-                },
-                className: `pd-tag` + (narrow ? ` compact` : ``) + (n === r ? ` on` : ``),
+                ref: card,
+                className: `pd-word-card`,
                 style: {
-                  left: (s ? s.x : 0) + `px`,
-                  top: (s ? s.y : 0) + `px`,
-                  visibility: o ? `visible` : `hidden`,
+                  left: (at ? at.x : 0) + `px`,
+                  top: (at ? at.y : 0) + `px`,
+                  visibility: at ? `visible` : `hidden`,
                   '--hue': e.hue,
                 },
-                onClick: () => i(r, t.it),
+                'aria-label': `Ascolta di nuovo: ${o.it}`,
+                onClick: () => say(n),
                 children: [
-                  (0, w.jsx)(`span`, { className: `pd-label-it`, children: t.it }),
-                  (enOnLabels || n === r) &&
-                    (0, w.jsx)(`span`, { className: `pd-label-en`, children: t.en }, n === r ? `a` : `b`),
+                  (0, w.jsxs)(`span`, {
+                    className: `pd-word-card-text`,
+                    children: [(0, w.jsx)(`b`, { children: o.it }), (0, w.jsx)(`span`, { children: o.en })],
+                  }),
+                  PD_SPEAKER,
                 ],
               },
-              `t` + r,
-            );
+              `card` + n,
+            ),
+        ]
+      : [];
+  return (0, w.jsxs)(w.Fragment, {
+    children: [
+      (0, w.jsx)(Oa, { scene: e, stageRef: stage, children: photo }),
+      (0, w.jsxs)(`div`, {
+        className: `pd-explore-foot`,
+        children: [
+          (0, w.jsxs)(`label`, {
+            className: `pd-en-toggle`,
+            children: [
+              (0, w.jsx)(`input`, { type: `checkbox`, checked: all, onChange: (e) => showAll(e.target.checked) }),
+              `Mostra tutte le etichette`,
+            ],
+          }),
+          (0, w.jsx)(`span`, {
+            className: `pd-hint`,
+            children: all
+              ? `Tocca un'etichetta per sentire la pronuncia`
+              : `Tocca un oggetto nella foto per scoprire come si chiama`,
           }),
         ],
       }),
-      f,
-      t &&
-        narrow &&
-        (0, w.jsx)(`ul`, {
-          className: `pd-wordlist`,
-          children: e.objects.map((t, r) =>
-            (0, w.jsx)(
-              `li`,
-              {
-                children: (0, w.jsxs)(`button`, {
-                  className: n === r ? `on` : ``,
-                  style: { '--hue': e.hue },
-                  onClick: () => i(r, t.it),
-                  children: [(0, w.jsx)(`b`, { children: t.it }), (0, w.jsx)(`span`, { children: t.en })],
-                }),
-              },
-              r,
-            ),
+      (0, w.jsx)(`ul`, {
+        className: `pd-wordlist`,
+        children: e.objects.map((e, t) =>
+          (0, w.jsx)(
+            `li`,
+            {
+              children: (0, w.jsxs)(`button`, {
+                className: n === t ? `on` : ``,
+                'aria-pressed': n === t,
+                onClick: () => {
+                  choose(t);
+                  let e = stage.current;
+                  e && e.getBoundingClientRect().bottom < 40 && e.scrollIntoView({ block: `nearest`, behavior: `smooth` });
+                },
+                children: [(0, w.jsx)(`b`, { children: e.it }), (0, w.jsx)(`span`, { children: e.en })],
+              }),
+            },
+            t,
           ),
-        }),
+        ),
+      }),
+      (0, w.jsx)(`p`, { className: `pd-live`, 'aria-live': `polite`, children: o ? `${o.it}: ${o.en}` : `` }),
     ],
   });
 }
@@ -11447,8 +11596,7 @@ function Aa({ scene: e, onExit: t }) {
   });
 }
 function ja({ scene: e, onBack: t, onPrev: n, onNext: r, prevScene: i, nextScene: a }) {
-  let [o, s] = (0, S.useState)(`explore`),
-    [c, l] = (0, S.useState)(!1);
+  let [o, s] = (0, S.useState)(`explore`);
   return (
     (0, S.useEffect)(() => {
       if (o !== `explore`) return;
@@ -11507,31 +11655,7 @@ function ja({ scene: e, onBack: t, onPrev: n, onNext: r, prevScene: i, nextScene
             }),
           ],
         }),
-        o === `explore` &&
-          (0, w.jsxs)(w.Fragment, {
-            children: [
-              (0, w.jsx)(ka, {
-                scene: e,
-                showEn: c,
-                foot: (0, w.jsxs)(`div`, {
-                  className: `pd-explore-foot`,
-                  children: [
-                    (0, w.jsxs)(`label`, {
-                      className: `pd-en-toggle`,
-                      children: [
-                        (0, w.jsx)(`input`, { type: `checkbox`, checked: c, onChange: (e) => l(e.target.checked) }),
-                        `Mostra traduzione inglese`,
-                      ],
-                    }),
-                    (0, w.jsx)(`span`, {
-                      className: `pd-hint`,
-                      children: `Tocca un'etichetta o un punto per sentire la pronuncia`,
-                    }),
-                  ],
-                }),
-              }),
-            ],
-          }),
+        o === `explore` && (0, w.jsx)(ka, { scene: e }),
         o === `quiz` && (0, w.jsx)(Aa, { scene: e, onExit: () => s(`explore`) }),
         (0, w.jsxs)(`div`, {
           className: `pd-nav`,

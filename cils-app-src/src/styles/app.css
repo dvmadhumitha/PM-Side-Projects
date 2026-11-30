@@ -10296,3 +10296,123 @@ img.pd-card-thumb {
   font: 500 12px var(--font-ui);
   color: var(--muted);
 }
+
+/* Visivo, Esplora: tap an object in the photo to light it up and see its name. */
+.pd-hitlayer {
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+/* A short shimmer when the scene opens shows what can be tapped. */
+.pd-hint-ring {
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  border: 2px solid #fffffff2;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  animation: pd-hint 1.6s ease-out both;
+  position: absolute;
+  box-shadow: 0 0 10px #fff9;
+}
+@keyframes pd-hint {
+  0% { opacity: 0; transform: scale(.5); }
+  25% { opacity: .95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+/* The chosen object: the rest of the photo dims and a ring circles it. */
+.pd-dim {
+  z-index: 3;
+  pointer-events: none;
+  animation: pd-fade .25s ease-out both;
+  position: absolute;
+  inset: 0;
+}
+.pd-ring {
+  z-index: 4;
+  pointer-events: none;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  animation: pd-ring-in .35s cubic-bezier(.2, .8, .3, 1.2) both;
+  position: absolute;
+  box-shadow: 0 0 0 3px #0000002e, 0 0 18px #ffffff8c;
+}
+@keyframes pd-ring-in {
+  from { opacity: 0; transform: scale(1.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pd-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Its card: the word, its English, and a tap to hear it again. */
+.pd-word-card {
+  z-index: 8;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+  background: var(--hue);
+  border: 0;
+  border-radius: 14px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 11px 8px 14px;
+  animation: pd-card-in .22s ease-out both;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 6px 18px #00000059;
+}
+.pd-word-card-text {
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+  display: flex;
+}
+.pd-word-card-text b {
+  font: 700 16px var(--font-ui);
+}
+.pd-word-card-text span {
+  opacity: .92;
+  font: 500 13px var(--font-ui);
+}
+@keyframes pd-card-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+/* What screen readers announce when an object is chosen. */
+.pd-live {
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-hint-ring {
+    animation-name: pd-hint-fade;
+  }
+  .pd-ring,
+  .pd-dim,
+  .pd-word-card {
+    animation: none;
+  }
+}
+@keyframes pd-hint-fade {
+  0%, 100% { opacity: 0; }
+  30%, 60% { opacity: .9; }
+}

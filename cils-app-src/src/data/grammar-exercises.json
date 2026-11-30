@@ -1899,5 +1899,530 @@
         "explain": "scarpe is feminine plural, so the adjective is nere: scarpe nere. \"nero\" is masculine singular, \"neri\" is masculine plural. Es: le porte nere."
       }
     ]
+  },
+  {
+    "id": "essav-1",
+    "topic": "Essere e Avere",
+    "emoji": "⚖️",
+    "type": "mcq",
+    "instruction": "Choose essere or avere in the right form.",
+    "items": [
+      {
+        "q": "Io ___ fame: mangiamo qualcosa?",
+        "opts": [
+          "sono",
+          "ha",
+          "ho",
+          "è"
+        ],
+        "a": 2,
+        "explain": "Italian says avere fame (to have hunger), not essere: ho fame = I'm hungry. The same goes for avere sete, caldo, freddo and sonno. Es: Ho sete, c'è dell'acqua?"
+      },
+      {
+        "q": "Mia sorella ___ ventidue anni.",
+        "opts": [
+          "è",
+          "ha",
+          "hanno",
+          "sono"
+        ],
+        "a": 1,
+        "explain": "Age uses avere: ha ventidue anni (literally 'she has 22 years'). Never 'è ventidue anni'. Es: Quanti anni hai? Ho trent'anni."
+      },
+      {
+        "q": "Voi ___ di Napoli o di Roma?",
+        "opts": [
+          "avete",
+          "sono",
+          "hanno",
+          "siete"
+        ],
+        "a": 3,
+        "explain": "Where someone comes from uses essere di + city: siete di Napoli? avete would mean owning something. Es: Sono di Lima."
+      },
+      {
+        "q": "Puoi chiudere la finestra? Io ___ freddo.",
+        "opts": [
+          "sono",
+          "ho",
+          "ha",
+          "è"
+        ],
+        "a": 1,
+        "explain": "Feeling cold is avere freddo: ho freddo. 'Sono freddo' would mean you are a cold person. Es: Hai caldo? Apro la finestra."
+      },
+      {
+        "q": "Marco e Luisa ___ sposati da dieci anni.",
+        "opts": [
+          "sono",
+          "hanno",
+          "avete",
+          "è"
+        ],
+        "a": 0,
+        "explain": "Essere sposato (to be married) uses essere: sono sposati. 'Hanno sposati' is wrong. Es: Sei sposata?"
+      },
+      {
+        "q": "Ragazzi, ___ bisogno di aiuto?",
+        "opts": [
+          "siete",
+          "hanno",
+          "avete",
+          "sono"
+        ],
+        "a": 2,
+        "explain": "Avere bisogno di = to need. Speaking to 'ragazzi' means voi, so avete bisogno. Es: Ho bisogno di un caffè."
+      }
+    ]
+  },
+  {
+    "id": "rifl-1",
+    "topic": "Verbi Riflessivi",
+    "emoji": "🪞",
+    "type": "mcq",
+    "instruction": "Choose the correct form of the reflexive verb.",
+    "items": [
+      {
+        "q": "La mattina io ___ alle sette.",
+        "opts": [
+          "si alza",
+          "mi alzo",
+          "ti alzi",
+          "mi alza"
+        ],
+        "a": 1,
+        "explain": "A reflexive verb needs the pronoun that matches the subject: io → mi alzo. si alza is lui or lei; 'mi alza' mixes io with the lui ending. Es: Mi alzo presto."
+      },
+      {
+        "q": "Tu a che ora ___ la sera?",
+        "opts": [
+          "ti addormenti",
+          "si addormenta",
+          "mi addormento",
+          "ti addormenta"
+        ],
+        "a": 0,
+        "explain": "tu → ti + the -i ending: ti addormenti. Es: Ti svegli presto?"
+      },
+      {
+        "q": "Io e Luca ___ al parco ogni domenica.",
+        "opts": [
+          "si incontrano",
+          "vi incontrate",
+          "ci incontriamo",
+          "ci incontrano"
+        ],
+        "a": 2,
+        "explain": "Io e Luca = noi, so ci + -iamo: ci incontriamo (we meet each other). Es: Ci vediamo domani!"
+      },
+      {
+        "q": "Ieri Anna ___ tardi.",
+        "opts": [
+          "si ha svegliata",
+          "si è svegliata",
+          "ha svegliata",
+          "si è svegliato"
+        ],
+        "a": 1,
+        "explain": "In the past, reflexive verbs take essere and the participle agrees with the subject: Anna si è svegliata. Never avere. Es: Mi sono vestita in fretta."
+      },
+      {
+        "q": "Ragazzi, ___ sempre le mani prima di mangiare?",
+        "opts": [
+          "si lavano",
+          "ci laviamo",
+          "vi lavano",
+          "vi lavate"
+        ],
+        "a": 3,
+        "explain": "voi → vi + -ate: vi lavate. Es: Vi divertite?"
+      },
+      {
+        "q": "I miei genitori ___ in Italia nel 2015.",
+        "opts": [
+          "si sono trasferiti",
+          "si hanno trasferiti",
+          "sono trasferito",
+          "si è trasferito"
+        ],
+        "a": 0,
+        "explain": "The past of a reflexive verb uses essere; with a masculine or mixed plural subject the participle ends in -i: si sono trasferiti. Es: Si sono sposati a giugno."
+      }
+    ]
+  },
+  {
+    "id": "fut-1",
+    "topic": "Futuro Semplice",
+    "emoji": "🔮",
+    "type": "mcq",
+    "instruction": "Choose the correct future form.",
+    "items": [
+      {
+        "q": "Domani io ___ a casa tardi.",
+        "opts": [
+          "tornerà",
+          "tornerò",
+          "sono tornato",
+          "tornavo"
+        ],
+        "a": 1,
+        "explain": "The io form of the future ends in -ò: tornerò. tornerà is lui or lei; sono tornato and tornavo are past tenses, and domani needs the future. Es: Domani lavorerò fino alle sei."
+      },
+      {
+        "q": "L'anno prossimo voi ___ a Milano?",
+        "opts": [
+          "vivremo",
+          "vivevate",
+          "avete vissuto",
+          "vivrete"
+        ],
+        "a": 3,
+        "explain": "voi → -ete: vivrete. Vivere drops its e in the future (vivr-). vivremo is noi. Es: Dove vivrete?"
+      },
+      {
+        "q": "Sabato ___ bel tempo, dicono le previsioni.",
+        "opts": [
+          "faceva",
+          "farò",
+          "ha fatto",
+          "farà"
+        ],
+        "a": 3,
+        "explain": "Fare has the future stem far-: farà. The forecast is about Saturday, so the future; farò is io. Es: Domani farà caldo."
+      },
+      {
+        "q": "Quando apriranno il regalo, i bambini ___ contenti.",
+        "opts": [
+          "saranno",
+          "saremo",
+          "erano",
+          "sono stati"
+        ],
+        "a": 0,
+        "explain": "Essere → sarò, sarai, sarà, saremo, sarete, saranno. I bambini = loro, so saranno (saremo is noi). After quando + future, the main verb is in the future too. Es: Quando arriverai, sarò a casa."
+      },
+      {
+        "q": "Il mese prossimo io ___ un nuovo lavoro.",
+        "opts": [
+          "avrà",
+          "avevo",
+          "avrò",
+          "ho avuto"
+        ],
+        "a": 2,
+        "explain": "Avere has the future stem avr-: io avrò, lui or lei avrà. Il mese prossimo points to the future. Es: Avrò più tempo libero."
+      },
+      {
+        "q": "Tra due settimane i miei amici ___ in vacanza.",
+        "opts": [
+          "andremo",
+          "andavano",
+          "andranno",
+          "sono andati"
+        ],
+        "a": 2,
+        "explain": "Andare has the future stem andr-: loro andranno, noi andremo. Tra due settimane means 'in two weeks', so the future. Es: Andremo al mare."
+      }
+    ]
+  },
+  {
+    "id": "imper-1",
+    "topic": "Imperativo",
+    "emoji": "👉",
+    "type": "mcq",
+    "instruction": "Choose the correct imperative form.",
+    "items": [
+      {
+        "q": "Marco, ___ la porta, per favore!",
+        "opts": [
+          "chiude",
+          "chiuda",
+          "chiudi",
+          "chiudete"
+        ],
+        "a": 2,
+        "explain": "The tu imperative of -ere and -ire verbs is the same as the present: chiudi! chiuda is the formal Lei form. Es: Prendi l'ombrello!"
+      },
+      {
+        "q": "Signora, ___ pure!",
+        "opts": [
+          "entra",
+          "entrate",
+          "entrare",
+          "entri"
+        ],
+        "a": 3,
+        "explain": "The formal Lei imperative of -are verbs ends in -i: entri, si accomodi. entra is the tu form. Es: Scusi, aspetti un momento."
+      },
+      {
+        "q": "Bambini, non ___ in strada!",
+        "opts": [
+          "giocare",
+          "giocate",
+          "giochi",
+          "giocano"
+        ],
+        "a": 1,
+        "explain": "Negative voi = non + the voi form: non giocate! Only the negative tu uses the infinitive (non giocare). Es: Non parlate tutti insieme!"
+      },
+      {
+        "q": "Luca, non ___ tardi!",
+        "opts": [
+          "torni",
+          "tornare",
+          "tornate",
+          "torna"
+        ],
+        "a": 1,
+        "explain": "Negative tu = non + the infinitive: non tornare tardi! Es: Non preoccuparti."
+      },
+      {
+        "q": "Al semaforo ___ a destra, signora, poi vada dritto.",
+        "opts": [
+          "giri",
+          "gira",
+          "girate",
+          "girare"
+        ],
+        "a": 0,
+        "explain": "Signora means Lei, so the Lei form: giri, like 'vada' later in the sentence. gira is the tu form. Es: Prenda la prima strada a sinistra."
+      },
+      {
+        "q": "Ragazzi, ___ attenzione: l'esame comincia!",
+        "opts": [
+          "fa'",
+          "faccia",
+          "fate",
+          "fare"
+        ],
+        "a": 2,
+        "explain": "The voi imperative is the same as the voi present: fate attenzione! fa' is tu, faccia is Lei. Es: Venite qui!"
+      }
+    ]
+  },
+  {
+    "id": "poss-1",
+    "topic": "Possessivi e Dimostrativi",
+    "emoji": "👪",
+    "type": "mcq",
+    "instruction": "Choose the right possessive or demonstrative.",
+    "items": [
+      {
+        "q": "Questa è ___ madre.",
+        "opts": [
+          "la mia",
+          "il mio",
+          "mia",
+          "mio"
+        ],
+        "a": 2,
+        "explain": "One family member in the singular takes no article with a possessive: mia madre, mio fratello. Es: Mio padre lavora a Roma."
+      },
+      {
+        "q": "___ genitori abitano in India.",
+        "opts": [
+          "I miei",
+          "Miei",
+          "Le mie",
+          "Mie"
+        ],
+        "a": 0,
+        "explain": "In the plural, family words need the article again: i miei genitori, le mie sorelle. Es: I miei nonni sono simpatici."
+      },
+      {
+        "q": "Ti piace ___ casa? L'ho comprata l'anno scorso.",
+        "opts": [
+          "mia",
+          "il mio",
+          "mio",
+          "la mia"
+        ],
+        "a": 3,
+        "explain": "Casa is feminine and not a family member, so it needs the article: la mia casa. Es: La mia macchina è rossa."
+      },
+      {
+        "q": "Signora, è ___ questa borsa?",
+        "opts": [
+          "tua",
+          "sua",
+          "suo",
+          "vostra"
+        ],
+        "a": 1,
+        "explain": "Speaking formally (Lei), the possessive is sua, often written Sua. tua is for tu; borsa is feminine, so not suo. Es: Signore, questo è il Suo biglietto?"
+      },
+      {
+        "q": "Non mi piace ___ film: è troppo lungo.",
+        "opts": [
+          "quello",
+          "quella",
+          "quel",
+          "quei"
+        ],
+        "a": 2,
+        "explain": "Quello before a noun changes like the article: il film → quel film, lo zaino → quello zaino. Es: Quel ragazzo è mio cugino."
+      },
+      {
+        "q": "___ libri sono di Marco, non miei.",
+        "opts": [
+          "Questo",
+          "Questi",
+          "Queste",
+          "Quegli"
+        ],
+        "a": 1,
+        "explain": "Questo agrees with its noun: questi libri (masculine plural). quegli only goes before vowels, s + consonant or z. Es: Queste scarpe sono nuove."
+      }
+    ]
+  },
+  {
+    "id": "cisono-1",
+    "topic": "C'è e Ci Sono",
+    "emoji": "📍",
+    "type": "mcq",
+    "instruction": "Choose c'è, ci sono or the right form.",
+    "items": [
+      {
+        "q": "In questa via ___ una farmacia.",
+        "opts": [
+          "ci sono",
+          "c'è",
+          "è",
+          "sono"
+        ],
+        "a": 1,
+        "explain": "c'è + a singular noun = there is: c'è una farmacia. Es: C'è un bar qui vicino?"
+      },
+      {
+        "q": "Nel frigorifero ___ due bottiglie di latte.",
+        "opts": [
+          "ci sono",
+          "c'è",
+          "sono",
+          "hanno"
+        ],
+        "a": 0,
+        "explain": "ci sono + a plural noun = there are. Es: Ci sono molti turisti."
+      },
+      {
+        "q": "Ieri alla festa ___ molti amici.",
+        "opts": [
+          "c'era",
+          "ci sono",
+          "c'erano",
+          "erano"
+        ],
+        "a": 2,
+        "explain": "Ieri needs the past: c'era (singular) and c'erano (plural). Molti amici is plural, so c'erano. Es: C'era molta gente."
+      },
+      {
+        "q": "___ qualche problema con la prenotazione?",
+        "opts": [
+          "Ci sono",
+          "È",
+          "Sono",
+          "C'è"
+        ],
+        "a": 3,
+        "explain": "Qualche is always followed by a singular noun, so the verb is singular too: c'è qualche problema. With alcuni, use the plural: ci sono alcuni problemi."
+      },
+      {
+        "q": "In classe ___ alcuni studenti nuovi.",
+        "opts": [
+          "c'è",
+          "è",
+          "ci sono",
+          "sono"
+        ],
+        "a": 2,
+        "explain": "Alcuni + a plural noun → ci sono. Es: Ci sono alcune sedie libere."
+      },
+      {
+        "q": "Scusi, ___ un bancomat qui vicino?",
+        "opts": [
+          "ci sono",
+          "c'è",
+          "è",
+          "ha"
+        ],
+        "a": 1,
+        "explain": "Asking if something exists nearby: c'è + a singular noun. Es: Ci sono dei negozi aperti la domenica?"
+      }
+    ]
+  },
+  {
+    "id": "comp-1",
+    "topic": "Comparativi",
+    "emoji": "📏",
+    "type": "mcq",
+    "instruction": "Choose the right word to complete the comparison.",
+    "items": [
+      {
+        "q": "Milano è ___ grande di Bologna.",
+        "opts": [
+          "che",
+          "come",
+          "tanto",
+          "più"
+        ],
+        "a": 3,
+        "explain": "più + adjective + di: più grande di Bologna. che is for comparing two verbs or two adjectives. Es: Luca è più alto di Marco."
+      },
+      {
+        "q": "Il treno è più comodo ___ macchina.",
+        "opts": [
+          "che la",
+          "come",
+          "di",
+          "della"
+        ],
+        "a": 3,
+        "explain": "Before a noun with its article, di joins the article: di + la = della. Es: Il caffè è più forte del tè."
+      },
+      {
+        "q": "Per me è più facile parlare ___ scrivere.",
+        "opts": [
+          "di",
+          "del",
+          "che",
+          "come"
+        ],
+        "a": 2,
+        "explain": "When you compare two verbs (parlare, scrivere), use che: più facile parlare che scrivere. Es: Mi piace più leggere che guardare la TV."
+      },
+      {
+        "q": "Questa pizza è ___ di quella di ieri.",
+        "opts": [
+          "migliore",
+          "più buono",
+          "meglio",
+          "bene"
+        ],
+        "a": 0,
+        "explain": "Buono has an irregular comparative: migliore (better). 'Più buona' is also heard, but 'più buono' doesn't agree with pizza, which is feminine. meglio is the adverb, as in 'sto meglio'. Es: Il tuo italiano è migliore del mio."
+      },
+      {
+        "q": "Anna è alta ___ sua sorella.",
+        "opts": [
+          "di",
+          "come",
+          "che",
+          "più"
+        ],
+        "a": 1,
+        "explain": "For equal things, use (tanto) ... come: alta come sua sorella. Es: Sono stanco come te."
+      },
+      {
+        "q": "Oggi fa ___ freddo di ieri: metto il cappotto pesante.",
+        "opts": [
+          "più",
+          "meno",
+          "come",
+          "tanto"
+        ],
+        "a": 0,
+        "explain": "più freddo di ieri = colder than yesterday, which is why the heavy coat. meno would mean less cold. Es: Oggi c'è meno traffico di ieri."
+      }
+    ]
   }
 ]

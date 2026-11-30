@@ -12,7 +12,7 @@ import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COLORS, board, ground, mark, scaled, svgFile, word } from './allora-mark.mjs';
+import { COLORS, ground, letter, mark, scaled, svgFile } from './allora-mark.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'assets');
@@ -24,7 +24,7 @@ const RADIUS = 27;
 
 // Android crops its adaptive icon to the launcher's own shape (a circle on a
 // Pixel). Only a circle 66/72 of the visible width is safe in every shape, so
-// the word is drawn a little smaller there and the board runs on past the edge.
+// the A and its dots are drawn a little smaller there.
 const ADAPTIVE = 0.93;
 
 const png = (size, body, file) => sharp(Buffer.from(svgFile(size, body))).png().toFile(file);
@@ -46,13 +46,9 @@ await mkdir(web, { recursive: true });
 // iOS, and Android before version 8: the whole mark, square (the system rounds it).
 await png(1024, mark(), path.join(out, 'icon-only.png'));
 
-// Android 8 and later: the word in front, the board behind.
-await png(1024, scaled(ADAPTIVE, word()), path.join(out, 'icon-foreground.png'));
-await png(
-  1024,
-  ground() + scaled(ADAPTIVE, board({ edge: 'bleed' })),
-  path.join(out, 'icon-background.png'),
-);
+// Android 8 and later: the A and its dots in front, the green behind.
+await png(1024, scaled(ADAPTIVE, letter()), path.join(out, 'icon-foreground.png'));
+await png(1024, ground(), path.join(out, 'icon-background.png'));
 
 // Splash: the app's paper background (deep green in dark mode), the icon in the middle.
 await sharp(Buffer.from(centred(2732, 0.17, COLORS.paper))).png().toFile(path.join(out, 'splash.png'));

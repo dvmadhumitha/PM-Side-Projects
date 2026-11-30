@@ -162,6 +162,255 @@
           "a": 1
         }
       ]
+    },
+    {
+      "id": "a2-asc-aeroporto",
+      "type": "Dialogo",
+      "title": "La valigia non è arrivata",
+      "context": "All’aeroporto, una passeggera parla con l’ufficio bagagli.",
+      "photo": "stazione",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Buongiorno, posso aiutarla?"
+        },
+        {
+          "s": "B",
+          "it": "Sì, sono arrivata da Londra con il volo delle nove, ma la mia valigia non è arrivata."
+        },
+        {
+          "s": "A",
+          "it": "Mi dispiace. Com’è la valigia?"
+        },
+        {
+          "s": "B",
+          "it": "È grande e blu, con una cintura rossa."
+        },
+        {
+          "s": "A",
+          "it": "Ha l’etichetta del bagaglio?"
+        },
+        {
+          "s": "B",
+          "it": "Sì, eccola."
+        },
+        {
+          "s": "A",
+          "it": "Grazie. Probabilmente è ancora a Londra. Arriverà domani con il primo volo e la porteremo al suo albergo."
+        },
+        {
+          "s": "B",
+          "it": "Va bene. Sono all’Hotel Duomo, in via Torino."
+        },
+        {
+          "s": "A",
+          "it": "Perfetto. La chiameremo appena arriva."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Da dove arriva la passeggera?",
+          "opts": [
+            "Da Londra",
+            "Da Parigi",
+            "Da Torino"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Com’è la valigia?",
+          "opts": [
+            "Piccola e rossa",
+            "Grande e blu",
+            "Grande e nera"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quando arriverà la valigia?",
+          "opts": [
+            "Stasera",
+            "Fra una settimana",
+            "Domani"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Dove porteranno la valigia?",
+          "opts": [
+            "All’aeroporto",
+            "All’albergo",
+            "A casa della signora"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "a2-asc-prenotazione",
+      "type": "Telefonata",
+      "title": "Prenotare un tavolo",
+      "context": "Un signore telefona a una trattoria.",
+      "photo": "pasta",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Trattoria da Lucia, buonasera."
+        },
+        {
+          "s": "B",
+          "it": "Buonasera, vorrei prenotare un tavolo per sabato sera."
+        },
+        {
+          "s": "A",
+          "it": "Per quante persone?"
+        },
+        {
+          "s": "B",
+          "it": "Per sei: quattro adulti e due bambini."
+        },
+        {
+          "s": "A",
+          "it": "Alle otto va bene? Alle nove siamo al completo."
+        },
+        {
+          "s": "B",
+          "it": "Sì, alle otto è perfetto. Avete anche piatti senza glutine? Mia moglie è celiaca."
+        },
+        {
+          "s": "A",
+          "it": "Certo, abbiamo la pasta senza glutine e molti secondi."
+        },
+        {
+          "s": "B",
+          "it": "Ottimo. Prenoto a nome Rossi."
+        },
+        {
+          "s": "A",
+          "it": "Perfetto, signor Rossi. A sabato!"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Per quante persone prenota il signore?",
+          "opts": [
+            "Quattro",
+            "Sei",
+            "Otto"
+          ],
+          "a": 1
+        },
+        {
+          "q": "A che ora è la prenotazione?",
+          "opts": [
+            "Alle nove",
+            "Alle sei",
+            "Alle otto"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Perché alle nove non è possibile?",
+          "opts": [
+            "La trattoria è chiusa",
+            "I bambini vanno a letto",
+            "La trattoria è al completo"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Che cosa chiede il signore?",
+          "opts": [
+            "Se ci sono piatti senza glutine",
+            "Se c’è il parcheggio",
+            "Se accettano la carta"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "id": "a2-asc-caldaia",
+      "type": "Telefonata",
+      "title": "Niente acqua calda",
+      "context": "Una ragazza telefona al padrone di casa.",
+      "photo": "bagno",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Pronto?"
+        },
+        {
+          "s": "B",
+          "it": "Buongiorno, signor Bianchi. Sono Mei, l’inquilina del terzo piano."
+        },
+        {
+          "s": "A",
+          "it": "Buongiorno, Mei. Mi dica."
+        },
+        {
+          "s": "B",
+          "it": "Da ieri sera non c’è l’acqua calda. Forse la caldaia è rotta."
+        },
+        {
+          "s": "A",
+          "it": "Mi dispiace. Ha provato a spegnerla e a riaccenderla?"
+        },
+        {
+          "s": "B",
+          "it": "Sì, due volte, ma non funziona."
+        },
+        {
+          "s": "A",
+          "it": "Va bene, chiamo il tecnico. Può venire domani mattina alle nove. Lei sarà a casa?"
+        },
+        {
+          "s": "B",
+          "it": "No, alle nove lavoro. Lascio le chiavi alla mia vicina, la signora Conti."
+        },
+        {
+          "s": "A",
+          "it": "Perfetto, grazie. Ci sentiamo domani."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Qual è il problema?",
+          "opts": [
+            "Non c’è la luce",
+            "Il frigorifero non funziona",
+            "Non c’è l’acqua calda"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Che cosa ha già fatto Mei?",
+          "opts": [
+            "Ha chiamato il tecnico",
+            "Ha comprato una caldaia nuova",
+            "Ha spento e riacceso la caldaia"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Quando viene il tecnico?",
+          "opts": [
+            "Stasera",
+            "Domani alle nove",
+            "Domani pomeriggio"
+          ],
+          "a": 1
+        },
+        {
+          "q": "A chi lascia le chiavi Mei?",
+          "opts": [
+            "Alla vicina",
+            "Al signor Bianchi",
+            "Al tecnico"
+          ],
+          "a": 0
+        }
+      ]
     }
   ],
   "lettura": [
@@ -311,6 +560,110 @@
             "alle 7",
             "alle 12",
             "alle 21"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "a2-let-affitto",
+      "type": "Annuncio",
+      "title": "Affittasi bilocale",
+      "context": "Leggi l’annuncio su un sito di case.",
+      "photo": "soggiorno",
+      "text": [
+        "AFFITTASI BILOCALE: ZONA CITTÀ STUDI, MILANO",
+        "Appartamento di 55 metri quadri al secondo piano, con ascensore: soggiorno con angolo cottura, una camera da letto, un bagno e un balcone.",
+        "L’appartamento è arredato ed è a cinque minuti a piedi dalla metropolitana.",
+        "Affitto: 950 euro al mese, più 120 euro di spese condominiali. Sono richieste due mensilità di deposito.",
+        "Non si accettano animali. Libero dal 1° febbraio. Per visitarlo, telefonare dopo le 18."
+      ],
+      "questions": [
+        {
+          "q": "Quante camere da letto ha l’appartamento?",
+          "opts": [
+            "Due",
+            "Una",
+            "Tre"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quanto si paga in tutto ogni mese?",
+          "opts": [
+            "1.070 euro",
+            "950 euro",
+            "1.900 euro"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Che cosa non è permesso?",
+          "opts": [
+            "Tenere animali",
+            "Fumare in casa",
+            "Fare feste"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Quando si può telefonare?",
+          "opts": [
+            "La mattina",
+            "All’ora di pranzo",
+            "Dopo le sei di sera"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "a2-let-scuola",
+      "type": "Email",
+      "title": "Un’email della scuola",
+      "context": "Leggi l’email che la scuola di lingue manda agli studenti.",
+      "photo": "classe",
+      "text": [
+        "Oggetto: nuovo orario e festa di fine mese",
+        "Cari studenti, da lunedì 1° marzo le lezioni del corso A2 non saranno più la mattina, ma il pomeriggio, dalle 15 alle 17. L’aula resta la stessa: l’aula 4.",
+        "Venerdì 26 febbraio, dopo l’ultima lezione del mattino, organizziamo una piccola festa in giardino. Ognuno può portare un piatto tipico del suo paese.",
+        "Chi non può venire il pomeriggio deve scrivere alla segreteria entro lunedì 22 febbraio: cercheremo insieme un’altra soluzione.",
+        "Cordiali saluti, la segreteria"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa cambia da lunedì 1° marzo?",
+          "opts": [
+            "L’aula",
+            "L’insegnante",
+            "L’orario delle lezioni"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Dove si fa la festa?",
+          "opts": [
+            "Nell’aula 4",
+            "In giardino",
+            "In un ristorante"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Che cosa possono portare gli studenti?",
+          "opts": [
+            "Un piatto del loro paese",
+            "Un regalo per l’insegnante",
+            "Le bibite"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Chi deve scrivere alla segreteria?",
+          "opts": [
+            "Chi vuole cambiare aula",
+            "Chi non può venire il pomeriggio",
+            "Chi porta un piatto"
           ],
           "a": 1
         }
@@ -506,6 +859,195 @@
           "a": 2
         }
       ]
+    },
+    {
+      "id": "a2-str-imperfetto",
+      "type": "Tempi del passato",
+      "title": "Imperfetto o passato prossimo?",
+      "context": "Scegli il tempo giusto per ogni frase.",
+      "photo": "parco",
+      "questions": [
+        {
+          "q": "Da bambino ___ ogni estate dai nonni.",
+          "opts": [
+            "andavo",
+            "sono andato",
+            "vado"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Ieri sera, mentre ___ la cena, è suonato il telefono.",
+          "opts": [
+            "ho preparato",
+            "preparavo",
+            "preparo"
+          ],
+          "a": 1
+        },
+        {
+          "q": "La settimana scorsa ___ un film bellissimo al cinema.",
+          "opts": [
+            "ho visto",
+            "vedevo",
+            "vedo"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Quando abitavo a Roma, ___ sempre in bicicletta.",
+          "opts": [
+            "sono andata",
+            "vado",
+            "andavo"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Ieri, mentre aspettavo l’autobus, ___ Marco.",
+          "opts": [
+            "incontravo",
+            "incontro",
+            "ho incontrato"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Il mio primo appartamento ___ piccolo ma luminoso.",
+          "opts": [
+            "è stato",
+            "era",
+            "sarà"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "a2-str-futuro",
+      "type": "Futuro",
+      "title": "Progetti per il futuro",
+      "context": "Completa le frasi sui progetti di Lin con il verbo giusto.",
+      "photo": "ufficio",
+      "questions": [
+        {
+          "q": "L’anno prossimo ___ l’esame CILS B1.",
+          "opts": [
+            "farò",
+            "facevo",
+            "ho fatto"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Se studio tanto, lo ___ senza problemi.",
+          "opts": [
+            "passavo",
+            "ho passato",
+            "passerò"
+          ],
+          "a": 2
+        },
+        {
+          "q": "I miei genitori ___ a trovarmi la prossima estate.",
+          "opts": [
+            "venivano",
+            "verranno",
+            "sono venuti"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Il prossimo agosto noi ___ insieme al lago di Como.",
+          "opts": [
+            "andremo",
+            "andavamo",
+            "siamo andati"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Mia sorella ___ a Milano tra due anni.",
+          "opts": [
+            "si trasferiva",
+            "si trasferirà",
+            "si è trasferita"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quando finirà il corso, che cosa ___?",
+          "opts": [
+            "facevi",
+            "hai fatto",
+            "farai"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "a2-str-mercato",
+      "type": "Pronomi",
+      "title": "Al mercato",
+      "context": "Scegli il pronome o la forma giusta.",
+      "photo": "supermercato",
+      "questions": [
+        {
+          "q": "Le fragole? ___ ho comprate al mercato.",
+          "opts": [
+            "Li",
+            "La",
+            "Le"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Il pane? ___ prendo sempre dal fornaio.",
+          "opts": [
+            "La",
+            "Li",
+            "Lo"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Hai visto Giulia al mercato? Sì, l’ho ___ al banco della frutta.",
+          "opts": [
+            "vista",
+            "visto",
+            "visti"
+          ],
+          "a": 0
+        },
+        {
+          "q": "I pomodori? Li ho ___ per il sugo.",
+          "opts": [
+            "usati",
+            "usato",
+            "usate"
+          ],
+          "a": 0
+        },
+        {
+          "q": "La spesa? ___ faccio io domani.",
+          "opts": [
+            "Le",
+            "La",
+            "Lo"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Conosci i due fratelli del banco del pesce? Sì, ___ conosco bene.",
+          "opts": [
+            "le",
+            "li",
+            "gli"
+          ],
+          "a": 1
+        }
+      ]
     }
   ],
   "scrittura": [
@@ -542,6 +1084,23 @@
         "Proponi un nuovo orario"
       ],
       "model": "Ciao Marta, scusami tanto! Ho perso l’autobus e il prossimo passa tra venti minuti. Possiamo vederci alle sei e mezza invece delle sei? Ti aspetto davanti al cinema. A dopo!"
+    },
+    {
+      "id": "a2-scr-weekend",
+      "kind": "Messaggio",
+      "title": "Il mio weekend",
+      "photo": "parco",
+      "words": [
+        40,
+        60
+      ],
+      "prompt": "Scrivi un messaggio a un’amica: racconta com’è andato il tuo ultimo weekend.",
+      "points": [
+        "Dove sei andato e con chi",
+        "Che cosa avete fatto",
+        "Com’era il tempo e come ti sei sentito"
+      ],
+      "model": "Ciao Marta! Lo scorso weekend sono andato al lago di Como con due colleghi. Sabato mattina abbiamo preso il treno e siamo arrivati a Varenna alle dieci. Faceva bel tempo, così abbiamo fatto un giro in barca e abbiamo mangiato il pesce in una trattoria. Ero stanco ma molto contento. E tu, che cosa hai fatto?"
     }
   ],
   "orale": [
@@ -572,6 +1131,20 @@
         "Perché ti è piaciuta"
       ],
       "model": "Due settimane fa sono andato al lago con tre amici. Siamo partiti presto in treno e abbiamo fatto una lunga passeggiata. A pranzo abbiamo mangiato pesce in un piccolo ristorante. Mi è piaciuta molto perché c’era il sole e abbiamo riso tutto il giorno."
+    },
+    {
+      "id": "a2-ora-farmacia",
+      "kind": "Dialogo",
+      "title": "In farmacia",
+      "photo": "medico",
+      "prompt": "Non ti senti bene. Parla con il farmacista (l’esaminatore).",
+      "points": [
+        "Descrivi i sintomi e da quando li hai",
+        "Chiedi un consiglio o una medicina",
+        "Chiedi come e quando prenderla",
+        "Chiedi quanto costa e ringrazia"
+      ],
+      "model": "Buongiorno. Da due giorni ho il raffreddore e stanotte ho avuto un po’ di febbre. Mi può consigliare qualcosa? Quante volte al giorno devo prenderlo? Prima o dopo i pasti? Va bene, grazie. Quanto costa? Grazie mille, arrivederci."
     }
   ]
 }

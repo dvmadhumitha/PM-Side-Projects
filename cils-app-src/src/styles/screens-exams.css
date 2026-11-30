@@ -453,3 +453,15 @@
   line-height: 1.45;
   color: var(--ink-2);
 }
+
+/* How many AI examiner calls are left today (see AiQuotaNote in app.js). */
+.ai-quota {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.im-footer-stack .ai-quota,
+.im-sp-ai-cta .ai-quota {
+  margin: 0;
+}

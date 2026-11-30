@@ -149,6 +149,243 @@
           "a": 2
         }
       ]
+    },
+    {
+      "id": "a1-asc-farmacia",
+      "type": "Dialogo",
+      "title": "In farmacia",
+      "context": "Una ragazza entra in farmacia. Ascolta il dialogo.",
+      "photo": "medico",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Buongiorno, mi dica."
+        },
+        {
+          "s": "B",
+          "it": "Buongiorno. Ho mal di gola e un po’ di febbre."
+        },
+        {
+          "s": "A",
+          "it": "Da quanto tempo?"
+        },
+        {
+          "s": "B",
+          "it": "Da ieri sera."
+        },
+        {
+          "s": "A",
+          "it": "Allora le do queste pastiglie per la gola. Prenda una pastiglia ogni quattro ore."
+        },
+        {
+          "s": "B",
+          "it": "Va bene. Serve la ricetta del medico?"
+        },
+        {
+          "s": "A",
+          "it": "No, non serve. Sono sette euro e cinquanta."
+        },
+        {
+          "s": "B",
+          "it": "Ecco a lei. Grazie, arrivederci."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Che problema ha la ragazza?",
+          "opts": [
+            "Ha mal di gola e la febbre",
+            "Ha mal di testa",
+            "Ha mal di pancia"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Da quando sta male?",
+          "opts": [
+            "Da una settimana",
+            "Da ieri sera",
+            "Da stamattina"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Ogni quante ore prende una pastiglia?",
+          "opts": [
+            "Ogni due ore",
+            "Ogni quattro ore",
+            "Ogni otto ore"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quanto paga?",
+          "opts": [
+            "5,70 euro",
+            "17,50 euro",
+            "7,50 euro"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "a1-asc-indicazioni",
+      "type": "Dialogo",
+      "title": "Scusi, dov’è la stazione?",
+      "context": "Un ragazzo chiede un’informazione per strada.",
+      "photo": "strada",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Scusi, dov’è la stazione?"
+        },
+        {
+          "s": "B",
+          "it": "È qui vicino. Vada sempre dritto fino al semaforo, poi giri a destra."
+        },
+        {
+          "s": "A",
+          "it": "Al semaforo giro a destra... e poi?"
+        },
+        {
+          "s": "B",
+          "it": "Poi c’è una piazza con una chiesa. La stazione è dietro la chiesa."
+        },
+        {
+          "s": "A",
+          "it": "È lontano a piedi?"
+        },
+        {
+          "s": "B",
+          "it": "No, sono cinque minuti."
+        },
+        {
+          "s": "A",
+          "it": "Grazie mille!"
+        },
+        {
+          "s": "B",
+          "it": "Prego, buona giornata."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Che cosa cerca il ragazzo?",
+          "opts": [
+            "La chiesa",
+            "Il semaforo",
+            "La stazione"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Che cosa fa il ragazzo al semaforo?",
+          "opts": [
+            "Gira a destra",
+            "Gira a sinistra",
+            "Va sempre dritto"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Dov’è la stazione?",
+          "opts": [
+            "Davanti alla chiesa",
+            "Dietro la chiesa",
+            "Vicino al semaforo"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quanto tempo ci vuole a piedi?",
+          "opts": [
+            "Quindici minuti",
+            "Mezz’ora",
+            "Cinque minuti"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "a1-asc-albergo",
+      "type": "Dialogo",
+      "title": "In albergo",
+      "context": "Un cliente arriva alla reception di un albergo.",
+      "photo": "camera",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Buonasera, benvenuto all’Hotel Sole."
+        },
+        {
+          "s": "B",
+          "it": "Buonasera. Ho una prenotazione a nome Kumar."
+        },
+        {
+          "s": "A",
+          "it": "Sì, una camera singola per tre notti. Mi dà un documento, per favore?"
+        },
+        {
+          "s": "B",
+          "it": "Ecco il passaporto. A che ora è la colazione?"
+        },
+        {
+          "s": "A",
+          "it": "Dalle sette alle dieci, al primo piano."
+        },
+        {
+          "s": "B",
+          "it": "C’è il wi-fi in camera?"
+        },
+        {
+          "s": "A",
+          "it": "Sì, la password è sul biglietto con la chiave. La sua camera è la 214."
+        },
+        {
+          "s": "B",
+          "it": "Perfetto, grazie."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Per quante notti è la prenotazione?",
+          "opts": [
+            "Due",
+            "Quattro",
+            "Tre"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Che documento dà il cliente?",
+          "opts": [
+            "La carta d’identità",
+            "Il passaporto",
+            "La patente"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Dove si fa colazione?",
+          "opts": [
+            "Al primo piano",
+            "Al piano terra",
+            "In camera"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Qual è il numero della camera?",
+          "opts": [
+            "124",
+            "214",
+            "241"
+          ],
+          "a": 1
+        }
+      ]
     }
   ],
   "lettura": [
@@ -301,6 +538,110 @@
             "La mattina"
           ],
           "a": 1
+        }
+      ]
+    },
+    {
+      "id": "a1-let-biglietti",
+      "type": "Avviso",
+      "title": "Biglietti per autobus e metro",
+      "context": "Leggi l’avviso alla fermata della metropolitana di Milano.",
+      "photo": "stazione",
+      "text": [
+        "BIGLIETTI PER AUTOBUS, TRAM E METRO",
+        "Il biglietto ordinario costa 2,20 euro e vale 90 minuti su autobus, tram e metropolitana.",
+        "Puoi pagare con la carta contactless: avvicini la carta al tornello della metro o al lettore sull’autobus.",
+        "Il biglietto giornaliero costa 7,60 euro e vale 24 ore. I ragazzi sotto i 14 anni viaggiano gratis."
+      ],
+      "questions": [
+        {
+          "q": "Per quanto tempo vale il biglietto ordinario?",
+          "opts": [
+            "60 minuti",
+            "90 minuti",
+            "24 ore"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Come puoi pagare al tornello?",
+          "opts": [
+            "Con la carta contactless",
+            "Solo in contanti",
+            "Con un assegno"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Quanto costa il biglietto giornaliero?",
+          "opts": [
+            "2,20 euro",
+            "7,60 euro",
+            "14 euro"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Chi viaggia gratis?",
+          "opts": [
+            "Gli studenti",
+            "Chi ha più di 65 anni",
+            "I ragazzi sotto i 14 anni"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "id": "a1-let-pizzeria",
+      "type": "Menù",
+      "title": "Il menù della pizzeria",
+      "context": "Leggi il menù appeso fuori dalla pizzeria.",
+      "photo": "pizza",
+      "text": [
+        "PIZZERIA DA GINO",
+        "Margherita (pomodoro, mozzarella, basilico): 7 euro",
+        "Diavola (pomodoro, mozzarella, salame piccante): 8,50 euro",
+        "Ortolana (mozzarella, zucchine, melanzane, peperoni): 9 euro",
+        "Bibite: 3 euro. Acqua: 2 euro.",
+        "Aperto dal martedì alla domenica, dalle 19 alle 23. Il lunedì è chiuso."
+      ],
+      "questions": [
+        {
+          "q": "Quale pizza è piccante?",
+          "opts": [
+            "La Margherita",
+            "L’Ortolana",
+            "La Diavola"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Quale pizza non ha il pomodoro?",
+          "opts": [
+            "L’Ortolana",
+            "La Diavola",
+            "La Margherita"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Quanto costano una Margherita e un’acqua?",
+          "opts": [
+            "10 euro",
+            "9 euro",
+            "11,50 euro"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quando è chiusa la pizzeria?",
+          "opts": [
+            "Il lunedì",
+            "La domenica",
+            "Il martedì"
+          ],
+          "a": 0
         }
       ]
     }
@@ -494,6 +835,132 @@
           "a": 2
         }
       ]
+    },
+    {
+      "id": "a1-str-riflessivi",
+      "type": "Verbi",
+      "title": "Riflessivi e modali",
+      "context": "Scegli la forma giusta per ogni frase.",
+      "photo": "persona",
+      "questions": [
+        {
+          "q": "Ogni mattina io ___ alle sette.",
+          "opts": [
+            "mi sveglio",
+            "si sveglia",
+            "ti svegli"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Come ___? Mi chiamo Ana.",
+          "opts": [
+            "ti chiami",
+            "mi chiami",
+            "si chiamano"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Prima di cena noi ___ le mani.",
+          "opts": [
+            "si lavano",
+            "ci laviamo",
+            "vi lavate"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Fa caldo: ___ aprire la finestra, per favore?",
+          "opts": [
+            "devi",
+            "sai",
+            "puoi"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Loro non ___ venire alla festa sabato.",
+          "opts": [
+            "potete",
+            "posso",
+            "possono"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Voi ___ un caffè o un tè?",
+          "opts": [
+            "vuoi",
+            "volete",
+            "vogliono"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "id": "a1-str-casa",
+      "type": "Testo da completare",
+      "title": "La casa di Sofia",
+      "context": "Completa la descrizione della casa di Sofia.",
+      "photo": "soggiorno",
+      "questions": [
+        {
+          "q": "Nella casa di Sofia ___ due camere.",
+          "opts": [
+            "c’è",
+            "ci sono",
+            "è"
+          ],
+          "a": 1
+        },
+        {
+          "q": "In cucina ___ un tavolo grande.",
+          "opts": [
+            "ci sono",
+            "sono",
+            "c’è"
+          ],
+          "a": 2
+        },
+        {
+          "q": "Questa è ___ camera: è piccola ma bella.",
+          "opts": [
+            "la mia",
+            "il mio",
+            "mia"
+          ],
+          "a": 0
+        },
+        {
+          "q": "___ fratello abita con lei.",
+          "opts": [
+            "Il suo",
+            "Suo",
+            "Sua"
+          ],
+          "a": 1
+        },
+        {
+          "q": "___ libri sono sul tavolo.",
+          "opts": [
+            "Le sue",
+            "Suoi",
+            "I suoi"
+          ],
+          "a": 2
+        },
+        {
+          "q": "___ divano rosso è nuovo.",
+          "opts": [
+            "Questo",
+            "Questa",
+            "Questi"
+          ],
+          "a": 0
+        }
+      ]
     }
   ],
   "scrittura": [
@@ -530,6 +997,23 @@
         "Di’ a che ora"
       ],
       "model": "Ciao Luca! Come stai? Sabato sei libero? Prendiamo un caffè al bar vicino alla stazione, alle quattro del pomeriggio. Rispondi presto! A sabato, Amir"
+    },
+    {
+      "id": "a1-scr-cartolina",
+      "kind": "Cartolina",
+      "title": "Una cartolina dalle vacanze",
+      "photo": "parco",
+      "words": [
+        25,
+        40
+      ],
+      "prompt": "Sei in vacanza. Scrivi una cartolina a un’amica.",
+      "points": [
+        "Dove sei e con chi",
+        "Che tempo fa",
+        "Che cosa fai ogni giorno"
+      ],
+      "model": "Cara Giulia, sono al mare in Liguria con la mia famiglia. Fa caldo e c’è sempre il sole. La mattina andiamo in spiaggia e il pomeriggio facciamo una passeggiata in paese. Mangio tanto gelato! Un abbraccio, Sara"
     }
   ],
   "orale": [
@@ -559,6 +1043,19 @@
         "Qual è la tua stanza preferita e perché"
       ],
       "model": "La mia casa è in periferia, vicino a un parco. È piccola: ha una cucina, un bagno e due camere. La mia stanza preferita è la cucina, perché mi piace cucinare con i miei amici."
+    },
+    {
+      "id": "a1-ora-ristorante",
+      "kind": "Dialogo",
+      "title": "Al ristorante",
+      "photo": "pasta",
+      "prompt": "Sei al ristorante con un amico. Parla con il cameriere (l’esaminatore).",
+      "points": [
+        "Saluta e chiedi un tavolo per due",
+        "Ordina da mangiare e da bere",
+        "Chiedi il conto"
+      ],
+      "model": "Buonasera, un tavolo per due, per favore. Per me un piatto di spaghetti al pomodoro e per il mio amico una pizza margherita. Da bere, una bottiglia d’acqua naturale. Scusi, ci porta il conto, per favore?"
     }
   ]
 }

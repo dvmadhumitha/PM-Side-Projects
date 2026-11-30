@@ -9,7 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src",
-    "test": "node test/answers.test.mjs && node test/levels.test.mjs"
+    "test": "node test/answers.test.mjs && node test/levels.test.mjs && node test/label-layout.test.mjs"
   },
   "dependencies": {
     "@tensorflow-models/coco-ssd": "^2.2.3",

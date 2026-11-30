@@ -2376,6 +2376,31 @@
   color: var(--muted);
 }
 
+.im-app .pd-tag {
+  padding: 5px 10px;
+  border-radius: 12px;
+}
+
+/* Phones: smaller labels and quiz dots, so more fit side by side. */
+.im-app .pd-tag.compact {
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.im-app .pd-tag.compact .pd-label-it {
+  font-size: 12.5px;
+}
+
+.im-app .pd-tag.compact .pd-label-en {
+  font-size: 11px;
+}
+
+.im-app .pd-dot.compact {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
 .im-app .pd-dot {
   width: 34px;
   height: 34px;
@@ -4671,4 +4696,37 @@
 
 .im-app .es-card-persona b {
   color: var(--ink);
+}
+
+/* Phones: the alphabet card stacks, with the letter and speaker on top and the
+   name and pronunciation underneath at full width, so "EFF-eh" or
+   "ee LOON-ga" never split mid-word. */
+@media (max-width: 520px) {
+  .im-app .qr-alpha-card {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: start;
+    align-content: start;
+    row-gap: 2px;
+    min-height: 0;
+    padding: 10px 10px 12px 14px;
+  }
+
+  .im-app .qr-alpha-card > * {
+    grid-column: 1 / -1;
+  }
+
+  .im-app .qr-alpha-card > .qr-alpha-letter {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .im-app .qr-alpha-card > .icon-play {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .im-app .qr-alpha-card > .qr-alpha-badge {
+    justify-self: start;
+  }
 }

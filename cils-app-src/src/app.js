@@ -9,6 +9,7 @@
 import * as S from 'react';
 import { matchesModelAnswer } from './lib/answers.js';
 import { leaderLine, placeLabels, spreadDots } from './shell/label-layout.js';
+import LoadingPhrase from './shell/LoadingPhrase.jsx';
 import * as w from 'react/jsx-runtime';
 import * as C from 'react-dom/client';
 import dailyExamClozeData from './data/daily-exam-cloze.json';
@@ -25,7 +26,6 @@ import grammarGroupsData from './data/grammar-groups.json';
 import grammarTopicColorsData from './data/grammar-topic-colors.json';
 import listeningPracticeData from './data/listening-practice.json';
 import photoObjectLabelsData from './data/photo-object-labels.json';
-import phraseBannersData from './data/phrase-banners.json';
 import phrasesBySituationData from './data/phrases-by-situation.json';
 import phrasesByTenseData from './data/phrases-by-tense.json';
 import practiceTest1ClozeData from './data/practice-test-1-cloze.json';
@@ -67,7 +67,6 @@ import tensesQuizPastData from './data/tenses-quiz-past.json';
 import tensesRulesData from './data/tenses-rules.json';
 import translationSetsData from './data/translation-sets.json';
 import visualDictionaryScenesData from './data/visual-dictionary-scenes.json';
-import vocabImagesData from './data/vocab-images.json';
 import writingTasksData from './data/writing-tasks.json';
 
 // Small module helpers the bundler generated; a few are still used below.
@@ -114,16 +113,7 @@ var T = c({
   E = practiceTest1ListeningStatementsData,
   D = practiceTest1ClozeData,
   te = practiceTest1MatchingData,
-  ne = `<svg viewBox="0 0 600 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un parco con il sole, una panchina, due persone, un bambino con la palla, un cane e un albero">
-<rect width="600" height="230" fill="#dff0ff"/><rect y="150" width="600" height="80" fill="#bfe39a"/>
-<circle cx="540" cy="42" r="26" fill="#ffd23f"/>
-<g><rect x="92" y="60" width="14" height="92" fill="#7a5230"/><circle cx="99" cy="58" r="42" fill="#4e9c4e"/><circle cx="70" cy="74" r="30" fill="#4e9c4e"/><circle cx="128" cy="74" r="30" fill="#4e9c4e"/></g>
-<g><rect x="250" y="120" width="120" height="10" rx="3" fill="#9c6b3f"/><rect x="256" y="130" width="8" height="26" fill="#9c6b3f"/><rect x="356" y="130" width="8" height="26" fill="#9c6b3f"/><rect x="250" y="108" width="120" height="9" rx="3" fill="#b07c4c"/></g>
-<g><circle cx="285" cy="92" r="11" fill="#f0c39a"/><rect x="277" y="103" width="16" height="22" rx="5" fill="#c0504d"/></g>
-<g><circle cx="335" cy="92" r="11" fill="#f0c39a"/><rect x="327" y="103" width="16" height="22" rx="5" fill="#4a73a8"/></g>
-<g><circle cx="455" cy="120" r="9" fill="#f0c39a"/><rect x="449" y="129" width="12" height="20" rx="4" fill="#3f9d6b"/><circle cx="487" cy="150" r="11" fill="#ef8a3c"/></g>
-<g><ellipse cx="150" cy="190" rx="22" ry="11" fill="#6b4a2f"/><circle cx="128" cy="184" r="8" fill="#6b4a2f"/><rect x="140" y="196" width="4" height="10" fill="#6b4a2f"/><rect x="158" y="196" width="4" height="10" fill="#6b4a2f"/></g>
-</svg>`,
+  ne = `<img src="/PM-Side-Projects/cils-app/img/scenes/parco-fontana.jpg" alt="Un parco in città: un grande albero, una fontana, due ragazzi seduti sotto l'albero e persone sulle panchine" loading="lazy"><span class="imgbox-credit">Foto: Rebecca Winter / Unsplash</span>`,
   re = [
     `Ciao! Domani è il mio compleanno e faccio una piccola festa a casa mia. Vuoi venire?`,
     `Buongiorno, sono il suo vicino di casa. Domani aspetto un pacco ma non ci sono. Può ritirarlo lei, per favore?`,
@@ -1038,8 +1028,6 @@ function Ne({ seconds: e, running: t = !0, onExpire: n, label: r = `Tempo` }) {
   });
 }
 var Pe = flashcardDecksData,
-  Fe = phraseBannersData,
-  Ie = vocabImagesData,
   Le = /^(il |la |lo |le |l'|i |gli |un |una |uno )/i;
 function Re(e) {
   return e
@@ -1055,11 +1043,13 @@ function Re(e) {
     .replace(/[ùúû]/g, `u`)
     .replace(/[\s/]+/g, `-`);
 }
-function ze(e) {
-  return e ? (Ie[Re(e)] ?? null) : null;
+/* Design rule: places and situations are photos, words are type. Word cards and
+ * the old phrase list no longer show drawings, so these lookups find nothing. */
+function ze() {
+  return null;
 }
-function Be(e) {
-  return (e && Fe[e]) ?? null;
+function Be() {
+  return null;
 }
 function N(e, t) {
   let [n, r] = (0, S.useState)(() => {
@@ -8608,13 +8598,14 @@ function Oi() {
     history: t,
   }));
 }
-/* ---- The AI examiner (Mistral), through the Allora gatekeeper ----------------
- * The app never holds the Mistral key. Every AI request goes to a small server
- * (a Cloudflare Worker; its code is allora-ai/worker.js in this repository)
- * that keeps the key and allows each person 20 Mistral calls a day. A "person"
- * is this phone or browser, remembered by a random id. Leave AI_ENDPOINT empty
- * to switch every AI feature off. */
-var AI_ENDPOINT = ``;
+/* ---- The AI examiner, through the Allora gatekeeper --------------------------
+ * The app never talks to the AI directly. Every AI request goes to a small
+ * server (a Cloudflare Worker; its code is allora-ai/worker.js in this
+ * repository) that passes it to Mistral Small 3.1 on Workers AI, Cloudflare's
+ * AI service, and allows each person 20 calls a day. A "person" is this phone
+ * or browser, remembered by a random id. Leave AI_ENDPOINT empty to switch
+ * every AI feature off. */
+var AI_ENDPOINT = `https://allora-ai.dv2021.workers.dev`;
 var AI_ID_KEY = `allora_ai_id`,
   aiQuota = { remaining: null, limit: 20 },
   aiQuotaListeners = new Set(),
@@ -8677,7 +8668,7 @@ function aiErrorText(e, t = `Valutazione non riuscita: riprova.`) {
           ? `Errore di rete: controlla la connessione e riprova.`
           : t;
 }
-/* One Mistral call through the gatekeeper; returns the reply's text. */
+/* One AI call through the gatekeeper; returns the reply's text. */
 async function aiChat(e, { temperature: t = 0.6, json: n = !1, maxTokens: r } = {}) {
   let i;
   try {
@@ -8702,7 +8693,7 @@ async function aiChat(e, { temperature: t = 0.6, json: n = !1, maxTokens: r } = 
     );
   return a.content ?? ``;
 }
-/* Mistral's JSON reply, or null if it is not valid JSON. */
+/* The AI's JSON reply, or null if it is not valid JSON. */
 function aiJson(e) {
   try {
     return JSON.parse(Ka(e));
@@ -10608,7 +10599,7 @@ function sa() {
           (0, w.jsx)(`h2`, { className: `sec-h`, children: `Traduzione EN → IT` }),
           (0, w.jsx)(`p`, {
             className: `instr`,
-            children: `Questa funzione richiede la chiave API Mistral (non presente in questa build).`,
+            children: `Questa funzione richiede l’esaminatore AI (non attivo in questa build).`,
           }),
         ],
       });
@@ -10836,7 +10827,7 @@ function _a({ onDone: e }) {
         }),
         (0, w.jsx)(`p`, {
           className: `gate-note`,
-          children: `No password, no spam. Your practice data stays on this device; answers you send to the AI examiner go to Mistral for marking.`,
+          children: `No password, no spam. Your practice data stays on this device; answers you send to the AI examiner are marked by Mistral’s AI model, run by Cloudflare, which doesn’t keep them or use them for training.`,
         }),
       ],
      }),
@@ -11008,11 +10999,12 @@ function Ta() {
                         className: `ie-loading`,
                         children: [
                           (0, w.jsx)(`div`, { className: `ie-spinner` }),
-                          (0, w.jsx)(`span`, { children: n ? `Loading model…` : `Detecting objects…` }),
+                          (0, w.jsx)(`span`, { children: n ? `Preparo il riconoscimento…` : `Cerco gli oggetti…` }),
                         ],
                       }),
                   ],
                 }),
+                (n || i) && (0, w.jsx)(LoadingPhrase, { say: j, canSay: k() }),
                 (0, w.jsxs)(`div`, {
                   className: `ie-controls`,
                   children: [
@@ -11710,8 +11702,13 @@ function ja({ scene: e, onBack: t, onPrev: n, onNext: r, prevScene: i, nextScene
     })
   );
 }
-function Ma() {
-  let [e, t] = (0, S.useState)(null),
+function Ma({ sceneId: s, onScene: c } = {}) {
+  // With onScene the room comes from the address (#visivo-<id>), so the phone's
+  // back button leaves the room; without it, the choice is kept here as before.
+  let [l, u] = (0, S.useState)(null),
+    d = typeof c == `function`,
+    e = d ? s || null : l,
+    t = d ? c : u,
     n = Ea.find((t) => t.id === e);
   if (n) {
     let e = Ea.indexOf(n),
@@ -11729,7 +11726,7 @@ function Ma() {
   return (0, w.jsxs)(`section`, {
     className: `card pd-shell`,
     children: [
-      (0, w.jsx)(`h2`, { className: `sec-h`, children: `Vocabulary in Context` }),
+      !d && (0, w.jsx)(`h2`, { className: `sec-h`, children: `Vocabulary in Context` }),
       (0, w.jsx)(`p`, {
         className: `instr`,
         children: `Impara il nome italiano degli oggetti di ogni giorno. Scegli un ambiente, esplora le etichette, poi mettiti alla prova con il quiz.`,
@@ -12430,7 +12427,12 @@ function eo({ scenario: e, onExit: t }) {
               ],
             }),
           i === `evaluating` &&
-            (0, w.jsx)(`div`, { className: `es-msg examiner thinking`, children: `Valutazione in corso…` }),
+            (0, w.jsxs)(S.Fragment, {
+              children: [
+                (0, w.jsx)(`div`, { className: `es-msg examiner thinking`, children: `Valutazione in corso…` }),
+                (0, w.jsx)(LoadingPhrase, { say: j, canSay: k() }),
+              ],
+            }),
           i === `error` &&
             (0, w.jsxs)(`div`, {
               className: `es-error`,
@@ -12588,7 +12590,7 @@ function to() {
           (0, w.jsx)(`h2`, { className: `sec-h`, children: `Esaminatore AI` }),
           (0, w.jsx)(`p`, {
             className: `instr`,
-            children: `Questa funzione richiede la chiave API Mistral (non presente in questa build).`,
+            children: `Questa funzione richiede l’esaminatore AI (non attivo in questa build).`,
           }),
         ],
       });
@@ -12926,28 +12928,7 @@ var co = c({
   uo = practiceTest2ListeningStatementsData,
   fo = practiceTest2ClozeData,
   po = practiceTest2MatchingData,
-  L = `<svg viewBox="0 0 600 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una cucina moderna con tavolo, frutta, donna che cucina">
-<rect width="600" height="230" fill="#f5f0e8"/>
-<rect x="0" y="160" width="600" height="70" fill="#d4c4a0"/>
-<!-- cabinets -->
-<rect x="30" y="30" width="120" height="80" rx="4" fill="#8b6914"/><rect x="32" y="32" width="116" height="76" rx="3" fill="#a07820"/>
-<rect x="160" y="30" width="120" height="80" rx="4" fill="#8b6914"/><rect x="162" y="32" width="116" height="76" rx="3" fill="#a07820"/>
-<!-- window -->
-<rect x="320" y="20" width="100" height="80" rx="4" fill="#aed6f1"/><rect x="320" y="20" width="100" height="80" rx="4" fill="none" stroke="#7a5a14" stroke-width="4"/>
-<line x1="370" y1="20" x2="370" y2="100" stroke="#7a5a14" stroke-width="2"/><line x1="320" y1="60" x2="420" y2="60" stroke="#7a5a14" stroke-width="2"/>
-<!-- counter -->
-<rect x="30" y="110" width="420" height="50" rx="4" fill="#c9a84c"/>
-<!-- stove -->
-<rect x="200" y="115" width="120" height="40" rx="4" fill="#555"/><circle cx="230" cy="135" r="12" fill="#333"/><circle cx="260" cy="135" r="10" fill="#333"/><circle cx="290" cy="135" r="12" fill="#333"/>
-<!-- pot -->
-<ellipse cx="260" cy="118" rx="22" ry="8" fill="#444"/><rect x="238" y="104" width="44" height="14" rx="3" fill="#666"/>
-<!-- person -->
-<circle cx="490" cy="75" r="18" fill="#f0c39a"/><rect x="474" y="93" width="32" height="45" rx="8" fill="#e74c3c"/><rect x="474" y="138" width="14" height="30" fill="#2c3e50"/><rect x="492" y="138" width="14" height="30" fill="#2c3e50"/>
-<!-- table -->
-<ellipse cx="510" cy="185" rx="70" ry="25" fill="#c8a45a"/><rect x="460" y="185" width="14" height="40" fill="#a07820"/><rect x="546" y="185" width="14" height="40" fill="#a07820"/>
-<!-- fruit on table -->
-<circle cx="490" cy="170" r="10" fill="#e74c3c"/><circle cx="510" cy="168" r="9" fill="#f39c12"/><circle cx="530" cy="171" r="8" fill="#27ae60"/>
-</svg>`,
+  L = `<img src="/PM-Side-Projects/cils-app/img/scenes/in-cucina.jpg" alt="Una cucina moderna: una ragazza cucina, sul tavolo ci sono limoni, insalata e pentole arancioni" loading="lazy"><span class="imgbox-credit">Foto: Jason Briscoe / Unsplash</span>`,
   mo = [
     `Ciao! Il prossimo fine settimana organizzo una gita in montagna con alcuni amici. Ti va di venire?`,
     `Gentile inquilino, le ricordiamo che il pagamento dell'affitto di questo mese non è ancora arrivato. La preghiamo di provvedere entro venerdì.`,
@@ -12969,57 +12950,7 @@ var co = c({
   go = practiceTest3ListeningStatementsData,
   _o = practiceTest3ClozeData,
   vo = practiceTest3MatchingData,
-  yo = `<svg viewBox="0 0 600 240" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mercato all'aperto con bancarelle di frutta e verdura, venditori e clienti">
-<rect width="600" height="240" fill="#e8f4f8"/>
-<rect y="170" width="600" height="70" fill="#c8b89a"/>
-<!-- sky clouds -->
-<ellipse cx="120" cy="40" rx="50" ry="22" fill="#fff" opacity=".8"/>
-<ellipse cx="480" cy="30" rx="60" ry="20" fill="#fff" opacity=".7"/>
-<circle cx="540" cy="35" r="28" fill="#ffd23f"/>
-<!-- stall 1 - red awning -->
-<rect x="30" y="90" width="150" height="80" fill="#e74c3c" opacity=".15"/>
-<rect x="20" y="88" width="170" height="12" rx="3" fill="#e74c3c"/>
-<rect x="20" y="100" width="6" height="70" fill="#8b4513"/>
-<rect x="184" y="100" width="6" height="70" fill="#8b4513"/>
-<rect x="30" y="105" width="150" height="8" fill="#d4a017"/>
-<!-- produce stall 1 -->
-<ellipse cx="55" cy="148" rx="12" ry="8" fill="#e74c3c"/>
-<ellipse cx="80" cy="145" rx="14" ry="9" fill="#f39c12"/>
-<ellipse cx="108" cy="147" rx="12" ry="8" fill="#27ae60"/>
-<ellipse cx="135" cy="148" rx="10" ry="7" fill="#9b59b6"/>
-<ellipse cx="158" cy="146" rx="11" ry="8" fill="#e67e22"/>
-<rect x="30" y="155" width="150" height="5" fill="#8b4513"/>
-<!-- stall 2 - blue awning -->
-<rect x="220" y="90" width="150" height="80" fill="#2980b9" opacity=".1"/>
-<rect x="210" y="88" width="170" height="12" rx="3" fill="#2980b9"/>
-<rect x="210" y="100" width="6" height="70" fill="#8b4513"/>
-<rect x="374" y="100" width="6" height="70" fill="#8b4513"/>
-<rect x="220" y="105" width="150" height="8" fill="#7fb3d3"/>
-<!-- produce stall 2 -->
-<ellipse cx="240" cy="148" rx="11" ry="7" fill="#2ecc71"/>
-<ellipse cx="265" cy="146" rx="13" ry="8" fill="#e74c3c"/>
-<ellipse cx="292" cy="147" rx="12" ry="9" fill="#f1c40f"/>
-<ellipse cx="318" cy="148" rx="11" ry="7" fill="#e74c3c"/>
-<ellipse cx="345" cy="146" rx="10" ry="8" fill="#27ae60"/>
-<rect x="220" y="155" width="150" height="5" fill="#8b4513"/>
-<!-- stall 3 - green awning -->
-<rect x="410" y="90" width="150" height="80" fill="#27ae60" opacity=".12"/>
-<rect x="400" y="88" width="170" height="12" rx="3" fill="#27ae60"/>
-<rect x="400" y="100" width="6" height="70" fill="#8b4513"/>
-<rect x="564" y="100" width="6" height="70" fill="#8b4513"/>
-<!-- vendor 1 -->
-<circle cx="115" cy="68" r="10" fill="#f0c39a"/><rect x="108" y="78" width="14" height="20" rx="5" fill="#e74c3c"/>
-<!-- vendor 2 -->
-<circle cx="300" cy="68" r="10" fill="#c49a6c"/><rect x="293" y="78" width="14" height="20" rx="5" fill="#3498db"/>
-<!-- customer -->
-<circle cx="175" cy="148" r="9" fill="#f0c39a"/><rect x="169" y="157" width="12" height="18" rx="4" fill="#9b59b6"/>
-<ellipse cx="175" cy="178" rx="8" ry="4" fill="#8b6914"/>
-<!-- bags -->
-<rect x="168" y="170" width="8" height="12" rx="2" fill="#e67e22"/>
-<!-- sign -->
-<rect x="30" y="62" width="90" height="22" rx="4" fill="#fff" stroke="#e74c3c" stroke-width="1"/>
-<text x="75" y="77" text-anchor="middle" font-size="9" fill="#e74c3c" font-family="sans-serif">FRUTTA E VERDURA</text>
-</svg>`,
+  yo = `<img src="/PM-Side-Projects/cils-app/img/scenes/mercato.jpg" alt="Un mercato all'aperto in città: una bancarella di frutta e verdura, una signora e il venditore" loading="lazy"><span class="imgbox-credit">Foto: Teo Zac / Unsplash</span>`,
   bo = [
     `Ciao! Non ti ho visto ieri a lezione di italiano. Ti è successo qualcosa? Come stai?`,
     `Nabil, esco tardi dal lavoro stasera. Puoi preparare tu qualcosa per cena per tutti e due?`,
@@ -13041,50 +12972,7 @@ var co = c({
   wo = practiceTest4ListeningStatementsData,
   To = practiceTest4ClozeData,
   Eo = practiceTest4MatchingData,
-  Do = `<svg viewBox="0 0 600 240" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Immagine 1: una famiglia in soggiorno — oppure Immagine 2: una strada di città con negozi">
-<rect width="600" height="240" fill="#f0ece4"/>
-<!-- room left half -->
-<rect x="0" y="0" width="295" height="240" fill="#fdf6ee"/>
-<rect x="10" y="10" width="275" height="15" rx="4" fill="#c8a87a" opacity=".4"/>
-<!-- sofa -->
-<rect x="30" y="130" width="180" height="60" rx="12" fill="#9b8469"/>
-<rect x="40" y="118" width="160" height="30" rx="8" fill="#b59a7f"/>
-<rect x="30" y="130" width="40" height="60" rx="8" fill="#a08060"/>
-<rect x="170" y="130" width="40" height="60" rx="8" fill="#a08060"/>
-<!-- family on sofa -->
-<circle cx="80" cy="120" r="13" fill="#f0c39a"/>
-<rect x="67" y="133" width="26" height="35" rx="8" fill="#3498db"/>
-<circle cx="140" cy="118" r="11" fill="#c49a6c"/>
-<rect x="129" y="129" width="22" height="32" rx="7" fill="#e74c3c"/>
-<circle cx="198" cy="122" r="13" fill="#f0c39a"/>
-<rect x="185" y="135" width="26" height="33" rx="8" fill="#2ecc71"/>
-<!-- TV -->
-<rect x="60" y="55" width="130" height="75" rx="6" fill="#222"/>
-<rect x="65" y="60" width="120" height="65" rx="4" fill="#1a6fb8"/>
-<!-- divider -->
-<line x1="300" y1="0" x2="300" y2="240" stroke="#d0c8b8" stroke-width="2"/>
-<!-- street right half -->
-<rect x="305" y="0" width="295" height="240" fill="#e8f0f8"/>
-<rect x="305" y="150" width="295" height="90" fill="#b0b0b0"/>
-<!-- buildings -->
-<rect x="315" y="30" width="70" height="120" fill="#e8d5b7"/>
-<rect x="395" y="50" width="80" height="100" fill="#d4e8d4"/>
-<rect x="485" y="40" width="100" height="110" fill="#f0d4c8"/>
-<!-- windows -->
-<rect x="325" y="45" width="18" height="20" fill="#aed6f1"/><rect x="352" y="45" width="18" height="20" fill="#aed6f1"/>
-<rect x="325" y="75" width="18" height="20" fill="#aed6f1"/><rect x="352" y="75" width="18" height="20" fill="#aed6f1"/>
-<!-- shop signs -->
-<rect x="318" y="122" width="64" height="18" rx="3" fill="#e74c3c"/>
-<rect x="398" y="122" width="74" height="18" rx="3" fill="#27ae60"/>
-<text x="350" y="134" text-anchor="middle" font-size="8" fill="#fff" font-family="sans-serif">FARMACIA</text>
-<text x="435" y="134" text-anchor="middle" font-size="8" fill="#fff" font-family="sans-serif">SUPERMERCATO</text>
-<!-- pedestrians -->
-<circle cx="340" cy="165" r="8" fill="#f0c39a"/><rect x="334" y="173" width="12" height="20" rx="4" fill="#3498db"/>
-<circle cx="420" cy="162" r="8" fill="#c49a6c"/><rect x="414" y="170" width="12" height="20" rx="4" fill="#e74c3c"/>
-<!-- caption -->
-<text x="147" y="230" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">Immagine 1: In casa</text>
-<text x="450" y="230" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">Immagine 2: In città</text>
-</svg>`,
+  Do = `<div class="imgbox-pair"><figure><img src="/PM-Side-Projects/cils-app/img/scenes/famiglia.jpg" alt="Immagine 1, in casa: una famiglia, padre, madre e bambino, seduta sul divano in soggiorno" loading="lazy"><figcaption>Immagine 1 · In casa</figcaption></figure><figure><img src="/PM-Side-Projects/cils-app/img/scenes/via-negozi.jpg" alt="Immagine 2, in città: una via pedonale con negozi, una farmacia e persone che camminano" loading="lazy"><figcaption>Immagine 2 · In città</figcaption></figure></div><span class="imgbox-credit">Foto: Vitaly Gariev, Alain ROUILLER / Unsplash</span>`,
   Oo = practiceTest4WritingMessagesData,
   ko = practiceTest4WritingModelsData,
   Ao = (e) => e.script.map((e) => e[1]),
@@ -14161,5 +14049,5 @@ export {
 };
 
 // Every top-level name, under its original short name (generated; see README).
-export { $a, $e, $i, $n, $r, $t, A, Aa, Ae, Ai, An, Ao, Ar, At, B, Be, Bi, Bn, Bo, Br, Bt, Ca, Ce, Ci, Cn, Co, Cr, Ct, D, Da, De, Di, Dn, Do, Dr, Dt, E, Ea, Ee, Ei, En, Eo, Er, Et, F, Fa, Fe, Fi, Fn, Fo, Fr, Ft, Ga, Ge, Gi, Gn, Go, Gr, Gt, H, Ha, He, Hi, Hn, Ho, Hr, Ht, I, Ia, Ie, Ii, In, Io, Ir, It, Ja, Je, Ji, Jn, Jo, Jr, Jt, Ka, Ke, Ki, Kn, Ko, Kr, Kt, L, La, Le, Li, Ln, Lo, Lr, Lt, M, Ma, Me, Mi, Mn, Mo, Mr, Mt, N, Na, Ne, Ni, Nn, No, Nr, Nt, O, Oa, Oe, Oi, On, Oo, Or, Ot, P, Pa, Pe, Pi, Pn, Po, Pr, Pt, Qa, Qe, Qi, Qn, Qr, Qt, R, Ra, Re, Ri, Rn, Ro, Rr, Rt, Sa, Se, Si, Sn, So, Sr, St, T, Ta, Te, Ti, Tn, To, Tr, Tt, Ua, Ue, Ui, Un, Uo, Ur, Ut, V, Ve, Vi, Vn, Vo, Vr, Vt, Wa, We, Wi, Wn, Wo, Wr, Wt, Xa, Xe, Xi, Xn, Xr, Xt, Ya, Ye, Yi, Yn, Yo, Yr, Yt, Za, Ze, Zi, Zn, Zr, Zt, _a, _e, _i, _n, _o, _r, _t, a, aa, ae, ai, an, ao, ar, at, ba, be, bi, bn, bo, br, bt, c, ca, ce, ci, cn, co, cr, ct, d, da, de, di, dn, dr, dt, e, ea, ee, ei, en, eo, er, et, fa, fe, fi, fn, fo, fr, ft, ga, ge, gi, gn, go, gr, gt, ha, he, hi, hn, ho, hr, ht, i, ia, ie, ii, io, ir, it, j, ja, je, ji, jn, jo, jr, jt, k, ka, ke, kn, ko, kr, kt, l, la, le, li, ln, lo, lr, lt, ma, me, mi, mn, mo, mr, mt, n, na, ne, ni, nn, no, nr, nt, o, oa, oe, oi, on, oo, or, ot, pa, pe, pi, pn, po, pr, pt, qa, qe, qi, qn, qo, qr, qt, r, ra, re, ri, rn, ro, rr, rt, s, sa, se, si, sn, so, sr, st, t, ta, te, ti, tn, to, tr, tt, u, ua, ue, ui, un, uo, ur, ut, va, ve, vi, vn, vo, vr, vt, wa, we, wi, wn, wo, wr, wt, xa, xe, xi, xn, xo, xr, xt, ya, ye, yi, yn, yo, yr, yt, z, za, ze, zi, zn, zo, zr, zt };
+export { $a, $e, $i, $n, $r, $t, A, Aa, Ae, Ai, An, Ao, Ar, At, B, Be, Bi, Bn, Bo, Br, Bt, Ca, Ce, Ci, Cn, Co, Cr, Ct, D, Da, De, Di, Dn, Do, Dr, Dt, E, Ea, Ee, Ei, En, Eo, Er, Et, F, Fa, Fi, Fn, Fo, Fr, Ft, Ga, Ge, Gi, Gn, Go, Gr, Gt, H, Ha, He, Hi, Hn, Ho, Hr, Ht, I, Ia, Ii, In, Io, Ir, It, Ja, Je, Ji, Jn, Jo, Jr, Jt, Ka, Ke, Ki, Kn, Ko, Kr, Kt, L, La, Le, Li, Ln, Lo, Lr, Lt, M, Ma, Me, Mi, Mn, Mo, Mr, Mt, N, Na, Ne, Ni, Nn, No, Nr, Nt, O, Oa, Oe, Oi, On, Oo, Or, Ot, P, Pa, Pe, Pi, Pn, Po, Pr, Pt, Qa, Qe, Qi, Qn, Qr, Qt, R, Ra, Re, Ri, Rn, Ro, Rr, Rt, Sa, Se, Si, Sn, So, Sr, St, T, Ta, Te, Ti, Tn, To, Tr, Tt, Ua, Ue, Ui, Un, Uo, Ur, Ut, V, Ve, Vi, Vn, Vo, Vr, Vt, Wa, We, Wi, Wn, Wo, Wr, Wt, Xa, Xe, Xi, Xn, Xr, Xt, Ya, Ye, Yi, Yn, Yo, Yr, Yt, Za, Ze, Zi, Zn, Zr, Zt, _a, _e, _i, _n, _o, _r, _t, a, aa, ae, ai, an, ao, ar, at, ba, be, bi, bn, bo, br, bt, c, ca, ce, ci, cn, co, cr, ct, d, da, de, di, dn, dr, dt, e, ea, ee, ei, en, eo, er, et, fa, fe, fi, fn, fo, fr, ft, ga, ge, gi, gn, go, gr, gt, ha, he, hi, hn, ho, hr, ht, i, ia, ie, ii, io, ir, it, j, ja, je, ji, jn, jo, jr, jt, k, ka, ke, kn, ko, kr, kt, l, la, le, li, ln, lo, lr, lt, ma, me, mi, mn, mo, mr, mt, n, na, ne, ni, nn, no, nr, nt, o, oa, oe, oi, on, oo, or, ot, pa, pe, pi, pn, po, pr, pt, qa, qe, qi, qn, qo, qr, qt, r, ra, re, ri, rn, ro, rr, rt, s, sa, se, si, sn, so, sr, st, t, ta, te, ti, tn, to, tr, tt, u, ua, ue, ui, un, uo, ur, ut, va, ve, vi, vn, vo, vr, vt, wa, we, wi, wn, wo, wr, wt, xa, xe, xi, xn, xo, xr, xt, ya, ye, yi, yn, yo, yr, yt, z, za, ze, zi, zn, zo, zr, zt };
 export { AiQuotaNote, aiErrorText };

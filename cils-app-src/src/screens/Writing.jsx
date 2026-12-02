@@ -23,9 +23,12 @@ import {
   ji as requestAiEvaluation,
   wi as getWritingAttempts,
   xi as scoreAnswer,
+  j as speakLine,
+  k as isSpeechSupported,
 } from '../app.js';
 import tasks from '../data/writing-tasks.json';
 import { IconArrow, IconCheck, IconChevron, IconClose, IconProgress } from '../shell/icons.jsx';
+import LoadingPhrase from '../shell/LoadingPhrase.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const LEVELS = [1, 2, 3];
@@ -523,9 +526,12 @@ function WritingTask({ task, onClose }) {
       </div>
 
       {aiLoading && (
-        <p className="im-wr-status" role="status">
-          L’esaminatore sta correggendo la tua risposta…
-        </p>
+        <>
+          <p className="im-wr-status" role="status">
+            L’esaminatore sta correggendo la tua risposta…
+          </p>
+          <LoadingPhrase say={speakLine} canSay={isSpeechSupported()} />
+        </>
       )}
 
       {aiError && (

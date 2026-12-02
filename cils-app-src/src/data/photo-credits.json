@@ -1,0 +1,82 @@
+{
+  "scenes/telefono.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/young-woman-talking-on-a-cell-phone-at-home-aWY55S07SZg"
+  },
+  "scenes/municipio.jpg": {
+    "credit": "Gabriele Romano / Unsplash",
+    "source": "https://unsplash.com/photos/a-yellow-building-with-municipio-sign-and-italian-flag-wrEHpKjn1Ls"
+  },
+  "scenes/presentarsi.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/a-group-of-people-sitting-around-a-wooden-table-bIjUx614tj0"
+  },
+  "scenes/cortesia.jpg": {
+    "credit": "Cova Software / Unsplash",
+    "source": "https://unsplash.com/photos/a-woman-showing-a-tablet-to-another-woman-ddA5Xh7yWrQ"
+  },
+  "scenes/aperitivo.jpg": {
+    "credit": "Diana Díaz / Unsplash",
+    "source": "https://unsplash.com/photos/friends-toasting-with-cocktails-and-snacks-at-a-table-JHezbrzFErw"
+  },
+  "scenes/colleghi.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/two-women-talking-at-a-desk-in-an-office-aoweP90-XwM"
+  },
+  "scenes/parco-fontana.jpg": {
+    "credit": "Rebecca Winter / Unsplash",
+    "source": "https://unsplash.com/photos/relaxing-park-scene-with-people-large-tree-and-fountain-xGpv2UKv2eY"
+  },
+  "scenes/in-cucina.jpg": {
+    "credit": "Jason Briscoe / Unsplash",
+    "source": "https://unsplash.com/photos/woman-standing-in-front-of-fruits-holding-pots-lid-KTrov7eujms"
+  },
+  "scenes/mercato.jpg": {
+    "credit": "Teo Zac / Unsplash",
+    "source": "https://unsplash.com/photos/vibrant-street-market-selling-fresh-produce-in-a-city-82ykdboZ9Tw"
+  },
+  "scenes/famiglia.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/a-happy-family-of-three-sitting-on-a-couch-tdkQ_CLYtCc"
+  },
+  "scenes/via-negozi.jpg": {
+    "credit": "Alain ROUILLER / Unsplash",
+    "source": "https://unsplash.com/photos/people-walk-along-a-charming-european-street-lined-with-shops-bViAc1QGo3s"
+  },
+  "scenes/dialogo-presentarsi.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac"
+  },
+  "scenes/dialogo-bar.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+  },
+  "scenes/dialogo-abbigliamento.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04"
+  },
+  "scenes/dialogo-ristorante.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0"
+  },
+  "scenes/dialogo-medico.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d"
+  },
+  "scenes/dialogo-affitto.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2"
+  },
+  "scenes/dialogo-amici-piano.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1543269865-cbf427effbad"
+  },
+  "scenes/dialogo-comune.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1497366216548-37526070297c"
+  },
+  "scenes/dialogo-fidanzato.jpg": {
+    "credit": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2"
+  }
+}

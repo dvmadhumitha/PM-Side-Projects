@@ -12,7 +12,7 @@ import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COLORS, ground, letter, mark, scaled, svgFile } from './allora-mark.mjs';
+import { COLORS, WORDMARK_RATIO, ground, letter, mark, scaled, svgFile, wordmark } from './allora-mark.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'assets');
@@ -29,15 +29,31 @@ const ADAPTIVE = 0.93;
 
 const png = (size, body, file) => sharp(Buffer.from(svgFile(size, body))).png().toFile(file);
 
-// A drawing of `size` px with the rounded mark centred, `share` of the width, on `bg`.
-const centred = (size, share, bg) => {
-  const s = (size * share) / 120;
-  const at = (size - 120 * s) / 2;
+// The launch picture: `size` px square on `bg`, the rounded mark in the middle
+// (`share` of the width) and the name "Allora" under it in `ink`.
+const splash = (size, share, bg, ink) => {
+  const icon = size * share;
+  const at = (size - icon) / 2;
+  const word = icon * 1.05;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
     `<rect width="${size}" height="${size}" fill="${bg}"/>` +
-    `<g transform="translate(${at} ${at}) scale(${s})">${mark({ radius: RADIUS })}</g></svg>`
+    `<g transform="translate(${at} ${at}) scale(${icon / 120})">${mark({ radius: RADIUS })}</g>` +
+    wordmark({ x: (size - word) / 2, y: at + icon * 1.16, width: word, fill: ink }) +
+    `</svg>`
   );
+};
+
+// The name alone, `width` px wide on a clear background, for Android's launch screen.
+const word = (width, ink) => {
+  const height = Math.round(width * WORDMARK_RATIO);
+  return sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+        wordmark({ width, fill: ink }) +
+        `</svg>`,
+    ),
+  ).png();
 };
 
 await mkdir(out, { recursive: true });
@@ -50,9 +66,29 @@ await png(1024, mark(), path.join(out, 'icon-only.png'));
 await png(1024, scaled(ADAPTIVE, letter()), path.join(out, 'icon-foreground.png'));
 await png(1024, ground(), path.join(out, 'icon-background.png'));
 
-// Splash: the app's paper background (deep green in dark mode), the icon in the middle.
-await sharp(Buffer.from(centred(2732, 0.17, COLORS.paper))).png().toFile(path.join(out, 'splash.png'));
-await sharp(Buffer.from(centred(2732, 0.17, COLORS.deep))).png().toFile(path.join(out, 'splash-dark.png'));
+// Android launch screen: the round icon Android 12+ shows in its own splash
+// (the launcher icon's visible circle), drawn by splash_screen.xml on the
+// window background too, at a fixed size so it is never stretched.
+await mkdir(path.join(root, 'android/app/src/main/res/drawable-nodpi'), { recursive: true });
+await png(
+  640,
+  `<defs><clipPath id="round"><circle cx="60" cy="60" r="60"/></clipPath></defs>` +
+    `<g clip-path="url(#round)">${ground()}${scaled(ADAPTIVE, letter())}</g>`,
+  path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_icon.png'),
+);
+
+// Android launch screen: the name under the round icon (splash_screen.xml puts
+// it there). 528 px = 132dp at the highest density; deep green by day, paper at night.
+await word(528, COLORS.top).toFile(path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_wordmark.png'));
+await mkdir(path.join(root, 'android/app/src/main/res/drawable-night-nodpi'), { recursive: true });
+await word(528, COLORS.paper).toFile(
+  path.join(root, 'android/app/src/main/res/drawable-night-nodpi/splash_wordmark.png'),
+);
+
+// Splash picture (iOS, and Android before 12): the app's paper background (deep
+// green in dark mode), the icon in the middle and "Allora" under it.
+await sharp(Buffer.from(splash(2732, 0.17, COLORS.paper, COLORS.top))).png().toFile(path.join(out, 'splash.png'));
+await sharp(Buffer.from(splash(2732, 0.17, COLORS.deep, COLORS.paper))).png().toFile(path.join(out, 'splash-dark.png'));
 
 // Web: a vector icon for the browser tab and the welcome screen, and the sizes
 // phones use when the web app is added to the home screen.
@@ -63,4 +99,5 @@ await png(192, mark({ radius: RADIUS }), path.join(web, 'icon-192.png'));
 await png(512, mark({ radius: RADIUS }), path.join(web, 'icon-512.png'));
 
 console.log('assets/: icon-only, icon-foreground, icon-background, splash, splash-dark');
+console.log('android res/drawable-nodpi/splash_icon.png, splash_wordmark.png (launch screen)');
 console.log('cils-app/icons/: favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png');

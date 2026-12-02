@@ -14,7 +14,8 @@
       "launchAutoHide": true,
       "launchShowDuration": 600,
       "backgroundColor": "#f7f4ec",
-      "showSpinner": false
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
     }
   }
 }

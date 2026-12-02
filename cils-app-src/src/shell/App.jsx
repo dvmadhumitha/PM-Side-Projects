@@ -20,7 +20,6 @@ import {
   GrammarRules,
   ItalyExplorer,
   PhotoExplorer,
-  Phrases,
   PracticeTest,
   ProgressReport,
   QuickReference,
@@ -60,10 +59,12 @@ import Flashcards from '../screens/Flashcards.jsx';
 import GrammarExercises from '../screens/GrammarExercises.jsx';
 import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
+import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import Reading from '../screens/Reading.jsx';
 import Speaking from '../screens/Speaking.jsx';
 import Writing from '../screens/Writing.jsx';
-import { PHOTOS, PROVE, PROVE_BY_ID, TARGET_SECTION, tabFor } from './sections.js';
+import grammarGroups from '../data/grammar-groups.json';
+import { PAROLE, PAROLE_BY_ID, PHOTOS, PROVE, PROVE_BY_ID, TARGET_SECTION, tabFor } from './sections.js';
 
 const TABS = [
   { id: 'home', label: 'Oggi', Icon: IconToday },
@@ -81,6 +82,31 @@ const SPEEDS = [
 ];
 
 /* ---------- small building blocks ---------- */
+
+/*
+ * The screens visited, so a back arrow can step back (like the phone's back
+ * button) when the screen before was its parent, and otherwise go to the parent
+ * in place, without leaving a loop in the history.
+ */
+function useTrail(route) {
+  const trail = useRef([]);
+  useEffect(() => {
+    const t = trail.current;
+    if (t.length > 1 && t[t.length - 2] === route) t.pop();
+    else if (t[t.length - 1] !== route) t.push(route);
+  }, [route]);
+  const replace = (next) => {
+    if (next === route) return;
+    trail.current.pop();
+    window.location.replace(`#${next}`);
+  };
+  const up = (parent) => {
+    const t = trail.current;
+    if (t.length > 1 && t[t.length - 2] === parent) window.history.back();
+    else replace(parent);
+  };
+  return { up, replace };
+}
 
 // A row of tabs can be wider than the phone: keep the selected one in view.
 function useActiveInView(dependency) {
@@ -132,10 +158,13 @@ function PageTitle({ overline, title, aside, chip }) {
 }
 
 // Photo header for a section reached from another screen.
-function PhotoHeader({ photo, overline, title, blurb, onBack, backLabel }) {
+// "compact" is the shorter header of a Parole tool; "tone" colours a header without a photo;
+// "subtle" fades the photo almost away (same shape, for a screen with its own picture).
+function PhotoHeader({ photo, tone, overline, title, blurb, onBack, backLabel, compact, subtle }) {
+  const variant = `${compact ? ' compact' : ''}${subtle ? ' subtle' : ''}`;
   return (
-    <header className="im-photohead">
-      <img src={photo} alt="" />
+    <header className={`im-photohead${variant}`} style={tone ? { background: tone } : undefined}>
+      {photo && <img src={photo} alt="" />}
       <div className="im-scrim" aria-hidden="true" />
       {onBack && (
         <button type="button" className="im-round" onClick={onBack} aria-label={backLabel || 'Indietro'}>
@@ -291,6 +320,8 @@ function ExamOggi({ spec, level, chip, onGo }) {
   );
 }
 
+const GRAMMAR_TOPIC_COUNT = grammarGroups.reduce((sum, group) => sum + group.topics.length, 0);
+
 function ExamProve({ spec, level, chip, onGo }) {
   const done = useDone();
   return (
@@ -321,6 +352,26 @@ function ExamProve({ spec, level, chip, onGo }) {
             </li>
           );
         })}
+      </ul>
+
+      {/* Grammar serves every paper, so it sits apart from the five */}
+      <h2 className="im-overline as-heading">Per tutte le prove</h2>
+      <ul className="im-rows">
+        <li>
+          <button type="button" className="im-row" onClick={() => onGo('grammatica')}>
+            <img className="im-row-thumb" src={PROVE_BY_ID.grammatica.photo} alt="" />
+            <span className="im-row-text">
+              <b>
+                Grammatica <span className="im-row-en">Grammar</span>
+              </b>
+              <small>Esercizi, traduzione e regole, un tema alla volta.</small>
+              <small className="im-lv-progress">{GRAMMAR_TOPIC_COUNT} temi</small>
+            </span>
+            <span className="im-row-go" aria-hidden="true">
+              <IconChevron size={20} />
+            </span>
+          </button>
+        </li>
       </ul>
       <PassCard text={spec.pass} />
     </div>
@@ -428,58 +479,61 @@ function Prove({ onGo, onExam, chip }) {
   );
 }
 
-function Parole({ route, onGo }) {
-  const [vocabTab, setVocabTab] = usePersistentState('hub_vocabolario_tab', 'flashcards');
-  useEffect(() => {
-    const sync = () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem('hub_vocabolario_tab') || 'null');
-        if (saved) setVocabTab(saved);
-      } catch {
-        /* keep the current tab */
-      }
-    };
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, []);
+// The Parole tab: one row per tool. Each tool opens on its own screen, so what
+// you choose opens right there and the back arrow brings you back to this list.
+const PAROLE_GROUPS = [
+  { id: 'impara', label: 'Impara e ripassa' },
+  { id: 'cerca', label: 'Cerca una parola' },
+];
 
-  const chips = [
-    { id: 'flashcards', label: 'Carte', render: () => <Flashcards /> },
-    { id: 'dizionario', label: 'Visivo', render: () => <VisualDictionary /> },
-    { id: 'scopri', label: 'Scopri', render: () => <PhotoExplorer /> },
-    { id: 'frasi', label: 'Frasi', render: () => <Phrases /> },
-    { id: 'dict', label: 'Dizionario', route: 'dict', render: () => <Dictionary /> },
-    { id: 'ref', label: 'Numeri', route: 'ref', render: () => <QuickReference /> },
-  ];
-  const currentId = route === 'dict' || route === 'ref' ? route : vocabTab;
-  const current = chips.find((c) => c.id === currentId) || chips[0];
-  const rowRef = useActiveInView(current.id);
-
-  const pick = (chip) => {
-    stopSpeech();
-    if (chip.route) return onGo(chip.route);
-    setVocabTab(chip.id);
-    if (route !== 'vocabolario') onGo('vocabolario');
-  };
-
+function Parole({ onGo }) {
   return (
     <div className="im-page">
       <PageTitle overline="Vocabolario e strumenti" title="Parole" />
-      <div className="im-subtabs chips" role="tablist" ref={rowRef}>
-        {chips.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            role="tab"
-            aria-selected={c.id === current.id}
-            className={c.id === current.id ? 'on' : ''}
-            onClick={() => pick(c)}
-          >
-            {c.label}
-          </button>
-        ))}
+      {PAROLE_GROUPS.map((group, i) => (
+        <section key={group.id}>
+          <h2 className={`im-overline as-heading${i === 0 ? ' first' : ''}`}>{group.label}</h2>
+          <ul className="im-rows">
+            {PAROLE.filter((tool) => tool.group === group.id).map((tool) => (
+              <li key={tool.id}>
+                <button type="button" className="im-row" onClick={() => onGo(tool.id)}>
+                  <img className="im-row-thumb" src={tool.photo} alt="" />
+                  <span className="im-row-text">
+                    <b>
+                      {tool.title} <span className="im-row-en">{tool.en}</span>
+                    </b>
+                    <small>{tool.blurb}</small>
+                  </span>
+                  <span className="im-row-go" aria-hidden="true">
+                    <IconChevron size={20} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// One Parole tool on its own screen, under a short photo header. "subtle" keeps the
+// header's shape but fades its photo, for a tool with its own picture (Carte's cards).
+function ParoleTool({ tool, onUp, children, subtle }) {
+  return (
+    <div className="im-page flush im-parole-tool">
+      <PhotoHeader
+        compact
+        subtle={subtle}
+        photo={tool.photo}
+        overline={tool.en}
+        title={tool.title}
+        onBack={() => onUp('vocabolario')}
+        backLabel="Torna a Parole"
+      />
+      <div className="im-section-body">
+        <div className="im-content">{children}</div>
       </div>
-      <div className="im-content">{current.render()}</div>
     </div>
   );
 }
@@ -492,6 +546,7 @@ export default function App() {
   const [answers, setAnswers] = usePersistentState('pt_ans', emptyPracticeAnswers);
   const [graded, setGraded] = usePersistentState('pt_graded', false);
   const [route, go] = useHashRoute('home');
+  const { up, replace } = useTrail(route);
   const [rate, setRate] = useState(getSpeechRate());
   const resultsRef = useRef(null);
   // Which exam and level: null until the first choice is made.
@@ -626,7 +681,7 @@ export default function App() {
           overline={`${choiceLabel(current)} · ${paper.en}`}
           title={paper.title}
           blurb={paper.detail}
-          onBack={() => go('prove')}
+          onBack={() => up('prove')}
           backLabel="Torna alle prove"
         />
         <div className="im-section-body">
@@ -646,7 +701,7 @@ export default function App() {
           overline={section.en}
           title={section.title}
           blurb={section.blurb}
-          onBack={() => go('prove')}
+          onBack={() => up('prove')}
           backLabel="Torna alle prove"
         />
         <SubTabs key={route} id={route} tabs={sectionTabs[route]}>
@@ -654,8 +709,55 @@ export default function App() {
         </SubTabs>
       </div>
     );
-  } else if (route === 'vocabolario' || route === 'dict' || route === 'ref') {
-    screen = <Parole route={route} onGo={go} />;
+  } else if (route === 'vocabolario') {
+    screen = <Parole onGo={go} />;
+  } else if (PAROLE_BY_ID[route]) {
+    const tools = {
+      carte: () => <Flashcards />,
+      visivo: () => <VisualDictionary onScene={(id) => go(`visivo-${id}`)} />,
+      scopri: () => <PhotoExplorer />,
+      frasi: () => <Phrases onOpen={(id) => go(`frasi-${id}`)} />,
+      dict: () => <Dictionary />,
+      ref: () => <QuickReference />,
+    };
+    screen = (
+      <ParoleTool tool={PAROLE_BY_ID[route]} onUp={up} subtle={route === 'carte'}>
+        {tools[route]()}
+      </ParoleTool>
+    );
+  } else if (route.startsWith('frasi-')) {
+    // A phrase group; an address of a group that no longer exists shows all the groups.
+    const group = phraseGroup(route.slice(6));
+    screen = !group ? (
+      <ParoleTool tool={PAROLE_BY_ID.frasi} onUp={up}>
+        <Phrases onOpen={(id) => replace(`frasi-${id}`)} />
+      </ParoleTool>
+    ) : (
+      <div className="im-page flush">
+        <PhotoHeader
+          compact
+          photo={group.photo}
+          tone={group.tone}
+          overline={group.en}
+          title={group.title}
+          onBack={() => up('frasi')}
+          backLabel="Torna alle frasi"
+        />
+        <div className="im-section-body">
+          <div className="im-content">
+            <PhraseList key={group.id} group={group} />
+          </div>
+        </div>
+      </div>
+    );
+  } else if (route.startsWith('visivo-')) {
+    // One room of Visivo. Its own arrow goes back to the rooms; Precedente and
+    // Successivo swap the room in place, so "back" never walks through every room.
+    screen = (
+      <div className="im-page im-visivo-room">
+        <VisualDictionary sceneId={route.slice(7)} onScene={(id) => (id ? replace(`visivo-${id}`) : up('visivo'))} />
+      </div>
+    );
   } else if (route === 'explore') {
     screen = (
       <div className="im-page flush">

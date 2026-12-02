@@ -23,6 +23,7 @@ import {
 } from '../app.js';
 import tasks from '../data/speaking-tasks.json';
 import { IconArrow, IconClock, IconPlay } from '../shell/icons.jsx';
+import LoadingPhrase from '../shell/LoadingPhrase.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const LEVELS = [1, 2, 3];
@@ -378,9 +379,12 @@ function SpeakingTask({ task, onClose }) {
       )}
 
       {aiLoading && (
-        <p className="im-sp-status" role="status">
-          Valutazione in corso…
-        </p>
+        <>
+          <p className="im-sp-status" role="status">
+            Valutazione in corso…
+          </p>
+          <LoadingPhrase say={speakLine} canSay={isSpeechSupported()} />
+        </>
       )}
 
       {aiResult && aiResult.error && (

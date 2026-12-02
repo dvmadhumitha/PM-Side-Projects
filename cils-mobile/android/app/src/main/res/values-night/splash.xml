@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode: the app's deep green. -->
+    <color name="splash_background">#13241B</color>
+</resources>

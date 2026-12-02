@@ -606,10 +606,52 @@
   margin-bottom: 10px;
 }
 
-.im-fc-deckname {
-  font-size: 15px;
-  font-weight: 600;
+/* the deck being studied: pressing it opens the list of decks in a sheet */
+.im-fc-head {
+  align-items: center;
+}
+
+.im-fc-deckpick {
+  min-width: 0;
+  min-height: 52px;
+  margin: -6px 0 -6px -12px;
+  padding: 6px 14px 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
   color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-fc-deckpick:hover {
+  background: var(--green-tint);
+}
+
+.im-fc-deckpick-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.im-fc-deckpick-name b {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.im-fc-deckpick-name svg {
+  flex-shrink: 0;
+  transform: rotate(90deg);
+  color: var(--green);
 }
 
 .im-fc-count,
@@ -674,6 +716,11 @@
   gap: 18px;
 }
 
+.im-fc-face.back {
+  background: var(--deep);
+}
+
+/* the front: the word on the deck's photo, under a scrim that keeps it readable */
 .im-fc-face.photo {
   align-items: stretch;
   justify-content: flex-end;
@@ -681,11 +728,7 @@
   text-align: left;
 }
 
-.im-fc-face.back {
-  background: var(--deep);
-}
-
-.im-fc-face img {
+.im-fc-face.photo img {
   position: absolute;
   top: 0;
   left: 0;
@@ -696,11 +739,8 @@
 
 .im-fc-scrim {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 230px;
-  background: linear-gradient(to top, rgba(10, 20, 15, 0.92), rgba(10, 20, 15, 0));
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 20, 15, 0.94) 0%, rgba(10, 20, 15, 0.6) 42%, rgba(10, 20, 15, 0.12) 100%);
 }
 
 .im-fc-swatch {
@@ -954,8 +994,13 @@
   color: var(--green-d);
 }
 
-.im-fc-more {
-  margin-top: 6px;
+/* the deck sheet: two groups of decks */
+.im-sheet .im-overline.as-heading {
+  margin: 4px 2px 8px;
+}
+
+.im-sheet section + section .im-overline.as-heading {
+  margin-top: 22px;
 }
 
 /* the quiz */
@@ -970,6 +1015,279 @@
   color: var(--ink);
 }
 
+/* ---------- Parole: the tools' screens ---------- */
+
+/* the photo header already names the tool: drop the older screens' own title */
+.im-parole-tool .card > .sec-h:first-child {
+  display: none;
+}
+
+/* ---------- Parole · Frasi ---------- */
+
+.im-ph {
+  display: flex;
+  flex-direction: column;
+}
+
+.im-ph-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 8px 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.im-ph-search:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(30, 107, 79, 0.14);
+}
+
+.im-ph-search input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1.3 var(--font-ui);
+  outline: none;
+}
+
+.im-ph-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.im-ph-search button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-d);
+  cursor: pointer;
+}
+
+.im-ph-found {
+  margin: 16px 2px 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* phrases in one white block, each with its speaker */
+.im-ph-list,
+.im-ph-tenses {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.im-ph-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.im-ph-row + .im-ph-row,
+.im-ph-tenses li + li {
+  border-top: 1px solid var(--line-strong);
+}
+
+.im-ph-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.im-ph-text b {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.im-ph-text span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.im-ph-text small {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-d);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.im-ph-say {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--terra-tint);
+  color: var(--terra-ink);
+  cursor: pointer;
+}
+
+.im-ph-say:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* verb tenses: rows, each with its colour */
+.im-ph-tenses button {
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-ph-tenses svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.im-ph-dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.im-ph-tense-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.im-ph-tense-text b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.im-ph-tense-text small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* one group: a tip for a tense, then the count and the notes switch */
+.im-ph-tip {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--green-tint);
+  color: var(--green-d);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.im-ph-listhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 2px 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* an on/off switch with its label */
+.im-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.im-switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.im-switch-track {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: #d9d3c4;
+}
+
+.im-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.im-switch input:checked + .im-switch-track {
+  background: var(--green);
+}
+
+.im-switch input:checked + .im-switch-track::after {
+  transform: translateX(16px);
+}
+
+.im-switch input:focus-visible + .im-switch-track,
+.im-ph-say:focus-visible,
+.im-ph-tenses button:focus-visible,
+.im-ph-search button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .im-switch-track,
+  .im-switch-track::after {
+    transition:
+      background 0.18s,
+      transform 0.18s;
+  }
+}
+
 /* ---------- focus, motion, wider screens ---------- */
 
 .im-gr-topic:focus-visible,
@@ -979,6 +1297,7 @@
 .im-gr-gap select:focus-visible,
 .im-task input.im-gr-input:focus-visible,
 .im-fc-deck:focus-visible,
+.im-fc-deckpick:focus-visible,
 .im-fc-card:focus-visible,
 .im-fc-speak:focus-visible,
 .im-fc-browse button:focus-visible,

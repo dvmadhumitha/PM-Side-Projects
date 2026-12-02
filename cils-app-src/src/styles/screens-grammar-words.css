@@ -1346,3 +1346,35 @@
     min-height: 400px;
   }
 }
+
+/* A photo in a question (Preposizioni — Immagini): a crop of one of the app's
+   scene photos. --x/--y pick the point to frame, --z how close to go. */
+.im-gr-visual:has(.gr-photo) {
+  max-width: none;
+}
+.gr-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e8e1d2;
+}
+.gr-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--x, 50%) var(--y, 50%);
+  transform: scale(var(--z, 1));
+  transform-origin: var(--x, 50%) var(--y, 50%);
+}
+.gr-credit {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  font: 500 10.5px/1 var(--font-ui);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}

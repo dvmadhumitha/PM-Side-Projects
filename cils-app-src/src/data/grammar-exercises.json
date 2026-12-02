@@ -862,85 +862,85 @@
     "topic": "Preposizioni — Immagini",
     "emoji": "🖼️",
     "type": "mcq",
-    "instruction": "Look at each picture and choose the correct preposition of place.",
+    "instruction": "Look at each photo and choose the correct preposition of place, with its article when it needs one.",
     "items": [
       {
-        "visual": "<svg viewBox=\"0 0 160 110\" width=\"160\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- floor --><rect x=\"10\" y=\"90\" width=\"140\" height=\"6\" rx=\"2\" fill=\"#c8a87a\"/>\n  <!-- chair legs --><rect x=\"35\" y=\"60\" width=\"7\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"108\" y=\"60\" width=\"7\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <!-- chair seat --><rect x=\"28\" y=\"55\" width=\"94\" height=\"12\" rx=\"4\" fill=\"#b59a7f\"/>\n  <!-- chair back --><rect x=\"28\" y=\"28\" width=\"94\" height=\"30\" rx=\"4\" fill=\"#b59a7f\"/>\n  <!-- ball ON seat --><circle cx=\"80\" cy=\"46\" r=\"12\" fill=\"#e74c3c\"/><circle cx=\"75\" cy=\"42\" r=\"3\" fill=\"#c0392b\" opacity=\".4\"/>\n</svg>",
-        "q": "La palla è ___ la sedia.",
+        "visual": "<span class=\"gr-photo\" style=\"--x:40%;--y:62%;--z:1.45\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bar.jpg\" alt=\"Un cornetto, un piatto e un cappuccino su un tavolo di legno\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Gabriel Forsberg / Unsplash</span></span>",
+        "q": "Il cornetto è ___ piatto.",
         "opts": [
-          "sotto",
-          "su",
-          "dietro",
-          "davanti a"
+          "sotto il",
+          "sul",
+          "dietro il",
+          "davanti al"
         ],
         "a": 1,
-        "hint": "sul = SU + la → on top of",
-        "explain": "\"su\" means \"on / on top of\" — the ball is resting on the seat's surface. \"sotto\" would mean underneath, the opposite position. Es: Il gatto dorme sul divano."
+        "hint": "sul = su + il → on",
+        "explain": "\"Su\" + \"il\" becomes \"sul\": the croissant is on the plate. \"Sotto il\" would mean under it. Es: Il libro è sul tavolo."
       },
       {
-        "visual": "<svg viewBox=\"0 0 160 110\" width=\"160\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"10\" y=\"90\" width=\"140\" height=\"6\" rx=\"2\" fill=\"#c8a87a\"/>\n  <rect x=\"35\" y=\"60\" width=\"7\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"108\" y=\"60\" width=\"7\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"28\" y=\"55\" width=\"94\" height=\"12\" rx=\"4\" fill=\"#b59a7f\"/>\n  <rect x=\"28\" y=\"28\" width=\"94\" height=\"30\" rx=\"4\" fill=\"#b59a7f\"/>\n  <!-- ball UNDER chair --><circle cx=\"80\" cy=\"82\" r=\"10\" fill=\"#3498db\"/><circle cx=\"76\" cy=\"78\" r=\"3\" fill=\"#2980b9\" opacity=\".4\"/>\n</svg>",
-        "q": "La palla è ___ la sedia.",
+        "visual": "<span class=\"gr-photo\" style=\"--x:60%;--y:36%;--z:2.2\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bar.jpg\" alt=\"Una tazza di cappuccino, un piattino e un cornetto\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Gabriel Forsberg / Unsplash</span></span>",
+        "q": "Il piattino è ___ tazza.",
         "opts": [
-          "su",
-          "accanto a",
-          "sotto",
-          "sopra"
+          "sulla",
+          "dentro la",
+          "sotto la",
+          "dietro la"
         ],
         "a": 2,
         "hint": "sotto = under / beneath",
-        "explain": "\"sotto\" means \"under / beneath\" — the ball is underneath the chair. \"sopra\" would mean above/on top, the opposite position. Es: Il gatto dorme sotto il letto."
+        "explain": "\"Sotto\" means under: the saucer is under the cup. \"Sulla\" would put it on top. Es: Il gatto dorme sotto il letto."
       },
       {
-        "visual": "<svg viewBox=\"0 0 200 110\" width=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"10\" y=\"90\" width=\"180\" height=\"6\" rx=\"2\" fill=\"#c8a87a\"/>\n  <!-- table --><rect x=\"50\" y=\"52\" width=\"100\" height=\"8\" rx=\"3\" fill=\"#8b6914\"/>\n  <rect x=\"58\" y=\"60\" width=\"8\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"134\" y=\"60\" width=\"8\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <!-- ball NEXT TO table --><circle cx=\"22\" cy=\"84\" r=\"11\" fill=\"#27ae60\"/><circle cx=\"18\" cy=\"80\" r=\"3\" fill=\"#1e8449\" opacity=\".4\"/>\n</svg>",
-        "q": "La palla è ___ il tavolo.",
+        "visual": "<span class=\"gr-photo\" style=\"--x:36%;--y:55%;--z:1.3\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bagno.jpg\" alt=\"Un flacone di sapone, un rubinetto nero e un lavandino\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Andrea Davis / Unsplash</span></span>",
+        "q": "Il sapone è ___ rubinetto.",
         "opts": [
-          "su",
-          "sotto",
-          "dentro",
-          "accanto a"
+          "sul",
+          "sotto il",
+          "dentro il",
+          "accanto al"
         ],
         "a": 3,
-        "hint": "accanto a = next to / beside",
-        "explain": "\"accanto a\" means \"next to / beside\" — the ball sits beside the table, not on or under it. \"su\" would mean on top of the table. Es: La sedia è accanto al tavolo."
+        "hint": "accanto a + il = accanto al → next to",
+        "explain": "\"Accanto a\" means next to; with \"il rubinetto\" it becomes \"accanto al rubinetto\". Es: La sedia è accanto al tavolo."
       },
       {
-        "visual": "<svg viewBox=\"0 0 200 120\" width=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"10\" y=\"100\" width=\"180\" height=\"6\" rx=\"2\" fill=\"#c8a87a\"/>\n  <!-- box/bag --><rect x=\"65\" y=\"55\" width=\"70\" height=\"50\" rx=\"6\" fill=\"#f39c12\"/>\n  <rect x=\"72\" y=\"45\" width=\"56\" height=\"15\" rx=\"4\" fill=\"#e67e22\"/>\n  <!-- ball INSIDE: just visible top --><circle cx=\"100\" cy=\"58\" r=\"14\" fill=\"#9b59b6\" opacity=\".85\"/><circle cx=\"95\" cy=\"53\" r=\"4\" fill=\"#7d3c98\" opacity=\".4\"/>\n  <!-- clip box over ball bottom --><rect x=\"65\" y=\"65\" width=\"70\" height=\"45\" rx=\"0\" fill=\"#f39c12\"/>\n</svg>",
-        "q": "La palla è ___ la borsa.",
+        "visual": "<span class=\"gr-photo\" style=\"--x:12%;--y:80%;--z:1.9\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/in-cucina.jpg\" alt=\"Una ragazza in cucina: una padella arancione, dei limoni e una pentola\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Jason Briscoe / Unsplash</span></span>",
+        "q": "L'insalata è ___ padella.",
         "opts": [
-          "accanto a",
-          "sotto",
-          "dentro",
-          "davanti a"
+          "accanto alla",
+          "sotto la",
+          "dentro la",
+          "davanti alla"
         ],
         "a": 2,
-        "hint": "dentro = inside",
-        "explain": "\"dentro\" means \"inside\" — the ball is inside the bag. \"sotto\" would mean underneath the bag, not inside it. Es: Le chiavi sono dentro la borsa."
+        "hint": "dentro = inside (you can also say nella)",
+        "explain": "\"Dentro\" means inside: the salad is in the pan (\"nella padella\" says the same). \"Accanto alla\" would mean next to it. Es: Le chiavi sono dentro la borsa."
       },
       {
-        "visual": "<svg viewBox=\"0 0 220 110\" width=\"220\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"10\" y=\"90\" width=\"200\" height=\"6\" rx=\"2\" fill=\"#c8a87a\"/>\n  <!-- chair --><rect x=\"80\" y=\"55\" width=\"7\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"133\" y=\"55\" width=\"7\" height=\"36\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"73\" y=\"50\" width=\"74\" height=\"11\" rx=\"4\" fill=\"#b59a7f\"/>\n  <rect x=\"73\" y=\"24\" width=\"74\" height=\"29\" rx=\"4\" fill=\"#b59a7f\"/>\n  <!-- ball IN FRONT OF chair --><circle cx=\"110\" cy=\"84\" r=\"11\" fill=\"#e74c3c\" opacity=\".9\"/>\n  <!-- second ball BEHIND --><circle cx=\"110\" cy=\"18\" r=\"11\" fill=\"#3498db\" opacity=\".75\"/>\n  <!-- labels --><text x=\"32\" y=\"88\" font-size=\"10\" fill=\"#e74c3c\" font-family=\"sans-serif\">davanti</text>\n  <text x=\"145\" y=\"22\" font-size=\"10\" fill=\"#3498db\" font-family=\"sans-serif\">dietro</text>\n</svg>",
-        "q": "La palla rossa è ___ la sedia; quella blu è ___ la sedia.",
+        "visual": "<span class=\"gr-photo\" style=\"--x:50%;--y:55%;--z:1.0\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/ufficio.jpg\" alt=\"Una sedia, una scrivania con un computer portatile e una finestra\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Mikey Harris / Unsplash</span></span>",
+        "q": "La sedia è ___ scrivania; la finestra è ___ computer.",
         "opts": [
-          "davanti a / dietro",
-          "dietro / davanti a",
-          "sotto / sopra",
-          "accanto / dentro"
+          "davanti alla / dietro il",
+          "dietro la / davanti al",
+          "sotto la / sopra il",
+          "accanto alla / dentro il"
         ],
         "a": 0,
         "hint": "davanti a = in front of · dietro = behind",
-        "explain": "\"davanti a\" means \"in front of\" and \"dietro\" means \"behind\" — the red ball is in front, the blue one is behind. Swapping the order (dietro / davanti a) would describe the opposite scene. Es: Il cane è davanti alla porta; il gatto è dietro la porta."
+        "explain": "\"Davanti a\" means in front of (with \"la scrivania\": davanti alla) and \"dietro\" means behind: the chair is in front of the desk, the window behind the computer. Swapping them describes the opposite. Es: Il cane è davanti alla porta; il gatto è dietro la porta."
       },
       {
-        "visual": "<svg viewBox=\"0 0 200 120\" width=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"10\" y=\"100\" width=\"180\" height=\"6\" rx=\"2\" fill=\"#c8a87a\"/>\n  <!-- shelf/wall --><rect x=\"20\" y=\"40\" width=\"160\" height=\"10\" rx=\"3\" fill=\"#8b6914\"/>\n  <rect x=\"20\" y=\"40\" width=\"6\" height=\"66\" rx=\"2\" fill=\"#8b6914\"/>\n  <rect x=\"174\" y=\"40\" width=\"6\" height=\"66\" rx=\"2\" fill=\"#8b6914\"/>\n  <!-- book 1 --><rect x=\"32\" y=\"20\" width=\"18\" height=\"22\" rx=\"2\" fill=\"#e74c3c\"/>\n  <!-- book 2 --><rect x=\"52\" y=\"22\" width=\"16\" height=\"20\" rx=\"2\" fill=\"#3498db\"/>\n  <!-- book 3 --><rect x=\"70\" y=\"18\" width=\"20\" height=\"24\" rx=\"2\" fill=\"#27ae60\"/>\n  <!-- ball between books --><circle cx=\"100\" cy=\"30\" r=\"11\" fill=\"#f39c12\"/><circle cx=\"96\" cy=\"26\" r=\"3\" fill=\"#d68910\" opacity=\".4\"/>\n</svg>",
-        "q": "La palla è ___ i libri.",
+        "visual": "<span class=\"gr-photo\" style=\"--x:52%;--y:60%;--z:1.35\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/camera.jpg\" alt=\"Una camera da letto: un letto e due comodini\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Ali Moradi / Unsplash</span></span>",
+        "q": "Il letto è ___ due comodini.",
         "opts": [
-          "sopra",
-          "tra",
-          "sotto",
-          "dietro"
+          "sui",
+          "tra i",
+          "sotto i",
+          "dietro i"
         ],
         "a": 1,
         "hint": "tra = between (also fra)",
-        "explain": "\"tra\" (also \"fra\") means \"between\" — the ball sits between the books. \"sopra\" would mean on top, \"sotto\" underneath. Es: Il gatto dorme tra i cuscini."
+        "explain": "\"Tra\" (or \"fra\") means between: the bed stands between the two bedside tables. \"Sui\" would mean on top of them. Es: Il gatto dorme tra i cuscini."
       }
     ]
   },

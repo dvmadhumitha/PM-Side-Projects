@@ -59,6 +59,10 @@ async function main() {
   const firstScript = html.indexOf('<script');
   if (firstScript === -1) throw new Error('index.html has no <script> tag; cannot place the native bridge.');
   html = html.slice(0, firstScript) + BRIDGE_TAG + '\n    ' + html.slice(firstScript);
+  // The web app asks to fill the whole iPhone screen (viewport-fit=cover) so it
+  // can pad around the notch and home bar itself. The native apps' shells already
+  // keep the page inside those areas, so they keep the plain viewport.
+  html = html.replace(', viewport-fit=cover', '');
   await writeFile(indexPath, html);
 
   // 3. Bundle the bridge (Capacitor runtime + plugins + our shims) into one file.

@@ -210,8 +210,12 @@ async function ve(e, { rate: t, gap: n = 350 } = {}) {
 function M() {
   (ge++, k() && window.speechSynthesis.cancel());
 }
+/* Set when speech recognition fails for good on this device: the microphone was
+ * refused, or the browser exposes the API but can't run it (iOS home-screen web
+ * apps have had this). The speaking screens then offer typing instead. */
+var recognitionBroken = !1;
 function ye() {
-  return typeof window < `u` && (`SpeechRecognition` in window || `webkitSpeechRecognition` in window);
+  return !recognitionBroken && typeof window < `u` && (`SpeechRecognition` in window || `webkitSpeechRecognition` in window);
 }
 function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
   let r = typeof window < `u` ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
@@ -228,7 +232,9 @@ function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
       }
       t && t((a + n).trim());
     }),
-    (i.onerror = () => {}),
+    (i.onerror = (e) => {
+      [`not-allowed`, `service-not-allowed`, `audio-capture`].includes(e && e.error) && (recognitionBroken = !0);
+    }),
     (i.onend = () => n && n(a.trim())),
     {
       start: () => {

@@ -3910,10 +3910,52 @@
   border-radius: 22px;
 }
 
-.im-app .imgbox svg {
+.im-app .imgbox svg,
+.im-app .imgbox img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* "describe the picture": a photo, like every scene in the app */
+.im-app .imgbox-pair {
+  display: grid;
+  gap: 2px;
+}
+
+.im-app .imgbox-pair figure {
+  position: relative;
+  margin: 0;
+}
+
+.im-app .imgbox-pair img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.im-app .imgbox-pair figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(10, 20, 15, 0.74);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.im-app .imgbox-credit {
+  display: block;
+  padding: 6px 12px 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (min-width: 560px) {
+  .im-app .imgbox-pair {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .im-app .wc {

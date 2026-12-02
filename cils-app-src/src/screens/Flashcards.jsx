@@ -1,10 +1,11 @@
 /*
  * Parole · Carte: flashcards. One card at a time (tap to turn it, then "La so"
- * or "Ancora"), a quiz on the same deck, the deck picker and the ten words of
- * the day. Everything is saved under the same storage keys as before: fc_deck,
+ * or "Ancora"), a quiz on the same deck and the ten words of the day. The deck
+ * is chosen from the card's own header, in a sheet, so the new deck appears
+ * right below the choice. Everything is saved under the same storage keys as before: fc_deck,
  * fc_idx, fc_known, fc_streak and, for the quiz, fcq_<deck>_<date>_i / _a / _d.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   $e as buildQuiz,
   Ge as countStudyDay,
@@ -18,15 +19,42 @@ import {
   k as isSpeechSupported,
   qe as getWordsOfTheDay,
   tt as ALL_CARDS,
-  ze as photoForWord,
 } from '../app.js';
 import decks from '../data/flashcard-decks.json';
 import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
+import Sheet from './Sheet.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
-const QUIZ_PHOTO = `${import.meta.env.BASE_URL}img/scenes/biblioteca.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const QUIZ_PHOTO = scene('biblioteca');
 
-// The decks offered first; the rest appear with "Mostra altri mazzi".
+// The photo inside each card: a place that goes with the deck's topic, so the
+// card carries the picture instead of a header above it. Words stay as type.
+const DECK_PHOTO = {
+  everyday: 'via-negozi',
+  health: 'medico',
+  work: 'ufficio',
+  transport: 'stazione',
+  services: 'municipio',
+  food: 'mercato',
+  home: 'soggiorno',
+  city: 'strada',
+  'verbs-daily': 'camera',
+  'verbs-move': 'persona',
+  'verbs-essential': 'classe',
+  abbigliamento: 'via-negozi',
+  tecnologia: 'telefono',
+  famiglia: 'famiglia',
+  seasons: 'parco',
+  'frasi-utili': 'cortesia',
+  'appuntamenti-servizi': 'cortesia',
+  'tempo-libero-trasporti': 'parco-fontana',
+  'esame-essenziali': 'classe',
+  'prova-orale': 'classe',
+};
+const deckPhoto = (deckId) => scene(DECK_PHOTO[deckId] || 'biblioteca');
+
+// The decks offered first in the deck sheet; the rest follow under "Altri mazzi".
 const FEATURED_DECK_IDS = new Set([
   'everyday',
   'health',
@@ -211,16 +239,12 @@ function DeckQuiz({ cards, deckId, deckLabel, onClose }) {
 
 /* ---------- one of the ten words of the day ---------- */
 
+// Words are type only, like every card; a colour word shows its colour.
 function WordOfTheDay({ word }) {
-  const [photoFailed, setPhotoFailed] = useState(false);
   const colour = word.deckId === 'colours' ? colourForWord(word.it) : null;
-  const photo = colour ? null : photoForWord(word.it);
   return (
     <li className="im-fc-tile">
       {colour && <span className="im-fc-tile-media" style={{ background: colour }} aria-hidden="true" />}
-      {photo && !photoFailed && (
-        <img className="im-fc-tile-media" src={photo} alt="" loading="lazy" onError={() => setPhotoFailed(true)} />
-      )}
       <span className="im-fc-tile-text">
         <b>{word.it}</b>
         <small>{word.en}</small>
@@ -231,9 +255,9 @@ function WordOfTheDay({ word }) {
 
 /* ---------- the side of the card that is showing ---------- */
 
-// Front: the word on its photo when there is one (a colour sample in the colours
-// deck), otherwise on a plain white card. Back: the translation and an example.
-function CardFace({ card, flipped, isPhraseCard, colour, photo, onPhotoError }) {
+// Front: the word, as type, on its deck's photo (the colours deck shows the colour
+// on white instead). Back: the translation and an example, on green.
+function CardFace({ card, flipped, isPhraseCard, colour, photo }) {
   if (flipped) {
     return (
       <span className="im-fc-face back">
@@ -251,7 +275,7 @@ function CardFace({ card, flipped, isPhraseCard, colour, photo, onPhotoError }) 
       {colour && <span className="im-fc-swatch" style={{ background: colour }} aria-hidden="true" />}
       {photo && (
         <>
-          <img src={photo} alt="" onError={onPhotoError} />
+          <img src={photo} alt="" />
           <span className="im-fc-scrim" aria-hidden="true" />
         </>
       )}
@@ -277,10 +301,8 @@ export default function Flashcards() {
   const [quizOpen, setQuizOpen] = useState(false);
   const [streak, setStreak] = useState(readStreak);
   const [countedToday, setCountedToday] = useState(() => readStreak().last === TODAY);
-  const [showAllDecks, setShowAllDecks] = useState(false);
-  const [photoFailed, setPhotoFailed] = useState(false);
+  const [deckSheet, setDeckSheet] = useState(false);
   const wordsOfTheDay = useMemo(getWordsOfTheDay, []);
-  const studyRef = useRef(null);
 
   const deck = decks.find((item) => item.id === deckId);
   const deckLabel = deck ? deck.label : 'Tutte le carte';
@@ -292,18 +314,24 @@ export default function Flashcards() {
     [deckId],
   );
   const card = cards[index] ?? cards[0];
-  const visibleDecks = showAllDecks ? decks : decks.filter((item) => FEATURED_DECK_IDS.has(item.id));
+  const deckGroups = [
+    {
+      label: 'Per cominciare',
+      items: [{ id: ALL_CARDS, label: 'Tutte le carte', count: TOTAL_CARDS }].concat(
+        decks.filter((item) => FEATURED_DECK_IDS.has(item.id)).map((item) => ({ id: item.id, label: item.label, count: item.cards.length })),
+      ),
+    },
+    {
+      label: 'Altri mazzi',
+      items: decks.filter((item) => !FEATURED_DECK_IDS.has(item.id)).map((item) => ({ id: item.id, label: item.label, count: item.cards.length })),
+    },
+  ];
 
   // The phrase decks have an English prompt on the front and the Italian on the back.
   const isPhraseCard = Boolean(card) && PHRASE_DECK_IDS.has(card.deckId);
   const colour = card && card.deckId === 'colours' ? colourForWord(card.it) : null;
-  const photo = card && !colour ? photoForWord(card.it) : null;
+  const photo = card && !colour ? deckPhoto(card.deckId) : null;
   const canSpeak = isSpeechSupported();
-
-  // A photo that failed to load is only that card's problem.
-  useEffect(() => {
-    setPhotoFailed(false);
-  }, [deckId, index]);
 
   useEffect(() => () => stopSpeech(), []);
 
@@ -344,13 +372,15 @@ export default function Flashcards() {
     setFlipped(false);
   };
 
+  // Picking a deck closes the sheet: the first card of the new deck is right there.
   const chooseDeck = (id) => {
     stopSpeech();
-    setDeckId(id);
-    setIndex(0);
-    setFlipped(false);
-    // The deck list is below the card: bring the first card of the new deck into view.
-    if (studyRef.current) studyRef.current.scrollIntoView({ block: 'start' });
+    if (id !== deckId) {
+      setDeckId(id);
+      setIndex(0);
+      setFlipped(false);
+    }
+    window.history.back();
   };
 
   const speak = () => {
@@ -384,9 +414,15 @@ export default function Flashcards() {
 
   return (
     <div className="im-fc">
-      <section className="im-fc-study" ref={studyRef} aria-label="Carte">
+      <section className="im-fc-study" aria-label="Carte">
         <div className="im-fc-head">
-          <span className="im-fc-deckname">{deckLabel}</span>
+          <button type="button" className="im-fc-deckpick" aria-haspopup="dialog" onClick={() => setDeckSheet(true)}>
+            <span className="im-overline">Mazzo</span>
+            <span className="im-fc-deckpick-name">
+              <b>{deckLabel}</b>
+              <IconChevron size={16} />
+            </span>
+          </button>
           <span className="im-fc-count">
             Carta {index + 1} di {cards.length}
           </span>
@@ -408,8 +444,7 @@ export default function Flashcards() {
                   flipped={flipped}
                   isPhraseCard={isPhraseCard}
                   colour={colour}
-                  photo={photo && !photoFailed ? photo : null}
-                  onPhotoError={() => setPhotoFailed(true)}
+                  photo={photo}
                 />
               </button>
               {!isPhraseCard && (
@@ -451,7 +486,7 @@ export default function Flashcards() {
             </div>
           </>
         ) : (
-          <p className="im-note warn">Questo mazzo non c’è più: scegline un altro qui sotto.</p>
+          <p className="im-note warn">Questo mazzo non c’è più: scegline un altro.</p>
         )}
 
         <div className="im-fc-status">
@@ -491,43 +526,34 @@ export default function Flashcards() {
         </ul>
       </section>
 
-      <section>
-        <div className="im-fc-section-head">
-          <h2 className="im-overline">Mazzi</h2>
-          <span>
-            {decks.length} mazzi · {TOTAL_CARDS} carte
-          </span>
-        </div>
-        <ul className="im-fc-decks">
-          {[{ id: ALL_CARDS, label: 'Tutte le carte', count: TOTAL_CARDS }]
-            .concat(visibleDecks.map((item) => ({ id: item.id, label: item.label, count: item.cards.length })))
-            .map((item) => {
-              const on = item.id === deckId;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    className={`im-fc-deck${on ? ' on' : ''}`}
-                    aria-pressed={on}
-                    onClick={() => chooseDeck(item.id)}
-                  >
-                    <b>{item.label}</b>
-                    <small>{item.count} carte</small>
-                    <span className="im-fc-deck-mark">{on && <IconCheck size={18} />}</span>
-                  </button>
-                </li>
-              );
-            })}
-        </ul>
-        <button
-          type="button"
-          className="im-linkbtn im-fc-more"
-          aria-expanded={showAllDecks}
-          onClick={() => setShowAllDecks((value) => !value)}
-        >
-          {showAllDecks ? 'Mostra meno mazzi' : `Mostra altri ${decks.length - visibleDecks.length} mazzi`}
-        </button>
-      </section>
+      {deckSheet && (
+        <Sheet title="Scegli un mazzo" onClose={() => setDeckSheet(false)}>
+          {deckGroups.map((group) => (
+            <section key={group.label}>
+              <h3 className="im-overline as-heading">{group.label}</h3>
+              <ul className="im-fc-decks">
+                {group.items.map((item) => {
+                  const on = item.id === deckId;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        className={`im-fc-deck${on ? ' on' : ''}`}
+                        aria-pressed={on}
+                        onClick={() => chooseDeck(item.id)}
+                      >
+                        <b>{item.label}</b>
+                        <small>{item.count} carte</small>
+                        <span className="im-fc-deck-mark">{on && <IconCheck size={18} />}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </Sheet>
+      )}
 
       {quizOpen && (
         <DeckQuiz cards={cards} deckId={deckId} deckLabel={deckLabel} onClose={() => setQuizOpen(false)} />

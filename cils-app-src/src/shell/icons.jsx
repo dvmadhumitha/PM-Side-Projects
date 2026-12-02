@@ -56,6 +56,18 @@ export const IconClock = make(
 export const IconClose = make(<path d="M18 6L6 18M6 6l12 12" />);
 export const IconCheck = make(<path d="M20 6L9 17l-5-5" />);
 export const IconChevron = make(<path d="M9 18l6-6-6-6" />);
+export const IconSpeaker = make(
+  <>
+    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+  </>,
+);
+export const IconSearch = make(
+  <>
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.5-3.5" />
+  </>,
+);
 export const IconText = make(
   <>
     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

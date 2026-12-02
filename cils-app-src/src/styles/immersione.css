@@ -250,6 +250,46 @@ body {
   background: linear-gradient(to bottom, rgba(10, 20, 15, 0.5), rgba(10, 20, 15, 0.1) 35%, rgba(10, 20, 15, 0.9));
 }
 
+/* a Parole tool or a phrase group: a shorter header, so the tool starts higher */
+.im-photohead.compact {
+  height: 184px;
+}
+
+.im-photohead.compact .im-photohead-text {
+  bottom: 38px;
+}
+
+.im-photohead.compact .im-photohead-text h1 {
+  font-size: 32px;
+}
+
+/* the same header, its photo barely there: Carte, where each card carries the picture */
+.im-photohead.subtle {
+  background: #e6e0d1;
+}
+
+.im-photohead.subtle img {
+  opacity: 0.17;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+
+.im-photohead.subtle .im-scrim {
+  background: linear-gradient(to bottom, rgba(230, 224, 209, 0) 30%, rgba(230, 224, 209, 0.75));
+}
+
+.im-photohead.subtle .im-overline.on-photo {
+  color: var(--green-d);
+}
+
+.im-photohead.subtle .im-photohead-text h1 {
+  color: var(--ink);
+}
+
+.im-photohead.subtle .im-round {
+  border: 1px solid var(--line-strong);
+}
+
 .im-round {
   position: absolute;
   top: 16px;

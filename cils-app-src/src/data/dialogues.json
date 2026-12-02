@@ -4,7 +4,7 @@
     "label": "Presentarsi",
     "emoji": "👋",
     "situation": "Meeting someone new at an Italian class or community event",
-    "img": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-presentarsi.jpg",
     "lines": [
       {
         "speaker": "A",
@@ -63,7 +63,7 @@
     "label": "Al Bar",
     "emoji": "☕",
     "situation": "Ordering at an Italian bar — the quintessential daily ritual",
-    "img": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-bar.jpg",
     "lines": [
       {
         "speaker": "Barista",
@@ -119,7 +119,7 @@
   },
   {
     "id": "abbigliamento",
-    "img": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-abbigliamento.jpg",
     "label": "Comprare Vestiti",
     "emoji": "👗",
     "situation": "Shopping for clothes in a clothing store",
@@ -198,7 +198,7 @@
   },
   {
     "id": "ristorante",
-    "img": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-ristorante.jpg",
     "label": "Al Ristorante",
     "emoji": "🍝",
     "situation": "Having dinner at an Italian restaurant",
@@ -267,7 +267,7 @@
   },
   {
     "id": "medico",
-    "img": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-medico.jpg",
     "label": "Dal Medico",
     "emoji": "🩺",
     "situation": "Visiting the doctor with a health problem",
@@ -331,7 +331,7 @@
   },
   {
     "id": "affitto",
-    "img": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-affitto.jpg",
     "label": "Cercare Casa",
     "emoji": "🏠",
     "situation": "Calling about an apartment rental",
@@ -395,7 +395,7 @@
   },
   {
     "id": "amici-piano",
-    "img": "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-amici-piano.jpg",
     "label": "Programmi con Amici",
     "emoji": "🎉",
     "situation": "Making plans with a friend for the weekend",
@@ -454,7 +454,7 @@
   },
   {
     "id": "comune",
-    "img": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-comune.jpg",
     "label": "Allo Sportello",
     "emoji": "🏛️",
     "situation": "At the council office — renewing a permit or asking for information",
@@ -523,7 +523,7 @@
   },
   {
     "id": "fidanzato",
-    "img": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1200&h=375&fit=crop&auto=format",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-fidanzato.jpg",
     "label": "Con il Partner",
     "emoji": "❤️",
     "situation": "Everyday conversation with a partner — plans, small moments",

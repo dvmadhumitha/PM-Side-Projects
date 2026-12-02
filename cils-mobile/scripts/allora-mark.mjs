@@ -42,6 +42,14 @@ export function letter() {
   );
 }
 
+/** The A alone, and where each dot sits: for drawings that move the dots (the web intro). */
+export function letterParts() {
+  return {
+    a: `<path d="${A}" transform="translate(${ORIGIN[0]} ${ORIGIN[1]}) scale(${SIZE})" fill="${COLORS.paper}"/>`,
+    dots: DOTS.map(([x, color]) => ({ cx: x, cy: DOT_Y, r: DOT_R, fill: COLORS[color] })),
+  };
+}
+
 // The name, "Allora", for the launch screens: an outline (Newsreader at weight
 // 600 and optical size 72, spaced by the font's own kerning), em units, y down
 // from the baseline. BOX is its outline's extent.

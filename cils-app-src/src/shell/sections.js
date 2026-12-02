@@ -51,7 +51,7 @@ export const PROVE = [
     title: 'Grammatica',
     en: 'Grammar',
     photo: PHOTOS.classe,
-    blurb: 'La grammatica che serve per il CILS A2, un tema alla volta.',
+    blurb: 'La grammatica che serve per l’esame, un tema alla volta.',
   },
   {
     id: 'esame',
@@ -63,6 +63,64 @@ export const PROVE = [
 ];
 
 export const PROVE_BY_ID = Object.fromEntries(PROVE.map((p) => [p.id, p]));
+
+// The tools on the "Parole" tab. Each opens on its own screen, so the phone's
+// back button returns to this list. dict and ref keep their old addresses.
+export const PAROLE = [
+  {
+    id: 'carte',
+    title: 'Carte',
+    en: 'Flashcards',
+    photo: PHOTOS.biblioteca,
+    blurb: 'Ripassa le parole a mazzi, poi fai il quiz.',
+    group: 'impara',
+  },
+  {
+    id: 'visivo',
+    title: 'Visivo',
+    en: 'Picture dictionary',
+    photo: img('scenes/soggiorno.jpg'),
+    blurb: 'Tocca gli oggetti nelle foto e ascolta come si chiamano.',
+    group: 'impara',
+  },
+  {
+    id: 'frasi',
+    title: 'Frasi',
+    en: 'Useful phrases',
+    photo: PHOTOS.bar,
+    blurb: 'Frasi pronte per ogni situazione, da ascoltare.',
+    group: 'impara',
+  },
+  {
+    id: 'ref',
+    title: 'Numeri',
+    en: 'Numbers & dates',
+    photo: PHOTOS.supermercato,
+    blurb: 'Numeri, prezzi, ore e date da ascoltare, più l’alfabeto.',
+    group: 'impara',
+  },
+  {
+    id: 'dict',
+    title: 'Dizionario',
+    en: 'Dictionary',
+    photo: PHOTOS.ufficio,
+    blurb: 'Cerca una parola, in italiano o in inglese.',
+    group: 'cerca',
+  },
+  {
+    id: 'scopri',
+    title: 'Scopri',
+    en: 'Photo explorer',
+    photo: PHOTOS.strada,
+    blurb: 'Carica una foto e scopri come si chiamano le cose.',
+    group: 'cerca',
+  },
+];
+
+export const PAROLE_BY_ID = Object.fromEntries(PAROLE.map((p) => [p.id, p]));
+
+// One phrase group (#frasi-medico) or one Visivo room (#visivo-cucina).
+export const isParoleDetail = (route) => route.startsWith('frasi-') || route.startsWith('visivo-');
 
 // Where the coach's suggestions point, so the home card can show the right photo.
 export const TARGET_SECTION = {
@@ -84,6 +142,6 @@ export function tabFor(route) {
   if (route === 'home') return 'home';
   if (route === 'progressi') return 'progressi';
   if (route === 'explore') return 'explore';
-  if (route === 'vocabolario' || route === 'dict' || route === 'ref') return 'vocabolario';
+  if (route === 'vocabolario' || PAROLE_BY_ID[route] || isParoleDetail(route)) return 'vocabolario';
   return 'prove';
 }

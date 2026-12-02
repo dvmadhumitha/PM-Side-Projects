@@ -1,0 +1,211 @@
+/* ---- Press and hold to translate (shell/translate.js) ---------------------- */
+
+/* On phones, holding text translates it instead of selecting it for copying.
+   Typing fields still select and paste as usual. */
+@media (hover: none) and (pointer: coarse) {
+  #root {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  #root :is(input, textarea, [contenteditable='true']) {
+    -webkit-touch-callout: default;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+.tr-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+}
+
+/* the highlighter: it sweeps across each line while the finger holds */
+.tr-hl {
+  position: absolute;
+  border-radius: 5px;
+  background: rgba(245, 184, 46, 0.42);
+  mix-blend-mode: multiply;
+  transform-origin: 0 50%;
+  animation: tr-sweep var(--d, 0.2s) linear var(--at, 0s) both;
+}
+
+/* the card with the English */
+.tr-pop {
+  position: absolute;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 24px));
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line, #eae5d7);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(28, 43, 35, 0.18);
+  pointer-events: auto;
+  animation: tr-pop 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.tr-pop::before {
+  content: '';
+  position: absolute;
+  left: var(--ax, 50%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: #fff;
+  border: 1px solid var(--line, #eae5d7);
+  transform: rotate(45deg);
+}
+.tr-pop.below::before {
+  top: -8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.tr-pop.above::before {
+  bottom: -8px;
+  border-left: 0;
+  border-top: 0;
+}
+.tr-pop.leaving {
+  animation: tr-leave 0.15s ease-in both;
+}
+.tr-label {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 11.5px/1 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a6452a;
+}
+.tr-en {
+  margin: 0;
+  font: 400 16px/1.45 var(--font-ui);
+  color: var(--ink, #1c2b23);
+  animation: tr-fade 0.2s ease-out both;
+}
+.tr-foot {
+  display: block;
+  margin-top: 9px;
+  font: 400 12.5px/1.3 var(--font-ui);
+  color: var(--muted, #6b7a70);
+}
+/* the logo's three dots while the English is on its way */
+.tr-wait {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 0 4px;
+}
+.tr-wait i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ee6a3c;
+  animation: tr-wait 1s ease-in-out infinite;
+}
+.tr-wait i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.tr-wait i:nth-child(3) {
+  background: #f5b82e;
+  animation-delay: 0.3s;
+}
+
+/* the one-time tip, just above the tab bar */
+.tr-tip {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 70;
+  box-sizing: border-box;
+  width: min(358px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px 13px 16px;
+  border-radius: 18px;
+  background: #13241b;
+  color: #f7f4ec;
+  box-shadow: 0 14px 30px rgba(28, 43, 35, 0.28);
+  animation: tr-rise 0.4s ease-out both;
+}
+.tr-tip b {
+  display: block;
+  font: 600 15px/1.3 var(--font-ui);
+}
+.tr-tip span[lang] {
+  display: block;
+  margin-top: 2px;
+  font: 400 13px/1.35 var(--font-ui);
+  color: #c9d4cc;
+}
+.tr-tip .tr-hand {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(245, 184, 46, 0.2);
+}
+.tr-tip button {
+  flex: none;
+  margin-left: auto;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f5b82e;
+  color: #13241b;
+  font: 700 14px/1 var(--font-ui);
+}
+
+@keyframes tr-sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes tr-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+@keyframes tr-leave {
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes tr-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tr-wait {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@keyframes tr-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-hl,
+  .tr-pop,
+  .tr-en,
+  .tr-tip,
+  .tr-wait i {
+    animation: none;
+  }
+}

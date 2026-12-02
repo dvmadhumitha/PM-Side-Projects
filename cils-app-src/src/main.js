@@ -9,8 +9,10 @@ import './styles/screens-writing-speaking.css';
 import './styles/screens-grammar-words.css';
 import './styles/legacy-polish.css';
 import './styles/screens-exams.css';
+import './styles/translate.css';
 import App from './shell/App.jsx';
 import Intro from './shell/Intro.jsx';
+import './shell/translate.js'; // press and hold any text to see it in English
 
 // iPhone and iPad: Safari zooms the whole page in when a text box with type
 // smaller than 16 px gets focus, and it stays zoomed. maximum-scale=1 stops that

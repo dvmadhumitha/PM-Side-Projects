@@ -121,7 +121,11 @@ export default {
       await increment(env.DB, keys, -1);
       const status = answer ? answer.status : 0;
       const error = status === 401 || status === 403 ? 'config' : status === 429 ? 'busy' : 'upstream';
-      return json({ error, ...quota(used.person) }, status === 429 ? 503 : 502, cors);
+      // Mistral's own reason (never the key), so a failure can be diagnosed:
+      // it is in the answer and in the Worker's logs (Observability → Logs).
+      const reason = answer ? await mistralReason(answer) : 'Mistral could not be reached';
+      console.log('Mistral refused the call', status, reason);
+      return json({ error, mistral: status, reason, ...quota(used.person) }, status === 429 ? 503 : 502, cors);
     }
 
     const data = await answer.json().catch(() => null);
@@ -129,6 +133,18 @@ export default {
     return json({ content: typeof content === 'string' ? content : '', ...quota(counted.person) }, 200, cors);
   },
 };
+
+// Mistral's error message, shortened: for example "Invalid model" or "No active plan".
+async function mistralReason(answer) {
+  const text = await answer.text().catch(() => '');
+  let message = text;
+  try {
+    const data = JSON.parse(text);
+    message = data.message || data.detail || data.error || text;
+    if (typeof message !== 'string') message = JSON.stringify(message);
+  } catch {}
+  return message.slice(0, 200);
+}
 
 function overLimit(used, slack = 0) {
   if (used.person > LIMIT_PER_PERSON - 1 + slack) return 'limit';

@@ -560,9 +560,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 160px;
-  height: 160px;
-  margin: -80px 0 0 -80px;
+  width: 156px; /* the launch screens' size (Android 12+ fits 156dp in its circle) */
+  height: 156px;
+  margin: -78px 0 0 -78px;
 }
 
 .im-intro-word {

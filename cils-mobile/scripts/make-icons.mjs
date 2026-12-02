@@ -66,18 +66,31 @@ await png(1024, mark(), path.join(out, 'icon-only.png'));
 await png(1024, scaled(ADAPTIVE, letter()), path.join(out, 'icon-foreground.png'));
 await png(1024, ground(), path.join(out, 'icon-background.png'));
 
-// Android launch screen: the round icon Android 12+ shows in its own splash
-// (the launcher icon's visible circle), drawn by splash_screen.xml on the
-// window background too, at a fixed size so it is never stretched.
+// Android launch screen: the same rounded square as the intro that follows
+// (and the iPhone and web icons), so the launch never switches shape.
+// splash_screen.xml draws it on the window background at 156dp.
 await mkdir(path.join(root, 'android/app/src/main/res/drawable-nodpi'), { recursive: true });
-await png(
-  640,
-  `<defs><clipPath id="round"><circle cx="60" cy="60" r="60"/></clipPath></defs>` +
-    `<g clip-path="url(#round)">${ground()}${scaled(ADAPTIVE, letter())}</g>`,
-  path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_icon.png'),
-);
+await png(640, mark({ radius: RADIUS }), path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_icon.png'));
 
-// Android launch screen: the name under the round icon (splash_screen.xml puts
+// Android 12+ first shows its own splash: an icon on a 288dp square, cut to a
+// 192dp circle. Without this it shows the launcher icon in that circle. Here it
+// is the rounded square at 156dp in the middle (156/288 of the width): the
+// largest size whose corners stay inside the circle, and the size of the
+// window background and the intro, so the hand-over doesn't move.
+const SPLASH_CANVAS = 1152;
+const SPLASH_MARK = Math.round((SPLASH_CANVAS * 156) / 288);
+await sharp({ create: { width: SPLASH_CANVAS, height: SPLASH_CANVAS, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  .composite([
+    {
+      input: await sharp(Buffer.from(svgFile(SPLASH_MARK, mark({ radius: RADIUS })))).png().toBuffer(),
+      left: (SPLASH_CANVAS - SPLASH_MARK) / 2,
+      top: (SPLASH_CANVAS - SPLASH_MARK) / 2,
+    },
+  ])
+  .png()
+  .toFile(path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_mark.png'));
+
+// Android launch screen: the name under the icon (splash_screen.xml puts
 // it there). 528 px = 132dp at the highest density; deep green by day, paper at night.
 await word(528, COLORS.top).toFile(path.join(root, 'android/app/src/main/res/drawable-nodpi/splash_wordmark.png'));
 await mkdir(path.join(root, 'android/app/src/main/res/drawable-night-nodpi'), { recursive: true });
@@ -99,5 +112,5 @@ await png(192, mark({ radius: RADIUS }), path.join(web, 'icon-192.png'));
 await png(512, mark({ radius: RADIUS }), path.join(web, 'icon-512.png'));
 
 console.log('assets/: icon-only, icon-foreground, icon-background, splash, splash-dark');
-console.log('android res/drawable-nodpi/splash_icon.png, splash_wordmark.png (launch screen)');
+console.log('android res/drawable-nodpi/splash_icon.png, splash_mark.png, splash_wordmark.png (launch screen)');
 console.log('cils-app/icons/: favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png');

@@ -18,6 +18,9 @@
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <!-- Android 12+: the Allora mark as a rounded square (not the launcher
+             icon in a circle), the same size and place as the screens after it. -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_mark</item>
         <item name="android:background">@drawable/splash_screen</item>
     </style>
 </resources>

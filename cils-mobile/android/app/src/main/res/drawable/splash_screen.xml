@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launch screen: the splash colour with the round Allora icon in the
-     middle at a fixed 160dp, the size Android 12+ shows it in its own splash,
-     so the hand-over looks seamless and nothing is stretched, and the name
-     "Allora" under it. -->
+<!-- The launch screen: the splash colour with the Allora mark (the rounded
+     square, as in the intro that follows) in the middle at a fixed 156dp, the
+     size Android 12+ shows it in its own splash (splash_mark), so the hand-over
+     doesn't move and nothing is stretched, and the name "Allora" under it. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_background" />
     <item
-        android:width="160dp"
-        android:height="160dp"
+        android:width="156dp"
+        android:height="156dp"
         android:gravity="center"
         android:drawable="@drawable/splash_icon" />
     <!-- The name under the icon: 132dp wide, its middle 119dp below the icon's

@@ -9,8 +9,19 @@ import './styles/screens-writing-speaking.css';
 import './styles/screens-grammar-words.css';
 import './styles/legacy-polish.css';
 import './styles/screens-exams.css';
+import './styles/translate.css';
 import App from './shell/App.jsx';
 import Intro from './shell/Intro.jsx';
+import './shell/translate.js'; // press and hold any text to see it in English
+
+// iPhone and iPad: Safari zooms the whole page in when a text box with type
+// smaller than 16 px gets focus, and it stays zoomed. maximum-scale=1 stops that
+// zoom; Safari still lets people pinch to zoom.
+const isAppleTouch = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const viewport = document.querySelector('meta[name="viewport"]');
+if (isAppleTouch && viewport && !viewport.content.includes('maximum-scale')) {
+  viewport.setAttribute('content', `${viewport.content}, maximum-scale=1`);
+}
 
 // The intro sits over the app while it starts, then leaves it in place.
 createRoot(document.getElementById('root')).render(createElement(Fragment, null, createElement(App), createElement(Intro)));

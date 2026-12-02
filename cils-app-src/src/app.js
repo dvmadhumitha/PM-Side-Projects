@@ -210,8 +210,12 @@ async function ve(e, { rate: t, gap: n = 350 } = {}) {
 function M() {
   (ge++, k() && window.speechSynthesis.cancel());
 }
+/* Set when speech recognition fails for good on this device: the microphone was
+ * refused, or the browser exposes the API but can't run it (iOS home-screen web
+ * apps have had this). The speaking screens then offer typing instead. */
+var recognitionBroken = !1;
 function ye() {
-  return typeof window < `u` && (`SpeechRecognition` in window || `webkitSpeechRecognition` in window);
+  return !recognitionBroken && typeof window < `u` && (`SpeechRecognition` in window || `webkitSpeechRecognition` in window);
 }
 function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
   let r = typeof window < `u` ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
@@ -228,7 +232,9 @@ function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
       }
       t && t((a + n).trim());
     }),
-    (i.onerror = () => {}),
+    (i.onerror = (e) => {
+      [`not-allowed`, `service-not-allowed`, `audio-capture`].includes(e && e.error) && (recognitionBroken = !0);
+    }),
     (i.onend = () => n && n(a.trim())),
     {
       start: () => {
@@ -14050,4 +14056,4 @@ export {
 
 // Every top-level name, under its original short name (generated; see README).
 export { $a, $e, $i, $n, $r, $t, A, Aa, Ae, Ai, An, Ao, Ar, At, B, Be, Bi, Bn, Bo, Br, Bt, Ca, Ce, Ci, Cn, Co, Cr, Ct, D, Da, De, Di, Dn, Do, Dr, Dt, E, Ea, Ee, Ei, En, Eo, Er, Et, F, Fa, Fi, Fn, Fo, Fr, Ft, Ga, Ge, Gi, Gn, Go, Gr, Gt, H, Ha, He, Hi, Hn, Ho, Hr, Ht, I, Ia, Ii, In, Io, Ir, It, Ja, Je, Ji, Jn, Jo, Jr, Jt, Ka, Ke, Ki, Kn, Ko, Kr, Kt, L, La, Le, Li, Ln, Lo, Lr, Lt, M, Ma, Me, Mi, Mn, Mo, Mr, Mt, N, Na, Ne, Ni, Nn, No, Nr, Nt, O, Oa, Oe, Oi, On, Oo, Or, Ot, P, Pa, Pe, Pi, Pn, Po, Pr, Pt, Qa, Qe, Qi, Qn, Qr, Qt, R, Ra, Re, Ri, Rn, Ro, Rr, Rt, Sa, Se, Si, Sn, So, Sr, St, T, Ta, Te, Ti, Tn, To, Tr, Tt, Ua, Ue, Ui, Un, Uo, Ur, Ut, V, Ve, Vi, Vn, Vo, Vr, Vt, Wa, We, Wi, Wn, Wo, Wr, Wt, Xa, Xe, Xi, Xn, Xr, Xt, Ya, Ye, Yi, Yn, Yo, Yr, Yt, Za, Ze, Zi, Zn, Zr, Zt, _a, _e, _i, _n, _o, _r, _t, a, aa, ae, ai, an, ao, ar, at, ba, be, bi, bn, bo, br, bt, c, ca, ce, ci, cn, co, cr, ct, d, da, de, di, dn, dr, dt, e, ea, ee, ei, en, eo, er, et, fa, fe, fi, fn, fo, fr, ft, ga, ge, gi, gn, go, gr, gt, ha, he, hi, hn, ho, hr, ht, i, ia, ie, ii, io, ir, it, j, ja, je, ji, jn, jo, jr, jt, k, ka, ke, kn, ko, kr, kt, l, la, le, li, ln, lo, lr, lt, ma, me, mi, mn, mo, mr, mt, n, na, ne, ni, nn, no, nr, nt, o, oa, oe, oi, on, oo, or, ot, pa, pe, pi, pn, po, pr, pt, qa, qe, qi, qn, qo, qr, qt, r, ra, re, ri, rn, ro, rr, rt, s, sa, se, si, sn, so, sr, st, t, ta, te, ti, tn, to, tr, tt, u, ua, ue, ui, un, uo, ur, ut, va, ve, vi, vn, vo, vr, vt, wa, we, wi, wn, wo, wr, wt, xa, xe, xi, xn, xo, xr, xt, ya, ye, yi, yn, yo, yr, yt, z, za, ze, zi, zn, zo, zr, zt };
-export { AiQuotaNote, aiErrorText };
+export { AiQuotaNote, aiErrorText, AI_ENDPOINT, aiPersonId };

@@ -16,6 +16,10 @@ export const TAGLINE = { it: 'piano piano si va lontano.', en: 'So… slowly, sl
 
 const SEEN = 'allora_intro_seen';
 const LEAVE_MS = 380;
+// How long it stays: the tagline appears at about 1.1 s and the English at 1.5 s,
+// so 4 s leaves time to read both. With reduced motion everything shows at once.
+const SHOW_MS = 4000;
+const SHOW_REDUCED_MS = 2600;
 
 const alreadySeen = () => {
   try {
@@ -38,7 +42,7 @@ export default function Intro() {
     } catch {
       /* private mode: the intro may show again, which is fine */
     }
-    const timer = setTimeout(() => setPhase('leaving'), reducedMotion() ? 1400 : 2400);
+    const timer = setTimeout(() => setPhase('leaving'), reducedMotion() ? SHOW_REDUCED_MS : SHOW_MS);
     return () => clearTimeout(timer);
   }, [phase]);
 

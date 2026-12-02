@@ -1459,6 +1459,7 @@
 
 .im-app .es-controls {
   flex-direction: column;
+  flex-wrap: nowrap; /* one column: the typed-answer row keeps the card's width */
   align-items: stretch;
   gap: 8px;
 }

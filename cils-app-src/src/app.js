@@ -8598,12 +8598,13 @@ function Oi() {
     history: t,
   }));
 }
-/* ---- The AI examiner (Mistral), through the Allora gatekeeper ----------------
- * The app never holds the Mistral key. Every AI request goes to a small server
- * (a Cloudflare Worker; its code is allora-ai/worker.js in this repository)
- * that keeps the key and allows each person 20 Mistral calls a day. A "person"
- * is this phone or browser, remembered by a random id. Leave AI_ENDPOINT empty
- * to switch every AI feature off. */
+/* ---- The AI examiner, through the Allora gatekeeper --------------------------
+ * The app never talks to the AI directly. Every AI request goes to a small
+ * server (a Cloudflare Worker; its code is allora-ai/worker.js in this
+ * repository) that passes it to Mistral Small 3.1 on Workers AI, Cloudflare's
+ * AI service, and allows each person 20 calls a day. A "person" is this phone
+ * or browser, remembered by a random id. Leave AI_ENDPOINT empty to switch
+ * every AI feature off. */
 var AI_ENDPOINT = `https://allora-ai.dv2021.workers.dev`;
 var AI_ID_KEY = `allora_ai_id`,
   aiQuota = { remaining: null, limit: 20 },
@@ -8667,7 +8668,7 @@ function aiErrorText(e, t = `Valutazione non riuscita: riprova.`) {
           ? `Errore di rete: controlla la connessione e riprova.`
           : t;
 }
-/* One Mistral call through the gatekeeper; returns the reply's text. */
+/* One AI call through the gatekeeper; returns the reply's text. */
 async function aiChat(e, { temperature: t = 0.6, json: n = !1, maxTokens: r } = {}) {
   let i;
   try {
@@ -8692,7 +8693,7 @@ async function aiChat(e, { temperature: t = 0.6, json: n = !1, maxTokens: r } = 
     );
   return a.content ?? ``;
 }
-/* Mistral's JSON reply, or null if it is not valid JSON. */
+/* The AI's JSON reply, or null if it is not valid JSON. */
 function aiJson(e) {
   try {
     return JSON.parse(Ka(e));
@@ -10598,7 +10599,7 @@ function sa() {
           (0, w.jsx)(`h2`, { className: `sec-h`, children: `Traduzione EN → IT` }),
           (0, w.jsx)(`p`, {
             className: `instr`,
-            children: `Questa funzione richiede la chiave API Mistral (non presente in questa build).`,
+            children: `Questa funzione richiede l’esaminatore AI (non attivo in questa build).`,
           }),
         ],
       });
@@ -10826,7 +10827,7 @@ function _a({ onDone: e }) {
         }),
         (0, w.jsx)(`p`, {
           className: `gate-note`,
-          children: `No password, no spam. Your practice data stays on this device; answers you send to the AI examiner go to Mistral for marking and, on Mistral’s free plan, may be used to improve its models.`,
+          children: `No password, no spam. Your practice data stays on this device; answers you send to the AI examiner are marked by Mistral’s AI model, run by Cloudflare, which doesn’t keep them or use them for training.`,
         }),
       ],
      }),
@@ -12589,7 +12590,7 @@ function to() {
           (0, w.jsx)(`h2`, { className: `sec-h`, children: `Esaminatore AI` }),
           (0, w.jsx)(`p`, {
             className: `instr`,
-            children: `Questa funzione richiede la chiave API Mistral (non presente in questa build).`,
+            children: `Questa funzione richiede l’esaminatore AI (non attivo in questa build).`,
           }),
         ],
       });

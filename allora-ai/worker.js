@@ -1,31 +1,36 @@
 /**
  * Allora AI gatekeeper (a Cloudflare Worker).
  *
- * The Allora app never holds the Mistral key. It sends its AI requests here;
- * this Worker keeps the key as a secret, counts each person's calls, and passes
- * allowed requests on to Mistral.
+ * The app sends its AI requests here. This Worker counts each person's calls
+ * and passes the allowed ones to Workers AI, Cloudflare's own AI service, which
+ * runs Mistral Small 3.1. There is no API key: the Worker reaches the model
+ * through a binding, so nothing secret sits in the app or in this code.
  *
- *   - 20 Mistral calls per person per day (a "person" is one phone or browser).
- *   - A per-network backstop and a total daily ceiling, so nobody can run up the
- *     bill by posing as many phones.
+ *   - 20 AI calls per person per day (a "person" is one phone or browser).
+ *   - A per-network backstop, so one person can't pose as many phones.
+ *   - A total daily ceiling that keeps everyone inside Cloudflare's free daily
+ *     allowance (10,000 "neurons"; one call uses roughly 15 to 120).
  *   - Days follow Italian time.
  *
- * Needs two things in the Cloudflare dashboard:
- *   - a D1 database bound to this Worker as DB
- *   - a secret named MISTRAL_API_KEY
+ * Needs two bindings in the Cloudflare dashboard (Settings → Bindings):
+ *   - a D1 database, variable name DB
+ *   - Workers AI, variable name AI
  * Open the Worker's address in a browser to check both are in place.
  */
 
-const LIMIT_PER_PERSON = 20; // Mistral calls per phone or browser per day
-const LIMIT_PER_NETWORK = 100; // per internet connection per day (a family or office shares one)
-const LIMIT_TOTAL = 1000; // everyone together per day: the ceiling on the Mistral bill
+const LIMIT_PER_PERSON = 20; // AI calls per phone or browser per day
+const LIMIT_PER_NETWORK = 60; // per internet connection per day (a family or office shares one)
+const LIMIT_TOTAL = 150; // everyone together per day: about what the free 10,000 neurons cover
 const TIME_ZONE = 'Europe/Rome'; // when "a day" starts and ends
 
-const MODEL = 'mistral-small-latest';
-const MAX_TOKENS = 2500; // longest reply Mistral may write (the role-play report is the longest)
+const MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
+const MAX_TOKENS = 2500; // longest reply the model may write (the role-play report is the longest)
 const MAX_MESSAGES = 40; // longest conversation the app may send in one call
 const MAX_CHARS = 24000;
-const MISTRAL_URL = 'https://api.mistral.ai/v1/chat/completions';
+// Workers AI has no "JSON only" switch for this model, so the Worker asks for it in words.
+const JSON_ONLY = 'Reply with one valid JSON object and nothing else: no Markdown fences, no text before or after it.';
+// Mistral's chat format expects the learner to speak first; a role-play opens with the examiner.
+const OPENING_TURN = '(Inizio della conversazione.)';
 
 // Where the app runs: the website, the Android app and the iPhone app.
 const ALLOWED_ORIGINS = ['https://dvmadhumitha.github.io', 'https://localhost', 'capacitor://localhost'];
@@ -46,8 +51,8 @@ export default {
     if (request.method === 'GET' && url.pathname === '/') {
       return json(
         {
-          ok: Boolean(env.MISTRAL_API_KEY && env.DB),
-          mistralKey: env.MISTRAL_API_KEY ? 'set' : 'missing: add the secret MISTRAL_API_KEY',
+          ok: Boolean(env.AI && env.DB),
+          ai: env.AI ? `connected: ${MODEL}` : 'missing: add a Workers AI binding named AI',
           database: env.DB ? 'connected' : 'missing: bind a D1 database as DB',
           limitPerPersonPerDay: LIMIT_PER_PERSON,
         },
@@ -57,7 +62,7 @@ export default {
     }
 
     if (!cors['Access-Control-Allow-Origin']) return json({ error: 'origin' }, 403, cors);
-    if (!env.MISTRAL_API_KEY || !env.DB) return json({ error: 'config' }, 500, cors);
+    if (!env.AI || !env.DB) return json({ error: 'config' }, 500, cors);
 
     const person = request.headers.get('X-Allora-Id') || '';
     if (!/^[A-Za-z0-9-]{8,64}$/.test(person)) return json({ error: 'id' }, 400, cors);
@@ -102,48 +107,68 @@ export default {
 
     const temperature = clamp(Number(body.temperature ?? 0.6), 0, 1);
     const maxTokens = clamp(Math.round(Number(body.max_tokens) || MAX_TOKENS), 50, MAX_TOKENS);
-    const payload = { model: MODEL, messages, temperature, max_tokens: maxTokens };
-    if (body.json === true) payload.response_format = { type: 'json_object' };
+    const input = { messages: forModel(messages, body.json === true), temperature, max_tokens: maxTokens };
 
-    let answer;
+    let content = '';
+    let failure = null;
     try {
-      answer = await fetch(env.MISTRAL_URL || MISTRAL_URL, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${env.MISTRAL_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-    } catch {
-      answer = null;
+      content = replyText(await env.AI.run(MODEL, input));
+      if (!content.trim()) failure = 'empty reply';
+    } catch (err) {
+      failure = String((err && err.message) || err || 'Workers AI could not be reached');
     }
 
-    if (!answer || !answer.ok) {
+    if (failure) {
       // A failed call does not count against anyone.
       await increment(env.DB, keys, -1);
-      const status = answer ? answer.status : 0;
-      const error = status === 401 || status === 403 ? 'config' : status === 429 ? 'busy' : 'upstream';
-      // Mistral's own reason (never the key), so a failure can be diagnosed:
-      // it is in the answer and in the Worker's logs (Observability → Logs).
-      const reason = answer ? await mistralReason(answer) : 'Mistral could not be reached';
-      console.log('Mistral refused the call', status, reason);
-      return json({ error, mistral: status, reason, ...quota(used.person) }, status === 429 ? 503 : 502, cors);
+      // Workers AI's own reason (never the learner's text), so a failure can be
+      // diagnosed: it is in the answer and in the Worker's logs (Observability → Logs).
+      const reason = failure.slice(0, 200);
+      console.log('Workers AI refused the call:', reason);
+      const { error, status } = failureKind(reason);
+      return json({ error, reason, ...quota(used.person) }, status, cors);
     }
 
-    const data = await answer.json().catch(() => null);
-    const content = data?.choices?.[0]?.message?.content;
-    return json({ content: typeof content === 'string' ? content : '', ...quota(counted.person) }, 200, cors);
+    return json({ content, ...quota(counted.person) }, 200, cors);
   },
 };
 
-// Mistral's error message, shortened: for example "Invalid model" or "No active plan".
-async function mistralReason(answer) {
-  const text = await answer.text().catch(() => '');
-  let message = text;
-  try {
-    const data = JSON.parse(text);
-    message = data.message || data.detail || data.error || text;
-    if (typeof message !== 'string') message = JSON.stringify(message);
-  } catch {}
-  return message.slice(0, 200);
+// What the app should say about a failed call. Cloudflare's free daily allowance
+// is spent (error 3036): 'busy' with 429, which the app shows as "the AI examiner
+// has reached today's limit". No capacity right now (3040): 'busy' with 503,
+// "try again in a few seconds". The model can't be used on this account: 'config'.
+function failureKind(reason) {
+  if (/\b3036\b|daily free allocation|neurons/i.test(reason)) return { error: 'busy', status: 429 };
+  if (/\b3040\b|capacity|rate limit|too many requests/i.test(reason)) return { error: 'busy', status: 503 };
+  if (/\b(5007|5035)\b|no such model/i.test(reason)) return { error: 'config', status: 502 };
+  return { error: 'upstream', status: 502 };
+}
+
+// The model's text. Workers AI answers { response }; OpenAI-style models answer { choices }.
+function replyText(result) {
+  const response = result?.response;
+  if (typeof response === 'string') return response;
+  if (response && typeof response === 'object') return JSON.stringify(response);
+  const content = result?.choices?.[0]?.message?.content;
+  return typeof content === 'string' ? content : '';
+}
+
+// Mistral's chat format: one system message first, then turns that start with
+// the learner and take turns. The app's role-play opens with the examiner's
+// scripted line, so a short opening turn from the learner goes before it, and
+// neighbouring messages from the same speaker are joined.
+function forModel(list, jsonOnly) {
+  const system = list.filter((m) => m.role === 'system').map((m) => m.content);
+  if (jsonOnly) system.push(JSON_ONLY);
+  const turns = [];
+  for (const m of list) {
+    if (m.role === 'system') continue;
+    const last = turns[turns.length - 1];
+    if (last && last.role === m.role) last.content += '\n\n' + m.content;
+    else turns.push({ role: m.role, content: m.content });
+  }
+  if (turns.length > 0 && turns[0].role === 'assistant') turns.unshift({ role: 'user', content: OPENING_TURN });
+  return system.length > 0 ? [{ role: 'system', content: system.join('\n\n') }, ...turns] : turns;
 }
 
 function overLimit(used, slack = 0) {

@@ -20,7 +20,7 @@ import { AI_ENDPOINT, aiPersonId } from '../app.js';
 const HOLD_MS = 450;
 const MOVE_PX = 10;
 const MAX_CHARS = 600; // the gatekeeper translates up to 600 characters at a time
-const SKIP = 'input, textarea, select, [contenteditable="true"], .tr-layer, .tr-tip, .im-intro';
+const SKIP = 'input, textarea, select, [contenteditable="true"], .tr-layer, .tr-tip, .im-intro, .pd-stage';
 const CACHE_KEY = 'allora_tr_v1';
 const CACHE_SIZE = 300;
 const TIP_KEY = 'allora_tr_tip_seen';

@@ -11181,17 +11181,142 @@ function Da(e) {
   }
   return t;
 }
-function Oa({ scene: e, children: t, stageRef: n }) {
+/*
+ * A room's photo, as big as the phone allows. On a narrow screen it is taller
+ * than the screen's width would give it, and slides sideways to look around
+ * the room (a short glide shows it, once per visit). `full` puts it full
+ * screen, at the screen's height (Esplora's "Ingrandisci"). The objects are
+ * placed by the stage's size, so they follow the photo at every size.
+ */
+var PD_GLIDE_KEY = `pd_glide_seen`,
+  PD_GROW_ICON = (0, w.jsx)(`svg`, {
+    viewBox: `0 0 24 24`,
+    width: 17,
+    height: 17,
+    fill: `none`,
+    stroke: `currentColor`,
+    strokeWidth: 2.2,
+    strokeLinecap: `round`,
+    strokeLinejoin: `round`,
+    'aria-hidden': `true`,
+    children: (0, w.jsx)(`path`, { d: `M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7` }),
+  }),
+  PD_CLOSE_ICON = (0, w.jsx)(`svg`, {
+    viewBox: `0 0 24 24`,
+    width: 20,
+    height: 20,
+    fill: `none`,
+    stroke: `currentColor`,
+    strokeWidth: 2.2,
+    strokeLinecap: `round`,
+    'aria-hidden': `true`,
+    children: (0, w.jsx)(`path`, { d: `M6 6l12 12M18 6 6 18` }),
+  });
+function pdRatio(e) {
+  let [t, n] = String(e.ratio || `10 / 7`)
+    .split(`/`)
+    .map(Number);
+  return t && n ? t / n : 10 / 7;
+}
+function Oa({ scene: e, children: t, stageRef: n, full: r = !1, onGrow: i, onClose: a, footer: o, panRef: s }) {
+  let own = (0, S.useRef)(null),
+    pan = s || own,
+    ratio = pdRatio(e),
+    [size, setSize] = (0, S.useState)(null),
+    [hint, setHint] = (0, S.useState)(!1);
+  // Inline: never shorter than the width gives, and about 40% of the screen's height.
+  // Full screen: the height left between the title and the words.
+  (0, S.useLayoutEffect)(() => {
+    let el = pan.current;
+    if (!el) return;
+    let measure = () => {
+      let h = r ? el.clientHeight : Math.max(el.clientWidth / ratio, Math.min(360, Math.round(window.innerHeight * 0.42)));
+      h = Math.max(120, Math.round(h));
+      let wd = Math.round(h * ratio);
+      setSize((t) => (t && t.h === h && t.w === wd ? t : { w: wd, h }));
+    };
+    measure();
+    window.addEventListener(`resize`, measure);
+    let ro = typeof ResizeObserver > `u` ? null : new ResizeObserver(measure);
+    ro && ro.observe(el);
+    return () => {
+      window.removeEventListener(`resize`, measure);
+      ro && ro.disconnect();
+    };
+  }, [r, ratio]);
+  // Once per visit, where the photo is wider than the screen: it glides a little and says so.
+  let wide = !!size && !r && pan.current && size.w > pan.current.clientWidth + 8;
+  (0, S.useEffect)(() => {
+    let el = pan.current;
+    if (!wide || !el) return;
+    let seen = !1;
+    try {
+      ((seen = sessionStorage.getItem(PD_GLIDE_KEY) === `1`), sessionStorage.setItem(PD_GLIDE_KEY, `1`));
+    } catch {}
+    if (seen) return;
+    setHint(!0);
+    let raf = 0,
+      done = setTimeout(() => setHint(!1), 3400),
+      stop = () => cancelAnimationFrame(raf),
+      still = typeof matchMedia == `function` && matchMedia(`(prefers-reduced-motion: reduce)`).matches,
+      begin = still
+        ? 0
+        : setTimeout(() => {
+            let t0 = performance.now(),
+              max = Math.min(140, el.scrollWidth - el.clientWidth),
+              step = (t) => {
+                let k = Math.min(1, (t - t0) / 1600);
+                ((el.scrollLeft = Math.sin(k * Math.PI) * max), k < 1 && (raf = requestAnimationFrame(step)));
+              };
+            raf = requestAnimationFrame(step);
+          }, 700);
+    return (
+      el.addEventListener(`pointerdown`, stop, { once: !0 }),
+      () => {
+        (clearTimeout(done), clearTimeout(begin), stop(), el.removeEventListener(`pointerdown`, stop));
+      }
+    );
+  }, [wide]);
   return (0, w.jsxs)(`div`, {
-    ref: n,
-    className: `pd-stage`,
-    style: { aspectRatio: e.ratio || `10 / 7` },
+    className: `pd-view` + (r ? ` full` : ``) + (wide ? ` wide` : ``),
+    role: r ? `dialog` : void 0,
+    'aria-modal': r ? `true` : void 0,
+    'aria-label': r ? e.title : void 0,
     children: [
-      e.img
-        ? (0, w.jsx)(`img`, { className: `pd-photo`, src: e.img, alt: e.title, loading: `lazy` })
-        : (0, w.jsx)(`div`, { className: `pd-svg`, dangerouslySetInnerHTML: { __html: e.svg } }),
-      t,
-      e.credit && (0, w.jsxs)(`span`, { className: `pd-credit`, children: [`Foto: `, e.credit] }),
+      r &&
+        (0, w.jsxs)(`div`, {
+          className: `pd-full-top`,
+          children: [
+            (0, w.jsxs)(`div`, {
+              children: [
+                (0, w.jsx)(`b`, { children: e.title }),
+                (0, w.jsx)(`span`, { children: `Tocca un oggetto · scorri per guardarti intorno` }),
+              ],
+            }),
+            (0, w.jsx)(`button`, { type: `button`, className: `pd-full-close`, 'aria-label': `Chiudi`, onClick: a, children: PD_CLOSE_ICON }),
+          ],
+        }),
+      (0, w.jsx)(`div`, {
+        ref: pan,
+        className: `pd-pan`,
+        children: (0, w.jsxs)(`div`, {
+          ref: n,
+          className: `pd-stage`,
+          style: size ? { width: size.w + `px`, height: size.h + `px` } : { aspectRatio: e.ratio || `10 / 7` },
+          children: [
+            e.img
+              ? (0, w.jsx)(`img`, { className: `pd-photo`, src: e.img, alt: e.title, loading: `lazy` })
+              : (0, w.jsx)(`div`, { className: `pd-svg`, dangerouslySetInnerHTML: { __html: e.svg } }),
+            t,
+            e.credit && (0, w.jsxs)(`span`, { className: `pd-credit`, children: [`Foto: `, e.credit] }),
+          ],
+        }),
+      }),
+      !r &&
+        i &&
+        (0, w.jsxs)(`button`, { type: `button`, className: `pd-grow`, onClick: i, children: [PD_GROW_ICON, `Ingrandisci`] }),
+      hint && (0, w.jsx)(`span`, { className: `pd-swipe`, 'aria-hidden': `true`, children: `← Scorri per guardare la stanza →` }),
+      r && o,
     ],
   });
 }
@@ -11250,6 +11375,8 @@ function pdNearest(e, t, n, r) {
 }
 function ka({ scene: e }) {
   let [n, r] = (0, S.useState)(null),
+    [full, setFull] = (0, S.useState)(!1),
+    pan = (0, S.useRef)(null),
     stage = (0, S.useRef)(null),
     tags = (0, S.useRef)([]),
     card = (0, S.useRef)(null),
@@ -11337,7 +11464,32 @@ function ka({ scene: e }) {
           obstacles: [...credit(), { x: i.x - 34, y: i.y - 34, w: 68, h: 68 }],
         })[0];
       setAt({ x: a.x, y: a.y, w: t, h: r });
-    }, [n, all, spots, box, pins]));
+    }, [n, all, spots, box, pins]),
+    // The chosen object, and its card, stay in view when the photo is wider than the screen.
+    (0, S.useEffect)(() => {
+      let el = pan.current;
+      if (n == null || !pins || !el || el.scrollWidth <= el.clientWidth + 4) return;
+      let x = pins[n].x,
+        lo = Math.min(x - 40, at ? at.x - 12 : x),
+        hi = Math.max(x + 40, at ? at.x + at.w + 12 : x);
+      (lo < el.scrollLeft || hi > el.scrollLeft + el.clientWidth) &&
+        el.scrollTo({ left: Math.max(0, (lo + hi) / 2 - el.clientWidth / 2), behavior: `smooth` });
+    }, [n, at, pins]),
+    // Full screen is a step in the history: the phone's back button closes it.
+    (0, S.useEffect)(() => {
+      if (!full) return;
+      let before = document.body.style.overflow,
+        onPop = () => setFull(!1),
+        el = pan.current;
+      ((document.body.style.overflow = `hidden`), window.history.pushState({ pdFull: !0 }, ``), window.addEventListener(`popstate`, onPop));
+      // Open on the chosen object, or in the middle of the room.
+      let center = requestAnimationFrame(() => {
+        el && n == null && (el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2);
+      });
+      return () => {
+        ((document.body.style.overflow = before), window.removeEventListener(`popstate`, onPop), cancelAnimationFrame(center));
+      };
+    }, [full]));
   let o = n == null ? null : e.objects[n],
     photo;
   if (all) {
@@ -11483,9 +11635,35 @@ function ka({ scene: e }) {
             ),
         ]
       : [];
+  // Full screen: the room's words as a row of chips under the photo.
+  let words = (0, w.jsx)(`div`, {
+    className: `pd-full-words`,
+    children: e.objects.map((t, i) =>
+      (0, w.jsxs)(
+        `button`,
+        {
+          type: `button`,
+          className: n === i ? `on` : ``,
+          'aria-pressed': n === i,
+          onClick: () => choose(i),
+          children: [(0, w.jsx)(`b`, { children: t.it }), (0, w.jsx)(`small`, { children: t.en })],
+        },
+        i,
+      ),
+    ),
+  });
   return (0, w.jsxs)(w.Fragment, {
     children: [
-      (0, w.jsx)(Oa, { scene: e, stageRef: stage, children: photo }),
+      (0, w.jsx)(Oa, {
+        scene: e,
+        stageRef: stage,
+        panRef: pan,
+        full,
+        onGrow: () => setFull(!0),
+        onClose: () => window.history.back(),
+        footer: words,
+        children: photo,
+      }),
       (0, w.jsxs)(`div`, {
         className: `pd-explore-foot`,
         children: [

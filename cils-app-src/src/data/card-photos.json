@@ -1,0 +1,129 @@
+{
+ "_about": "A photo for each flashcard word you can picture, keyed by the card's Italian. img is under img/; x, y (percent) and z (zoom) frame one object of a bigger photo. Cards not listed show their word on the deck's colour.",
+ "il supermercato": {
+  "img": "scenes/supermercato.jpg"
+ },
+ "il palazzo": {
+  "img": "scenes/strada.jpg",
+  "x": 55,
+  "y": 25,
+  "z": 2.2
+ },
+ "il medico di base": {
+  "img": "scenes/medico.jpg"
+ },
+ "il binario": {
+  "img": "scenes/stazione.jpg",
+  "x": 43,
+  "y": 43,
+  "z": 2.2
+ },
+ "il semaforo": {
+  "img": "scenes/strada.jpg",
+  "x": 43,
+  "y": 40,
+  "z": 2.2
+ },
+ "la stazione": {
+  "img": "scenes/stazione.jpg"
+ },
+ "la biblioteca": {
+  "img": "scenes/biblioteca.jpg"
+ },
+ "il mercato": {
+  "img": "scenes/mercato.jpg"
+ },
+ "il municipio": {
+  "img": "scenes/municipio.jpg"
+ },
+ "la pasta": {
+  "img": "scenes/pasta.jpg"
+ },
+ "l'olio d'oliva": {
+  "img": "scenes/salumeria.jpg",
+  "x": 24,
+  "y": 15,
+  "z": 2.2
+ },
+ "il sale": {
+  "img": "scenes/sugo.jpg",
+  "x": 62.4,
+  "y": 75,
+  "z": 2.2
+ },
+ "la cucina": {
+  "img": "scenes/cucina.jpg"
+ },
+ "il soggiorno": {
+  "img": "scenes/soggiorno.jpg"
+ },
+ "la camera da letto": {
+  "img": "scenes/camera.jpg"
+ },
+ "il bagno": {
+  "img": "scenes/bagno.jpg"
+ },
+ "il rubinetto": {
+  "img": "scenes/bagno.jpg",
+  "x": 50,
+  "y": 47,
+  "z": 2.2
+ },
+ "presentarsi": {
+  "img": "scenes/presentarsi.jpg"
+ },
+ "il marciapiede": {
+  "img": "scenes/strada.jpg",
+  "x": 18,
+  "y": 80,
+  "z": 2.2
+ },
+ "il parco": {
+  "img": "scenes/parco.jpg"
+ },
+ "la camicia": {
+  "img": "scenes/persona.jpg",
+  "x": 52,
+  "y": 32,
+  "z": 2.2
+ },
+ "i pantaloni": {
+  "img": "scenes/persona.jpg",
+  "x": 51,
+  "y": 60,
+  "z": 2.2
+ },
+ "le scarpe": {
+  "img": "scenes/persona.jpg",
+  "x": 50,
+  "y": 90,
+  "z": 2.2
+ },
+ "il cappello": {
+  "img": "scenes/persona.jpg",
+  "x": 48,
+  "y": 13,
+  "z": 2.2
+ },
+ "la borsa": {
+  "img": "scenes/camera.jpg",
+  "x": 83,
+  "y": 80,
+  "z": 2.2
+ },
+ "il cellulare / il telefono": {
+  "img": "scenes/telefono.jpg"
+ },
+ "il computer / il portatile": {
+  "img": "scenes/ufficio.jpg",
+  "x": 54,
+  "y": 62,
+  "z": 2.2
+ },
+ "il taxi": {
+  "img": "scenes/strada.jpg",
+  "x": 30,
+  "y": 49,
+  "z": 2.2
+ }
+}

@@ -1,0 +1,159 @@
+/*
+ * The exam picker's certificate (src/exams/Certificate.jsx): the learner's
+ * name, then the exam and the level as they are chosen.
+ */
+
+.im-app .cert-hero {
+  position: relative;
+  width: min(100%, 330px);
+  aspect-ratio: 340 / 210;
+  margin: 8px auto 20px;
+  transform: rotate(-2.5deg);
+  filter: drop-shadow(0 12px 22px rgba(19, 36, 27, 0.16));
+}
+
+.im-app .cert-hero.small {
+  width: min(100%, 250px);
+  margin: 0 auto 2px;
+}
+
+.im-app .cert-hero svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cert-hero :is(.cert-seal, .cert-stamp, .cert-exam, .cert-ink) {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.cert-hero .cert-shine {
+  opacity: 0;
+  transform: skewX(-18deg);
+}
+
+.cert-hero .cert-ink {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .im-app .cert-hero.intro {
+    animation: cert-in 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) 0.05s both;
+  }
+
+  .cert-hero.intro .cert-name {
+    animation: cert-write 0.9s ease-in-out 0.55s both;
+  }
+
+  .cert-hero.intro .cert-seal {
+    animation: cert-pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) 1.25s both;
+  }
+
+  .cert-hero.intro .cert-shine {
+    animation: cert-shine 1.1s ease-in-out 1.8s both;
+  }
+
+  .cert-hero .cert-exam {
+    animation: cert-fill 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s both;
+  }
+
+  .cert-hero .cert-stamp {
+    animation: cert-stamp 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  }
+
+  .cert-hero .cert-ink {
+    animation: cert-ink 0.45s ease-out 0.18s both;
+  }
+}
+
+@keyframes cert-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(3deg) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes cert-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cert-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-80deg);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.08) rotate(6deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes cert-shine {
+  from {
+    opacity: 1;
+    transform: skewX(-18deg) translateX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: skewX(-18deg) translateX(620px);
+  }
+}
+
+@keyframes cert-fill {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes cert-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+
+  75% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cert-ink {
+  from {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1);
+  }
+}

@@ -10,6 +10,11 @@ import './styles/screens-grammar-words.css';
 import './styles/legacy-polish.css';
 import './styles/screens-exams.css';
 import './styles/translate.css';
+import './styles/welcome.css';
+import './styles/home.css';
+import './styles/celebrate.css';
+import './styles/timer.css';
+import './styles/orale.css';
 import App from './shell/App.jsx';
 import Intro from './shell/Intro.jsx';
 import './shell/translate.js'; // press and hold any text to see it in English

@@ -29,6 +29,7 @@ import {
 import tasks from '../data/writing-tasks.json';
 import { IconArrow, IconCheck, IconChevron, IconClose, IconProgress } from '../shell/icons.jsx';
 import LoadingPhrase from '../shell/LoadingPhrase.jsx';
+import { examPace } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const LEVELS = [1, 2, 3];
@@ -497,6 +498,7 @@ function WritingTask({ task, onClose }) {
         </span>
       }
       footer={footer}
+      timer={{ seconds: examPace('scrittura', 'A2'), what: 'questo testo', resetKey: task.id, done: Boolean(marked) || showModel }}
     >
       <div className="im-wr-block">
         <h2 className="im-overline">Compito</h2>

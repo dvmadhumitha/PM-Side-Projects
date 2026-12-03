@@ -1,0 +1,227 @@
+/*
+ * The optional clock on an exercise (src/shell/timer.jsx): a chip at the top,
+ * a choice in a sheet, a thin bar while the exam time runs, a calm note at the end.
+ */
+
+.im-task-bar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.im-app .tm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1.5px solid var(--line-strong, #cfd6cf);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink, #1c2b23);
+  font: 600 14px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.im-app .tm-chip svg {
+  width: 17px;
+  height: 17px;
+}
+
+.im-app .tm-chip.on {
+  border-color: #1e6b4f;
+  background: #e7f1ec;
+  color: #15503a;
+}
+
+.im-app .tm-chip.warn {
+  border-color: #a6452a;
+  background: #fbe9e2;
+  color: #8e3a22;
+}
+
+/* in a drill's top line (Traduzione, preposizioni), the chip sits at the end */
+.im-app .pl-drill-top .tm-chip {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 13px;
+}
+
+.im-app .tm-bar {
+  height: 4px;
+  margin: 2px 0;
+  border-radius: 4px;
+  background: #e6e2d6;
+  overflow: hidden;
+}
+
+.im-app .tm-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #1e6b4f;
+  transition: width 0.5s linear;
+}
+
+.im-app .tm-bar.warn i {
+  background: #a6452a;
+}
+
+.im-app .tm-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-items: center;
+  margin: 4px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #13241b;
+  color: #f7f4ec;
+}
+
+.im-app .tm-banner b {
+  font: 600 16px/1.2 var(--font-ui);
+}
+
+.im-app .tm-banner span {
+  grid-column: 1;
+  font: 400 14px/1.35 var(--font-ui);
+  color: #c9d3cc;
+}
+
+.im-app .tm-banner button {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #f7f4ec;
+  color: #13241b;
+  font: 600 14px var(--font-ui);
+}
+
+/* ---------- the choice ---------- */
+
+.im-app .tm-hint {
+  margin: 0 0 14px;
+  font: 400 15px/1.45 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .tm-opt {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 14px 52px 14px 16px;
+  border: 1.5px solid var(--line-strong, #cfd6cf);
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .tm-opt b {
+  display: block;
+  font: 600 16px/1.25 var(--font-ui);
+  color: var(--ink, #1c2b23);
+}
+
+.im-app .tm-opt small {
+  display: block;
+  margin-top: 3px;
+  font: 400 14px/1.35 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .tm-opt::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 2px solid #b9c2bb;
+  border-radius: 50%;
+}
+
+.im-app .tm-opt.on {
+  border-color: #1e6b4f;
+  background: #f1f7f3;
+}
+
+.im-app .tm-opt.on::after {
+  border: 6px solid #1e6b4f;
+}
+
+.im-app .tm-remember {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 2px 16px;
+  font: 500 15px var(--font-ui);
+  color: var(--ink, #1c2b23);
+  cursor: pointer;
+}
+
+.im-app .tm-remember input {
+  position: absolute;
+  opacity: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.im-app .tm-remember i {
+  flex: none;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #b9c2bb;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.im-app .tm-remember input:checked + i {
+  border: 0;
+  background: #1e6b4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+}
+
+.im-app .tm-remember input:focus-visible + i {
+  outline: 2px solid #1e6b4f;
+  outline-offset: 2px;
+}
+
+.im-app .tm-start {
+  width: 100%;
+}
+
+.im-app .pl-drill-top:has(.tm-chip) {
+  align-items: center;
+  gap: 12px;
+}
+
+.im-app .pl-drill-top:has(.tm-chip) > span:first-child {
+  flex: 1;
+}
+
+.im-app .pl-drill-top .tm-chip {
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+
+.im-app .pl-drill-top .tm-chip.on {
+  color: #15503a;
+}
+
+.im-app .pl-drill-top .tm-chip.warn {
+  color: #8e3a22;
+}

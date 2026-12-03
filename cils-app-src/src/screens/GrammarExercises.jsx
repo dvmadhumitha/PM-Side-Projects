@@ -16,7 +16,9 @@ import {
   un as topics,
 } from '../app.js';
 import { matchesModelAnswer } from '../lib/answers.js';
+import { ScoreLine } from '../shell/celebrate.jsx';
 import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
+import { examPace, useTimerDone } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const PHOTO = `${import.meta.env.BASE_URL}img/scenes/classe.jpg`;
@@ -79,6 +81,7 @@ function ExerciseFrame(props) {
   const { set, frame, answered, total, complete, checked, score, approximate, hint, onCheck, onRetry, children } = props;
   const topRef = useRef(null);
   const scoreRef = useRef(null);
+  useTimerDone(checked);
 
   // A new set in the same task screen starts at the top.
   useEffect(() => {
@@ -130,12 +133,7 @@ function ExerciseFrame(props) {
         <div style={{ width: `${total ? (Math.min(answered, total) / total) * 100 : 0}%` }} />
       </div>
       <p className="im-gr-instruction">{set.instruction}</p>
-      {checked && (
-        <p ref={scoreRef} className={`im-score im-gr-score${score === total ? ' full' : ''}`}>
-          {approximate ? 'Circa ' : ''}
-          {score} su {total} corrette
-        </p>
-      )}
+      {checked && <ScoreLine ref={scoreRef} className="im-gr-score" score={score} total={total} approximate={approximate} />}
       {children}
       {frame.footerSlot && createPortal(footer, frame.footerSlot)}
     </>
@@ -666,6 +664,11 @@ function TopicTask({ entry, setIndex, onSelectSet, previous, next, onOpenTopic, 
       onClose={onClose}
       closeLabel="Tutti gli esercizi"
       footer={<div className="im-gr-footer" ref={setFooterSlot} />}
+      timer={{
+        seconds: examPace('strutture', null, countItems(set)),
+        what: `questi ${countItems(set)} esercizi`,
+        resetKey: set.id,
+      }}
     >
       {entry.sets.length > 1 && (
         <div className="im-pills im-gr-sets" role="group" aria-label="Serie di esercizi">

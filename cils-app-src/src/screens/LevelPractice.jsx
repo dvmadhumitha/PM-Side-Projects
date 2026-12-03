@@ -22,7 +22,9 @@ import {
 } from '../app.js';
 import { exercisesFor } from '../exams/bank.js';
 import { markDone, useDone } from '../exams/progress.js';
+import { ScoreLine } from '../shell/celebrate.jsx';
 import { IconCheck, IconChevron, IconClose, IconPause, IconPlay, IconText } from '../shell/icons.jsx';
+import { examPace } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
@@ -172,7 +174,21 @@ function ChoiceTask({ item, skill, level, overline, onClose, onNext, nextLabel }
   );
 
   return (
-    <TaskScreen photo={scene(item.photo)} overline={overline} title={item.title} context={item.context} onClose={onClose} closeLabel="Tutti gli esercizi" footer={footer}>
+    <TaskScreen
+      photo={scene(item.photo)}
+      overline={overline}
+      title={item.title}
+      context={item.context}
+      onClose={onClose}
+      closeLabel="Tutti gli esercizi"
+      footer={footer}
+      timer={{
+        seconds: examPace(skill, level, total),
+        what: skill === 'strutture' ? `queste ${total} frasi` : isListening ? 'questo ascolto' : 'questo testo',
+        resetKey: item.id,
+        done: checked,
+      }}
+    >
       {isListening && <Player player={player} />}
 
       {item.text && (
@@ -183,11 +199,7 @@ function ChoiceTask({ item, skill, level, overline, onClose, onNext, nextLabel }
         </div>
       )}
 
-      {checked && (
-        <p className={`im-score${score === total ? ' full' : ''}`}>
-          {score} su {total} corrette
-        </p>
-      )}
+      {checked && <ScoreLine score={score} total={total} />}
 
       {item.questions.map((q, qi) => (
         <fieldset key={qi} className="im-question">
@@ -311,7 +323,16 @@ function WritingTask({ item, level, words, overline, onClose, onNext, nextLabel 
   );
 
   return (
-    <TaskScreen photo={scene(item.photo)} overline={overline} title={item.title} context={item.prompt} onClose={onClose} closeLabel="Tutti gli esercizi" footer={footer}>
+    <TaskScreen
+      photo={scene(item.photo)}
+      overline={overline}
+      title={item.title}
+      context={item.prompt}
+      onClose={onClose}
+      closeLabel="Tutti gli esercizi"
+      footer={footer}
+      timer={{ seconds: examPace('scrittura', level), what: 'questo testo', resetKey: item.id, done: showModel }}
+    >
       <div className="im-lv-meta">
         <span>{item.kind}</span>
         <span>
@@ -373,7 +394,16 @@ function SpeakingTask({ item, level, overline, onClose, onNext, nextLabel }) {
   );
 
   return (
-    <TaskScreen photo={scene(item.photo)} overline={overline} title={item.title} context={item.prompt} onClose={onClose} closeLabel="Tutti gli esercizi" footer={footer}>
+    <TaskScreen
+      photo={scene(item.photo)}
+      overline={overline}
+      title={item.title}
+      context={item.prompt}
+      onClose={onClose}
+      closeLabel="Tutti gli esercizi"
+      footer={footer}
+      timer={{ seconds: examPace('scrittura', level), what: 'questo testo', resetKey: item.id, done: showModel }}
+    >
       <div className="im-lv-meta">
         <span>{item.kind}</span>
         <span>{item.kind === 'Monologo' ? 'Circa 2 minuti' : '2–3 minuti'}</span>

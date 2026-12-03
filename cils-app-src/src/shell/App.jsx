@@ -11,7 +11,6 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import {
-  AiExaminer,
   DailyExam,
   Dialogues,
   Dictionary,
@@ -28,7 +27,6 @@ import {
   TodayPlan,
   Translation,
   VisualDictionary,
-  WelcomeGate,
   emptyPracticeAnswers,
   gateEnabled,
   getCoachSuggestions,
@@ -61,10 +59,13 @@ import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import Reading from '../screens/Reading.jsx';
-import Speaking from '../screens/Speaking.jsx';
+import { Examiner, OraleHub } from '../screens/Orale.jsx';
+import Speaking, { SpeakingThemes, THEME_BY_ID } from '../screens/Speaking.jsx';
 import Writing from '../screens/Writing.jsx';
 import grammarGroups from '../data/grammar-groups.json';
-import { PAROLE, PAROLE_BY_ID, PHOTOS, PROVE, PROVE_BY_ID, TARGET_SECTION, tabFor } from './sections.js';
+import { oggiGreeting } from './greetings.js';
+import { PAROLE, PAROLE_BY_ID, PHOTOS, PROVE, PROVE_BY_ID, RESUME_PHOTO, TARGET_SECTION, tabFor } from './sections.js';
+import Welcome from './Welcome.jsx';
 
 const TABS = [
   { id: 'home', label: 'Oggi', Icon: IconToday },
@@ -144,13 +145,29 @@ function TabBar({ active, onGo }) {
   );
 }
 
-// Big page title for the five tab screens.
-function PageTitle({ overline, title, aside, chip }) {
+// Big page title for the five tab screens. On Oggi a greeting by name can take the title's place.
+function PageTitle({ overline, title, aside, chip, greet }) {
   return (
-    <header className="im-pagetitle">
+    <header className={`im-pagetitle${greet ? ' greeting' : ''}`}>
       <div>
         {chip || <span className="im-overline">{overline}</span>}
-        <h1>{title}</h1>
+        {greet ? (
+          <div className="im-greet">
+            <span className="when">{greet.when}</span>
+            <h1>{greet.title}</h1>
+            <p>
+              {greet.line}
+              {greet.strong && (
+                <>
+                  {' '}
+                  <b>{greet.strong}</b>
+                </>
+              )}
+            </p>
+          </div>
+        ) : (
+          <h1>{title}</h1>
+        )}
       </div>
       {aside}
     </header>
@@ -271,12 +288,12 @@ function ExamChip({ label, onClick }) {
   );
 }
 
-function PassCard({ text }) {
+// The pass rule, once, in Progressi: "Per passare · devi superare ognuna delle cinque abilità."
+function PassLine({ text }) {
   return (
-    <section className="im-passcard">
-      <span className="im-overline">Per passare</span>
-      <b>{text}</b>
-    </section>
+    <p className="im-passline">
+      <b>Per passare</b> · {text.charAt(0).toLowerCase() + text.slice(1)}.
+    </p>
   );
 }
 
@@ -291,11 +308,12 @@ function ExamOggi({ spec, level, chip, onGo }) {
   const done = useDone();
   // Start from the first paper that still has an exercise to do.
   const next = spec.papers.find((p) => exercisesFor(level, p.skill).some((x) => !done[x.id])) || spec.papers[0];
+  const [greet] = useState(() => oggiGreeting(next.skill));
   return (
     <div className="im-page">
-      <PageTitle chip={chip} title="Oggi" />
+      <PageTitle chip={chip} title="Oggi" greet={greet} />
       <button type="button" className="im-hero" onClick={() => onGo(paperRoute(next))} aria-label={`Continua da ${next.title}`}>
-        <img src={next.photo} alt="" />
+        <img src={RESUME_PHOTO[next.skill] || next.photo} alt="" />
         <span className="im-scrim" aria-hidden="true" />
         <span className="im-chip">Continua da qui</span>
         <span className="im-hero-row">
@@ -315,7 +333,6 @@ function ExamOggi({ spec, level, chip, onGo }) {
           <PhotoTile key={p.id} photo={p.photo} title={shortTitle(p)} sub={p.en} onClick={() => onGo(paperRoute(p))} />
         ))}
       </div>
-      <PassCard text={spec.pass} />
     </div>
   );
 }
@@ -373,7 +390,6 @@ function ExamProve({ spec, level, chip, onGo }) {
           </button>
         </li>
       </ul>
-      <PassCard text={spec.pass} />
     </div>
   );
 }
@@ -381,6 +397,8 @@ function ExamProve({ spec, level, chip, onGo }) {
 function ExamProgress({ spec, level }) {
   const done = useDone();
   return (
+    <>
+    <PassLine text={spec.pass} />
     <ul className="im-lv-report">
       {spec.papers.map((p) => {
         const items = exercisesFor(level, p.skill);
@@ -406,6 +424,7 @@ function ExamProgress({ spec, level }) {
         );
       })}
     </ul>
+    </>
   );
 }
 
@@ -413,16 +432,17 @@ function Oggi({ onGo, chip }) {
   const suggestion = getCoachSuggestions()[0];
   const sectionId = (suggestion && TARGET_SECTION[suggestion.target]) || 'ascolto';
   const section = PROVE_BY_ID[sectionId];
+  const [greet] = useState(() => oggiGreeting(sectionId));
   return (
     <div className="im-page">
-      <PageTitle overline="CILS A2 · Integrazione" chip={chip} title="Oggi" />
+      <PageTitle overline="CILS A2 · Integrazione" chip={chip} title="Oggi" greet={greet} />
       <button
         type="button"
         className="im-hero"
         onClick={() => onGo(suggestion ? suggestion.target : 'ascolto')}
         aria-label={suggestion ? suggestion.title : 'Inizia dall’ascolto'}
       >
-        <img src={section.photo} alt="" />
+        <img src={RESUME_PHOTO[sectionId] || section.photo} alt="" />
         <span className="im-scrim" aria-hidden="true" />
         <span className="im-chip">Il tuo coach · {section.title}</span>
         <span className="im-hero-row">
@@ -538,6 +558,31 @@ function ParoleTool({ tool, onUp, children, subtle }) {
   );
 }
 
+// The screens under Orale: their header and where their back arrow goes.
+const ORALE_SCREENS = {
+  'orale-produzione': {
+    photo: `${import.meta.env.BASE_URL}img/scenes/presentarsi.jpg`,
+    overline: 'Monologue',
+    title: 'Produzione',
+    parent: 'orale',
+    back: 'Torna a Orale',
+  },
+  'orale-esaminatore': {
+    photo: `${import.meta.env.BASE_URL}img/scenes/cortesia.jpg`,
+    overline: 'Role-play',
+    title: 'Esaminatore AI',
+    parent: 'orale',
+    back: 'Torna a Orale',
+  },
+  'orale-guida': {
+    photo: PHOTOS.classe,
+    overline: 'How it works',
+    title: 'Guida all’orale',
+    parent: 'orale',
+    back: 'Torna a Orale',
+  },
+};
+
 /* ---------- the app ---------- */
 
 export default function App() {
@@ -562,7 +607,7 @@ export default function App() {
   if (!signedIn) {
     return (
       <div className="im-app im-gate">
-        <WelcomeGate onDone={() => setSignedIn(true)} />
+        <Welcome onDone={() => setSignedIn(true)} />
       </div>
     );
   }
@@ -629,11 +674,6 @@ export default function App() {
       { id: 'pratica', label: 'Scrittura', render: () => <Writing /> },
       { id: 'guida', label: 'Guida', render: () => <SkillGuide skillId="scrittura" onGo={go} /> },
     ],
-    orale: [
-      { id: 'produzione', label: 'Produzione', render: () => <Speaking /> },
-      { id: 'esaminatore', label: 'Esaminatore AI', render: () => <AiExaminer /> },
-      { id: 'guida', label: 'Guida', render: () => <SkillGuide skillId="orale" onGo={go} /> },
-    ],
     grammatica: [
       { id: 'esercizi', label: 'Esercizi', render: () => <GrammarExercises /> },
       { id: 'traduzione', label: 'Traduzione', render: () => <Translation /> },
@@ -688,6 +728,54 @@ export default function App() {
           <div className="im-content">
             <LevelPractice key={`${current.exam}-${current.level}-${paper.id}`} paper={paper} level={current.level} />
           </div>
+        </div>
+      </div>
+    );
+  } else if (route === 'orale') {
+    const section = PROVE_BY_ID.orale;
+    screen = (
+      <div className="im-page flush">
+        <PhotoHeader
+          photo={section.photo}
+          overline={section.en}
+          title={section.title}
+          blurb={section.blurb}
+          onBack={() => up('prove')}
+          backLabel="Torna alle prove"
+        />
+        <div className="im-section-body">
+          <div className="im-content">
+            <OraleHub onGo={go} />
+          </div>
+        </div>
+      </div>
+    );
+  } else if (ORALE_SCREENS[route] || route.startsWith('orale-produzione-')) {
+    const theme = THEME_BY_ID[route.slice('orale-produzione-'.length)];
+    const view = theme
+      ? { photo: theme.photo, overline: 'Produzione · Monologue', title: theme.title, parent: 'orale-produzione', back: 'Torna ai temi' }
+      : ORALE_SCREENS[route] || ORALE_SCREENS['orale-produzione'];
+    const body = theme ? (
+      <Speaking key={theme.id} themeId={theme.id} />
+    ) : route === 'orale-esaminatore' ? (
+      <Examiner />
+    ) : route === 'orale-guida' ? (
+      <SkillGuide skillId="orale" onGo={go} />
+    ) : (
+      <SpeakingThemes onOpen={(id) => go(`orale-produzione-${id}`)} />
+    );
+    screen = (
+      <div className="im-page flush">
+        <PhotoHeader
+          compact
+          photo={view.photo}
+          overline={view.overline}
+          title={view.title}
+          onBack={() => up(view.parent)}
+          backLabel={view.back}
+        />
+        <div className="im-section-body">
+          <div className="im-content">{body}</div>
         </div>
       </div>
     );

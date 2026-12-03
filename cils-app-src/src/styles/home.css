@@ -1,0 +1,106 @@
+/*
+ * Greetings by name (src/shell/greetings.js) and the pass rule in Progressi.
+ */
+
+/* ---------- Oggi: the greeting takes the place of the page title ---------- */
+
+.im-app .im-greet {
+  margin: 2px 0 0;
+}
+
+.im-app .im-greet h1 {
+  margin: 0;
+  font: 500 38px/1.08 var(--font-display);
+  color: #13241b;
+}
+
+.im-app .im-greet p {
+  margin: 8px 0 0;
+  font: 400 16px/1.4 var(--font-ui);
+  color: #33443a;
+}
+
+.im-app .im-greet p b {
+  font-weight: 600;
+  color: #1e6b4f;
+}
+
+.im-app .im-greet .when {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 12px/1 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a6452a;
+}
+
+/* the chip above the greeting gets its own line */
+.im-app .im-pagetitle.greeting {
+  align-items: flex-start;
+}
+
+.im-app .im-pagetitle.greeting .im-examchip {
+  margin-bottom: 14px;
+}
+
+/* ---------- the exam picker, right after the welcome ---------- */
+
+.im-app .pick-hello {
+  margin: 0 0 18px;
+}
+
+.im-app .im-pick-head .pick-hello h2 {
+  margin: 0;
+  font: 500 34px/1.1 var(--font-display);
+  color: #13241b;
+}
+
+.im-app .im-pick-head .pick-hello p {
+  margin: 6px 0 0;
+  font: 400 16px/1.4 var(--font-ui);
+  color: #33443a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .im-app .pick-hello h2 {
+    animation: greet-rise 0.45s ease-out both;
+  }
+
+  .im-app .pick-hello p {
+    animation: greet-rise 0.45s ease-out 0.15s both;
+  }
+
+  .im-app .im-greet {
+    animation: greet-rise 0.45s ease-out both;
+  }
+}
+
+@keyframes greet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Progressi: the pass rule, said once and quietly ---------- */
+
+.im-app .im-passline {
+  margin: -6px 0 18px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ece8dc;
+  font: 400 15px/1.4 var(--font-ui);
+  color: var(--ink-2, #33443a);
+}
+
+.im-app .im-passline b {
+  font-weight: 600;
+  color: var(--ink, #1c2b23);
+}
+
+/* ---------- AI screens: what happens to the answers (it used to sit on the welcome) ---------- */
+
+.ai-quota .ai-privacy {
+  display: block;
+  margin-top: 2px;
+}

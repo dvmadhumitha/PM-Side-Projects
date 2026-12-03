@@ -15,7 +15,9 @@ import {
   stopSpeech,
 } from '../app.js';
 import items from '../data/listening-practice.json';
+import { ScoreLine } from '../shell/celebrate.jsx';
 import { IconCheck, IconClose, IconPause, IconPlay, IconText } from '../shell/icons.jsx';
+import { examPace } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const TYPE_LABEL = { dialogo: 'Dialogo', annuncio: 'Annuncio', messaggio: 'Messaggio' };
@@ -147,6 +149,7 @@ function ListeningTask({ item, position, onClose, onPrev, onNext }) {
       onClose={onClose}
       closeLabel="Tutti gli ascolti"
       footer={footer}
+      timer={{ seconds: examPace('ascolto', 'A2'), what: 'questo ascolto', resetKey: item.id, done: checked }}
     >
       <div className="im-player">
         <button
@@ -176,11 +179,7 @@ function ListeningTask({ item, position, onClose, onPrev, onNext }) {
         <p className="im-note warn">Nessuna voce italiana installata su questo dispositivo: l’audio userà la voce predefinita.</p>
       )}
 
-      {checked && (
-        <p className={`im-score${score === total ? ' full' : ''}`}>
-          {score} su {total} corrette
-        </p>
-      )}
+      {checked && <ScoreLine score={score} total={total} />}
 
       {item.questions.map((q, qi) => (
         <fieldset key={qi} className="im-question">

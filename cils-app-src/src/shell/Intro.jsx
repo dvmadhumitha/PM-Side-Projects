@@ -31,6 +31,27 @@ const alreadySeen = () => {
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/*
+ * The screen under the intro can wait for it: the welcome starts its little
+ * street scene as the intro fades, so nothing plays unseen behind it.
+ */
+let introOver = alreadySeen();
+const waiting = new Set();
+function endIntro() {
+  if (introOver) return;
+  introOver = true;
+  waiting.forEach((run) => run());
+  waiting.clear();
+}
+export function whenIntroDone(run) {
+  if (introOver) {
+    run();
+    return () => {};
+  }
+  waiting.add(run);
+  return () => waiting.delete(run);
+}
+
 export default function Intro() {
   // on → leaving (fading out) → gone
   const [phase, setPhase] = useState(() => (alreadySeen() ? 'gone' : 'on'));
@@ -48,6 +69,7 @@ export default function Intro() {
 
   useEffect(() => {
     if (phase !== 'leaving') return undefined;
+    endIntro();
     const timer = setTimeout(() => setPhase('gone'), LEAVE_MS);
     return () => clearTimeout(timer);
   }, [phase]);

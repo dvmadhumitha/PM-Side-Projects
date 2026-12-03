@@ -10,7 +10,9 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { At as recordAttempt } from '../app.js';
 import exercises from '../data/reading-exercises.json';
+import { ScoreLine } from '../shell/celebrate.jsx';
 import { IconCheck, IconChevron, IconClose, IconText } from '../shell/icons.jsx';
+import { examPace } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 /*
@@ -371,12 +373,9 @@ function ReadingTask({ exercise, position, count, onClose, onPrev, onNext }) {
       onClose={onClose}
       closeLabel="Tutti gli esercizi"
       footer={footer}
+      timer={{ seconds: examPace('lettura', 'A2'), what: 'questo esercizio', resetKey: exercise.id, done: checked }}
     >
-      {checked && (
-        <p ref={scoreRef} className={`im-score im-rd-score${score === total ? ' full' : ''}`} role="status">
-          {score} su {total} corrette
-        </p>
-      )}
+      {checked && <ScoreLine ref={scoreRef} className="im-rd-score" role="status" score={score} total={total} />}
 
       {/* Keyed so the folded text and the hide/show switch reset with each exercise, but not on "Riprova". */}
       <type.Body key={exercise.id} exercise={exercise} answers={answers} checked={checked} isRight={isRight} onAnswer={answer} />

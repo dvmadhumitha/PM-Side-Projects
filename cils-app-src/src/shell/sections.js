@@ -64,6 +64,17 @@ export const PROVE = [
 
 export const PROVE_BY_ID = Object.fromEntries(PROVE.map((p) => [p.id, p]));
 
+// The "continue from here" card on Oggi has its own photo, so it never repeats the tile below it.
+export const RESUME_PHOTO = {
+  ascolto: img('scenes/telefono.jpg'),
+  lettura: img('scenes/via-negozi.jpg'),
+  scrittura: img('scenes/colleghi.jpg'),
+  orale: img('scenes/cortesia.jpg'),
+  grammatica: img('scenes/presentarsi.jpg'),
+  strutture: img('scenes/presentarsi.jpg'),
+  esame: img('scenes/municipio.jpg'),
+};
+
 // The tools on the "Parole" tab. Each opens on its own screen, so the phone's
 // back button returns to this list. dict and ref keep their old addresses.
 export const PAROLE = [

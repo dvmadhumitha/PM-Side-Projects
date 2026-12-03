@@ -1,0 +1,368 @@
+/*
+ * Celebrating a good score (src/shell/celebrate.jsx): the red-pen ring, flat
+ * gold stars, a terracotta speech bubble, and for full marks the logo's dots.
+ */
+
+/* ---------- the end of a set: our white card ---------- */
+
+.im-app .cel2 {
+  position: relative;
+  padding: 46px 20px 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(28, 43, 35, 0.1);
+  text-align: center;
+}
+
+.im-app .cel2 .cel-score-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 18px 0 8px;
+  padding: 4px 26px;
+}
+
+.im-app .cel2 .pl-done-score {
+  font: 500 66px/1 var(--font-display);
+  color: #1e6b4f;
+}
+
+.im-app .cel2 .cel-ring {
+  position: absolute;
+  inset: -20px -32px -16px -32px;
+  width: calc(100% + 64px);
+  height: calc(100% + 36px);
+}
+
+.im-app .cel2 .cel-star.s1 {
+  left: -44px;
+  top: 4px;
+  animation-delay: 0.8s;
+}
+
+.im-app .cel2 .cel-star.s2 {
+  left: -26px;
+  bottom: -14px;
+  width: 17px;
+  height: 17px;
+  animation-delay: 0.9s;
+}
+
+.im-app .cel2 .cel-star.s3 {
+  right: -38px;
+  bottom: -8px;
+  width: 20px;
+  height: 20px;
+  animation-delay: 1s;
+}
+
+.im-app .cel2 .cel-line {
+  margin: 12px 0 18px;
+  font: 400 16px/1.45 var(--font-ui);
+  color: #33443a;
+}
+
+.im-app .cel2 .btn {
+  width: 100%;
+}
+
+/* the bubble: an Italian cheer, tilted, at the top right of the score */
+.im-app .cel-bubble {
+  position: absolute;
+  z-index: 3;
+  top: -54px;
+  right: -70px;
+  padding: 10px 16px 11px;
+  border-radius: 20px;
+  background: #ee6a3c;
+  color: #fff;
+  font: italic 600 22px/1.05 var(--font-display);
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(166, 69, 42, 0.3);
+  transform: rotate(-5deg);
+}
+
+.im-app .cel2.big .cel-bubble {
+  right: -64px;
+  font-size: 21px;
+}
+
+.im-app .cel-bubble::after,
+.im-app .cel-say::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 26px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+
+/* ---------- the pen, the stars, the dots ---------- */
+
+.im-app .cel-ring {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.im-app .cel-ring path {
+  fill: none;
+  stroke: #a6452a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.im-app .cel-star {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.im-app .cel-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.im-app .cel-star path {
+  fill: #f5b82e;
+}
+
+.im-app .cel-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.im-app .cel-burst i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* ---------- after Controlla: the score line of an exercise ---------- */
+
+.im-app .im-score.cel-inline {
+  position: relative;
+  margin-top: 44px;
+}
+
+.im-app .cel-inline .cel-num {
+  position: relative;
+  display: inline-block;
+  margin: 0 14px 0 8px;
+  padding: 0 6px;
+}
+
+.im-app .cel-inline .cel-ring {
+  position: absolute;
+  inset: -10px -14px -9px -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 19px);
+}
+
+.im-app .cel-inline .cel-ring path {
+  stroke-width: 2.6;
+}
+
+.im-app .cel-inline .cel-star {
+  top: -15px;
+  right: -26px;
+  width: 19px;
+  height: 19px;
+}
+
+.im-app .cel-inline .cel-burst i {
+  width: 8px;
+  height: 8px;
+}
+
+/* the small bubble, for a line or one answer */
+.im-app .cel-say {
+  position: absolute;
+  z-index: 3;
+  left: 34px;
+  top: -44px;
+  padding: 6px 11px 7px;
+  border-radius: 14px;
+  background: #ee6a3c;
+  color: #fff;
+  font: italic 600 17px/1 var(--font-display);
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.im-app .cel-say::after {
+  bottom: -6px;
+  left: 18px;
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- after Valuta: one answer's mark ---------- */
+
+.im-app .td-score.cel-mini {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.im-app .cel-mini .num {
+  position: relative;
+  padding: 0 6px;
+}
+
+.im-app .cel-mini .cel-ring {
+  position: absolute;
+  inset: -12px -14px -10px -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 22px);
+}
+
+.im-app .cel-mini .cel-ring path {
+  stroke-width: 2.6;
+}
+
+.im-app .cel-mini .cel-star {
+  top: -14px;
+  right: -26px;
+  width: 19px;
+  height: 19px;
+}
+
+.im-app .cel-mini .cel-say {
+  left: 34px;
+  top: -44px;
+}
+
+/* ---------- the movement ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .im-app .cel-ring path {
+    stroke-dasharray: 560;
+    animation: cel-draw 0.6s cubic-bezier(0.45, 0.05, 0.3, 1) 0.1s both;
+  }
+
+  .im-app :is(.cel-inline, .cel-mini) .cel-ring path {
+    animation-duration: 0.45s;
+  }
+
+  .im-app .cel-star {
+    animation: cel-pop 0.45s cubic-bezier(0.2, 1.7, 0.4, 1) 0.45s both;
+  }
+
+  .im-app .cel-bubble {
+    animation:
+      cel-bubble 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.55s both,
+      cel-wiggle 0.5s ease-in-out 1.15s 1;
+  }
+
+  .im-app .cel-say {
+    animation: cel-say 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.4s both;
+  }
+
+  .im-app .cel2 .cel-line {
+    animation: cel-rise 0.4s ease-out 0.75s both;
+  }
+
+  .im-app .cel-burst i {
+    animation: cel-burst 0.95s cubic-bezier(0.15, 0.7, 0.3, 1) var(--w, 0.55s) both;
+  }
+}
+
+/* with reduced motion everything is simply there; the dots stay away */
+@media (prefers-reduced-motion: reduce) {
+  .im-app .cel-burst {
+    display: none;
+  }
+}
+
+@keyframes cel-draw {
+  from {
+    stroke-dashoffset: 560;
+  }
+}
+
+@keyframes cel-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-40deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes cel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes cel-bubble {
+  0% {
+    opacity: 0;
+    transform: rotate(-5deg) scale(0.3);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1);
+  }
+}
+
+@keyframes cel-wiggle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  25% {
+    transform: rotate(-9deg);
+  }
+
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes cel-say {
+  0% {
+    opacity: 0;
+    transform: rotate(-4deg) scale(0.3);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes cel-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1);
+  }
+}

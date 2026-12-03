@@ -1,0 +1,124 @@
+/*
+ * Orale as a hub (screens/Orale.jsx): the tracks by theme as photo tiles, the
+ * role-plays as photo cards.
+ */
+
+/* one row that scrolls sideways, edge to edge, like the level pills */
+.im-app .or-filter {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 2px calc(var(--im-gutter) * -1) 16px;
+  padding: 3px var(--im-gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.im-app .or-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.im-app .or-filter button {
+  flex: none;
+}
+
+.im-app .im-sp-screen > .im-sp-levels {
+  margin-bottom: 16px;
+}
+
+.im-app .or-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.im-app .or-tiles .im-tile {
+  width: auto;
+  height: 150px;
+}
+
+.im-app .or-note,
+.im-app .or-intro {
+  margin: 18px 2px 0;
+  font: 400 14px/1.45 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .or-intro {
+  margin: 0 2px 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.im-app .im-sp-screen > .or-note:first-of-type {
+  margin-top: 0;
+}
+
+/* ---------- a role-play: the photo, who you talk to, how often it comes up ---------- */
+
+.im-app .es-photo-card {
+  overflow: hidden;
+  margin: 0 0 18px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(28, 43, 35, 0.1);
+}
+
+.im-app .es-photo-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.im-app .es-photo-card .body {
+  padding: 16px 18px 18px;
+}
+
+.im-app .es-photo-card h3 {
+  margin: 0;
+  font: 500 24px/1.15 var(--font-display);
+  color: var(--ink, #1c2b23);
+}
+
+.im-app .es-photo-card .en {
+  margin: 2px 0 10px;
+  font: 500 14px var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .es-photo-card .with {
+  margin: 0 0 12px;
+  font: 400 15px/1.4 var(--font-ui);
+  color: var(--ink-2, #33443a);
+}
+
+.im-app .es-photo-card .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.im-app .es-photo-card .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.im-app .es-photo-card .freq {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft, #f1d9a0);
+  font: 600 12px var(--font-ui);
+  color: #6b4e10;
+}
+
+.im-app .es-photo-card .freq.lead {
+  background: #e7f1ec;
+  color: #15503a;
+}
+
+.im-app .es-photo-card .btn {
+  flex: none;
+  min-height: 42px;
+}

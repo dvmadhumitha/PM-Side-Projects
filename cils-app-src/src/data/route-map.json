@@ -26,12 +26,10 @@
     "pratica"
   ],
   "speaking": [
-    "orale",
-    "produzione"
+    "orale-produzione"
   ],
   "esaminatore": [
-    "orale",
-    "esaminatore"
+    "orale-esaminatore"
   ],
   "exercises": [
     "grammatica",

@@ -10,6 +10,8 @@ import * as S from 'react';
 import { matchesModelAnswer } from './lib/answers.js';
 import { leaderLine, placeLabels, spreadDots } from './shell/label-layout.js';
 import LoadingPhrase from './shell/LoadingPhrase.jsx';
+import { AnswerScore, CelebrationCard, CHEER_FROM } from './shell/celebrate.jsx';
+import { TimerChip, TimerStrip, examPace, useExerciseTimer } from './shell/timer.jsx';
 import * as w from 'react/jsx-runtime';
 import * as C from 'react-dom/client';
 import dailyExamClozeData from './data/daily-exam-cloze.json';
@@ -2709,6 +2711,7 @@ function Kt({ items: e, taskId: t }) {
     [i, a] = (0, S.useState)(null),
     [o, s] = (0, S.useState)(0),
     [c, l] = (0, S.useState)(!1),
+    tm = useExerciseTimer({ seconds: examPace(`strutture`, null, e.length), what: `queste ${e.length} domande`, resetKey: t, done: c }),
     u = e[n],
     d = (e) => {
       i === null && (a(e), e === u.a && s((e) => e + 1));
@@ -2723,6 +2726,13 @@ function Kt({ items: e, taskId: t }) {
     };
   if (c) {
     let t = o / e.length;
+    if (t >= CHEER_FROM)
+      return (0, w.jsx)(CelebrationCard, {
+        score: o,
+        total: e.length,
+        unit: [`risposta`, `risposte`],
+        children: (0, w.jsx)(`button`, { className: `btn primary`, onClick: p, children: `Riprova` }),
+      });
     return (0, w.jsxs)(`div`, {
       className: `pl-done`,
       children: [
@@ -2753,8 +2763,10 @@ function Kt({ items: e, taskId: t }) {
         children: [
           (0, w.jsxs)(`span`, { className: `pl-drill-prog`, children: [n + 1, ` / `, e.length] }),
           (0, w.jsxs)(`span`, { className: `pl-drill-score`, children: [`✓ `, o] }),
+          (0, w.jsx)(TimerChip, { timer: tm }),
         ],
       }),
+      (0, w.jsx)(TimerStrip, { timer: tm }),
       u.pic && (0, w.jsx)(`div`, { className: `pl-pic`, 'aria-hidden': `true`, children: u.pic }),
       (0, w.jsx)(`div`, { className: `pl-drill-q`, children: u.q }),
       (0, w.jsx)(`div`, {
@@ -8660,7 +8672,17 @@ function aiQuotaText(e, t) {
 }
 function AiQuotaNote({ perSession: e }) {
   let t = useAiQuota();
-  return (0, w.jsx)(`p`, { className: `ai-quota`, children: aiQuotaText(t, e) });
+  // What happens to the answers sent to the AI (said on the welcome until December 2026).
+  return (0, w.jsxs)(`p`, {
+    className: `ai-quota`,
+    children: [
+      aiQuotaText(t, e),
+      (0, w.jsx)(`span`, {
+        className: `ai-privacy`,
+        children: `Le risposte le valuta il modello di Mistral su Cloudflare, che non le conserva e non le usa per l’addestramento.`,
+      }),
+    ],
+  });
 }
 /* What to tell the learner when a request fails; `code` is the error's message. */
 function aiErrorText(e, t = `Valutazione non riuscita: riprova.`) {
@@ -10401,6 +10423,12 @@ function oa({ set: e, onExit: t }) {
     [c, l] = (0, S.useState)(null),
     [u, d] = (0, S.useState)([]),
     [f, p] = (0, S.useState)(!1),
+    tm = useExerciseTimer({
+      seconds: examPace(`strutture`, null, e.items.length),
+      what: `queste ${e.items.length} frasi`,
+      resetKey: e.id,
+      done: f,
+    }),
     m = e.items[n];
   async function h() {
     if (!i.trim() || o) return;
@@ -10418,7 +10446,25 @@ function oa({ set: e, onExit: t }) {
   }
   if (f) {
     let n = u.filter((e) => e >= 6).length,
-      i = n / e.items.length;
+      i = n / e.items.length,
+      again = () => {
+        (r(0), a(``), l(null), d([]), p(!1));
+      };
+    // 75% or more: the celebration; full marks put "Altri set" first.
+    if (i >= CHEER_FROM)
+      return (0, w.jsxs)(CelebrationCard, {
+        score: n,
+        total: e.items.length,
+        children: n === e.items.length
+          ? [
+              (0, w.jsx)(`button`, { className: `btn primary`, onClick: t, children: `Altri set` }, `more`),
+              (0, w.jsx)(`button`, { className: `btn ghost sm`, onClick: again, children: `Rifai il set` }, `again`),
+            ]
+          : [
+              (0, w.jsx)(`button`, { className: `btn primary`, onClick: again, children: `Rifai il set` }, `again`),
+              (0, w.jsx)(`button`, { className: `btn ghost sm`, onClick: t, children: `Altri set` }, `more`),
+            ],
+      });
     return (0, w.jsxs)(`div`, {
       className: `pl-done`,
       children: [
@@ -10431,7 +10477,7 @@ function oa({ set: e, onExit: t }) {
           className: `pl-done-msg`,
           children:
             i >= 0.8
-              ? `Ottimo — le tue traduzioni funzionano. Sei pronta per questo tipo di frasi.`
+              ? `Ottimo — le tue traduzioni funzionano: frasi come queste ormai ti vengono bene.`
               : i >= 0.55
                 ? `Buon lavoro — rileggi le correzioni e rifai il set: la seconda volta vola.`
                 : `Allenamento prezioso: ogni correzione qui vale doppio all'esame. Rifallo domani.`,
@@ -10456,8 +10502,10 @@ function oa({ set: e, onExit: t }) {
         children: [
           (0, w.jsxs)(`span`, { children: [e.label, ` · `, n + 1, ` / `, e.items.length] }),
           (0, w.jsxs)(`span`, { children: [`✓ `, u.filter((e) => e >= 6).length] }),
+          (0, w.jsx)(TimerChip, { timer: tm }),
         ],
       }),
+      (0, w.jsx)(TimerStrip, { timer: tm }),
       (0, w.jsx)(`div`, { className: `td-en`, children: m.en }),
       (0, w.jsx)(`textarea`, {
         className: `td-input`,
@@ -10491,10 +10539,10 @@ function oa({ set: e, onExit: t }) {
         (0, w.jsxs)(`div`, {
           className: `td-result`,
           children: [
-            (0, w.jsxs)(`div`, {
-              className: `td-score`,
-              style: { color: c.score >= 8 ? `#1E6B4F` : c.score >= 6 ? `#2E7D8A` : `#A8434B` },
-              children: [c.score, `/10 `, (0, w.jsx)(`span`, { className: `td-verdict`, children: c.verdict })],
+            (0, w.jsx)(AnswerScore, {
+              score: c.score,
+              verdict: c.verdict,
+              color: c.score >= 8 ? `#1E6B4F` : c.score >= 6 ? `#2E7D8A` : `#A8434B`,
             }),
             c.corrections?.length > 0 &&
               (0, w.jsx)(`div`, {

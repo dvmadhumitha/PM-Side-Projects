@@ -21,6 +21,7 @@ import {
   tt as ALL_CARDS,
 } from '../app.js';
 import decks from '../data/flashcard-decks.json';
+import { ScoreLine } from '../shell/celebrate.jsx';
 import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
 import Sheet from './Sheet.jsx';
 import TaskScreen from './TaskScreen.jsx';
@@ -172,9 +173,7 @@ function DeckQuiz({ cards, deckId, deckLabel, onClose }) {
       {done ? (
         <>
           <p className="im-fc-percent">{Math.round((score / total) * 100)}%</p>
-          <p className={`im-score${score === total ? ' full' : ''}`}>
-            {score} su {total} corrette
-          </p>
+          <ScoreLine score={score} total={total} />
         </>
       ) : (
         <>

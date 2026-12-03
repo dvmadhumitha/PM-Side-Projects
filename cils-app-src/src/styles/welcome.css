@@ -1,0 +1,521 @@
+/*
+ * The welcome (src/shell/Welcome.jsx): Luca and signora Rosa talk across the
+ * street from their balconies. Drawn at 390 × 500; every position on the
+ * drawing is in cqw (a hundredth of the drawing's width), so the bubbles stay
+ * on the people at any phone width. The px value before each one is for
+ * browsers without container units.
+ *
+ * Built on the welcome's own styles in legacy-polish.css (.gate-*).
+ */
+
+.im-gate .gate-wrap.wl {
+  max-width: 440px;
+}
+
+.im-gate .wl .wl-stage {
+  position: relative;
+  height: auto;
+  aspect-ratio: 390 / 500;
+  overflow: hidden;
+  background: var(--paper);
+  container-type: inline-size;
+}
+
+.wl-art,
+.wl-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- the name: "Allora" and the logo's three dots, then the exams and the promise ---------- */
+
+.im-gate .wl .gate-brand {
+  top: 62px;
+  top: 15.9cqw;
+  bottom: auto;
+  z-index: 3;
+  gap: 5px;
+}
+
+.im-gate .wl .gate-title {
+  font-size: 50px;
+  font-size: min(50px, 12.8cqw);
+  color: #13241b;
+}
+
+.im-gate .wl .gate-over {
+  color: #a6452a;
+}
+
+.wl-tagline {
+  margin: 2px 0 0;
+  font: 500 16.5px/1.35 var(--font-ui);
+  color: #33443a;
+}
+
+.wl-dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 4px;
+  vertical-align: 0.06em;
+}
+
+.wl-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ee6a3c;
+}
+
+.wl-dots i:nth-child(3) {
+  background: #f5b82e;
+}
+
+.im-gate .wl .gate-fine {
+  margin: 12px 0 0;
+  font: 400 13.5px/1.4 var(--font-ui);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- what they say: the app's speech bubbles, white for Luca, terracotta for Rosa ---------- */
+
+.wl-talk {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wl-say,
+.wl-typing {
+  position: absolute;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(19, 36, 27, 0.16);
+}
+
+/* held for a translation, like any text */
+.wl-say {
+  padding: 8px 13px 9px;
+  font: italic 500 17px/1 var(--font-display);
+  font-size: clamp(15px, 4.36cqw, 19px);
+  color: #13241b;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.wl-say::after,
+.wl-typing::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  width: 13px;
+  height: 13px;
+  background: inherit;
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+
+.wl-say.luca {
+  left: 12px;
+  left: 3.08cqw;
+  top: 292px;
+  top: 74.9cqw;
+  transform-origin: 88px 120%;
+}
+
+.wl-say.luca::after {
+  left: 82px;
+  left: 21cqw;
+}
+
+.wl-say.rosa {
+  right: 10px;
+  right: 2.56cqw;
+  top: 212px;
+  top: 54.4cqw;
+  background: #ee6a3c;
+  color: #fff;
+  transform-origin: calc(100% - 104px) 120%;
+}
+
+.wl-say.rosa::after {
+  right: 97px;
+  right: 24.9cqw;
+}
+
+/* the logo's three dots: someone is about to speak */
+.wl-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 11px 13px;
+}
+
+.wl-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ee6a3c;
+}
+
+.wl-typing i:nth-child(3) {
+  background: #f5b82e;
+}
+
+.wl-typing.luca {
+  left: 72px;
+  left: 18.5cqw;
+  top: 300px;
+  top: 76.9cqw;
+}
+
+.wl-typing.luca::after {
+  left: 22px;
+}
+
+.wl-typing.rosa {
+  right: 86px;
+  right: 22cqw;
+  top: 218px;
+  top: 55.9cqw;
+}
+
+.wl-typing.rosa::after {
+  right: 22px;
+}
+
+/* the parts that move, turning on their own base or hinge */
+.wl-scene .wl-shut.l {
+  transform-origin: 0% 50%;
+}
+
+.wl-scene .wl-shut.r {
+  transform-origin: 100% 50%;
+}
+
+.wl-scene :is(.wl-head, .wl-cup, .wl-shut, .wl-tail, .wl-wash, .wl-sway-soft, .wl-can) {
+  transform-box: fill-box;
+}
+
+.wl-scene .wl-head {
+  transform-origin: 50% 100%;
+}
+
+.wl-scene .wl-cup {
+  transform-origin: 20% 90%;
+}
+
+/* ---------- the movement, once the intro has gone ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .wl.playing .gate-title {
+    animation: wl-rise 0.5s ease-out 0.08s both;
+  }
+
+  .wl.playing .wl-dots i {
+    animation: wl-tick 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  .wl.playing .wl-dots i:nth-child(1) {
+    animation-delay: 0.45s;
+  }
+
+  .wl.playing .wl-dots i:nth-child(2) {
+    animation-delay: 0.65s;
+  }
+
+  .wl.playing .wl-dots i:nth-child(3) {
+    animation-delay: 0.85s;
+  }
+
+  .wl.playing .gate-over {
+    animation: wl-rise 0.5s ease-out 0.95s both;
+  }
+
+  .wl.playing .wl-tagline {
+    animation: wl-rise 0.5s ease-out 1.05s both;
+  }
+
+  .wl.playing .gate-card {
+    animation: wl-rise 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) 0.15s both;
+  }
+
+  .wl-say,
+  .wl-typing {
+    animation:
+      wl-in 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) var(--in, 0s) both,
+      wl-out 0.3s ease-in var(--out, 9999s) forwards;
+  }
+
+  .wl-typing {
+    animation-duration: 0.25s, 0.15s;
+    animation-timing-function: ease-out, ease-in;
+  }
+
+  .wl-typing i {
+    animation: wl-wait 1s ease-in-out infinite;
+  }
+
+  .wl-typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .wl-typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /* a window's shutters swing open */
+  .wl.playing .wl-shut {
+    animation: wl-open 0.75s cubic-bezier(0.35, 0.6, 0.25, 1) 0.35s both;
+  }
+
+  /* the cat's tail */
+  .wl.playing .wl-tail {
+    transform-origin: 100% 100%;
+    animation: wl-flick 3.4s ease-in-out 1.3s infinite;
+  }
+
+  /* the washing on the line, each piece at its own pace */
+  .wl.playing .wl-wash {
+    transform-origin: 50% 0%;
+    animation: wl-sway 3.4s ease-in-out -1s infinite alternate;
+  }
+
+  .wl.playing .wl-wash.b {
+    animation-duration: 3.9s;
+    animation-delay: -2.2s;
+  }
+
+  .wl.playing .wl-wash.c {
+    animation-duration: 4.3s;
+    animation-delay: -0.4s;
+  }
+
+  .wl.playing .wl-wash.d {
+    animation-duration: 3.6s;
+    animation-delay: -1.7s;
+  }
+
+  .wl.playing .wl-wash.e {
+    animation-duration: 3.2s;
+    animation-delay: -2.9s;
+  }
+
+  .wl.playing .wl-wash.f {
+    animation-duration: 4.1s;
+    animation-delay: -0.9s;
+  }
+
+  .wl.playing .wl-wash.g {
+    animation-duration: 3s;
+    animation-delay: -1.3s;
+  }
+
+  /* plants in a breeze */
+  .wl.playing .wl-sway-soft {
+    transform-origin: 50% 100%;
+    animation: wl-soft 4.6s ease-in-out infinite alternate;
+  }
+
+  /* Rosa waters her geraniums */
+  .wl.playing .wl-can {
+    transform-origin: 0% 75%;
+    animation: wl-water 2.6s ease-in-out 0.8s infinite;
+  }
+
+  .wl.playing .wl-drops {
+    animation: wl-pour 2.6s linear 0.8s infinite both;
+  }
+
+  .wl.playing .wl-drops circle {
+    animation: wl-drop 0.7s linear infinite;
+  }
+
+  .wl.playing .wl-drops circle:nth-child(2) {
+    animation-delay: -0.23s;
+  }
+
+  .wl.playing .wl-drops circle:nth-child(3) {
+    animation-delay: -0.46s;
+  }
+
+  /* Luca's espresso */
+  .wl.playing .wl-steam path {
+    animation: wl-steam 2.4s ease-out infinite;
+  }
+
+  .wl.playing .wl-steam path:nth-child(2) {
+    animation-delay: -1.2s;
+  }
+}
+
+/* with reduced motion the scene is still: the shutters already open, the cat in the window */
+@media (prefers-reduced-motion: reduce) {
+  .wl-scene .wl-shut {
+    transform: scaleX(-1);
+  }
+}
+
+/* before the intro has gone, and with reduced motion, the drops stay hidden */
+.wl-scene .wl-drops {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wl.playing .wl-scene .wl-drops {
+    opacity: 1;
+  }
+}
+
+@keyframes wl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes wl-tick {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes wl-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wl-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+}
+
+@keyframes wl-wait {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes wl-open {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes wl-flick {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+
+  80% {
+    transform: rotate(-16deg);
+  }
+
+  90% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes wl-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes wl-soft {
+  from {
+    transform: rotate(-2deg);
+  }
+
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes wl-water {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  30%,
+  70% {
+    transform: rotate(13deg);
+  }
+}
+
+@keyframes wl-pour {
+  0%,
+  28% {
+    opacity: 0;
+  }
+
+  36%,
+  68% {
+    opacity: 1;
+  }
+
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wl-drop {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+
+@keyframes wl-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

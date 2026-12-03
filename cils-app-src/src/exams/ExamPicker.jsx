@@ -4,6 +4,7 @@
  * on the Oggi and Prove screens. Everything on it comes from catalog.js.
  */
 import { useState } from 'react';
+import { firstName } from '../shell/greetings.js';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { EXAMS, EXAM_BY_ID, LEVELS } from './catalog.js';
 
@@ -13,6 +14,8 @@ export default function ExamPicker({ current, onPick, onClose }) {
   const [examId, setExamId] = useState(null);
   const [level, setLevel] = useState(null);
   const exam = examId && EXAM_BY_ID[examId];
+  // Right after the welcome (no exam chosen yet), the picker says hello by name.
+  const [name] = useState(() => (current ? '' : firstName()));
 
   if (!exam) {
     return (
@@ -23,6 +26,12 @@ export default function ExamPicker({ current, onPick, onClose }) {
               <button type="button" className="im-pick-back" onClick={onClose} aria-label="Chiudi senza cambiare">
                 <IconBack />
               </button>
+            )}
+            {name && (
+              <div className="pick-hello">
+                <h2>Ciao, {name}!</h2>
+                <p>Ti diamo il benvenuto in Allora. Due domande e si comincia.</p>
+              </div>
             )}
             <span className="im-overline">Passo 1 di 2</span>
             <h1>Quale esame prepari?</h1>

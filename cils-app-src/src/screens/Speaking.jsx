@@ -1,11 +1,12 @@
 /*
- * Orale · Produzione: choose a speaking task, hear it read aloud, record the
+ * Orale · Produzione: choose a theme, then a speaking task; hear it read aloud, record the
  * answer with live speech-to-text (or type it), then compare it with the model
  * answer and rate yourself. Same rules as before; the clock beside the record
  * button is new and only shows how long the recording has run.
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import {
+  N as usePersistentState,
   isSpeechSupported,
   recordAttempt,
   speakLine,
@@ -428,25 +429,95 @@ function SpeakingTask({ task, onClose }) {
   );
 }
 
-export default function Speaking() {
-  const [level, setLevel] = useState(null);
+/*
+ * The thirty tracks in six themes, each with one of the app's photos: Produzione
+ * opens on the themes, and a theme on its tracks. Every topic of the tasks
+ * belongs to exactly one theme.
+ */
+export const THEMES = [
+  {
+    id: 'te',
+    title: 'Parlare di te',
+    photo: 'aperitivo',
+    topics: ['Presentarsi', 'I miei preferiti', 'Esperienze personali', "Paese d'origine", 'Giornata tipo', 'Tempo & stagioni'],
+  },
+  { id: 'casa', title: 'Casa e famiglia', photo: 'famiglia', topics: ['Casa & famiglia'] },
+  { id: 'quotidiana', title: 'Vita quotidiana', photo: 'strada', topics: ['Vita quotidiana', 'Tecnologia & vita moderna', 'Salute'] },
+  { id: 'cibo', title: 'Cibo e spesa', photo: 'mercato', topics: ['Cibo & shopping'] },
+  { id: 'lavoro', title: 'Lavoro e studio', photo: 'colleghi', topics: ['Lavoro & studio', 'Lavoro & futuro'] },
+  {
+    id: 'citta',
+    title: 'Città e servizi',
+    photo: 'municipio',
+    topics: ['Città & luoghi', 'Trasporti', 'Servizi & burocrazia', 'Cultura & tradizioni', 'Integrazione & vita in Italia', 'Viaggi & vacanze'],
+  },
+].map((theme) => ({ ...theme, photo: scene(theme.photo) }));
+
+export const THEME_BY_ID = Object.fromEntries(THEMES.map((theme) => [theme.id, theme]));
+export const TASK_COUNT = tasks.length;
+
+const tasksOf = (theme, level) => tasks.filter((task) => theme.topics.includes(task.topic) && (!level || task.level === level));
+
+// The level chosen on the themes stays chosen on a theme's tracks (and next time).
+function useLevel() {
+  return usePersistentState('or_level', null);
+}
+
+function LevelPills({ level, setLevel, all = 'Tutti' }) {
+  return (
+    <div className="im-pills im-sp-levels" role="group" aria-label="Livello">
+      <button type="button" className={level === null ? 'on' : ''} aria-pressed={level === null} onClick={() => setLevel(null)}>
+        {all}
+      </button>
+      {LEVELS.map((n) => (
+        <button key={n} type="button" className={level === n ? 'on' : ''} aria-pressed={level === n} onClick={() => setLevel(n)}>
+          {LEVEL_LABEL[n]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// Produzione: the six themes as photo tiles, with how many tracks each has at the chosen level.
+export function SpeakingThemes({ onOpen }) {
+  const [level, setLevel] = useLevel();
+  return (
+    <div className="im-sp-screen">
+      <LevelPills level={level} setLevel={setLevel} />
+      <div className="or-tiles">
+        {THEMES.map((theme) => {
+          const count = tasksOf(theme, level).length;
+          if (!count) return null;
+          return (
+            <button key={theme.id} type="button" className="im-tile" onClick={() => onOpen(theme.id)}>
+              <img src={theme.photo} alt="" />
+              <span className="im-scrim" aria-hidden="true" />
+              <span className="im-tile-text">
+                <b>{theme.title}</b>
+                <small>{count === 1 ? '1 traccia' : `${count} tracce`}</small>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="or-note">Ogni traccia: circa 1–2 minuti a voce, poi la tua trascrizione accanto a un modello.</p>
+    </div>
+  );
+}
+
+// One theme: its tracks, as before, each opening on its own screen.
+export default function Speaking({ themeId }) {
+  const [level, setLevel] = useLevel();
   const [openId, setOpenId] = useState(null);
 
-  const visible = level ? tasks.filter((task) => task.level === level) : tasks;
+  const theme = THEME_BY_ID[themeId];
+  const visible = theme ? tasksOf(theme, level) : level ? tasks.filter((task) => task.level === level) : tasks;
   const openTask = tasks.find((task) => task.id === openId);
 
   return (
     <div className="im-sp-screen">
-      <div className="im-pills im-sp-levels" role="group" aria-label="Livello">
-        <button type="button" className={level === null ? 'on' : ''} aria-pressed={level === null} onClick={() => setLevel(null)}>
-          Tutti i livelli
-        </button>
-        {LEVELS.map((n) => (
-          <button key={n} type="button" className={level === n ? 'on' : ''} aria-pressed={level === n} onClick={() => setLevel(n)}>
-            {LEVEL_LABEL[n]}
-          </button>
-        ))}
-      </div>
+      <LevelPills level={level} setLevel={setLevel} />
+      {visible.length === 0 && <p className="or-note">Nessuna traccia di questo livello qui: scegli un altro livello.</p>}
 
       <ul className="im-rows">
         {visible.map((task) => {

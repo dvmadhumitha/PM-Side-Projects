@@ -3,10 +3,11 @@
  * Shown full screen the first time the app opens, and again from the chip
  * on the Oggi and Prove screens. Everything on it comes from catalog.js.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { firstName } from '../shell/greetings.js';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { EXAMS, EXAM_BY_ID, LEVELS } from './catalog.js';
+import Certificate from './Certificate.jsx';
 
 const MONOGRAM = { cils: 'Ci', celi: 'Ce', plida: 'Pl' };
 
@@ -16,6 +17,12 @@ export default function ExamPicker({ current, onPick, onClose }) {
   const exam = examId && EXAM_BY_ID[examId];
   // Right after the welcome (no exam chosen yet), the picker says hello by name.
   const [name] = useState(() => (current ? '' : firstName()));
+  // The certificate carries the name; it writes itself only the first time it shows.
+  const [certName] = useState(firstName);
+  const [intro] = useState({ played: false });
+  useEffect(() => {
+    if (certName) intro.played = true;
+  });
 
   if (!exam) {
     return (
@@ -33,6 +40,7 @@ export default function ExamPicker({ current, onPick, onClose }) {
                 <p>Ti diamo il benvenuto in Allora. Due domande e si comincia.</p>
               </div>
             )}
+            {certName && <Certificate name={certName} intro={!intro.played} />}
             <span className="im-overline">Passo 1 di 2</span>
             <h1>Quale esame prepari?</h1>
             <p>Which exam are you preparing for?</p>
@@ -92,6 +100,8 @@ export default function ExamPicker({ current, onPick, onClose }) {
           <h1>A che livello?</h1>
           <p>Which level?</p>
         </header>
+
+        {certName && <Certificate small name={certName} exam={exam.name} level={level} />}
 
         <ul className="im-pick-list">
           {LEVELS.filter((l) => exam.levels[l]).map((l) => {

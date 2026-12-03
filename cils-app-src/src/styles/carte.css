@@ -1,0 +1,144 @@
+/*
+ * Carte (screens/Flashcards.jsx): each card shows its own word's photo, or the
+ * word on its deck's colour; "Ascolta" is a labelled button on the card.
+ */
+
+/* The card fits the screen: "Ancora" and "La so" stay above the tab bar on small phones. */
+.im-app .im-fc-face {
+  min-height: clamp(260px, calc(100vh - 470px), 360px);
+  min-height: clamp(260px, calc(100dvh - 470px), 360px);
+  padding: 22px 22px 80px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+  text-align: left;
+}
+
+.im-app .im-fc-face .im-fc-text {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.im-app .im-fc-face.type {
+  background: var(--tint, #e7f1ec);
+}
+
+.im-app .im-fc-face.type .im-overline {
+  color: #1e6b4f;
+}
+
+.im-app .im-fc-face.type .im-fc-word {
+  color: #13241b;
+}
+
+.im-app .im-fc-face.type .im-fc-example {
+  color: #33443a;
+}
+
+.im-app .im-fc-example {
+  font: italic 400 17px/1.4 var(--font-display);
+}
+
+/* the colours deck: the colour itself, the word under it */
+.im-app .im-fc-face.colour {
+  justify-content: space-between;
+}
+
+.im-app .im-fc-face.colour .im-fc-swatch {
+  width: 92px;
+  height: 92px;
+  margin-top: 28px;
+}
+
+/* the deck's name, quietly, at the top */
+.im-app .im-fc-decklabel {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  max-width: 64%;
+  font: 700 11.5px/1.25 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+  color: rgba(19, 36, 27, 0.5);
+}
+
+.im-app .im-fc-decklabel.on-photo {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- "Ascolta" and "Tocca per girare", on the card's bottom edge ---------- */
+
+.im-app .im-fc-cardbar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 40px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  pointer-events: none;
+}
+
+.im-app .im-fc-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: #1e6b4f;
+  color: #fff;
+  font: 700 15px/1 var(--font-ui);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.im-app .im-fc-listen .dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: #1e6b4f;
+}
+
+.im-app .im-fc-cardbar.on-dark .im-fc-listen {
+  background: #fff;
+  color: #13241b;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.im-app .im-fc-cardbar.on-dark .im-fc-listen .dot {
+  background: #1e6b4f;
+  color: #fff;
+}
+
+.im-app .im-fc-listen:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.im-app .im-fc-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 13px/1.2 var(--font-ui);
+  color: #5d6b62;
+}
+
+.im-app .im-fc-cardbar.on-dark .im-fc-turn {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (min-width: 620px) {
+  .im-app .im-fc-face {
+    min-height: 400px;
+  }
+}

@@ -1,0 +1,231 @@
+/*
+ * Visivo: the room's photo as big as the phone allows, sliding sideways to
+ * look around, and full screen with "Ingrandisci" (Oa and ka in app.js).
+ */
+
+.im-app .pd-view {
+  position: relative;
+}
+
+.im-app .pd-pan {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 22px;
+}
+
+.im-app .pd-pan::-webkit-scrollbar {
+  display: none;
+}
+
+.im-app .pd-pan .pd-stage {
+  max-width: none;
+}
+
+/* a photo wider than the screen: no frame, so it reads as a view to explore */
+.im-app .pd-view.wide .pd-photo {
+  border: 0;
+  border-radius: 0;
+}
+
+.im-app .pd-grow {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #13241b;
+  font: 700 14px/1 var(--font-ui);
+  box-shadow: 0 6px 16px rgba(19, 36, 27, 0.22);
+  cursor: pointer;
+}
+
+.im-app .pd-swipe {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 9;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(19, 36, 27, 0.8);
+  color: #fff;
+  font: 600 13px/1 var(--font-ui);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: pd-swipe 3.4s ease-in-out both;
+}
+
+@keyframes pd-swipe {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+
+  12%,
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- the room's page on a phone: the photo runs edge to edge ---------- */
+
+.im-app .im-visivo-room .pd-shell {
+  padding: 0 0 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.im-app .im-visivo-room .pd-view:not(.full) {
+  margin: 0 calc(var(--im-gutter) * -1);
+}
+
+.im-app .im-visivo-room .pd-pan {
+  border-radius: 0;
+}
+
+.im-app .im-visivo-room .pd-photo {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 760px) {
+  .im-app .im-visivo-room .pd-view:not(.full) {
+    margin: 0;
+  }
+
+  .im-app .im-visivo-room .pd-pan,
+  .im-app .im-visivo-room .pd-photo {
+    border-radius: 22px;
+  }
+}
+
+/* ---------- full screen ---------- */
+
+.im-app .pd-view.full {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-top: env(safe-area-inset-top);
+  background: #0f1a14;
+  animation: pd-full-in 0.25s ease-out both;
+}
+
+@keyframes pd-full-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.im-app .pd-view.full .pd-pan {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.im-app .pd-view.full .pd-photo {
+  border: 0;
+  border-radius: 0;
+}
+
+.im-app .pd-full-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 12px 20px;
+  color: #f7f4ec;
+}
+
+.im-app .pd-full-top b {
+  display: block;
+  font: 500 24px/1.1 var(--font-display);
+}
+
+.im-app .pd-full-top span {
+  display: block;
+  margin-top: 4px;
+  font: 500 13px/1.2 var(--font-ui);
+  color: #b9c7bd;
+}
+
+.im-app .pd-full-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+
+.im-app .pd-full-words {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.im-app .pd-full-words::-webkit-scrollbar {
+  display: none;
+}
+
+.im-app .pd-full-words button {
+  flex: none;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8efe9;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .pd-full-words b {
+  display: block;
+  font: 600 14px/1.15 var(--font-ui);
+}
+
+.im-app .pd-full-words small {
+  display: block;
+  margin-top: 2px;
+  font: 500 12px/1.1 var(--font-ui);
+  color: #a9b8ad;
+}
+
+.im-app .pd-full-words button.on {
+  background: #f7f4ec;
+  color: #13241b;
+}
+
+.im-app .pd-full-words button.on small {
+  color: #5d6b62;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-app .pd-swipe,
+  .im-app .pd-view.full {
+    animation: none;
+  }
+}

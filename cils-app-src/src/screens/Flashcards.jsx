@@ -20,6 +20,7 @@ import {
   qe as getWordsOfTheDay,
   tt as ALL_CARDS,
 } from '../app.js';
+import cardPhotos from '../data/card-photos.json';
 import decks from '../data/flashcard-decks.json';
 import { ScoreLine } from '../shell/celebrate.jsx';
 import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
@@ -29,31 +30,31 @@ import TaskScreen from './TaskScreen.jsx';
 const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
 const QUIZ_PHOTO = scene('biblioteca');
 
-// The photo inside each card: a place that goes with the deck's topic, so the
-// card carries the picture instead of a header above it. Words stay as type.
-const DECK_PHOTO = {
-  everyday: 'via-negozi',
-  health: 'medico',
-  work: 'ufficio',
-  transport: 'stazione',
-  services: 'municipio',
-  food: 'mercato',
-  home: 'soggiorno',
-  city: 'strada',
-  'verbs-daily': 'camera',
-  'verbs-move': 'persona',
-  'verbs-essential': 'classe',
-  abbigliamento: 'via-negozi',
-  tecnologia: 'telefono',
-  famiglia: 'famiglia',
-  seasons: 'parco',
-  'frasi-utili': 'cortesia',
-  'appuntamenti-servizi': 'cortesia',
-  'tempo-libero-trasporti': 'parco-fontana',
-  'esame-essenziali': 'classe',
-  'prova-orale': 'classe',
+/*
+ * A card shows a photo of its own word when there is one (data/card-photos.json:
+ * a whole photo, or one object framed in a bigger photo). A word you can't
+ * picture ("ogni giorno", "guarire") shows as type on its deck's colour, with
+ * its example, rather than under a photo that says nothing about it.
+ */
+const PHOTO_ROOT = `${import.meta.env.BASE_URL}img/`;
+const photoFor = (card) => {
+  const spec = cardPhotos[card.it];
+  return spec && typeof spec === 'object' ? { ...spec, src: PHOTO_ROOT + spec.img } : null;
 };
-const deckPhoto = (deckId) => scene(DECK_PHOTO[deckId] || 'biblioteca');
+
+// The deck's colour for its type cards: terracotta for verbs, gold for time and
+// numbers, green for everything else.
+const TINT = {
+  verbs: '#f8e5dd',
+  'verbs-essential': '#f8e5dd',
+  'verbs-daily': '#f8e5dd',
+  'verbs-move': '#f8e5dd',
+  adjectives: '#f6ecd6',
+  time: '#f6ecd6',
+  numbers: '#f6ecd6',
+  calendar: '#f6ecd6',
+};
+const tintFor = (deckId) => TINT[deckId] || '#e7f1ec';
 
 // The decks offered first in the deck sheet; the rest follow under "Altri mazzi".
 const FEATURED_DECK_IDS = new Set([
@@ -92,6 +93,15 @@ function IconSpeaker({ size = 22 }) {
     <svg {...line} width={size} height={size}>
       <path d="M11 5L6 9H2v6h4l5 4V5z" />
       <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+    </svg>
+  );
+}
+
+function IconTurn({ size = 14 }) {
+  return (
+    <svg {...line} width={size} height={size}>
+      <path d="M3 12a9 9 0 0 1 15.5-6.3L21 8" />
+      <path d="M21 3v5h-5" />
     </svg>
   );
 }
@@ -254,9 +264,10 @@ function WordOfTheDay({ word }) {
 
 /* ---------- the side of the card that is showing ---------- */
 
-// Front: the word, as type, on its deck's photo (the colours deck shows the colour
-// on white instead). Back: the translation and an example, on green.
-function CardFace({ card, flipped, isPhraseCard, colour, photo }) {
+// Front: the word on its own photo, or as type on the deck's colour (the colours
+// deck shows the colour itself). Back: the translation and the example, on green.
+// "Ascolta" and "Tocca per girare" sit under the text, outside this face.
+function CardFace({ card, flipped, isPhraseCard, colour, photo, tint }) {
   if (flipped) {
     return (
       <span className="im-fc-face back">
@@ -264,26 +275,34 @@ function CardFace({ card, flipped, isPhraseCard, colour, photo }) {
           <span className="im-overline on-photo">{isPhraseCard ? 'Risposta' : 'Inglese'}</span>
           <span className={`im-fc-word${sizeOf(card.en)}`}>{card.en}</span>
           {card.ex && <span className="im-fc-example">“{card.ex}”</span>}
-          <span className="im-fc-hint">Tocca per girare</span>
+        </span>
+      </span>
+    );
+  }
+  const overline = isPhraseCard ? card.deckLabel : 'Italiano';
+  if (photo) {
+    const framed = photo.z ? { objectPosition: `${photo.x}% ${photo.y}%`, transform: `scale(${photo.z})`, transformOrigin: `${photo.x}% ${photo.y}%` } : undefined;
+    return (
+      <span className="im-fc-face photo">
+        <img src={photo.src} alt="" style={framed} />
+        <span className="im-fc-scrim" aria-hidden="true" />
+        <span className="im-fc-decklabel on-photo">{card.deckLabel}</span>
+        <span className="im-fc-text">
+          <span className="im-overline on-photo">{overline}</span>
+          <span className={`im-fc-word${sizeOf(card.it)}`}>{card.it}</span>
         </span>
       </span>
     );
   }
   return (
-    <span className={`im-fc-face${photo ? ' photo' : ''}`}>
+    <span className={`im-fc-face type${colour ? ' colour' : ''}`} style={{ '--tint': tint }}>
+      {/* a phrase card already names its deck in the overline */}
+      {!isPhraseCard && <span className="im-fc-decklabel">{card.deckLabel}</span>}
       {colour && <span className="im-fc-swatch" style={{ background: colour }} aria-hidden="true" />}
-      {photo && (
-        <>
-          <img src={photo} alt="" />
-          <span className="im-fc-scrim" aria-hidden="true" />
-        </>
-      )}
       <span className="im-fc-text">
-        <span className={`im-overline${photo ? ' on-photo' : ''}`}>
-          {isPhraseCard ? card.deckLabel : `Italiano · ${card.deckLabel}`}
-        </span>
+        <span className="im-overline">{overline}</span>
         <span className={`im-fc-word${sizeOf(card.it)}`}>{card.it}</span>
-        <span className="im-fc-hint">Tocca per girare</span>
+        {!isPhraseCard && card.ex && <span className="im-fc-example">“{card.ex}”</span>}
       </span>
     </span>
   );
@@ -329,8 +348,11 @@ export default function Flashcards() {
   // The phrase decks have an English prompt on the front and the Italian on the back.
   const isPhraseCard = Boolean(card) && PHRASE_DECK_IDS.has(card.deckId);
   const colour = card && card.deckId === 'colours' ? colourForWord(card.it) : null;
-  const photo = card && !colour ? deckPhoto(card.deckId) : null;
+  const photo = card && !colour ? photoFor(card) : null;
   const canSpeak = isSpeechSupported();
+  // The Italian can be heard from both sides; a phrase card's front is English.
+  const canListen = Boolean(card) && (!isPhraseCard || flipped);
+  const onDark = flipped || Boolean(photo);
 
   useEffect(() => () => stopSpeech(), []);
 
@@ -444,19 +466,25 @@ export default function Flashcards() {
                   isPhraseCard={isPhraseCard}
                   colour={colour}
                   photo={photo}
+                  tint={tintFor(card.deckId)}
                 />
               </button>
-              {!isPhraseCard && (
-                <button
-                  type="button"
-                  className="im-fc-speak"
-                  onClick={speak}
-                  disabled={!canSpeak}
-                  aria-label="Ascolta la pronuncia"
-                >
-                  <IconSpeaker />
-                </button>
-              )}
+              {/* Over the card's bottom edge: hear it, and how to turn it. */}
+              <div className={`im-fc-cardbar${onDark ? ' on-dark' : ''}`}>
+                {canListen ? (
+                  <button type="button" className="im-fc-listen" onClick={speak} disabled={!canSpeak}>
+                    <span className="dot" aria-hidden="true">
+                      <IconSpeaker size={16} />
+                    </span>
+                    {canSpeak ? 'Ascolta' : 'Audio non disponibile'}
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <span className="im-fc-turn" aria-hidden="true">
+                  <IconTurn /> Tocca per girare
+                </span>
+              </div>
               {/* Tells a screen reader what is on the other side once the card is turned. */}
               <span className="im-sr" aria-live="polite">
                 {flipped ? card.en : ''}

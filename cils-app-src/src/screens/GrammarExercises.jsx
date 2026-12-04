@@ -647,7 +647,8 @@ const EXERCISE = {
 
 /* ---------- one topic, full screen ---------- */
 
-function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onClose }) {
+// Also used by Grammatica's cards (screens/Grammar.jsx), with the card's photo.
+export function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onClose, photo = PHOTO }) {
   const [footerSlot, setFooterSlot] = useState(null);
   const set = entry.sets[setIndex] || entry.sets[0];
   const isLastSet = setIndex >= entry.sets.length - 1;
@@ -656,13 +657,13 @@ function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onClose })
   // After a checked set: on to the topic's next set, then on to the next topic.
   const frame = {
     footerSlot,
-    nextLabel: isLastSet ? 'Prossimo tema' : 'Prossima serie',
-    onNext: isLastSet ? () => onOpenTopic(next.topic) : () => onSelectSet(setIndex + 1),
+    nextLabel: isLastSet ? (next ? 'Prossimo tema' : 'Fine') : 'Prossima serie',
+    onNext: isLastSet ? () => (next ? onOpenTopic(next.topic) : window.history.back()) : () => onSelectSet(setIndex + 1),
   };
 
   return (
     <TaskScreen
-      photo={PHOTO}
+      photo={photo}
       title={entry.topic}
       onClose={onClose}
       closeLabel="Tutti gli esercizi"

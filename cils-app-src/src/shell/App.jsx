@@ -16,7 +16,6 @@ import {
   Dictionary,
   ExamSeries,
   ExamSimulation,
-  GrammarRules,
   ItalyExplorer,
   PhotoExplorer,
   PracticeTest,
@@ -24,7 +23,6 @@ import {
   QuickReference,
   Shadowing,
   SkillGuide,
-  Translation,
   VisualDictionary,
   emptyPracticeAnswers,
   gateEnabled,
@@ -50,10 +48,11 @@ import {
 import { exercisesFor } from '../exams/bank.js';
 import { openRequest, useResume } from './resume.js';
 import { choiceLabel, resolveChoice } from '../exams/catalog.js';
+import { grammarCard } from '../data/grammar-map.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
 import { useDone } from '../exams/progress.js';
 import Flashcards from '../screens/Flashcards.jsx';
-import GrammarExercises from '../screens/GrammarExercises.jsx';
+import { GrammarCard, GrammarHome } from '../screens/Grammar.jsx';
 import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
@@ -778,11 +777,6 @@ export default function App() {
       { id: 'pratica', label: 'Scrittura', render: () => <Writing /> },
       { id: 'guida', label: 'Guida', render: () => <SkillGuide skillId="scrittura" onGo={go} /> },
     ],
-    grammatica: [
-      { id: 'esercizi', label: 'Esercizi', render: () => <GrammarExercises /> },
-      { id: 'traduzione', label: 'Traduzione', render: () => <Translation /> },
-      { id: 'regole', label: 'Regole', render: () => <GrammarRules /> },
-    ],
     esame: [
       // Four tabs, so the labels are short: they must fit side by side on a small phone.
       { id: 'simulazione', label: 'Simulazione', render: () => <SimulationStart onStart={startExam} /> },
@@ -885,6 +879,12 @@ export default function App() {
         </div>
       </div>
     );
+  } else if (route === 'grammatica') {
+    // Grammatica: three segments with three photo cards each (screens/Grammar.jsx).
+    screen = <GrammarHome onOpen={(id) => go(`gr-${id}`)} onBack={() => up('prove')} />;
+  } else if (route.startsWith('gr-') && grammarCard(route.slice(3))) {
+    const card = grammarCard(route.slice(3));
+    screen = <GrammarCard key={card.id} card={card} onBack={() => up('grammatica')} />;
   } else if (sectionTabs[route]) {
     const section = PROVE_BY_ID[route];
     const hasAudio = route === 'ascolto' || route === 'esame';

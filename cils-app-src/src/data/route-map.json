@@ -32,28 +32,22 @@
     "orale-esaminatore"
   ],
   "exercises": [
-    "grammatica",
-    "esercizi"
+    "grammatica"
   ],
   "preposizioni": [
-    "grammatica",
-    "regole"
+    "gr-preposizioni"
   ],
   "grammar": [
-    "grammatica",
-    "regole"
+    "grammatica"
   ],
   "tempi": [
-    "grammatica",
-    "regole"
+    "gr-passato"
   ],
   "pronomi": [
-    "grammatica",
-    "regole"
+    "gr-pronomi"
   ],
   "traduzione": [
-    "grammatica",
-    "traduzione"
+    "gr-traduzioni"
   ],
   "serie": [
     "esame",

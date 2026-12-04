@@ -1,0 +1,676 @@
+{
+  "presente": {
+    "title": "Presente indicativo",
+    "cards": [
+      {
+        "title": "-are, -ere, -ire",
+        "text": "Habits, facts and what is happening now.",
+        "table": {
+          "head": [
+            "",
+            "parlare",
+            "scrivere",
+            "dormire"
+          ],
+          "rows": [
+            [
+              "io",
+              "parl**o**",
+              "scriv**o**",
+              "dorm**o**"
+            ],
+            [
+              "tu",
+              "parl**i**",
+              "scriv**i**",
+              "dorm**i**"
+            ],
+            [
+              "lui, lei",
+              "parl**a**",
+              "scriv**e**",
+              "dorm**e**"
+            ],
+            [
+              "noi",
+              "parl**iamo**",
+              "scriv**iamo**",
+              "dorm**iamo**"
+            ],
+            [
+              "voi",
+              "parl**ate**",
+              "scriv**ete**",
+              "dorm**ite**"
+            ],
+            [
+              "loro",
+              "parl**ano**",
+              "scriv**ono**",
+              "dorm**ono**"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Finire, capire: -isc-",
+        "text": "Some -ire verbs add -isc-, but not with noi and voi.",
+        "rows": [
+          {
+            "it": "Fin**isco** alle sei.",
+            "en": "I finish at six."
+          },
+          {
+            "it": "Cap**isci** l’italiano?",
+            "en": "Do you understand Italian?"
+          },
+          {
+            "it": "Prefer**iamo** il treno.",
+            "en": "We prefer the train."
+          }
+        ]
+      },
+      {
+        "title": "Irregolari: essere, avere",
+        "rows": [
+          {
+            "it": "**essere**: sono, sei, è, siamo, siete, sono",
+            "en": "to be"
+          },
+          {
+            "it": "**avere**: ho, hai, ha, abbiamo, avete, hanno",
+            "en": "to have"
+          },
+          {
+            "it": "**andare**: vado, vai, va, andiamo, andate, vanno",
+            "en": "to go"
+          }
+        ]
+      },
+      {
+        "title": "Altri irregolari",
+        "rows": [
+          {
+            "it": "**fare**: faccio, fai, fa, facciamo, fate, fanno",
+            "en": "to do, to make"
+          },
+          {
+            "it": "**venire**: vengo, vieni, viene, veniamo, venite, vengono",
+            "en": "to come"
+          },
+          {
+            "it": "**uscire**: esco, esci, esce, usciamo, uscite, escono",
+            "en": "to go out"
+          }
+        ]
+      }
+    ]
+  },
+  "modali": {
+    "title": "Verbi modali",
+    "cards": [
+      {
+        "title": "Volere, potere, dovere",
+        "formula": "modale + **infinito**",
+        "rows": [
+          {
+            "it": "**Voglio** parlare con il medico.",
+            "en": "I want to speak to the doctor."
+          },
+          {
+            "it": "**Puoi** venire domani?",
+            "en": "Can you come tomorrow?"
+          },
+          {
+            "it": "**Devo** compilare il modulo.",
+            "en": "I have to fill in the form."
+          }
+        ]
+      },
+      {
+        "title": "Le forme",
+        "table": {
+          "head": [
+            "",
+            "volere",
+            "potere",
+            "dovere"
+          ],
+          "rows": [
+            [
+              "io",
+              "voglio",
+              "posso",
+              "devo"
+            ],
+            [
+              "tu",
+              "vuoi",
+              "puoi",
+              "devi"
+            ],
+            [
+              "lui, lei",
+              "vuole",
+              "può",
+              "deve"
+            ],
+            [
+              "noi",
+              "vogliamo",
+              "possiamo",
+              "dobbiamo"
+            ],
+            [
+              "voi",
+              "volete",
+              "potete",
+              "dovete"
+            ],
+            [
+              "loro",
+              "vogliono",
+              "possono",
+              "devono"
+            ]
+          ]
+        },
+        "note": "**Vorrei** = I would like: Vorrei prenotare una visita."
+      }
+    ]
+  },
+  "negazione": {
+    "title": "Negazione",
+    "cards": [
+      {
+        "title": "Non + verbo",
+        "text": "Non goes before the verb, and Italian keeps both negative words.",
+        "rows": [
+          {
+            "it": "**Non** capisco **niente**.",
+            "en": "I don’t understand anything."
+          },
+          {
+            "it": "**Non** c’è **nessuno**.",
+            "en": "There’s nobody here."
+          },
+          {
+            "it": "**Non** vado **mai** al cinema.",
+            "en": "I never go to the cinema."
+          }
+        ]
+      },
+      {
+        "title": "Non… ancora, non… più",
+        "rows": [
+          {
+            "it": "**Non** ho **ancora** mangiato.",
+            "en": "I haven’t eaten yet."
+          },
+          {
+            "it": "**Non** abito **più** a Roma.",
+            "en": "I don’t live in Rome any more."
+          },
+          {
+            "it": "**Non** parlo **né** inglese **né** francese.",
+            "en": "I speak neither English nor French."
+          }
+        ]
+      }
+    ]
+  },
+  "passato": {
+    "title": "Passato prossimo",
+    "cards": [
+      {
+        "title": "Avere o essere",
+        "formula": "**avere** / **essere** + participio",
+        "text": "Most verbs take avere. Many verbs of movement or change, and every reflexive verb, take essere.",
+        "rows": [
+          {
+            "it": "**Ho** mangiato una pizza.",
+            "en": "I ate a pizza."
+          },
+          {
+            "it": "**Sono** andata al mare.",
+            "en": "I went to the seaside."
+          }
+        ],
+        "note": "Con essere: **andare, venire, partire, arrivare, uscire, tornare, restare, nascere**"
+      },
+      {
+        "title": "Con essere, il participio cambia",
+        "text": "With essere the participle agrees with the subject: -o, -a, -i, -e.",
+        "rows": [
+          {
+            "it": "Marco è andat**o** a Roma.",
+            "en": "Marco went to Rome."
+          },
+          {
+            "it": "Anna è andat**a** a Roma.",
+            "en": "Anna went to Rome."
+          },
+          {
+            "it": "Siamo andat**i** al cinema.",
+            "en": "We went to the cinema."
+          }
+        ]
+      },
+      {
+        "title": "Il participio",
+        "formula": "-are → **-ato** · -ere → **-uto** · -ire → **-ito**",
+        "rows": [
+          {
+            "it": "parlare → parl**ato**",
+            "en": "to speak → spoken"
+          },
+          {
+            "it": "avere → av**uto**",
+            "en": "to have → had"
+          },
+          {
+            "it": "finire → fin**ito**",
+            "en": "to finish → finished"
+          }
+        ],
+        "note": "Irregolari: **fatto, detto, scritto, letto, preso, messo, visto, aperto**"
+      }
+    ]
+  },
+  "imperfetto": {
+    "title": "Imperfetto",
+    "cards": [
+      {
+        "title": "Com’era",
+        "text": "Habits in the past, descriptions, and the background of a story.",
+        "rows": [
+          {
+            "it": "Da bambino **giocavo** ogni giorno.",
+            "en": "As a child I played every day."
+          },
+          {
+            "it": "**Faceva** caldo e c’era il sole.",
+            "en": "It was hot and sunny."
+          },
+          {
+            "it": "**Avevo** dieci anni.",
+            "en": "I was ten."
+          }
+        ]
+      },
+      {
+        "title": "Le forme",
+        "table": {
+          "head": [
+            "",
+            "parlare",
+            "scrivere",
+            "dormire"
+          ],
+          "rows": [
+            [
+              "io",
+              "parla**vo**",
+              "scrive**vo**",
+              "dormi**vo**"
+            ],
+            [
+              "tu",
+              "parla**vi**",
+              "scrive**vi**",
+              "dormi**vi**"
+            ],
+            [
+              "lui, lei",
+              "parla**va**",
+              "scrive**va**",
+              "dormi**va**"
+            ],
+            [
+              "noi",
+              "parla**vamo**",
+              "scrive**vamo**",
+              "dormi**vamo**"
+            ],
+            [
+              "voi",
+              "parla**vate**",
+              "scrive**vate**",
+              "dormi**vate**"
+            ],
+            [
+              "loro",
+              "parla**vano**",
+              "scrive**vano**",
+              "dormi**vano**"
+            ]
+          ]
+        },
+        "note": "**essere**: ero, eri, era, eravamo, eravate, erano"
+      }
+    ]
+  },
+  "tempi": {
+    "title": "Imperfetto o passato prossimo?",
+    "cards": [
+      {
+        "title": "Foto o video?",
+        "text": "Passato prossimo is the photo: one finished fact. Imperfetto is the video: habits, descriptions, the background.",
+        "rows": [
+          {
+            "it": "Ieri **ho mangiato** una pizza.",
+            "en": "Yesterday I ate a pizza."
+          },
+          {
+            "it": "Da bambina **mangiavo** tanta pasta.",
+            "en": "As a child I used to eat lots of pasta."
+          },
+          {
+            "it": "Mentre **studiavo**, **ha squillato** il telefono.",
+            "en": "While I was studying, the phone rang."
+          }
+        ]
+      },
+      {
+        "title": "Le parole segnale",
+        "rows": [
+          {
+            "it": "**ieri, una volta, la settimana scorsa** → passato prossimo",
+            "en": "yesterday, once, last week"
+          },
+          {
+            "it": "**mentre, ogni giorno, sempre, da bambino** → imperfetto",
+            "en": "while, every day, always, as a child"
+          }
+        ]
+      }
+    ]
+  },
+  "futuro": {
+    "title": "Futuro semplice",
+    "cards": [
+      {
+        "title": "Piani e previsioni",
+        "formula": "parlare → parl**erò** · dormire → dorm**irò**",
+        "rows": [
+          {
+            "it": "Domani **lavorerò** fino alle sei.",
+            "en": "Tomorrow I’ll work until six."
+          },
+          {
+            "it": "L’anno prossimo **andremo** in Italia.",
+            "en": "Next year we’ll go to Italy."
+          },
+          {
+            "it": "Secondo me **pioverà**.",
+            "en": "I think it will rain."
+          }
+        ],
+        "note": "For near plans the present works too: Domani **vado** dal medico."
+      },
+      {
+        "title": "Cinque irregolari",
+        "formula": "**sarò** · **avrò** · **andrò** · **farò** · **verrò**",
+        "rows": [
+          {
+            "it": "**Sarò** a casa alle otto.",
+            "en": "I’ll be home at eight."
+          },
+          {
+            "it": "**Avrò** più tempo domenica.",
+            "en": "I’ll have more time on Sunday."
+          },
+          {
+            "it": "**Andrò** in vacanza ad agosto.",
+            "en": "I’ll go on holiday in August."
+          }
+        ]
+      }
+    ]
+  },
+  "articoli": {
+    "title": "Gli articoli",
+    "cards": [
+      {
+        "title": "Il, lo, l’, la",
+        "text": "The article follows the sound of the next word.",
+        "rows": [
+          {
+            "it": "**il** libro · **la** casa",
+            "en": "the book · the house"
+          },
+          {
+            "it": "**l’**amico · **l’**amica",
+            "en": "the friend"
+          },
+          {
+            "it": "**lo** studente · **lo** zaino",
+            "en": "the student · the backpack"
+          }
+        ],
+        "note": "**Lo, gli, uno** before s + consonant, z, gn, ps, x."
+      },
+      {
+        "title": "I, gli, le",
+        "rows": [
+          {
+            "it": "il libro → **i** libri",
+            "en": "the books"
+          },
+          {
+            "it": "lo studente → **gli** studenti",
+            "en": "the students"
+          },
+          {
+            "it": "l’amico → **gli** amici",
+            "en": "the friends"
+          },
+          {
+            "it": "la casa → **le** case",
+            "en": "the houses"
+          }
+        ]
+      },
+      {
+        "title": "Un, uno, una, un’",
+        "text": "A, an: only in the singular.",
+        "rows": [
+          {
+            "it": "**un** ragazzo · **uno** zaino",
+            "en": "a boy · a backpack"
+          },
+          {
+            "it": "**una** donna · **un’**ora",
+            "en": "a woman · an hour"
+          }
+        ]
+      }
+    ]
+  },
+  "preposizioni": {
+    "title": "Le preposizioni",
+    "cards": [
+      {
+        "title": "A o in?",
+        "text": "Cities take a. Countries, regions and many everyday places take in.",
+        "rows": [
+          {
+            "it": "Abito **a** Milano.",
+            "en": "I live in Milan."
+          },
+          {
+            "it": "Vivo **in** Italia.",
+            "en": "I live in Italy."
+          },
+          {
+            "it": "Sono **in** farmacia.",
+            "en": "I’m at the pharmacy."
+          }
+        ],
+        "note": "Transport: **in** treno, **in** autobus, but **a** piedi."
+      },
+      {
+        "title": "Da",
+        "text": "From; at someone’s place; since (and still true).",
+        "rows": [
+          {
+            "it": "Vado **dal** medico.",
+            "en": "I’m going to the doctor’s."
+          },
+          {
+            "it": "Studio italiano **da** tre anni.",
+            "en": "I’ve been studying Italian for three years."
+          },
+          {
+            "it": "Vengo **dalla** stazione.",
+            "en": "I’m coming from the station."
+          }
+        ]
+      },
+      {
+        "title": "Di",
+        "text": "Whose it is, what it’s about, where you’re from.",
+        "rows": [
+          {
+            "it": "Il libro **di** Maria.",
+            "en": "Maria’s book."
+          },
+          {
+            "it": "La chiave **della** macchina.",
+            "en": "The car key."
+          },
+          {
+            "it": "Sono **di** Roma.",
+            "en": "I’m from Rome."
+          }
+        ]
+      },
+      {
+        "title": "Al, nel, sul…",
+        "formula": "a + il = **al** · in + la = **nella** · su + il = **sul**",
+        "rows": [
+          {
+            "it": "Vado **al** bar.",
+            "en": "I’m going to the café."
+          },
+          {
+            "it": "Il cornetto è **sul** piatto.",
+            "en": "The croissant is on the plate."
+          },
+          {
+            "it": "Le chiavi sono **nella** borsa.",
+            "en": "The keys are in the bag."
+          }
+        ],
+        "note": "Time: **alle** otto, **all’**una, but **a** mezzogiorno."
+      }
+    ]
+  },
+  "pronomi": {
+    "title": "I pronomi",
+    "cards": [
+      {
+        "title": "Lo, la, li, le",
+        "text": "They replace who or what receives the action.",
+        "rows": [
+          {
+            "it": "Conosci Marco? Sì, **lo** conosco.",
+            "en": "Do you know Marco? Yes, I know him."
+          },
+          {
+            "it": "Vedi Maria? Sì, **la** vedo.",
+            "en": "Do you see Maria? Yes, I see her."
+          },
+          {
+            "it": "Le chiavi? **Le** ho perse!",
+            "en": "The keys? I’ve lost them!"
+          }
+        ]
+      },
+      {
+        "title": "Mi, ti, gli, le, ci, vi",
+        "text": "To me, to you, to him… with verbs like telefonare a, scrivere a, dare a.",
+        "rows": [
+          {
+            "it": "**Gli** telefono stasera.",
+            "en": "I’ll call him tonight."
+          },
+          {
+            "it": "**Le** porto il menù, signora.",
+            "en": "I’ll bring you the menu, madam."
+          },
+          {
+            "it": "Il cameriere **ci** porta il conto.",
+            "en": "The waiter brings us the bill."
+          }
+        ]
+      },
+      {
+        "title": "Dove va il pronome",
+        "text": "Before the verb; joined to the end of an infinitive.",
+        "rows": [
+          {
+            "it": "**La** vedo domani.",
+            "en": "I’ll see her tomorrow."
+          },
+          {
+            "it": "Puoi aiutar**mi**?",
+            "en": "Can you help me?"
+          },
+          {
+            "it": "Le mele? Le ho comprat**e**.",
+            "en": "The apples? I bought them."
+          }
+        ],
+        "note": "With **lo, la, li, le** the past participle agrees."
+      }
+    ]
+  },
+  "domande": {
+    "title": "Le domande",
+    "cards": [
+      {
+        "title": "Chi, che cosa, dove, quando",
+        "rows": [
+          {
+            "it": "**Chi** è quella donna?",
+            "en": "Who is that woman?"
+          },
+          {
+            "it": "**Che cosa** fai stasera?",
+            "en": "What are you doing tonight?"
+          },
+          {
+            "it": "**Dove** abiti?",
+            "en": "Where do you live?"
+          },
+          {
+            "it": "**Quando** arrivi?",
+            "en": "When do you arrive?"
+          }
+        ]
+      },
+      {
+        "title": "Come, quanto, quale, perché",
+        "rows": [
+          {
+            "it": "**Come** stai?",
+            "en": "How are you?"
+          },
+          {
+            "it": "**Quanto** costa?",
+            "en": "How much is it?"
+          },
+          {
+            "it": "**Quale** preferisci?",
+            "en": "Which one do you prefer?"
+          },
+          {
+            "it": "**Perché** non vieni? — **Perché** sono stanco.",
+            "en": "Why aren’t you coming? — Because I’m tired."
+          }
+        ]
+      }
+    ]
+  }
+}

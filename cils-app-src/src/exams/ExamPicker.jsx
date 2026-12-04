@@ -1,134 +1,144 @@
 /*
- * Choosing what to prepare for: first the exam, then the level.
- * Shown full screen the first time the app opens, and again from the chip
- * on the Oggi and Prove screens. Everything on it comes from catalog.js.
+ * Choosing what to prepare for, in two short screens:
+ *   1. the three exams in a few lines, and which level is for what;
+ *   2. exam and level together, while the certificate fills in.
+ * The first screen shows once, right after the welcome. From the chip on Oggi
+ * and Prove the picker opens straight on the second. Everything on it comes
+ * from catalog.js, apart from the one line per exam below.
  */
 import { useEffect, useState } from 'react';
+import { En, EnToggle } from '../shell/english.jsx';
 import { firstName } from '../shell/greetings.js';
-import { IconBack, IconChevron } from '../shell/icons.jsx';
+import { IconBack } from '../shell/icons.jsx';
 import { EXAMS, EXAM_BY_ID, LEVELS } from './catalog.js';
 import Certificate from './Certificate.jsx';
 
-const MONOGRAM = { cils: 'Ci', celi: 'Ce', plida: 'Pl' };
+// Each exam in one line, from its pass rule in catalog.js.
+const LINE = {
+  cils: '5 prove, da superare tutte',
+  celi: 'Scritto e orale, ognuno con la sua soglia',
+  plida: '4 abilità, 18 su 30 in ognuna',
+};
+
+// What the law asks for: A2 for the EU long-term permit, B1 for citizenship.
+const NEED = { A2: 'permesso', B1: 'cittadinanza' };
+
+const TITLE = 'Tre esami, lo stesso valore';
+const SUB = 'CILS, CELI e PLIDA valgono allo stesso modo per il permesso UE e la cittadinanza.';
 
 export default function ExamPicker({ current, onPick, onClose }) {
-  const [examId, setExamId] = useState(null);
-  const [level, setLevel] = useState(null);
-  const exam = examId && EXAM_BY_ID[examId];
-  // Right after the welcome (no exam chosen yet), the picker says hello by name.
-  const [name] = useState(() => (current ? '' : firstName()));
+  const [step, setStep] = useState(current ? 'choose' : 'about');
+  const [examId, setExamId] = useState(current ? current.exam : EXAMS[0].id);
+  const [level, setLevel] = useState(current ? current.level : null);
+  const exam = EXAM_BY_ID[examId] || EXAMS[0];
   // The certificate carries the name; it writes itself only the first time it shows.
   const [certName] = useState(firstName);
   const [intro] = useState({ played: false });
   useEffect(() => {
-    if (certName) intro.played = true;
+    if (certName && step === 'choose') intro.played = true;
   });
 
-  if (!exam) {
+  if (step === 'about') {
     return (
-      <div className="im-pick">
-        <div className="im-pick-column">
-          <header className="im-pick-head">
-            {onClose && (
-              <button type="button" className="im-pick-back" onClick={onClose} aria-label="Chiudi senza cambiare">
-                <IconBack />
-              </button>
-            )}
-            {name && (
-              <div className="pick-hello">
-                <h2>Ciao, {name}!</h2>
-                <p>Ti diamo il benvenuto in Allora. Due domande e si comincia.</p>
-              </div>
-            )}
-            {certName && <Certificate name={certName} intro={!intro.played} />}
-            <span className="im-overline">Passo 1 di 2</span>
-            <h1>Quale esame prepari?</h1>
-            <p>Which exam are you preparing for?</p>
-          </header>
-
-          <ul className="im-pick-list">
+      <div className="im-pick xp">
+        <div className="im-pick-column xp-column">
+          <div className="xp-top">
+            <span className="im-task-fill" />
+            <EnToggle />
+          </div>
+          <h1 className="xp-h1">
+            Tre esami,
+            <br />
+            lo stesso valore
+          </h1>
+          <En it={TITLE} />
+          <p className="xp-sub">{SUB}</p>
+          <En it={SUB} />
+          <ul className="xp-exams">
             {EXAMS.map((e) => (
               <li key={e.id}>
-                <button
-                  type="button"
-                  className="im-pick-card"
-                  onClick={() => {
-                    setExamId(e.id);
-                    setLevel(current && current.exam === e.id ? current.level : null);
-                  }}
-                >
-                  <span className={`im-pick-mono ${e.id}`} aria-hidden="true">
-                    {MONOGRAM[e.id]}
-                  </span>
-                  <span className="im-pick-text">
-                    <b>{e.name}</b>
-                    <small>{e.body}</small>
-                    <span className="im-pick-levels">
-                      {LEVELS.filter((l) => e.levels[l]).map((l) => (
-                        <span key={l}>{l}</span>
-                      ))}
-                    </span>
-                    <em>{e.summary}</em>
-                  </span>
-                  <IconChevron size={20} />
-                </button>
+                <b>{e.name}</b>
+                <span>
+                  {LINE[e.id]}
+                  <small>{e.body}</small>
+                </span>
               </li>
             ))}
           </ul>
-
-          <details className="im-pick-help">
-            <summary>Non so quale scegliere</summary>
-            <p>
-              Sono tre certificazioni ufficiali dell’italiano, di tre enti diversi. Il livello (da A1 a B2) è lo stesso per tutte: cambia
-              la forma dell’esame. Scegli quella che puoi sostenere nella sede d’esame più vicina a te.
-            </p>
-          </details>
-          <p className="im-pick-foot">Puoi cambiare esame quando vuoi.</p>
+          <div className="xp-need">
+            <div>
+              <b>A2</b>
+              <span>Permesso UE di lungo periodo</span>
+            </div>
+            <div>
+              <b>B1</b>
+              <span>Cittadinanza italiana</span>
+            </div>
+          </div>
+          <button type="button" className="im-btn primary xp-go" onClick={() => setStep('choose')}>
+            Avanti
+          </button>
         </div>
       </div>
     );
   }
 
+  const levels = LEVELS.filter((l) => exam.levels[l]);
   return (
-    <div className="im-pick">
-      <div className="im-pick-column">
-        <header className="im-pick-head">
-          <button type="button" className="im-pick-back" onClick={() => setExamId(null)} aria-label="Torna alla scelta dell’esame">
+    <div className="im-pick xp">
+      <div className="im-pick-column xp-column">
+        <div className="xp-top">
+          <button
+            type="button"
+            className="im-task-back"
+            onClick={current && onClose ? onClose : () => setStep('about')}
+            aria-label={current ? 'Chiudi senza cambiare' : 'Indietro'}
+          >
             <IconBack />
           </button>
-          <span className="im-overline">Passo 2 di 2 · {exam.name}</span>
-          <h1>A che livello?</h1>
-          <p>Which level?</p>
-        </header>
-
-        {certName && <Certificate small name={certName} exam={exam.name} level={level} />}
-
-        <ul className="im-pick-list">
-          {LEVELS.filter((l) => exam.levels[l]).map((l) => {
-            const spec = exam.levels[l];
-            const on = level === l;
+          <span className="im-task-fill" />
+          <EnToggle />
+        </div>
+        <h1 className="xp-h1 choose">
+          Scegli esame
+          <br />e livello
+        </h1>
+        <En it="Scegli esame e livello" />
+        {certName && <Certificate name={certName} exam={exam.name} level={level} intro={!intro.played} />}
+        <div className="im-seg2 xp-exam" role="radiogroup" aria-label="Esame">
+          {EXAMS.map((e) => {
+            const on = e.id === exam.id;
             return (
-              <li key={l}>
-                <button type="button" className={`im-pick-level${on ? ' on' : ''}`} aria-pressed={on} onClick={() => setLevel(l)}>
-                  <span className="im-pick-code" aria-hidden="true">
-                    {l}
-                  </span>
-                  <span className="im-pick-text">
-                    <b>{spec.label}</b>
-                    {spec.written && <small>{spec.written}</small>}
-                  </span>
-                  <span className={`im-pick-tag${spec.legacy ? ' full' : ''}`}>{spec.legacy ? 'Completo' : 'Nuovo'}</span>
-                </button>
-              </li>
+              <button
+                key={e.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                className={on ? 'on' : ''}
+                onClick={() => {
+                  setExamId(e.id);
+                  if (level && !e.levels[level]) setLevel(null);
+                }}
+              >
+                {e.name}
+              </button>
             );
           })}
-        </ul>
-
-        <div className="im-pick-actions">
-          <button type="button" className="im-btn primary" disabled={!level} onClick={() => onPick({ exam: exam.id, level })}>
-            {level ? `Inizia con il ${level}` : 'Scegli un livello'}
-          </button>
         </div>
+        <div className="xp-levels" role="radiogroup" aria-label="Livello">
+          {levels.map((l) => {
+            const on = level === l;
+            return (
+              <button key={l} type="button" role="radio" aria-checked={on} className={on ? 'on' : ''} onClick={() => setLevel(l)}>
+                {l}
+                {NEED[l] && <small>{NEED[l]}</small>}
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" className="im-btn primary xp-go" disabled={!level} onClick={() => onPick({ exam: exam.id, level })}>
+          Inizia
+        </button>
       </div>
     </div>
   );

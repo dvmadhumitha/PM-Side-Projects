@@ -127,7 +127,7 @@ export default function Welcome({ onDone }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (!name.trim()) return setError('Come ti chiami? / What should I call you?');
+    if (!name.trim()) return setError('Scrivi il tuo nome. / Type your name.');
     if (!looksLikeEmail(email)) return setError('Questa email non sembra giusta: la controlli? / Check your email.');
     setError('');
     setSaving(true);
@@ -185,25 +185,26 @@ export default function Welcome({ onDone }) {
       </div>
 
       <form className="gate-card" onSubmit={submit} noValidate>
-        <label className="gate-label">
-          Nome / Name
+        {/* Each field is asked as a question, above its box. */}
+        <label className="gate-label wl-ask">
+          <span className="wl-q">Come ti chiami?</span>
           <input
             className="gate-input"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Come ti chiami?"
+            placeholder="Il tuo nome"
             autoComplete="given-name"
             autoFocus={focusName}
           />
         </label>
-        <label className="gate-label">
-          Email
+        <label className="gate-label wl-ask">
+          <span className="wl-q">Qual è la tua email?</span>
           <input
             className="gate-input"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="tu@esempio.com"
+            placeholder="nome@esempio.com"
             autoComplete="email"
           />
         </label>
@@ -215,7 +216,7 @@ export default function Welcome({ onDone }) {
         <button className="btn primary gate-btn" type="submit" disabled={saving}>
           {saving ? 'Un attimo…' : 'Inizia a esercitarti'}
         </button>
-        <p className="gate-fine">Nessuna password, niente spam: i tuoi dati restano su questo dispositivo.</p>
+        <p className="gate-fine">I tuoi dati restano su questo dispositivo.</p>
       </form>
     </div>
   );

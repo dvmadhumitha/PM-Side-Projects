@@ -1,20 +1,22 @@
 /*
- * The full-screen frame for one exercise: a photo with the title on it, the
- * exercise in a sheet that rises over the photo, and the main action pinned
- * at the bottom. It covers the tab bar so nothing competes with the task.
+ * The frame for one exercise, inside the app: the tab bar stays visible below
+ * it, so you always see where you are. At the top a back arrow, the optional
+ * clock and EN; then the exercise's photo as a short strip with its title;
+ * the main action sits just above the tab bar.
  *
  * Closing it is a "back" step, so Android's back button and the browser's
  * back button both close the task instead of leaving the section.
  *
- * `timer` ({ seconds, what, resetKey, done }) adds the optional clock (shell/timer.jsx):
- * its chip beside the photo's buttons, its bar at the top of the sheet. Checking
- * the exercise stops it: `done` here, or useTimerDone(checked) from inside.
+ * `timer` ({ seconds, what, resetKey, done }) adds the optional clock (shell/timer.jsx).
+ * Checking the exercise stops it: `done` here, or useTimerDone(checked) from inside.
+ * `strip={false}` keeps the title without the photo, for exercises that need the room.
  */
 import { useEffect, useRef, useState } from 'react';
-import { IconClose } from '../shell/icons.jsx';
+import { En, EnToggle } from '../shell/english.jsx';
+import { IconBack } from '../shell/icons.jsx';
 import { TimerChip, TimerDoneProvider, TimerStrip, useExerciseTimer } from '../shell/timer.jsx';
 
-export default function TaskScreen({ photo, overline, title, context, onClose, closeLabel, aside, footer, timer, children }) {
+export default function TaskScreen({ photo, title, context, onClose, closeLabel, aside, footer, timer, strip = true, children }) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const scrollRef = useRef(null);
@@ -38,42 +40,47 @@ export default function TaskScreen({ photo, overline, title, context, onClose, c
     };
   }, []);
 
-  // A new exercise in the same frame starts at the top.
+  // A new exercise in the same frame starts at the top. Not on the first
+  // showing: the exercise may already have scrolled to where you left off.
+  const firstShowing = useRef(true);
   useEffect(() => {
+    if (firstShowing.current) {
+      firstShowing.current = false;
+      return;
+    }
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
   }, [title]);
 
   return (
-    <div className="im-task" role="dialog" aria-modal="true" aria-label={title}>
+    <section className={`im-task${footer ? ' with-footer' : ''}`} aria-label={title}>
       <div className="im-task-scroll" ref={scrollRef}>
-        <header className="im-task-photo">
-          <img src={photo} alt="" />
-          <div className="im-scrim" aria-hidden="true" />
-          <div className="im-task-bar">
-            <button type="button" className="im-round static" onClick={() => window.history.back()} aria-label={closeLabel || 'Chiudi'}>
-              <IconClose />
+        <div className="im-task-inner">
+          <div className="im-task-top">
+            <button type="button" className="im-task-back" onClick={() => window.history.back()} aria-label={closeLabel || 'Indietro'}>
+              <IconBack />
             </button>
-            {timer ? (
-              <div className="im-task-bar-end">
-                {aside}
-                <TimerChip timer={clock} />
-              </div>
-            ) : (
-              aside
-            )}
+            <span className="im-task-fill" />
+            {aside}
+            {timer && <TimerChip timer={clock} />}
+            <EnToggle />
           </div>
-          <div className="im-task-title">
-            {overline && <span className="im-overline on-photo">{overline}</span>}
-            <h1>{title}</h1>
-            {context && <p>{context}</p>}
+          {photo && strip ? (
+            <div className="im-task-strip">
+              <img src={photo} alt="" />
+              <h1>{title}</h1>
+            </div>
+          ) : (
+            <h1 className="im-task-h1">{title}</h1>
+          )}
+          <En it={title} className="im-task-en" />
+          {context && <p className="im-task-context">{context}</p>}
+          <div className="im-task-sheet">
+            {timer && <TimerStrip timer={clock} />}
+            <TimerDoneProvider value={setDone}>{children}</TimerDoneProvider>
           </div>
-        </header>
-        <div className="im-task-sheet">
-          {timer && <TimerStrip timer={clock} />}
-          <TimerDoneProvider value={setDone}>{children}</TimerDoneProvider>
         </div>
       </div>
       {footer && <div className="im-task-footer">{footer}</div>}
-    </div>
+    </section>
   );
 }

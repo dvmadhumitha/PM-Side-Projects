@@ -1,9 +1,10 @@
 /*
- * Parole · Carte: flashcards. One card at a time (tap to turn it, then "La so"
- * or "Ancora"), a quiz on the same deck and the ten words of the day. The deck
- * is chosen from the card's own header, in a sheet, so the new deck appears
- * right below the choice. Everything is saved under the same storage keys as before: fc_deck,
- * fc_idx, fc_known, fc_streak and, for the quiz, fcq_<deck>_<date>_i / _a / _d.
+ * Parole · Carte: flashcards, used the way most flashcard apps are. The arrows
+ * are always there; tapping the card turns it (only if you want); "La so"
+ * marks a word you know and moves on. "Fai il quiz" asks about this deck, or
+ * 20 words at random from every deck. The deck is chosen from the chip at the
+ * top, in a sheet. Saved on the device: fc_deck, fc_idx, fc_known_words,
+ * fc_streak and, for a quiz, fcq_<deck>_<date>_i / _a / _d.
  */
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -17,12 +18,12 @@ import {
   Ze as colourForWord,
   j as speakLine,
   k as isSpeechSupported,
-  qe as getWordsOfTheDay,
   tt as ALL_CARDS,
 } from '../app.js';
 import cardPhotos from '../data/card-photos.json';
 import decks from '../data/flashcard-decks.json';
 import { ScoreLine } from '../shell/celebrate.jsx';
+import { EnToggle, useEnglish } from '../shell/english.jsx';
 import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
 import Sheet from './Sheet.jsx';
 import TaskScreen from './TaskScreen.jsx';
@@ -106,28 +107,14 @@ function IconTurn({ size = 14 }) {
   );
 }
 
-function IconAgain({ size = 22 }) {
-  return (
-    <svg {...line} width={size} height={size}>
-      <path d="M1 4v6h6" />
-      <path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10" />
-    </svg>
-  );
-}
-
-function IconStreak({ size = 22 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M13 2L4.09 12.52a.5.5 0 0 0 .41.78h5.01L8 22l10.91-10.52a.5.5 0 0 0-.41-.78h-5.01L13 2z" />
-    </svg>
-  );
-}
-
 /* ---------- the quiz on the current deck ---------- */
 
-function DeckQuiz({ cards, deckId, deckLabel, onClose }) {
+function DeckQuiz({ cards, deckId, deckLabel, limit, onClose }) {
   // The questions are the same all day for a deck, so a quiz can be picked up again.
-  const questions = useMemo(() => buildQuiz(cards, String(deckId)), [deckId]);
+  const questions = useMemo(() => {
+    const all = buildQuiz(cards, String(deckId));
+    return limit ? all.slice(0, limit) : all;
+  }, [deckId, limit]);
   const storageKey = `fcq_${deckId}_${TODAY}`;
   const [index, setIndex] = usePersistentState(`${storageKey}_i`, 0);
   const [answers, setAnswers] = usePersistentState(`${storageKey}_a`, {});
@@ -162,19 +149,16 @@ function DeckQuiz({ cards, deckId, deckLabel, onClose }) {
         Torna alle carte
       </button>
     </>
-  ) : (
-    <div className="im-footer-stack">
-      {!answered && <span className="im-footer-hint">Scegli una risposta.</span>}
-      <button type="button" className="im-btn primary" disabled={!answered} onClick={advance}>
-        {index + 1 < total ? 'Avanti' : 'Vedi il risultato'}
-      </button>
-    </div>
-  );
+  ) : answered ? (
+    <button type="button" className="im-btn primary" onClick={advance}>
+      {index + 1 < total ? 'Avanti' : 'Vedi il risultato'}
+    </button>
+  ) : null;
 
   return (
     <TaskScreen
       photo={QUIZ_PHOTO}
-      overline={done ? 'Risultato' : `Domanda ${index + 1} di ${total}`}
+      strip={false}
       title={`Quiz · ${deckLabel}`}
       onClose={onClose}
       closeLabel="Torna alle carte"
@@ -192,7 +176,6 @@ function DeckQuiz({ cards, deckId, deckLabel, onClose }) {
           </div>
           <fieldset className="im-question">
             <legend>
-              <span className="im-overline">Che cosa significa?</span>
               <span className="im-question-text im-fc-quiz-word">{question.it}</span>
             </legend>
             {question.opts.map((option, oi) => {
@@ -232,33 +215,9 @@ function DeckQuiz({ cards, deckId, deckLabel, onClose }) {
               </span>
             </p>
           )}
-          <div className="im-fc-quiz-status">
-            <span>
-              Corrette: <b>{score}</b>
-            </span>
-            <button type="button" className="im-linkbtn subtle" onClick={restart}>
-              Ricomincia il quiz
-            </button>
-          </div>
         </>
       )}
     </TaskScreen>
-  );
-}
-
-/* ---------- one of the ten words of the day ---------- */
-
-// Words are type only, like every card; a colour word shows its colour.
-function WordOfTheDay({ word }) {
-  const colour = word.deckId === 'colours' ? colourForWord(word.it) : null;
-  return (
-    <li className="im-fc-tile">
-      {colour && <span className="im-fc-tile-media" style={{ background: colour }} aria-hidden="true" />}
-      <span className="im-fc-tile-text">
-        <b>{word.it}</b>
-        <small>{word.en}</small>
-      </span>
-    </li>
   );
 }
 
@@ -267,41 +226,38 @@ function WordOfTheDay({ word }) {
 // Front: the word on its own photo, or as type on the deck's colour (the colours
 // deck shows the colour itself). Back: the translation and the example, on green.
 // "Ascolta" and "Tocca per girare" sit under the text, outside this face.
-function CardFace({ card, flipped, isPhraseCard, colour, photo, tint }) {
+// With EN on, the front also shows the English under the word (a phrase card's front is English already).
+function CardFace({ card, flipped, isPhraseCard, colour, photo, tint, showEn }) {
+  const english = showEn && !isPhraseCard ? <small className="im-en-line">{card.en}</small> : null;
   if (flipped) {
     return (
       <span className="im-fc-face back">
         <span className="im-fc-text">
-          <span className="im-overline on-photo">{isPhraseCard ? 'Risposta' : 'Inglese'}</span>
           <span className={`im-fc-word${sizeOf(card.en)}`}>{card.en}</span>
           {card.ex && <span className="im-fc-example">“{card.ex}”</span>}
         </span>
       </span>
     );
   }
-  const overline = isPhraseCard ? card.deckLabel : 'Italiano';
   if (photo) {
     const framed = photo.z ? { objectPosition: `${photo.x}% ${photo.y}%`, transform: `scale(${photo.z})`, transformOrigin: `${photo.x}% ${photo.y}%` } : undefined;
     return (
       <span className="im-fc-face photo">
         <img src={photo.src} alt="" style={framed} />
         <span className="im-fc-scrim" aria-hidden="true" />
-        <span className="im-fc-decklabel on-photo">{card.deckLabel}</span>
         <span className="im-fc-text">
-          <span className="im-overline on-photo">{overline}</span>
           <span className={`im-fc-word${sizeOf(card.it)}`}>{card.it}</span>
+          {english}
         </span>
       </span>
     );
   }
   return (
     <span className={`im-fc-face type${colour ? ' colour' : ''}`} style={{ '--tint': tint }}>
-      {/* a phrase card already names its deck in the overline */}
-      {!isPhraseCard && <span className="im-fc-decklabel">{card.deckLabel}</span>}
       {colour && <span className="im-fc-swatch" style={{ background: colour }} aria-hidden="true" />}
       <span className="im-fc-text">
-        <span className="im-overline">{overline}</span>
         <span className={`im-fc-word${sizeOf(card.it)}`}>{card.it}</span>
+        {english}
         {!isPhraseCard && card.ex && <span className="im-fc-example">“{card.ex}”</span>}
       </span>
     </span>
@@ -310,25 +266,25 @@ function CardFace({ card, flipped, isPhraseCard, colour, photo, tint }) {
 
 /* ---------- the screen ---------- */
 
-export default function Flashcards() {
+// The words of one card marked "La so", remembered by the word itself.
+const KNOWN_KEY = 'fc_known_words';
+
+export default function Flashcards({ onBack }) {
   const [deckId, setDeckId] = usePersistentState('fc_deck', ALL_CARDS);
   const [index, setIndex] = usePersistentState('fc_idx', 0);
-  // Known cards are remembered by their position in the deck, as before.
-  const [known, setKnown] = usePersistentState('fc_known', []);
+  const [known, setKnown] = usePersistentState(KNOWN_KEY, []);
   const [flipped, setFlipped] = useState(false);
-  const [quizOpen, setQuizOpen] = useState(false);
-  const [streak, setStreak] = useState(readStreak);
+  const [quiz, setQuiz] = useState(null); // null, or { kind: 'deck' | 'all' }
+  const [quizSheet, setQuizSheet] = useState(false);
   const [countedToday, setCountedToday] = useState(() => readStreak().last === TODAY);
   const [deckSheet, setDeckSheet] = useState(false);
-  const wordsOfTheDay = useMemo(getWordsOfTheDay, []);
+  const [showEn] = useEnglish();
 
   const deck = decks.find((item) => item.id === deckId);
   const deckLabel = deck ? deck.label : 'Tutte le carte';
+  const allCards = useMemo(() => decks.flatMap((item) => item.cards.map((card) => ({ ...card, deckLabel: item.label, deckId: item.id }))), []);
   const cards = useMemo(
-    () =>
-      deckId === ALL_CARDS
-        ? decks.flatMap((item) => item.cards.map((card) => ({ ...card, deckLabel: item.label, deckId: item.id })))
-        : (deck ? deck.cards : []).map((card) => ({ ...card, deckLabel: deck.label, deckId })),
+    () => (deckId === ALL_CARDS ? allCards : (deck ? deck.cards : []).map((card) => ({ ...card, deckLabel: deck.label, deckId }))),
     [deckId],
   );
   const card = cards[index] ?? cards[0];
@@ -353,44 +309,55 @@ export default function Flashcards() {
   // The Italian can be heard from both sides; a phrase card's front is English.
   const canListen = Boolean(card) && (!isPhraseCard || flipped);
   const onDark = flipped || Boolean(photo);
+  const isKnown = Boolean(card) && known.includes(card.it);
 
   useEffect(() => () => stopSpeech(), []);
 
-  const flip = () => setFlipped((value) => !value);
+  // The first card looked at each day counts for the streak on Progressi.
+  const countDay = () => {
+    if (countedToday) return;
+    setCountedToday(true);
+    try {
+      countStudyDay();
+    } catch {
+      /* storage unavailable: study goes on without a streak */
+    }
+  };
+
+  const flip = () => {
+    countDay();
+    setFlipped((value) => !value);
+  };
   const next = () => {
     if (!cards.length) return;
+    countDay();
+    stopSpeech();
     setIndex((i) => (i + 1) % cards.length);
     setFlipped(false);
   };
   const previous = () => {
     if (!cards.length) return;
+    stopSpeech();
     setIndex((i) => (i - 1 + cards.length) % cards.length);
     setFlipped(false);
   };
-  const randomCard = () => {
-    if (!cards.length) return;
-    setIndex(Math.floor(Math.random() * cards.length));
-    setFlipped(false);
-  };
 
-  // "La so" or "Ancora": the first card judged each day counts for the streak.
-  const judge = (isKnown) => {
-    if (!countedToday) {
-      setCountedToday(true);
-      try {
-        setStreak(countStudyDay());
-      } catch {
-        /* storage unavailable: study goes on without a streak */
-      }
+  // "La so" marks the word and moves on; pressed again on a known word, it unmarks it.
+  const toggleKnown = () => {
+    if (!card) return;
+    if (isKnown) {
+      setKnown((list) => list.filter((word) => word !== card.it));
+      return;
     }
-    if (isKnown) setKnown((list) => [...new Set([...list, index])]);
-    next();
+    setKnown((list) => [...new Set([...list, card.it])]);
+    setTimeout(next, 350);
   };
 
   const startOver = () => {
-    setKnown([]);
+    setKnown((list) => list.filter((word) => !cards.some((c) => c.it === word)));
     setIndex(0);
     setFlipped(false);
+    window.history.back();
   };
 
   // Picking a deck closes the sheet: the first card of the new deck is right there.
@@ -404,154 +371,109 @@ export default function Flashcards() {
     window.history.back();
   };
 
+  const startQuiz = (kind) => {
+    window.history.back();
+    // The sheet's own "back" runs first; open the quiz right after it.
+    setTimeout(() => setQuiz({ kind }), 60);
+  };
+
   const speak = () => {
     stopSpeech();
     speakLine(card.it);
   };
 
-  // Keyboard, as before: arrows to browse, space to turn, K "la so", R "ancora".
+  // Keyboard: arrows to browse, space to turn, K "la so".
   useEffect(() => {
-    if (quizOpen) return undefined;
+    if (quiz) return undefined;
     const onKey = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const key = e.key || '';
       const tag = e.target.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      // The row of words scrolls with the arrow keys when it has the focus.
-      if (e.target.closest && e.target.closest('.im-fc-words')) return;
       if (key === 'ArrowRight') next();
       else if (key === 'ArrowLeft') previous();
       else if (key === ' ') {
-        // On a button, space already presses that button.
         if (tag === 'BUTTON') return;
         e.preventDefault();
         flip();
-      } else if (key.toLowerCase() === 'k') judge(true);
-      else if (key.toLowerCase() === 'r') judge(false);
+      } else if (key.toLowerCase() === 'k') toggleKnown();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [index, cards.length, countedToday, quizOpen]);
+  }, [index, cards.length, countedToday, quiz, isKnown]);
+
+  const deckQuizCount = deckId === ALL_CARDS ? 0 : cards.length;
 
   return (
-    <div className="im-fc">
-      <section className="im-fc-study" aria-label="Carte">
-        <div className="im-fc-head">
-          <button type="button" className="im-fc-deckpick" aria-haspopup="dialog" onClick={() => setDeckSheet(true)}>
-            <span className="im-overline">Mazzo</span>
-            <span className="im-fc-deckpick-name">
-              <b>{deckLabel}</b>
-              <IconChevron size={16} />
-            </span>
-          </button>
-          <span className="im-fc-count">
-            Carta {index + 1} di {cards.length}
-          </span>
-        </div>
-        <div className="im-fc-bar" aria-hidden="true">
-          <div style={{ width: `${cards.length ? Math.min(100, ((index + 1) / cards.length) * 100) : 0}%` }} />
-        </div>
+    <div className="im-fc v3">
+      <div className="fc3-top">
+        <button type="button" className="im-task-back" onClick={onBack} aria-label="Torna a Parole">
+          <IconBack />
+        </button>
+        <h1>Carte</h1>
+        <button type="button" className="fc3-deck" aria-haspopup="dialog" onClick={() => setDeckSheet(true)}>
+          <span>{deckLabel}</span>
+          <IconChevron size={16} />
+        </button>
+        <EnToggle />
+      </div>
+      <div className="im-fc-bar" aria-hidden="true">
+        <div style={{ width: `${cards.length ? Math.min(100, ((index + 1) / cards.length) * 100) : 0}%` }} />
+      </div>
 
-        {card ? (
-          <>
-            <div className="im-fc-stage">
-              <span className="im-fc-under far" aria-hidden="true" />
-              <span className="im-fc-under near" aria-hidden="true" />
-              <button type="button" className="im-fc-card" onClick={flip}>
-                {/* Keyed by side, so turning the card replays the short turn animation. */}
-                <CardFace
-                  key={flipped ? 'back' : 'front'}
-                  card={card}
-                  flipped={flipped}
-                  isPhraseCard={isPhraseCard}
-                  colour={colour}
-                  photo={photo}
-                  tint={tintFor(card.deckId)}
-                />
-              </button>
-              {/* Over the card's bottom edge: hear it, and how to turn it. */}
+      {card ? (
+        <>
+          <div className="im-fc-stage">
+            <button type="button" className="im-fc-card" onClick={flip} aria-label={flipped ? `${card.en}. Gira la carta` : `${card.it}. Gira la carta`}>
+              {/* Keyed by side, so turning the card replays the short turn animation. */}
+              <CardFace
+                key={flipped ? 'back' : 'front'}
+                card={card}
+                flipped={flipped}
+                isPhraseCard={isPhraseCard}
+                colour={colour}
+                photo={photo}
+                tint={tintFor(card.deckId)}
+                showEn={showEn}
+              />
+            </button>
+            <span className={`fc3-turn${onDark ? ' on-dark' : ''}`} aria-hidden="true">
+              <IconTurn size={18} />
+            </span>
+            {canListen && (
               <div className={`im-fc-cardbar${onDark ? ' on-dark' : ''}`}>
-                {canListen ? (
-                  <button type="button" className="im-fc-listen" onClick={speak} disabled={!canSpeak}>
-                    <span className="dot" aria-hidden="true">
-                      <IconSpeaker size={16} />
-                    </span>
-                    {canSpeak ? 'Ascolta' : 'Audio non disponibile'}
-                  </button>
-                ) : (
-                  <span />
-                )}
-                <span className="im-fc-turn" aria-hidden="true">
-                  <IconTurn /> Tocca per girare
-                </span>
+                <button type="button" className="im-fc-listen" onClick={speak} disabled={!canSpeak}>
+                  <span className="dot" aria-hidden="true">
+                    <IconSpeaker size={16} />
+                  </span>
+                  {canSpeak ? 'Ascolta' : 'Audio non disponibile'}
+                </button>
               </div>
-              {/* Tells a screen reader what is on the other side once the card is turned. */}
-              <span className="im-sr" aria-live="polite">
-                {flipped ? card.en : ''}
-              </span>
-            </div>
-
-            <div className="im-fc-judge">
-              <button type="button" className="im-btn secondary" onClick={() => judge(false)}>
-                <IconAgain size={18} /> Ancora
-              </button>
-              <button type="button" className="im-btn primary" onClick={() => judge(true)}>
-                <IconCheck size={18} /> La so
-              </button>
-            </div>
-
-            <div className="im-fc-browse" role="group" aria-label="Sfoglia le carte">
-              <button type="button" onClick={previous}>
-                <IconBack size={16} /> Precedente
-              </button>
-              <button type="button" onClick={randomCard}>
-                A caso
-              </button>
-              <button type="button" onClick={next}>
-                Successiva <IconChevron size={16} />
-              </button>
-            </div>
-          </>
-        ) : (
-          <p className="im-note warn">Questo mazzo non c’è più: scegline un altro.</p>
-        )}
-
-        <div className="im-fc-status">
-          <span>
-            Sapute: <b>{new Set(known).size}</b>
-          </span>
-          {streak.count > 0 && (
-            <span className="im-fc-streak">
-              <IconStreak size={16} />
-              {streak.count === 1 ? '1 giorno di fila' : `${streak.count} giorni di fila`}
+            )}
+            {/* Tells a screen reader what is on the other side once the card is turned. */}
+            <span className="im-sr" aria-live="polite">
+              {flipped ? card.en : ''}
             </span>
-          )}
-        </div>
-        <div className="im-fc-actions">
-          <button type="button" className="im-linkbtn" disabled={!card} onClick={() => setQuizOpen(true)}>
-            Quiz su questo mazzo
-          </button>
-          <button type="button" className="im-linkbtn subtle" onClick={startOver}>
-            Ricomincia da capo
-          </button>
-        </div>
-        <p className="im-fc-keys">
-          Tastiera: <kbd>←</kbd> <kbd>→</kbd> sfoglia · <kbd>spazio</kbd> gira · <kbd>K</kbd> la so ·{' '}
-          <kbd>R</kbd> ancora
-        </p>
-      </section>
+          </div>
 
-      <section>
-        <div className="im-fc-section-head">
-          <h2 className="im-overline">Parole del giorno</h2>
-          <span>10 parole · oggi</span>
-        </div>
-        <ul className="im-fc-words" tabIndex={0} aria-label="Parole del giorno">
-          {wordsOfTheDay.map((word, i) => (
-            <WordOfTheDay key={i} word={word} />
-          ))}
-        </ul>
-      </section>
+          <div className="fc3-nav" role="group" aria-label="Sfoglia le carte">
+            <button type="button" className="fc3-arrow" onClick={previous} aria-label="Carta precedente">
+              <IconBack size={24} />
+            </button>
+            <button type="button" className={`fc3-know${isKnown ? ' on' : ''}`} aria-pressed={isKnown} onClick={toggleKnown}>
+              <IconCheck size={20} /> La so
+            </button>
+            <button type="button" className="fc3-arrow" onClick={next} aria-label="Carta successiva">
+              <IconChevron size={24} />
+            </button>
+          </div>
+          <button type="button" className="fc3-quiz" onClick={() => setQuizSheet(true)}>
+            Fai il quiz
+          </button>
+        </>
+      ) : (
+        <p className="im-note warn">Questo mazzo non c’è più: scegline un altro.</p>
+      )}
 
       {deckSheet && (
         <Sheet title="Scegli un mazzo" onClose={() => setDeckSheet(false)}>
@@ -579,12 +501,42 @@ export default function Flashcards() {
               </ul>
             </section>
           ))}
+          <button type="button" className="im-linkbtn subtle fc3-restart" onClick={startOver}>
+            Ricomincia questo mazzo
+          </button>
         </Sheet>
       )}
 
-      {quizOpen && (
-        <DeckQuiz cards={cards} deckId={deckId} deckLabel={deckLabel} onClose={() => setQuizOpen(false)} />
+      {quizSheet && (
+        <Sheet title="Quiz" onClose={() => setQuizSheet(false)}>
+          {deckQuizCount > 0 && (
+            <button type="button" className="fc3-qopt" onClick={() => startQuiz('deck')}>
+              <i>{deckQuizCount}</i>
+              <span>
+                <b>Questo mazzo</b>
+                <small>{deckLabel}</small>
+              </span>
+              <IconChevron size={20} />
+            </button>
+          )}
+          <button type="button" className="fc3-qopt" onClick={() => startQuiz('all')}>
+            <i>{ALL_QUIZ}</i>
+            <span>
+              <b>Tutte le carte</b>
+              <small>{ALL_QUIZ} parole a caso da tutti i mazzi</small>
+            </span>
+            <IconChevron size={20} />
+          </button>
+        </Sheet>
+      )}
+
+      {quiz && quiz.kind === 'deck' && <DeckQuiz cards={cards} deckId={deckId} deckLabel={deckLabel} onClose={() => setQuiz(null)} />}
+      {quiz && quiz.kind === 'all' && (
+        <DeckQuiz cards={allCards} deckId="all-cards" deckLabel="Tutte le carte" limit={ALL_QUIZ} onClose={() => setQuiz(null)} />
       )}
     </div>
   );
 }
+
+// How many words the quiz on every deck asks.
+const ALL_QUIZ = 20;

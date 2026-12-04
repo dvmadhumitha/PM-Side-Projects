@@ -7,6 +7,7 @@
  * close it, like the task screen.
  */
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { IconClose } from '../shell/icons.jsx';
 
 export default function Sheet({ title, onClose, children }) {
@@ -36,7 +37,11 @@ export default function Sheet({ title, onClose, children }) {
 
   const close = () => window.history.back();
 
-  return (
+  // Drawn at the top of the app, not inside the screen that opened it: an
+  // exercise is a layer of its own, and a sheet opened there must still rise
+  // above the tab bar.
+  const root = (typeof document !== 'undefined' && document.querySelector('.im-app')) || document.body;
+  return createPortal(
     <div className="im-sheet-layer">
       <div className="im-sheet-backdrop" onClick={close} aria-hidden="true" />
       <div className="im-sheet" role="dialog" aria-modal="true" aria-label={title} ref={panelRef} tabIndex={-1}>
@@ -49,6 +54,7 @@ export default function Sheet({ title, onClose, children }) {
         </div>
         <div className="im-sheet-body">{children}</div>
       </div>
-    </div>
+    </div>,
+    root,
   );
 }

@@ -238,6 +238,35 @@ async function translate(block) {
   }
 }
 
+/*
+ * The same translation for code that shows English on screen (the EN button):
+ * resolves to the English, or null when it cannot be had (no connection, limit).
+ */
+const pending = new Map();
+export function translateText(text) {
+  const clean = tidy(text);
+  if (!clean) return Promise.resolve(null);
+  if (looksEnglish(clean)) return Promise.resolve(clean);
+  const cached = readCache()[clean];
+  if (cached) return Promise.resolve(cached);
+  if (!AI_ENDPOINT) return Promise.resolve(null);
+  if (pending.has(clean)) return pending.get(clean);
+  const job = fetch(`${AI_ENDPOINT}/translate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Allora-Id': aiPersonId() },
+    body: JSON.stringify({ text: clean.slice(0, MAX_CHARS) }),
+  })
+    .then((res) => res.json().then((data) => (res.ok && data.translation ? data.translation : null)))
+    .then((english) => {
+      if (english) remember(clean, english);
+      return english;
+    })
+    .catch(() => null)
+    .finally(() => pending.delete(clean));
+  pending.set(clean, job);
+  return job;
+}
+
 function cancelPress() {
   if (!press) return;
   clearTimeout(press.timer);

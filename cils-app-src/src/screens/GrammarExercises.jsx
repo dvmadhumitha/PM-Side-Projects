@@ -1,9 +1,10 @@
 /*
  * Grammatica · Esercizi: pick a topic, then work through its sets of exercises
  * (choose the answer, fill the gaps, rewrite, put in order, match, find the error).
- * Same rules as before: complete a whole set, then check it. Answers are kept
- * between visits under the same storage keys (ge_<set id>_a); the check itself
- * is not, and nothing is sent to the progress report, exactly as before.
+ * Choosing an answer goes one question at a time: right or wrong shows at once,
+ * then Avanti, and the score at the end. The other kinds are checked as a whole
+ * set. Answers are kept between visits under the same keys (ge_<set id>_a), and
+ * each checked set is saved to the progress report.
  */
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -17,7 +18,8 @@ import {
 } from '../app.js';
 import { matchesModelAnswer } from '../lib/answers.js';
 import { ScoreLine } from '../shell/celebrate.jsx';
-import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
+import { En } from '../shell/english.jsx';
+import { IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
 import { examPace, useTimerDone } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
@@ -26,8 +28,6 @@ const PHOTO = `${import.meta.env.BASE_URL}img/scenes/classe.jpg`;
 // Options this short sit side by side, as in the design; longer ones get a row each.
 const SHORT_OPTION = 12;
 
-const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-const typeLabel = (set) => capitalise(TYPE_DESCRIPTION[set.type] || 'esercizio');
 
 // The loose comparison the app has always used: capitals and . , ! ? do not count.
 const plain = (text) => text.toLowerCase().replace(/[.,!?]/g, '');
@@ -78,7 +78,7 @@ function Explanation({ children }) {
  * step), so the exercise draws its buttons into the footer through a portal.
  */
 function ExerciseFrame(props) {
-  const { set, frame, answered, total, complete, checked, score, approximate, hint, onCheck, onRetry, children } = props;
+  const { set, frame, answered, total, complete, checked, score, approximate, onCheck, onRetry, stepFooter, children } = props;
   const topRef = useRef(null);
   const scoreRef = useRef(null);
   useTimerDone(checked);
@@ -110,13 +110,12 @@ function ExerciseFrame(props) {
         {frame.nextLabel}
       </button>
     </>
+  ) : stepFooter ? (
+    stepFooter(check)
   ) : (
-    <div className="im-footer-stack">
-      {!complete && <span className="im-footer-hint">{hint}</span>}
-      <button type="button" className="im-btn primary" disabled={!complete} onClick={check}>
-        Controlla le risposte
-      </button>
-    </div>
+    <button type="button" className="im-btn primary" disabled={!complete} onClick={check}>
+      Controlla le risposte
+    </button>
   );
 
   return (
@@ -132,7 +131,8 @@ function ExerciseFrame(props) {
       >
         <div style={{ width: `${total ? (Math.min(answered, total) / total) * 100 : 0}%` }} />
       </div>
-      <p className="im-gr-instruction">{set.instruction}</p>
+      {/* One question at a time needs no instruction: the blank and the answers say it. */}
+      {!stepFooter && <p className="im-gr-instruction">{set.instruction}</p>}
       {checked && <ScoreLine ref={scoreRef} className="im-gr-score" score={score} total={total} approximate={approximate} />}
       {children}
       {frame.footerSlot && createPortal(footer, frame.footerSlot)}
@@ -142,14 +142,34 @@ function ExerciseFrame(props) {
 
 /* ---------- the six kinds of exercise ---------- */
 
-// "mcq" (complete or answer a sentence) and "error" (pick the corrected sentence).
+// "mcq" (complete or answer a sentence) and "error" (pick the corrected sentence),
+// one question at a time: the colours say right or wrong straight away, then Avanti.
 function ChoiceExercise({ set, frame }) {
   const [answers, setAnswers] = usePersistentState(`ge_${set.id}_a`, {});
+  const total = set.items.length;
+  // Back on a set left half done: the first question without an answer.
+  const [index, setIndex] = useState(() => {
+    const open = set.items.findIndex((_, k) => answers[k] == null);
+    return open === -1 ? total - 1 : open;
+  });
   const [checked, setChecked] = useState(false);
   const findError = set.type === 'error';
-  const total = set.items.length;
   const answered = Object.keys(answers).length;
   const score = set.items.filter((item, i) => answers[i] === item.a).length;
+  const item = set.items[index];
+  const chosen = answers[index];
+  const done = chosen != null;
+  const right = done && chosen === item.a;
+  const last = index >= total - 1;
+  const why = findError ? item.why : item.hint || item.explain;
+  const mistakes = set.items.map((it, i) => ({ it, i })).filter(({ it, i }) => answers[i] !== it.a);
+
+  const stepFooter = (check) =>
+    done ? (
+      <button type="button" className="im-btn primary" onClick={last ? check : () => setIndex(index + 1)}>
+        {last ? 'Vedi il risultato' : 'Avanti'}
+      </button>
+    ) : null;
 
   return (
     <ExerciseFrame
@@ -160,80 +180,68 @@ function ChoiceExercise({ set, frame }) {
       complete={answered >= total}
       checked={checked}
       score={score}
-      hint="Rispondi a tutte le domande."
+      stepFooter={stepFooter}
       onCheck={() => setChecked(true)}
       onRetry={() => {
         setAnswers({});
+        setIndex(0);
         setChecked(false);
       }}
     >
-      {set.items.map((item, qi) => {
-        const chosen = answers[qi];
-        const right = chosen === item.a;
-        const sideBySide = item.opts.every((option) => option.length <= SHORT_OPTION);
-        return (
-          <fieldset key={qi} className="im-question im-gr-question">
-            <legend>
-              <span className="im-overline">
-                Domanda {qi + 1} di {total}
-              </span>
-              <span className="im-gr-prompt">
-                {findError && (
-                  <span className="im-gr-flag">
-                    <IconClose size={16} /> Frase sbagliata
-                  </span>
-                )}
-                {/* The pictures are drawings kept in the content file itself. */}
-                {item.visual && <span className="im-gr-visual" dangerouslySetInnerHTML={{ __html: item.visual }} />}
-                {findError ? item.wrong : <Sentence text={item.q} />}
-              </span>
-            </legend>
-            <div className={`im-gr-options${sideBySide ? ' two' : ''}`}>
-              {item.opts.map((option, oi) => {
-                const isChosen = chosen === oi;
-                let state = isChosen ? ' chosen' : '';
-                if (checked && oi === item.a) state = ' correct';
-                else if (checked && isChosen) state = ' wrong';
-                return (
-                  <button
-                    key={oi}
-                    type="button"
-                    className={`im-option${state}`}
-                    aria-pressed={isChosen}
-                    disabled={checked}
-                    onClick={() => setAnswers((a) => ({ ...a, [qi]: oi }))}
-                  >
-                    <span>{option}</span>
-                    {checked && oi === item.a && <IconCheck size={20} />}
-                    {checked && isChosen && oi !== item.a && <IconClose size={20} />}
-                    {checked && oi === item.a && <span className="im-sr">Risposta corretta</span>}
-                    {checked && isChosen && oi !== item.a && <span className="im-sr">La tua risposta, sbagliata</span>}
-                  </button>
-                );
-              })}
-            </div>
-            {checked && (
-              <Feedback ok={right}>
-                {right ? (
-                  'Corretto!'
-                ) : (
-                  <>
-                    Risposta giusta: <b>{item.opts[item.a]}</b>
-                  </>
-                )}
-                {!findError && item.hint && <span className="im-gr-fb-more">{item.hint}</span>}
-                {findError && <span className="im-gr-fb-more">{item.why}</span>}
-              </Feedback>
-            )}
-            {checked && !findError && item.explain && (
-              <p className="im-gr-explain">
-                <span className="im-overline">Spiegazione</span>
-                {item.explain}
-              </p>
-            )}
-          </fieldset>
-        );
-      })}
+      {checked ? (
+        mistakes.length > 0 && (
+          <ul className="im-gr-review">
+            {mistakes.map(({ it, i }) => (
+              <li key={i}>
+                <span className="im-gr-review-q">{findError ? it.wrong : <Sentence text={it.q} />}</span>
+                <b>{it.opts[it.a]}</b>
+              </li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <fieldset key={index} className="im-question im-gr-question im-gr-one">
+          <legend>
+            <span className="im-gr-prompt">
+              {findError && (
+                <span className="im-gr-flag">
+                  <IconClose size={16} /> Frase sbagliata
+                </span>
+              )}
+              {/* The pictures are drawings kept in the content file itself. */}
+              {item.visual && <span className="im-gr-visual" dangerouslySetInnerHTML={{ __html: item.visual }} />}
+              {findError ? item.wrong : <Sentence text={item.q} />}
+            </span>
+            <En it={findError ? item.wrong : item.q.replace(/_{2,}/g, '…')} />
+          </legend>
+          <div className={`im-gr-options${item.opts.every((option) => option.length <= SHORT_OPTION) ? ' two' : ''}`}>
+            {item.opts.map((option, oi) => {
+              let state = '';
+              if (done && oi === item.a) state = ' correct';
+              else if (done && chosen === oi) state = ' wrong';
+              else if (done) state = ' faded';
+              return (
+                <button
+                  key={oi}
+                  type="button"
+                  className={`im-option${state}`}
+                  aria-pressed={chosen === oi}
+                  disabled={done}
+                  onClick={() => setAnswers((a) => ({ ...a, [index]: oi }))}
+                >
+                  <span>{option}</span>
+                  {done && oi === item.a && <IconCheck size={20} />}
+                  {done && chosen === oi && oi !== item.a && <IconClose size={20} />}
+                  {done && oi === item.a && <span className="im-sr">Risposta corretta</span>}
+                  {done && chosen === oi && oi !== item.a && <span className="im-sr">La tua risposta, sbagliata</span>}
+                </button>
+              );
+            })}
+          </div>
+          {/* Why, only when the answer was wrong: the colours already say which one is right. */}
+          {done && !right && why && <p className="im-gr-why">{why}</p>}
+        </fieldset>
+      )}
     </ExerciseFrame>
   );
 }
@@ -267,7 +275,6 @@ function ClozeExercise({ set, frame }) {
       complete={values.every((value) => value !== '')}
       checked={checked}
       score={score}
-      hint="Completa tutti gli spazi."
       onCheck={() => setChecked(true)}
       onRetry={() => {
         setValues(Array(total).fill(''));
@@ -349,7 +356,6 @@ function TransformExercise({ set, frame }) {
       complete={!values.some((value) => value.trim() === '')}
       checked={checked}
       score={score}
-      hint="Scrivi tutte le risposte."
       onCheck={() => setChecked(true)}
       onRetry={() => {
         setValues(Array(total).fill(''));
@@ -450,7 +456,6 @@ function OrderExercise({ set, frame }) {
       complete={!rows.some((row) => row.chosen.length === 0)}
       checked={checked}
       score={score}
-      hint="Costruisci tutte le frasi."
       onCheck={() => setChecked(true)}
       onRetry={() => {
         setRows(freshWordRows(set));
@@ -555,7 +560,6 @@ function MatchExercise({ set, frame }) {
       complete={answered >= total}
       checked={checked}
       score={score}
-      hint="Abbina tutte le frasi."
       onCheck={() => setChecked(true)}
       onRetry={() => {
         setPicks({});
@@ -643,7 +647,7 @@ const EXERCISE = {
 
 /* ---------- one topic, full screen ---------- */
 
-function TopicTask({ entry, setIndex, onSelectSet, previous, next, onOpenTopic, onClose }) {
+function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onClose }) {
   const [footerSlot, setFooterSlot] = useState(null);
   const set = entry.sets[setIndex] || entry.sets[0];
   const isLastSet = setIndex >= entry.sets.length - 1;
@@ -659,7 +663,6 @@ function TopicTask({ entry, setIndex, onSelectSet, previous, next, onOpenTopic, 
   return (
     <TaskScreen
       photo={PHOTO}
-      overline={`${typeLabel(set)} · ${countItems(set)} esercizi`}
       title={entry.topic}
       onClose={onClose}
       closeLabel="Tutti gli esercizi"
@@ -670,41 +673,9 @@ function TopicTask({ entry, setIndex, onSelectSet, previous, next, onOpenTopic, 
         resetKey: set.id,
       }}
     >
-      {entry.sets.length > 1 && (
-        <div className="im-pills im-gr-sets" role="group" aria-label="Serie di esercizi">
-          {entry.sets.map((option, i) => (
-            <button
-              key={option.id}
-              type="button"
-              className={i === setIndex ? 'on' : ''}
-              aria-pressed={i === setIndex}
-              onClick={() => onSelectSet(i)}
-            >
-              {typeLabel(option)} · {countItems(option)}
-            </button>
-          ))}
-        </div>
-      )}
-
       {/* Keyed by set: each set has its own saved answers. */}
       {Exercise && <Exercise key={set.id} set={set} frame={frame} />}
 
-      <nav className="im-gr-nav" aria-label="Altri temi">
-        <button type="button" onClick={() => onOpenTopic(previous.topic)}>
-          <IconBack size={18} />
-          <span>
-            <small>Precedente</small>
-            {previous.topic}
-          </span>
-        </button>
-        <button type="button" className="next" onClick={() => onOpenTopic(next.topic)}>
-          <span>
-            <small>Successivo</small>
-            {next.topic}
-          </span>
-          <IconChevron size={18} />
-        </button>
-      </nav>
     </TaskScreen>
   );
 }
@@ -754,8 +725,7 @@ export default function GrammarExercises() {
           entry={entry}
           setIndex={open.set}
           onSelectSet={(set) => setOpen({ topic: entry.topic, set })}
-          // Previous and next follow the order of the content file and wrap around, as before.
-          previous={topics[(position - 1 + topics.length) % topics.length]}
+          // The next topic follows the order of the content file and wraps around, as before.
           next={topics[(position + 1) % topics.length]}
           onOpenTopic={openTopic}
           onClose={() => setOpen(null)}

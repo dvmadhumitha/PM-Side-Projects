@@ -22,9 +22,10 @@ import {
 } from '../app.js';
 import { exercisesFor } from '../exams/bank.js';
 import { markDone, useDone } from '../exams/progress.js';
-import { ScoreLine } from '../shell/celebrate.jsx';
-import { IconCheck, IconChevron, IconClose, IconPause, IconPlay, IconText } from '../shell/icons.jsx';
+import { IconCheck, IconChevron, IconPause, IconPlay } from '../shell/icons.jsx';
 import { examPace } from '../shell/timer.jsx';
+import { takeOpenRequest } from '../shell/resume.js';
+import ExamChoice from './ExamChoice.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
@@ -116,142 +117,6 @@ function Player({ player, idleLabel = 'Ascolta' }) {
         <p className="im-note warn">Nessuna voce italiana installata su questo dispositivo: l’audio userà la voce predefinita.</p>
       )}
     </>
-  );
-}
-
-/* ---------- listening, reading, structures ---------- */
-
-function ChoiceTask({ item, skill, level, overline, onClose, onNext, nextLabel }) {
-  const [answers, setAnswers] = useState({});
-  const [checked, setChecked] = useState(false);
-  const [showText, setShowText] = useState(false);
-  const isListening = skill === 'ascolto';
-  const player = usePlayer(item.lines || [], item.id);
-
-  useEffect(() => {
-    setAnswers({});
-    setChecked(false);
-    setShowText(false);
-  }, [item.id]);
-
-  const total = item.questions.length;
-  const allAnswered = item.questions.every((_, i) => answers[i] !== undefined);
-  const score = item.questions.filter((q, i) => answers[i] === q.a).length;
-  // Without a voice on the device the recording cannot be heard, so do not wait for it.
-  const heard = !isListening || player.plays > 0 || !isSpeechSupported();
-
-  const check = () => {
-    setChecked(true);
-    markDone(item.id, score, total);
-    recordAttempt({ level, section: SECTION[skill], taskId: item.id, score, max: total });
-  };
-
-  const hint = !heard ? 'Ascolta almeno una volta prima di rispondere.' : !allAnswered ? 'Rispondi a tutte le domande.' : null;
-
-  const footer = checked ? (
-    <>
-      <button
-        type="button"
-        className="im-btn secondary"
-        onClick={() => {
-          setAnswers({});
-          setChecked(false);
-        }}
-      >
-        Riprova
-      </button>
-      <button type="button" className="im-btn primary" onClick={onNext}>
-        {nextLabel}
-      </button>
-    </>
-  ) : (
-    <div className="im-footer-stack">
-      {hint && <span className="im-footer-hint">{hint}</span>}
-      <button type="button" className="im-btn primary" disabled={!allAnswered || !heard} onClick={check}>
-        Controlla le risposte
-      </button>
-    </div>
-  );
-
-  return (
-    <TaskScreen
-      photo={scene(item.photo)}
-      overline={overline}
-      title={item.title}
-      context={item.context}
-      onClose={onClose}
-      closeLabel="Tutti gli esercizi"
-      footer={footer}
-      timer={{
-        seconds: examPace(skill, level, total),
-        what: skill === 'strutture' ? `queste ${total} frasi` : isListening ? 'questo ascolto' : 'questo testo',
-        resetKey: item.id,
-        done: checked,
-      }}
-    >
-      {isListening && <Player player={player} />}
-
-      {item.text && (
-        <div className="im-lv-text">
-          {item.text.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </div>
-      )}
-
-      {checked && <ScoreLine score={score} total={total} />}
-
-      {item.questions.map((q, qi) => (
-        <fieldset key={qi} className="im-question">
-          <legend>
-            <span className="im-overline">
-              {skill === 'strutture' ? 'Frase' : 'Domanda'} {qi + 1} di {total}
-            </span>
-            <span className="im-question-text">{q.q}</span>
-          </legend>
-          {q.opts.map((option, oi) => {
-            const chosen = answers[qi] === oi;
-            let state = chosen ? ' chosen' : '';
-            if (checked && oi === q.a) state = ' correct';
-            else if (checked && chosen) state = ' wrong';
-            return (
-              <button
-                key={oi}
-                type="button"
-                className={`im-option${state}`}
-                aria-pressed={chosen}
-                disabled={checked}
-                onClick={() => !checked && setAnswers((a) => ({ ...a, [qi]: oi }))}
-              >
-                <span>{option}</span>
-                {checked && oi === q.a && <IconCheck size={20} />}
-                {checked && chosen && oi !== q.a && <IconClose size={20} />}
-                {checked && oi === q.a && <span className="im-sr">Risposta corretta</span>}
-                {checked && chosen && oi !== q.a && <span className="im-sr">La tua risposta, sbagliata</span>}
-              </button>
-            );
-          })}
-        </fieldset>
-      ))}
-
-      {checked && isListening && (
-        <div className="im-transcript">
-          <button type="button" className="im-linkbtn" onClick={() => setShowText((v) => !v)} aria-expanded={showText}>
-            <IconText size={18} /> {showText ? 'Nascondi il testo' : 'Mostra il testo'}
-          </button>
-          {showText && (
-            <div className="im-transcript-text">
-              {item.lines.map((line, i) => (
-                <p key={i}>
-                  {line.s !== 'V' && <b>{line.s} </b>}
-                  {line.it}
-                </p>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </TaskScreen>
   );
 }
 
@@ -426,9 +291,13 @@ function SpeakingTask({ item, level, overline, onClose, onNext, nextLabel }) {
 
 /* ---------- the list for one paper ---------- */
 
-export default function LevelPractice({ paper, level }) {
+export default function LevelPractice({ paper, level, route }) {
   const items = exercisesFor(level, paper.skill);
-  const [open, setOpen] = useState(null);
+  // Oggi's "Riprendi" asks for one exercise: open it straight away.
+  const [open, setOpen] = useState(() => {
+    const asked = takeOpenRequest(items);
+    return asked === -1 ? null : asked;
+  });
   const done = useDone();
 
   if (items.length === 0) {
@@ -482,7 +351,26 @@ export default function LevelPractice({ paper, level }) {
         })}
       </ul>
 
-      {item && item.questions && <ChoiceTask {...common} skill={paper.skill} />}
+      {item && item.questions && (
+        <ExamChoice
+          item={item}
+          kind={paper.skill}
+          photo={scene(item.photo)}
+          section={paper.title.split(' · ').pop()}
+          onClose={common.onClose}
+          onNext={common.onNext}
+          nextLabel={common.nextLabel}
+          resumeRoute={route}
+          timer={{
+            seconds: examPace(paper.skill, level, item.questions.length),
+            what: paper.skill === 'strutture' ? `queste ${item.questions.length} frasi` : paper.skill === 'ascolto' ? 'questo ascolto' : 'questo testo',
+          }}
+          onDone={(score, total) => {
+            markDone(item.id, score, total);
+            recordAttempt({ level, section: SECTION[paper.skill], taskId: item.id, score, max: total });
+          }}
+        />
+      )}
       {item && paper.skill === 'scrittura' && <WritingTask {...common} words={wordsFor(paper, open, item)} />}
       {item && paper.skill === 'orale' && <SpeakingTask {...common} />}
     </>

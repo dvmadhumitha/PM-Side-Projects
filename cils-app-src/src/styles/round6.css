@@ -1,0 +1,1229 @@
+/*
+ * Round 6: every screen fits without scrolling, shows only what is needed,
+ * and makes the next step obvious instead of explaining it.
+ * The tab bar, EN, the exercise frame, the exam-style exercise, Oggi,
+ * Carte, the exam picker and Prove.
+ */
+
+/* ---------- the tab bar: a label on every tab, the current one filled ---------- */
+.im-app .im-tabbar {
+  height: 70px;
+  padding: 0 6px;
+  gap: 0;
+  border-radius: 35px;
+}
+
+.im-app .im-tab,
+.im-app .im-tab.on {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  height: 62px;
+  padding: 0;
+  border-radius: 18px;
+  background: none;
+  color: #6b776f;
+  font: 600 11.5px/1 var(--font-ui);
+}
+
+.im-app .im-tab-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 30px;
+  border-radius: 15px;
+  font-style: normal;
+  transition: background-color 0.2s ease;
+}
+
+.im-app .im-tab.on {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.im-app .im-tab.on .im-tab-mark {
+  background: var(--green);
+  color: #fff;
+}
+
+.im-app .im-main {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+/* ---------- EN: top right on every screen ---------- */
+.im-app .im-en {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  font: 800 13.5px/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.im-app .im-en.on {
+  border-color: var(--deep);
+  background: var(--deep);
+  color: #fff;
+}
+
+.im-app .im-pagetitle {
+  position: relative;
+}
+
+.im-app .im-en.im-en-title {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.im-app .im-photohead .im-en.on-photo {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  border: 0;
+}
+
+.im-app .im-en-line {
+  display: block;
+  margin-top: 4px;
+  font: italic 400 0.92em/1.3 var(--font-display);
+  color: var(--muted);
+}
+
+/* ---------- an exercise: inside the app, above the tab bar ---------- */
+.im-app .im-task {
+  position: fixed;
+  inset: 0;
+  z-index: 50; /* under the tab bar (60): it stays visible */
+  display: block;
+  background: var(--paper);
+}
+
+.im-app .im-task-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.im-app .im-task-inner {
+  box-sizing: border-box;
+  max-width: var(--im-column);
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) var(--im-gutter) calc(112px + env(safe-area-inset-bottom));
+}
+
+.im-app .im-task.with-footer .im-task-inner {
+  padding-bottom: calc(186px + env(safe-area-inset-bottom));
+}
+
+.im-app .im-task-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+}
+
+.im-app .im-task-fill {
+  flex: 1;
+}
+
+.im-app .im-task-back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.im-app .im-task-top .tm-chip {
+  height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.im-app .im-task-top .tm-chip:not(.on):not(.warn) {
+  width: 44px;
+  padding: 0;
+}
+
+.im-app .im-task-top .tm-chip:not(.on):not(.warn) span {
+  display: none;
+}
+
+.im-app .im-task-strip {
+  position: relative;
+  /* a thinner band on short screens, so the questions fit */
+  height: clamp(64px, calc(100vh - 716px), 124px);
+  height: clamp(64px, calc(100dvh - 716px), 124px);
+  margin-top: 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--deep);
+}
+
+.im-app .im-task-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.im-app .im-task-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 20, 14, 0.05) 30%, rgba(10, 20, 14, 0.72));
+}
+
+.im-app .im-task-strip h1 {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font: 500 25px/1.1 var(--font-display);
+}
+
+.im-app .im-task-h1 {
+  margin: 12px 2px 0;
+  font: 500 27px/1.12 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .im-task-en {
+  margin: 6px 2px 0;
+}
+
+.im-app .im-task-context {
+  margin: 12px 2px 0;
+  font: 500 15.5px/1.45 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.im-app .im-task-sheet {
+  margin: 0;
+  padding: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: 0;
+  background: none;
+}
+
+.im-app .im-task-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(18px + 70px + 12px + env(safe-area-inset-bottom));
+  z-index: 55;
+  box-sizing: border-box;
+  max-width: var(--im-column);
+  margin: 0 auto;
+  padding: 0 var(--im-gutter);
+  display: flex;
+  gap: 10px;
+  border: 0;
+  background: none;
+}
+
+.im-app .im-task-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  bottom: -110px;
+  z-index: -1;
+  background: linear-gradient(rgba(247, 244, 236, 0), var(--paper) 22px);
+}
+
+.im-app .im-task-footer .im-btn {
+  flex: 1;
+  height: 54px;
+}
+
+/* ---------- the exam-style exercise (screens/ExamChoice.jsx) ---------- */
+.im-app .ex-audio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px 8px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 28px;
+  background: #fff;
+}
+
+.im-app .ex-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: #d4572f;
+  color: #fff;
+  cursor: pointer;
+}
+
+.im-app .ex-play:disabled {
+  background: #e4dfd2;
+  color: #9aa39d;
+  cursor: default;
+}
+
+.im-app .ex-audio-mid {
+  flex: 1;
+}
+
+.im-app .ex-line {
+  position: relative;
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: #ece7dc;
+}
+
+.im-app .ex-line i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 3px;
+  background: #d4572f;
+  transition: width 0.4s ease;
+}
+
+.im-app .ex-listens {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.im-app .ex-listens i {
+  width: 24px;
+  height: 6px;
+  border-radius: 3px;
+  background: #ece7dc;
+}
+
+.im-app .ex-listens i.on {
+  background: #d4572f;
+}
+
+.im-app .ex-voice {
+  margin: -6px 4px 0;
+  font: 500 12.5px/1.35 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .ex-qs {
+  display: grid;
+  gap: 6px;
+}
+
+.im-app .ex-q {
+  /* kept clear of the top bar and of the tab bar when it scrolls into view */
+  scroll-margin: 70px 0 110px;
+  padding: 2px 14px 10px;
+  border: 1px solid #e7e2d6;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.im-app .ex-q-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .ex-q-head:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.im-app .ex-q-head b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f1ede2;
+  color: var(--ink);
+  font: 800 13px/1 var(--font-ui);
+}
+
+.im-app .ex-q-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+  font: 600 15.5px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ex-q.open {
+  border-color: var(--green);
+  box-shadow: 0 6px 18px rgba(19, 36, 27, 0.08);
+}
+
+.im-app .ex-q.open .ex-q-head b,
+.im-app .ex-q.ok .ex-q-head b {
+  background: var(--green);
+  color: #fff;
+}
+
+.im-app .ex-q.done .ex-q-head b {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.im-app .ex-q.ko .ex-q-head b {
+  background: #ee6a3c;
+  color: #fff;
+}
+
+.im-app .ex-pick,
+.im-app .ex-right {
+  display: block;
+  margin: 4px 0 0 40px;
+  font: 600 14px/1.25 var(--font-ui);
+  color: var(--green);
+}
+
+.im-app .ex-pick.ko {
+  color: var(--terra-ink);
+  text-decoration: line-through;
+}
+
+.im-app .ex-right {
+  font-weight: 800;
+}
+
+.im-app .ex-opts {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 2px 40px;
+}
+
+.im-app .ex-opts button {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  background: #fbfaf6;
+  color: var(--ink);
+  font: 600 15.5px/1.25 var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .ex-opts button.on {
+  border-color: var(--green);
+  background: var(--green-tint);
+}
+
+.im-app .ex-script {
+  align-self: flex-start;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: 700 15px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .im-seg2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: #ebe7dc;
+}
+
+.im-app .im-seg2.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.im-app .im-seg2 button {
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 15.5px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .im-seg2 button.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(19, 36, 27, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-app .ex-line i,
+  .im-app .im-tab-mark {
+    transition: none;
+  }
+}
+
+/* ---------- Carte (screens/Flashcards.jsx): arrows always there, tap to turn ---------- */
+.im-app .im-carte-page {
+  padding-top: calc(16px + env(safe-area-inset-top));
+}
+
+.im-app .im-fc.v3 {
+  /* the card takes what the screen has left, so nothing scrolls */
+  --fc-h: clamp(280px, calc(100vh - 350px), 470px);
+  --fc-h: clamp(280px, calc(100dvh - 350px), 470px);
+  gap: 0;
+}
+
+.im-app .fc3-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+}
+
+.im-app .fc3-top h1 {
+  flex: 1 0 auto;
+  margin: 0;
+  white-space: nowrap;
+  font: 500 26px/1 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .fc3-deck {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 46vw;
+  height: 40px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 14px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .fc3-deck span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.im-app .fc3-deck svg {
+  flex: none;
+  transform: rotate(90deg);
+}
+
+.im-app .im-fc.v3 .im-fc-bar {
+  height: 5px;
+  margin: 14px 2px 16px;
+}
+
+.im-app .im-fc.v3 .im-fc-stage {
+  padding-bottom: 0;
+}
+
+.im-app .im-fc.v3 .im-fc-card {
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 14px 30px rgba(19, 36, 27, 0.18);
+}
+
+.im-app .im-fc.v3 .im-fc-face {
+  box-sizing: border-box;
+  min-height: 0;
+  height: var(--fc-h);
+  padding: 22px 24px 92px;
+}
+
+.im-app .im-fc.v3 .im-fc-face .im-en-line {
+  margin-top: 6px;
+  font-size: 19px;
+}
+
+.im-app .im-fc.v3 .im-fc-face.photo .im-en-line {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.im-app .im-fc.v3 .im-fc-cardbar {
+  left: 18px;
+  bottom: 20px;
+}
+
+/* the turn mark, top right: tapping anywhere on the card turns it */
+.im-app .fc3-turn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(19, 36, 27, 0.12);
+  pointer-events: none;
+}
+
+/* ‹  ✓ La so  ›, always on screen */
+.im-app .fc3-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.im-app .fc3-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.im-app .fc3-know {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 58px;
+  border: 1.5px solid var(--green);
+  border-radius: 29px;
+  background: #fff;
+  color: var(--green);
+  font: 700 16.5px/1 var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.im-app .fc3-know.on {
+  background: var(--green);
+  color: #fff;
+}
+
+.im-app .fc3-quiz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: 700 16px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+/* the quiz sheet: this deck, or 20 words from every deck */
+.im-app .fc3-qopt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.im-app .fc3-qopt > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.im-app .fc3-qopt b {
+  display: block;
+  font: 700 17px/1.2 var(--font-ui);
+}
+
+.im-app .fc3-qopt small {
+  display: block;
+  margin-top: 4px;
+  font: 500 13.5px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .fc3-qopt i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e7f1ec;
+  color: var(--green);
+  font: 800 15px/1 var(--font-ui);
+  font-style: normal;
+}
+
+.im-app .fc3-qopt svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.im-app .fc3-restart {
+  display: block;
+  margin: 18px auto 4px;
+}
+
+/* ---------- Oggi: the greeting, one big card, the papers ---------- */
+.im-app .im-main {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+.im-app .im-oggi .im-pagetitle {
+  margin-bottom: 0;
+}
+
+.im-app .og-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(19, 36, 27, 0.09);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .og-card-img {
+  display: block;
+  width: 100%;
+  /* shorter on short screens, so Oggi never scrolls */
+  height: clamp(84px, calc(100vh - 720px), 136px);
+  height: clamp(84px, calc(100dvh - 720px), 136px);
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.im-app .og-card-title {
+  display: block;
+  margin-top: 14px;
+  font: 500 26px/1.1 var(--font-display);
+}
+
+.im-app .og-card-en {
+  font-size: 15px;
+}
+
+.im-app .og-card-line {
+  display: block;
+  margin-top: 6px;
+  font: 600 14px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .og-card-bar {
+  display: block;
+  height: 7px;
+  margin-top: 16px;
+  border-radius: 4px;
+  background: #ece7dc;
+  overflow: hidden;
+}
+
+.im-app .og-card-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--green);
+}
+
+.im-app .og-card-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  margin-top: 16px;
+  border-radius: 27px;
+  background: var(--green);
+  color: #fff;
+  font: 700 17px/1 var(--font-ui);
+}
+
+.im-app .og-tiles .im-tile {
+  flex: 0 0 138px;
+  height: clamp(132px, calc(100vh - 672px), 172px);
+  height: clamp(132px, calc(100dvh - 672px), 172px);
+}
+
+.im-app .og-tiles .im-tile-text {
+  bottom: 16px;
+}
+
+.im-app .im-tile-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.im-app .im-tile-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+}
+
+@media (max-height: 760px) {
+  .im-app .im-oggi.im-page {
+    padding-top: 20px;
+  }
+
+  .im-app .im-oggi .im-greet h1 {
+    font-size: 34px;
+  }
+
+  .im-app .og-card {
+    margin: 14px 0;
+  }
+}
+
+/* ---------- the welcome: each field asked as a question, above its box ---------- */
+.gate-label.wl-ask,
+.im-gate .gate-label.wl-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.gate-label.wl-ask .wl-q {
+  font: 500 21px/1.15 var(--font-display);
+  color: #13241b;
+}
+
+/* ---------- the exam picker (exams/ExamPicker.jsx): context, then the choice ---------- */
+.im-app .xp .xp-column {
+  gap: 0;
+  padding-top: calc(16px + env(safe-area-inset-top));
+}
+
+.im-app .xp-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+}
+
+.im-app .xp-h1 {
+  margin: 24px 0 0;
+  font: 500 36px/1.05 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .xp-h1.choose {
+  margin-top: 14px;
+  font-size: 32px;
+}
+
+.im-app .xp-sub {
+  margin: 10px 0 0;
+  font: 500 16px/1.4 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .xp-exams {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .xp-exams li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e7e2d6;
+}
+
+.im-app .xp-exams li:last-child {
+  border-bottom: 0;
+}
+
+.im-app .xp-exams b {
+  flex: none;
+  width: 84px;
+  font: 600 24px/1 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .xp-exams span {
+  font: 600 15px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .xp-exams small {
+  display: block;
+  margin-top: 3px;
+  font: 500 13px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .xp-need {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.im-app .xp-need div {
+  padding: 14px;
+  border-radius: 18px;
+  background: #e7f1ec;
+}
+
+.im-app .xp-need b {
+  display: block;
+  font: 800 22px/1 var(--font-ui);
+  color: var(--green);
+}
+
+.im-app .xp-need span {
+  display: block;
+  margin-top: 6px;
+  font: 600 13.5px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .xp-go {
+  width: 100%;
+  height: 56px;
+  margin-top: 24px;
+  border-radius: 28px;
+  font-size: 17px;
+}
+
+.im-app .xp .cert-hero {
+  margin: 18px auto 20px;
+}
+
+.im-app .xp-levels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.im-app .xp-levels button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 72px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  font: 800 20px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .xp-levels small {
+  font: 600 11px/1 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .xp-levels button.on {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.im-app .xp-levels button.on small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-height: 760px) {
+  .im-app .xp-h1 {
+    margin-top: 12px;
+    font-size: 32px;
+  }
+
+  .im-app .xp .cert-hero {
+    width: min(100%, 270px);
+    margin: 12px auto 14px;
+  }
+
+  .im-app .xp-exams li {
+    padding: 11px 0;
+  }
+}
+
+/* ---------- Prove: one line on the exam, then Esercizi or Concetti ---------- */
+.im-app .im-prove2 .im-pagetitle {
+  margin-bottom: 0;
+}
+
+.im-app .im-prove2 .im-pagetitle h1 {
+  margin-top: 14px;
+  font-size: 40px;
+}
+
+.im-app .pv-sub {
+  margin: 10px 0 0;
+  font: 600 14.5px/1.35 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .pv-seg {
+  margin: 18px 0 14px;
+}
+
+.im-app .pv-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .pv-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 70px;
+  padding: 0 14px 0 9px;
+  border: 1px solid #e7e2d6;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .pv-row img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.im-app .pv-t {
+  flex: 1;
+  min-width: 0;
+}
+
+.im-app .pv-t b {
+  display: block;
+  font: 700 16.5px/1.2 var(--font-ui);
+}
+
+.im-app .pv-t small {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 500 13px/1.2 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .pv-ring {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: conic-gradient(var(--green) var(--p, 0%), #ece7dc 0);
+}
+
+.im-app .pv-ring::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.im-app .pv-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--terra-ink);
+}
+
+@media (max-height: 760px) {
+  .im-app .im-prove2.im-page {
+    padding-top: 20px;
+  }
+
+  .im-app .pv-row {
+    height: 62px;
+  }
+
+  .im-app .pv-row img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .im-app .pv-seg {
+    margin: 14px 0 10px;
+  }
+}
+
+/* ---------- grammar, one question at a time (screens/GrammarExercises.jsx) ---------- */
+.im-app .im-gr-one {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.im-app .im-gr-one .im-gr-prompt {
+  margin-top: 4px;
+  padding: 20px 18px;
+  font-size: 23px;
+}
+
+.im-app .im-gr-one legend .im-en-line {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.im-app .im-option.faded {
+  opacity: 0.45;
+}
+
+.im-app .im-gr-why {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  font: 500 14.5px/1.45 var(--font-ui);
+  color: var(--ink-2);
+}
+
+/* the score screen: only the questions to look at again */
+.im-app .im-gr-review {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .im-gr-review li {
+  padding: 12px 14px;
+  border: 1px solid #e7e2d6;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.im-app .im-gr-review-q {
+  display: block;
+  font: 500 15px/1.4 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.im-app .im-gr-review b {
+  display: block;
+  margin-top: 4px;
+  font: 700 15px/1.3 var(--font-ui);
+  color: var(--green);
+}
+
+/* a reading text keeps its own line breaks (a flyer, an email's sign-off) */
+.im-app .ex-text p {
+  white-space: pre-line;
+}
+
+/* four sub-tabs side by side (Ascolto, Esame): a little tighter, so they fit a small phone */
+.im-app .im-subtabs.segmented:has(button:nth-child(4)) button {
+  padding: 0 9px;
+  font-size: 13.5px;
+}
+
+/* ---------- the Parole tab: the same rows as Prove ---------- */
+.im-app .im-parole2 .pv-rows {
+  margin-top: 18px;
+}
+
+.im-app .im-pagetitle .im-overline:empty {
+  display: none;
+}
+
+/* ---------- Esplora and the Parole tools: the screen shows how it works ---------- */
+/* their opening "how to use this" line goes, and the map fits above the tab bar */
+.im-app .im-parole-tool .card > p.instr:first-child,
+.im-app .im-explore .card > p.instr:first-child {
+  display: none;
+}
+
+.im-app .im-explore .exp-map-svg {
+  display: block;
+  max-height: calc(100vh - 416px);
+  max-height: calc(100dvh - 416px);
+  margin: 0 auto;
+}
+
+/* a card without a photo starts with its title */
+.im-app .og-card > .og-card-title:first-child {
+  margin-top: 2px;
+}

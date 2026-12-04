@@ -23,6 +23,7 @@ export const ORALE_ROWS = [
     title: 'Produzione',
     en: 'Monologue',
     blurb: 'Parla 1–2 minuti su un tema, come nel monologo d’esame.',
+    line: 'Parla 1–2 minuti su un tema',
     meta: `${TASK_COUNT} tracce · ${THEMES.length} temi`,
   },
   {
@@ -31,6 +32,7 @@ export const ORALE_ROWS = [
     title: 'Esaminatore AI',
     en: 'Role-play',
     blurb: 'Una conversazione con l’esaminatore, poi il voto con i consigli.',
+    line: 'Una conversazione, poi il voto',
     meta: `${SCENARIOS.length} situazioni`,
   },
 ];
@@ -41,22 +43,21 @@ const GUIDE_ROW = {
   title: 'Guida',
   en: 'How it works',
   blurb: 'Come si svolge la prova, quanto dura, come si valuta.',
+  line: 'Come si svolge la prova',
   meta: '5 minuti di lettura',
 };
 
+// One row: photo, name, one short line (the same rows as Prove).
 function HubRow({ row, onGo }) {
   return (
     <li>
-      <button type="button" className="im-row" onClick={() => onGo(row.route)}>
-        <img className="im-row-thumb" src={row.photo} alt="" />
-        <span className="im-row-text">
-          <b>
-            {row.title} <span className="im-row-en">{row.en}</span>
-          </b>
-          <small>{row.blurb}</small>
-          <small className="im-lv-progress">{row.meta}</small>
+      <button type="button" className="pv-row" onClick={() => onGo(row.route)}>
+        <img src={row.photo} alt="" />
+        <span className="pv-t">
+          <b>{row.title}</b>
+          <small>{row.line || row.blurb}</small>
         </span>
-        <span className="im-row-go" aria-hidden="true">
+        <span className="pv-go" aria-hidden="true">
           <IconChevron size={20} />
         </span>
       </button>
@@ -66,18 +67,11 @@ function HubRow({ row, onGo }) {
 
 export function OraleHub({ onGo, extraRows = [] }) {
   return (
-    <>
-      <h2 className="im-overline as-heading first">Allenati</h2>
-      <ul className="im-rows">
-        {[...ORALE_ROWS, ...extraRows].map((row) => (
-          <HubRow key={row.route} row={row} onGo={onGo} />
-        ))}
-      </ul>
-      <h2 className="im-overline as-heading">Prima di cominciare</h2>
-      <ul className="im-rows">
-        <HubRow row={GUIDE_ROW} onGo={onGo} />
-      </ul>
-    </>
+    <ul className="pv-rows">
+      {[...ORALE_ROWS, ...extraRows, GUIDE_ROW].map((row) => (
+        <HubRow key={row.route} row={row} onGo={onGo} />
+      ))}
+    </ul>
   );
 }
 

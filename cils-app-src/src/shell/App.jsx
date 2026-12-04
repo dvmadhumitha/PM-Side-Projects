@@ -24,7 +24,6 @@ import {
   QuickReference,
   Shadowing,
   SkillGuide,
-  TodayPlan,
   Translation,
   VisualDictionary,
   emptyPracticeAnswers,
@@ -38,7 +37,6 @@ import {
   usePersistentState,
 } from '../app.js';
 import {
-  IconArrow,
   IconBack,
   IconChevron,
   IconClock,
@@ -50,6 +48,7 @@ import {
   IconWords,
 } from './icons.jsx';
 import { exercisesFor } from '../exams/bank.js';
+import { openRequest, useResume } from './resume.js';
 import { choiceLabel, resolveChoice } from '../exams/catalog.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
 import { useDone } from '../exams/progress.js';
@@ -62,10 +61,10 @@ import Reading from '../screens/Reading.jsx';
 import { Examiner, OraleHub } from '../screens/Orale.jsx';
 import Speaking, { SpeakingThemes, THEME_BY_ID } from '../screens/Speaking.jsx';
 import Writing from '../screens/Writing.jsx';
-import grammarGroups from '../data/grammar-groups.json';
 import { oggiGreeting } from './greetings.js';
 import { PAROLE, PAROLE_BY_ID, PHOTOS, PROVE, PROVE_BY_ID, RESUME_PHOTO, TARGET_SECTION, tabFor } from './sections.js';
 import Welcome from './Welcome.jsx';
+import { En, EnToggle } from './english.jsx';
 
 const TABS = [
   { id: 'home', label: 'Oggi', Icon: IconToday },
@@ -130,14 +129,15 @@ function TabBar({ active, onGo }) {
             href={`#${id}`}
             className={`im-tab${on ? ' on' : ''}`}
             aria-current={on ? 'page' : undefined}
-            aria-label={on ? undefined : label}
             onClick={(e) => {
               e.preventDefault();
               onGo(id);
             }}
           >
-            <Icon size={on ? 18 : 22} />
-            {on && <span>{label}</span>}
+            <i className="im-tab-mark" aria-hidden="true">
+              <Icon size={21} />
+            </i>
+            <span>{label}</span>
           </a>
         );
       })}
@@ -153,7 +153,6 @@ function PageTitle({ overline, title, aside, chip, greet }) {
         {chip || <span className="im-overline">{overline}</span>}
         {greet ? (
           <div className="im-greet">
-            <span className="when">{greet.when}</span>
             <h1>{greet.title}</h1>
             <p>
               {greet.line}
@@ -164,12 +163,14 @@ function PageTitle({ overline, title, aside, chip, greet }) {
                 </>
               )}
             </p>
+            <En it={greet.strong ? `${greet.line} ${greet.strong}` : greet.line} />
           </div>
         ) : (
           <h1>{title}</h1>
         )}
       </div>
       {aside}
+      <EnToggle className="im-en-title" />
     </header>
   );
 }
@@ -188,6 +189,7 @@ function PhotoHeader({ photo, tone, overline, title, blurb, onBack, backLabel, c
           <IconBack />
         </button>
       )}
+      <EnToggle className="on-photo" />
       <div className="im-photohead-text">
         {overline && <span className="im-overline on-photo">{overline}</span>}
         <h1>{title}</h1>
@@ -197,7 +199,8 @@ function PhotoHeader({ photo, tone, overline, title, blurb, onBack, backLabel, c
   );
 }
 
-function PhotoTile({ photo, title, sub, onClick, wide }) {
+// `progress` (0 to 1) draws a thin line along the tile's bottom edge.
+function PhotoTile({ photo, title, sub, onClick, wide, progress }) {
   return (
     <button type="button" className={`im-tile${wide ? ' wide' : ''}`} onClick={onClick}>
       <img src={photo} alt="" />
@@ -206,8 +209,56 @@ function PhotoTile({ photo, title, sub, onClick, wide }) {
         <b>{title}</b>
         {sub && <small>{sub}</small>}
       </span>
+      {progress != null && (
+        <span className="im-tile-bar" aria-hidden="true">
+          <i style={{ width: `${Math.round(progress * 100)}%` }} />
+        </span>
+      )}
     </button>
   );
+}
+
+/* ---------- Oggi's big card: the exercise left half done, or the next one ---------- */
+
+function TodayCard({ photo, title, line, progress, action, onClick }) {
+  return (
+    <button type="button" className="og-card" onClick={onClick}>
+      {photo && <img className="og-card-img" src={photo} alt="" />}
+      <b className="og-card-title">{title}</b>
+      <En it={title} className="og-card-en" />
+      {line && <small className="og-card-line">{line}</small>}
+      {progress != null && (
+        <span className="og-card-bar" aria-hidden="true">
+          <i style={{ width: `${Math.max(4, Math.round(progress * 100))}%` }} />
+        </span>
+      )}
+      <span className="og-card-go">
+        <IconPlay size={18} /> {action}
+      </span>
+    </button>
+  );
+}
+
+// The CILS A2 screens that save an exercise left half done.
+const LEGACY_RESUME = ['ascolto', 'lettura'];
+
+// The big card never shows the same photo as a tile below it.
+const notATile = (photo, tiles, fallback) => (photo && !tiles.includes(photo) ? photo : fallback);
+
+const resumeLine = (entry) => `${entry.section} · ${entry.answered} ${entry.answered === 1 ? 'domanda' : 'domande'} su ${entry.total}`;
+
+// Back into the exercise left half done: its list opens it with your answers in place.
+function openResume(entry, onGo) {
+  openRequest(entry.id);
+  if (LEGACY_RESUME.includes(entry.route)) {
+    // A2 listening and reading live under the Pratica sub-tab of their section.
+    try {
+      localStorage.setItem(`hub_${entry.route}_tab`, JSON.stringify('pratica'));
+    } catch {
+      /* fine: the section opens on its first sub-tab */
+    }
+  }
+  onGo(entry.route);
 }
 
 /*
@@ -297,6 +348,8 @@ function PassLine({ text }) {
   );
 }
 
+const scenePhoto = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+
 // "Parte A · Lettura" is too long for a small tile: keep the last part.
 const shortTitle = (paper) => paper.title.split(' · ').pop();
 
@@ -306,91 +359,154 @@ const paperRoute = (paper) => `p-${paper.id}`;
 
 function ExamOggi({ spec, level, chip, onGo }) {
   const done = useDone();
+  const resume = useResume();
   // Start from the first paper that still has an exercise to do.
   const next = spec.papers.find((p) => exercisesFor(level, p.skill).some((x) => !done[x.id])) || spec.papers[0];
+  const nextItems = exercisesFor(level, next.skill);
+  const nextItem = nextItems.find((x) => !done[x.id]) || nextItems[0];
+  const nextDone = nextItems.filter((x) => done[x.id]).length;
+  // A half-done exercise of another level stays saved, but is not offered here.
+  const resumePaper = resume && spec.papers.find((p) => exercisesFor(level, p.skill).some((x) => x.id === resume.id));
+  const ownResume = resumePaper ? resume : null;
+  const tiles = spec.papers.map((p) => p.photo);
   const [greet] = useState(() => oggiGreeting(next.skill));
+  const startNext = () => {
+    if (nextItem) openRequest(nextItem.id);
+    onGo(paperRoute(next));
+  };
   return (
-    <div className="im-page">
+    <div className="im-page im-oggi">
       <PageTitle chip={chip} title="Oggi" greet={greet} />
-      <button type="button" className="im-hero" onClick={() => onGo(paperRoute(next))} aria-label={`Continua da ${next.title}`}>
-        <img src={RESUME_PHOTO[next.skill] || next.photo} alt="" />
-        <span className="im-scrim" aria-hidden="true" />
-        <span className="im-chip">Continua da qui</span>
-        <span className="im-hero-row">
-          <span className="im-hero-text">
-            <b>{next.title}</b>
-            <small>{next.detail}</small>
-          </span>
-          <span className="im-hero-play">
-            <IconPlay size={24} />
-          </span>
-        </span>
-      </button>
+      {ownResume ? (
+        <TodayCard
+          photo={notATile(ownResume.photo, tiles, RESUME_PHOTO[resumePaper.skill])}
+          title={ownResume.title}
+          line={resumeLine(ownResume)}
+          progress={ownResume.answered / (ownResume.total || 1)}
+          action="Riprendi"
+          onClick={() => openResume(ownResume, onGo)}
+        />
+      ) : (
+        <TodayCard
+          photo={notATile(nextItem && nextItem.photo && scenePhoto(nextItem.photo), tiles, RESUME_PHOTO[next.skill] || next.photo)}
+          title={nextItem ? nextItem.title : next.title}
+          line={`${shortTitle(next)} · ${nextDone} di ${nextItems.length} esercizi fatti`}
+          progress={nextItems.length ? nextDone / nextItems.length : null}
+          action="Inizia"
+          onClick={startNext}
+        />
+      )}
 
-      <h2 className="im-overline as-heading">{spec.heading}</h2>
-      <div className="im-tile-row">
-        {spec.papers.map((p) => (
-          <PhotoTile key={p.id} photo={p.photo} title={shortTitle(p)} sub={p.en} onClick={() => onGo(paperRoute(p))} />
-        ))}
+      <div className="im-tile-row og-tiles">
+        {spec.papers.map((p) => {
+          const items = exercisesFor(level, p.skill);
+          const finished = items.filter((x) => done[x.id]).length;
+          return (
+            <PhotoTile
+              key={p.id}
+              photo={p.photo}
+              title={shortTitle(p)}
+              progress={items.length ? finished / items.length : null}
+              onClick={() => onGo(paperRoute(p))}
+            />
+          );
+        })}
       </div>
     </div>
   );
 }
 
-const GRAMMAR_TOPIC_COUNT = grammarGroups.reduce((sum, group) => sum + group.topics.length, 0);
+// How the exam is made, in one line, from catalog.js: "4 prove scritte (3 ore e 30) e un orale di circa 10 minuti."
+function structureLine(spec) {
+  const oral = spec.papers.find((p) => p.skill === 'orale');
+  const written = spec.papers.filter((p) => p !== oral);
+  const noun = /parti/.test(spec.heading || '') ? 'parti scritte' : 'prove scritte';
+  const time = spec.written ? ` (${spec.written.replace(/^Scritto:\s*/, '')})` : '';
+  const minutes = oral && /(circa\s+)?(\d+)\s*min/.exec(oral.detail || '');
+  const oralText = minutes ? `un orale di ${minutes[1] || ''}${minutes[2]} minuti` : 'un orale';
+  return `${written.length} ${noun}${time} e ${oralText}.`;
+}
+
+// "3 prove · 30 min" shows as "30 min"; a detail that is not a time shows whole.
+const paperTime = (paper) => {
+  const last = paper.detail.split(' · ').pop();
+  return /\d.*(min|ora|ore)/.test(last) ? last : paper.detail;
+};
+
+// The Concetti list: what serves every paper.
+const CONCETTI = [
+  { id: 'grammatica', title: 'Grammatica', sub: 'Le regole, un tema alla volta', photo: PHOTOS.classe },
+  { id: 'carte', title: 'Parole', sub: 'Il lessico per temi', photo: PHOTOS.biblioteca },
+  { id: 'frasi', title: 'Frasi', sub: 'Cosa dire in ogni situazione', photo: scenePhoto('dialogo-bar') },
+];
+
+// One row of Prove: photo, name, one short line, then a progress ring or an arrow.
+function ProveRow({ photo, title, sub, progress, label, onClick }) {
+  return (
+    <li>
+      <button type="button" className="pv-row" onClick={onClick} aria-label={label}>
+        <img src={photo} alt="" />
+        <span className="pv-t">
+          <b>{title}</b>
+          <small>{sub}</small>
+        </span>
+        {progress == null ? (
+          <span className="pv-go" aria-hidden="true">
+            <IconChevron size={20} />
+          </span>
+        ) : (
+          <span className="pv-ring" style={{ '--p': `${Math.round(progress * 100)}%` }} aria-hidden="true" />
+        )}
+      </button>
+    </li>
+  );
+}
+
+// Prove: one line on the exam, then Esercizi (the papers) or Concetti (grammar, words, phrases).
+function ProveFrame({ chip, line, tab, onTab, children }) {
+  return (
+    <div className="im-page im-prove2">
+      <PageTitle chip={chip} title="Prove" />
+      <p className="pv-sub">{line}</p>
+      <En it={line} />
+      <div className="im-seg2 two pv-seg" role="tablist" aria-label="Prove">
+        {[
+          ['esercizi', 'Esercizi'],
+          ['concetti', 'Concetti'],
+        ].map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => onTab(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <ul className="pv-rows">{children}</ul>
+    </div>
+  );
+}
 
 function ExamProve({ spec, level, chip, onGo }) {
   const done = useDone();
+  const [tab, setTab] = usePersistentState('prove_tab', 'esercizi');
   return (
-    <div className="im-page">
-      <PageTitle chip={chip} title="Prove" />
-      <h2 className="im-overline as-heading first">{spec.heading}</h2>
-      <ul className="im-rows">
-        {spec.papers.map((p) => {
-          const items = exercisesFor(level, p.skill);
-          const finished = items.filter((x) => done[x.id]).length;
-          return (
-            <li key={p.id}>
-              <button type="button" className="im-row" onClick={() => onGo(paperRoute(p))}>
-                <img className="im-row-thumb" src={p.photo} alt="" />
-                <span className="im-row-text">
-                  <b>
-                    {p.title} <span className="im-row-en">{p.en}</span>
-                  </b>
-                  <small>{p.detail}</small>
-                  <small className="im-lv-progress">
-                    {finished} di {items.length} esercizi fatti
-                  </small>
-                </span>
-                <span className="im-row-go" aria-hidden="true">
-                  <IconChevron size={20} />
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      {/* Grammar serves every paper, so it sits apart from the five */}
-      <h2 className="im-overline as-heading">Per tutte le prove</h2>
-      <ul className="im-rows">
-        <li>
-          <button type="button" className="im-row" onClick={() => onGo('grammatica')}>
-            <img className="im-row-thumb" src={PROVE_BY_ID.grammatica.photo} alt="" />
-            <span className="im-row-text">
-              <b>
-                Grammatica <span className="im-row-en">Grammar</span>
-              </b>
-              <small>Esercizi, traduzione e regole, un tema alla volta.</small>
-              <small className="im-lv-progress">{GRAMMAR_TOPIC_COUNT} temi</small>
-            </span>
-            <span className="im-row-go" aria-hidden="true">
-              <IconChevron size={20} />
-            </span>
-          </button>
-        </li>
-      </ul>
-    </div>
+    <ProveFrame chip={chip} line={structureLine(spec)} tab={tab} onTab={setTab}>
+      {tab === 'concetti'
+        ? CONCETTI.map((c) => <ProveRow key={c.id} photo={c.photo} title={c.title} sub={c.sub} onClick={() => onGo(c.id)} />)
+        : spec.papers.map((p) => {
+            const items = exercisesFor(level, p.skill);
+            const finished = items.filter((x) => done[x.id]).length;
+            return (
+              <ProveRow
+                key={p.id}
+                photo={p.photo}
+                title={shortTitle(p)}
+                sub={paperTime(p)}
+                progress={items.length ? finished / items.length : null}
+                label={`${p.title}, ${paperTime(p)}: ${finished} di ${items.length} esercizi fatti`}
+                onClick={() => onGo(paperRoute(p))}
+              />
+            );
+          })}
+    </ProveFrame>
   );
 }
 
@@ -432,107 +548,95 @@ function Oggi({ onGo, chip }) {
   const suggestion = getCoachSuggestions()[0];
   const sectionId = (suggestion && TARGET_SECTION[suggestion.target]) || 'ascolto';
   const section = PROVE_BY_ID[sectionId];
+  const resume = useResume();
+  // Only the A2 listening and reading texts save a half-done exercise here.
+  const ownResume = resume && LEGACY_RESUME.includes(resume.route) ? resume : null;
   const [greet] = useState(() => oggiGreeting(sectionId));
   return (
-    <div className="im-page">
+    <div className="im-page im-oggi">
       <PageTitle overline="CILS A2 · Integrazione" chip={chip} title="Oggi" greet={greet} />
-      <button
-        type="button"
-        className="im-hero"
-        onClick={() => onGo(suggestion ? suggestion.target : 'ascolto')}
-        aria-label={suggestion ? suggestion.title : 'Inizia dall’ascolto'}
-      >
-        <img src={RESUME_PHOTO[sectionId] || section.photo} alt="" />
-        <span className="im-scrim" aria-hidden="true" />
-        <span className="im-chip">Il tuo coach · {section.title}</span>
-        <span className="im-hero-row">
-          <span className="im-hero-text">
-            <b>{suggestion ? suggestion.title : `Inizia da ${section.title}`}</b>
-            <small>{suggestion ? suggestion.reason : section.blurb}</small>
-          </span>
-          <span className="im-hero-play">
-            <IconPlay size={24} />
-          </span>
-        </span>
-      </button>
+      {ownResume ? (
+        <TodayCard
+          photo={notATile(ownResume.photo, PROVE.slice(0, 4).map((p) => p.photo), RESUME_PHOTO[ownResume.route])}
+          title={ownResume.title}
+          line={resumeLine(ownResume)}
+          progress={ownResume.answered / (ownResume.total || 1)}
+          action="Riprendi"
+          onClick={() => openResume(ownResume, onGo)}
+        />
+      ) : (
+        <TodayCard
+          photo={RESUME_PHOTO[sectionId] || section.photo}
+          title={suggestion ? suggestion.title : `Inizia da ${section.title}`}
+          line={suggestion ? suggestion.reason : section.blurb}
+          action="Inizia"
+          onClick={() => onGo(suggestion ? suggestion.target : 'ascolto')}
+        />
+      )}
 
-      <h2 className="im-overline as-heading">Le quattro prove</h2>
-      <div className="im-tile-row">
+      <div className="im-tile-row og-tiles">
         {PROVE.slice(0, 4).map((p) => (
-          <PhotoTile key={p.id} photo={p.photo} title={p.title} sub={p.en} onClick={() => onGo(p.id)} />
+          <PhotoTile key={p.id} photo={p.photo} title={p.title} onClick={() => onGo(p.id)} />
         ))}
-      </div>
-
-      <div className="im-content im-home">
-        <TodayPlan onGo={onGo} />
       </div>
     </div>
   );
 }
 
-function Prove({ onGo, onExam, chip }) {
+// The whole exam with its timer: the sections one after the other, as on the day.
+function SimulationStart({ onStart }) {
   return (
-    <div className="im-page">
-      <PageTitle overline="CILS A2 · Integrazione" chip={chip} title="Prove" />
-      <button type="button" className="im-hero short" onClick={onExam}>
-        <img src={PHOTOS.classe} alt="" />
-        <span className="im-scrim" aria-hidden="true" />
-        <span className="im-chip">Consigliato</span>
-        <span className="im-hero-row">
-          <span className="im-hero-text">
-            <b>Simulazione d’esame</b>
-            <small>Sezioni in sequenza con timer: 20 / 30 / 40 min. L’audio si ascolta due volte.</small>
-          </span>
-          <span className="im-hero-play">
-            <IconArrow size={24} />
-          </span>
-        </span>
-      </button>
-
-      <h2 className="im-overline as-heading">Allenati per prova</h2>
-      <div className="im-tile-grid">
-        {PROVE.map((p) => (
-          <PhotoTile key={p.id} photo={p.photo} title={p.title} sub={p.en} onClick={() => onGo(p.id)} wide />
-        ))}
-      </div>
-    </div>
+    // No photo: the section's own photo is right above it.
+    <TodayCard
+      title="Simulazione d’esame"
+      line="Le sezioni una dopo l’altra, con il timer. L’audio si ascolta due volte."
+      action="Inizia"
+      onClick={onStart}
+    />
   );
 }
 
-// The Parole tab: one row per tool. Each tool opens on its own screen, so what
-// you choose opens right there and the back arrow brings you back to this list.
-const PAROLE_GROUPS = [
-  { id: 'impara', label: 'Impara e ripassa' },
-  { id: 'cerca', label: 'Cerca una parola' },
-];
+// CILS A2 keeps its own screens: the four papers, then the exam itself (simulation and tests).
+const A2_LINE = '4 prove scritte (2 ore e 30) e un orale.';
+
+function Prove({ onGo, chip }) {
+  const [tab, setTab] = usePersistentState('prove_tab', 'esercizi');
+  const rows =
+    tab === 'concetti'
+      ? CONCETTI.map((c) => ({ ...c, go: () => onGo(c.id) }))
+      : ['ascolto', 'lettura', 'scrittura', 'orale', 'esame'].map((id) => {
+          const p = PROVE_BY_ID[id];
+          return { id, title: p.title, sub: id === 'esame' ? 'Simulazione e test completi' : p.en, photo: p.photo, go: () => onGo(id) };
+        });
+  return (
+    <ProveFrame chip={chip} line={A2_LINE} tab={tab} onTab={setTab}>
+      {rows.map((r) => (
+        <ProveRow key={r.id} photo={r.photo} title={r.title} sub={r.sub} onClick={r.go} />
+      ))}
+    </ProveFrame>
+  );
+}
+
+// The Parole tab: one row per tool, like Prove. Each tool opens on its own
+// screen, and the back arrow brings you back to this list.
+const PAROLE_LINE = {
+  carte: 'Le parole a mazzi, poi il quiz',
+  visivo: 'Tocca le cose nelle foto',
+  frasi: 'Frasi pronte, da ascoltare',
+  ref: 'Numeri, prezzi, ore e date',
+  dict: 'Cerca una parola',
+  scopri: 'Una tua foto, le sue parole',
+};
 
 function Parole({ onGo }) {
   return (
-    <div className="im-page">
-      <PageTitle overline="Vocabolario e strumenti" title="Parole" />
-      {PAROLE_GROUPS.map((group, i) => (
-        <section key={group.id}>
-          <h2 className={`im-overline as-heading${i === 0 ? ' first' : ''}`}>{group.label}</h2>
-          <ul className="im-rows">
-            {PAROLE.filter((tool) => tool.group === group.id).map((tool) => (
-              <li key={tool.id}>
-                <button type="button" className="im-row" onClick={() => onGo(tool.id)}>
-                  <img className="im-row-thumb" src={tool.photo} alt="" />
-                  <span className="im-row-text">
-                    <b>
-                      {tool.title} <span className="im-row-en">{tool.en}</span>
-                    </b>
-                    <small>{tool.blurb}</small>
-                  </span>
-                  <span className="im-row-go" aria-hidden="true">
-                    <IconChevron size={20} />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+    <div className="im-page im-prove2 im-parole2">
+      <PageTitle title="Parole" />
+      <ul className="pv-rows">
+        {PAROLE.map((tool) => (
+          <ProveRow key={tool.id} photo={tool.photo} title={tool.title} sub={PAROLE_LINE[tool.id] || tool.en} onClick={() => onGo(tool.id)} />
+        ))}
+      </ul>
     </div>
   );
 }
@@ -680,11 +784,13 @@ export default function App() {
       { id: 'regole', label: 'Regole', render: () => <GrammarRules /> },
     ],
     esame: [
-      { id: 'serie', label: 'Serie d’Esame', render: () => <ExamSeries onGo={go} /> },
-      { id: 'daily', label: 'Daily Exam', render: () => <DailyExam /> },
+      // Four tabs, so the labels are short: they must fit side by side on a small phone.
+      { id: 'simulazione', label: 'Simulazione', render: () => <SimulationStart onStart={startExam} /> },
+      { id: 'serie', label: 'Serie', render: () => <ExamSeries onGo={go} /> },
+      { id: 'daily', label: 'Daily', render: () => <DailyExam /> },
       {
         id: 'test',
-        label: 'Practice Test',
+        label: 'Test',
         render: () => (
           <PracticeTest
             graded={graded}
@@ -709,7 +815,7 @@ export default function App() {
     screen = home;
   } else if (route === 'prove') {
     screen = legacy ? (
-      <Prove onGo={go} onExam={startExam} chip={chip} />
+      <Prove onGo={go} chip={chip} />
     ) : (
       <ExamProve spec={current.spec} level={current.level} chip={chip} onGo={go} />
     );
@@ -726,7 +832,7 @@ export default function App() {
         />
         <div className="im-section-body">
           <div className="im-content">
-            <LevelPractice key={`${current.exam}-${current.level}-${paper.id}`} paper={paper} level={current.level} />
+            <LevelPractice key={`${current.exam}-${current.level}-${paper.id}`} paper={paper} level={current.level} route={route} />
           </div>
         </div>
       </div>
@@ -801,18 +907,22 @@ export default function App() {
     screen = <Parole onGo={go} />;
   } else if (PAROLE_BY_ID[route]) {
     const tools = {
-      carte: () => <Flashcards />,
+      carte: () => <Flashcards onBack={() => up('vocabolario')} />,
       visivo: () => <VisualDictionary onScene={(id) => go(`visivo-${id}`)} />,
       scopri: () => <PhotoExplorer />,
       frasi: () => <Phrases onOpen={(id) => go(`frasi-${id}`)} />,
       dict: () => <Dictionary />,
       ref: () => <QuickReference />,
     };
-    screen = (
-      <ParoleTool tool={PAROLE_BY_ID[route]} onUp={up} subtle={route === 'carte'}>
-        {tools[route]()}
-      </ParoleTool>
-    );
+    // Carte draws its own short header (back, deck, EN), so the card and its buttons fit the screen.
+    screen =
+      route === 'carte' ? (
+        <div className="im-page im-carte-page">{tools.carte()}</div>
+      ) : (
+        <ParoleTool tool={PAROLE_BY_ID[route]} onUp={up}>
+          {tools[route]()}
+        </ParoleTool>
+      );
   } else if (route.startsWith('frasi-')) {
     // A phrase group; an address of a group that no longer exists shows all the groups.
     const group = phraseGroup(route.slice(6));
@@ -848,7 +958,7 @@ export default function App() {
     );
   } else if (route === 'explore') {
     screen = (
-      <div className="im-page flush">
+      <div className="im-page flush im-explore">
         <PhotoHeader
           photo={PHOTOS.toscana}
           overline="Italy Explorer"

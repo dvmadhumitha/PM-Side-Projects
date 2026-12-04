@@ -18,6 +18,7 @@ import './styles/orale.css';
 import './styles/picker.css';
 import './styles/visivo.css';
 import './styles/carte.css';
+import './styles/round6.css';
 import App from './shell/App.jsx';
 import Intro from './shell/Intro.jsx';
 import './shell/translate.js'; // press and hold any text to see it in English

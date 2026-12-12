@@ -58,6 +58,7 @@ import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import Reading from '../screens/Reading.jsx';
 import { Examiner, OraleHub } from '../screens/Orale.jsx';
+import { VitaHome } from '../screens/Vita.jsx';
 import Speaking, { SpeakingThemes, THEME_BY_ID } from '../screens/Speaking.jsx';
 import Writing from '../screens/Writing.jsx';
 import { oggiGreeting } from './greetings.js';
@@ -850,6 +851,9 @@ export default function App() {
         </div>
       </div>
     );
+  } else if (route === 'orale-vita') {
+    // Vita a Milano: seven drawn scenes you take part in (screens/Vita.jsx).
+    screen = <VitaHome level={current.level} onBack={() => up('orale')} />;
   } else if (ORALE_SCREENS[route] || route.startsWith('orale-produzione-')) {
     const theme = THEME_BY_ID[route.slice('orale-produzione-'.length)];
     const view = theme

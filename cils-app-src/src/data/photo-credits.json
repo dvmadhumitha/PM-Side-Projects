@@ -82,5 +82,433 @@
   "scenes/duomo.jpg": {
     "credit": "Léa V / Unsplash",
     "source": "The photo in img/regions/lombardia.jpg, cropped to the façade of the Duomo"
+  },
+  "cards/farmacia.jpg": {
+    "credit": "Markus Winkler / Unsplash",
+    "source": "https://unsplash.com/photos/pOu_UmkOG-0"
+  },
+  "cards/ufficio-postale.jpg": {
+    "credit": "T / Unsplash",
+    "source": "https://unsplash.com/photos/Y_cazJRS7AM"
+  },
+  "cards/comune.jpg": {
+    "credit": "alexey turenkov / Unsplash",
+    "source": "https://unsplash.com/photos/nSp4fnUluLg"
+  },
+  "cards/sportello.jpg": {
+    "credit": "Blake Wisz / Unsplash",
+    "source": "https://unsplash.com/photos/Kx3o6_m1Yv8"
+  },
+  "cards/quartiere.jpg": {
+    "credit": "Ágatha Depiné / Unsplash",
+    "source": "https://unsplash.com/photos/Vff5ZIazcd8"
+  },
+  "cards/affitto.jpg": {
+    "credit": "Jakub Żerdzicki / Unsplash",
+    "source": "https://unsplash.com/photos/bqUZEAeWuok"
+  },
+  "cards/condominio.jpg": {
+    "credit": "Yuma Solar / Unsplash",
+    "source": "https://unsplash.com/photos/CvTfrb8Vpuo"
+  },
+  "cards/bolletta.jpg": {
+    "credit": "Kelly Sikkema / Unsplash",
+    "source": "https://unsplash.com/photos/M98NRBuzbpc"
+  },
+  "cards/patente.jpg": {
+    "credit": "Bas Peperzak / Unsplash",
+    "source": "https://unsplash.com/photos/tyhpK_QelPo"
+  },
+  "cards/documento.jpg": {
+    "credit": "Kit (formerly ConvertKit) / Unsplash",
+    "source": "https://unsplash.com/photos/htQznS-Rx7w"
+  },
+  "cards/carta-d-identita.jpg": {
+    "credit": "Erik Mclean / Unsplash",
+    "source": "https://unsplash.com/photos/H2q9ATeaC5M"
+  },
+  "cards/permesso-di-soggiorno.jpg": {
+    "credit": "Kit (formerly ConvertKit) / Unsplash",
+    "source": "https://unsplash.com/photos/QMU1z6ReS5A"
+  },
+  "cards/certificato.jpg": {
+    "credit": "Markus Spiske / Unsplash",
+    "source": "https://unsplash.com/photos/7PMGUqYQpYc"
+  },
+  "cards/anagrafe.jpg": {
+    "credit": "Anushree Deshpande / Unsplash",
+    "source": "https://unsplash.com/photos/fJNyAR0WjT8"
+  },
+  "cards/ascensore.jpg": {
+    "credit": "Derrick Treadwell / Unsplash",
+    "source": "https://unsplash.com/photos/m01bajOe8E0"
+  },
+  "cards/piano.jpg": {
+    "credit": "Rico Van de Voorde / Unsplash",
+    "source": "https://unsplash.com/photos/2o241wxDR40"
+  },
+  "cards/campanello.jpg": {
+    "credit": "Jack Gardner / Unsplash",
+    "source": "https://unsplash.com/photos/e5Lq11USENs"
+  },
+  "cards/portone.jpg": {
+    "credit": "Ruben Hanssen / Unsplash",
+    "source": "https://unsplash.com/photos/EVnw-Y1Bxyg"
+  },
+  "cards/cassetta-delle-lettere.jpg": {
+    "credit": "the blowup / Unsplash",
+    "source": "https://unsplash.com/photos/xBqM6cfgP4U"
+  },
+  "cards/vicino-di-casa.jpg": {
+    "credit": "Beth Macdonald / Unsplash",
+    "source": "https://unsplash.com/photos/7qkTpESaZp4"
+  },
+  "cards/pacco.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/Kd27X69pYyo"
+  },
+  "cards/corriere.jpg": {
+    "credit": "Tri Vo / Unsplash",
+    "source": "https://unsplash.com/photos/oSvJbfbRl-g"
+  },
+  "cards/spazzatura.jpg": {
+    "credit": "Maven Cost Segregation / Unsplash",
+    "source": "https://unsplash.com/photos/LZ-rEkjmz8I"
+  },
+  "cards/raccolta-differenziata.jpg": {
+    "credit": "Pawel Czerwinski / Unsplash",
+    "source": "https://unsplash.com/photos/RkIsyD_AVvc"
+  },
+  "cards/garage.jpg": {
+    "credit": "Dan Akuna / Unsplash",
+    "source": "https://unsplash.com/photos/0ujK6DGzWBE"
+  },
+  "cards/canone.jpg": {
+    "credit": "Chanhee Lee / Unsplash",
+    "source": "https://unsplash.com/photos/vkvHBK8n_gs"
+  },
+  "cards/visita-medica.jpg": {
+    "credit": "National Cancer Institute / Unsplash",
+    "source": "https://unsplash.com/photos/DK--4VWK1tw"
+  },
+  "cards/ricetta.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/8WYkI3cEZm8"
+  },
+  "cards/pastiglia.jpg": {
+    "credit": "Ksenia Yakovleva / Unsplash",
+    "source": "https://unsplash.com/photos/YT6COuf1gY0"
+  },
+  "cards/sciroppo.jpg": {
+    "credit": "Fulvio Ciccolo / Unsplash",
+    "source": "https://unsplash.com/photos/BOIP6fvL6AE"
+  },
+  "cards/tosse.jpg": {
+    "credit": "Towfiqu barbhuiya / Unsplash",
+    "source": "https://unsplash.com/photos/-jthScuVWT0"
+  },
+  "cards/mal-di-testa.jpg": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/gK_ifZrZ0oc"
+  },
+  "cards/mal-di-stomaco.jpg": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/dLfwYP33vi4"
+  },
+  "cards/mal-di-gola.jpg": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/I42Vb-7r1cU"
+  },
+  "cards/febbre.jpg": {
+    "credit": "Kelly Sikkema / Unsplash",
+    "source": "https://unsplash.com/photos/DyabOTMZfNw"
+  },
+  "cards/asl.jpg": {
+    "credit": "Erik Mclean / Unsplash",
+    "source": "https://unsplash.com/photos/AW7p7dXwG5U"
+  },
+  "cards/pronto-soccorso.jpg": {
+    "credit": "Aconitum / Unsplash",
+    "source": "https://unsplash.com/photos/KlOvB5yZTs4"
+  },
+  "cards/ambulanza.jpg": {
+    "credit": "Lalithmalhaar Gudi / Unsplash",
+    "source": "https://unsplash.com/photos/T1C9zpFpky4"
+  },
+  "cards/guardia-medica.jpg": {
+    "credit": "Valentin Fernandez / Unsplash",
+    "source": "https://unsplash.com/photos/vOQd3Wl87JM"
+  },
+  "cards/allergia.jpg": {
+    "credit": "Maria Kovalets / Unsplash",
+    "source": "https://unsplash.com/photos/1BE0TZMa448"
+  },
+  "cards/ferita.jpg": {
+    "credit": "Diana Polekhina / Unsplash",
+    "source": "https://unsplash.com/photos/SwWjCbIIoFE"
+  },
+  "cards/dolore.jpg": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/xWlsYJU4ynE"
+  },
+  "cards/stare-male.jpg": {
+    "credit": "Rex Pickar / Unsplash",
+    "source": "https://unsplash.com/photos/9RKmE8RYYlk"
+  },
+  "cards/guarire.jpg": {
+    "credit": "Navy Medicine / Unsplash",
+    "source": "https://unsplash.com/photos/9PyBDABuVoQ"
+  },
+  "cards/prenotare.jpg": {
+    "credit": "Priscilla Du Preez 🇨🇦 / Unsplash",
+    "source": "https://unsplash.com/photos/JbAv3nAKOtc"
+  },
+  "cards/appuntamento.jpg": {
+    "credit": "Towfiqu barbhuiya / Unsplash",
+    "source": "https://unsplash.com/photos/bwOAixLG0uc"
+  },
+  "cards/sala-d-aspetto.jpg": {
+    "credit": "smallbox / Unsplash",
+    "source": "https://unsplash.com/photos/FFA8yd4OynY"
+  },
+  "cards/pressione.jpg": {
+    "credit": "CDC / Unsplash",
+    "source": "https://unsplash.com/photos/XdErxxR6Xog"
+  },
+  "cards/termometro.jpg": {
+    "credit": "Winel Sutanto / Unsplash",
+    "source": "https://unsplash.com/photos/2oegF67ikOM"
+  },
+  "cards/in-orario.jpg": {
+    "credit": "Lula Wanitama / Unsplash",
+    "source": "https://unsplash.com/photos/ZvhOZCqt2jw"
+  },
+  "cards/in-ritardo.jpg": {
+    "credit": "JESHOOTS.COM / Unsplash",
+    "source": "https://unsplash.com/photos/9qQTUYm4ss4"
+  },
+  "cards/abbonamento.jpg": {
+    "credit": "Nathana Rebouças / Unsplash",
+    "source": "https://unsplash.com/photos/3YSDTzqnVtQ"
+  },
+  "cards/fermata.jpg": {
+    "credit": "Sandy Ravaloniaina / Unsplash",
+    "source": "https://unsplash.com/photos/qQ7b0nHorD8"
+  },
+  "cards/coincidenza.jpg": {
+    "credit": "Sergio Teixeira / Unsplash",
+    "source": "https://unsplash.com/photos/DFPN0nbiUSI"
+  },
+  "cards/andata-e-ritorno.jpg": {
+    "credit": "Amir Hanna / Unsplash",
+    "source": "https://unsplash.com/photos/dbuDVc96wsc"
+  },
+  "cards/solo-andata.jpg": {
+    "credit": "Jp Valery / Unsplash",
+    "source": "https://unsplash.com/photos/xO5V-7tI1gg"
+  },
+  "cards/rotonda.jpg": {
+    "credit": "Ádám Berkecz / Unsplash",
+    "source": "https://unsplash.com/photos/ybnBznISRCU"
+  },
+  "cards/parcheggio.jpg": {
+    "credit": "Michael Fousert / Unsplash",
+    "source": "https://unsplash.com/photos/CrU3lUW2jRk"
+  },
+  "cards/multa.jpg": {
+    "credit": "Samuel Isaacs / Unsplash",
+    "source": "https://unsplash.com/photos/qv-lBPNEQoE"
+  },
+  "cards/spostarsi.jpg": {
+    "credit": "Jorge Vasconez / Unsplash",
+    "source": "https://unsplash.com/photos/buYlndcNnjM"
+  },
+  "cards/cambiare.jpg": {
+    "credit": "Olga Nayda / Unsplash",
+    "source": "https://unsplash.com/photos/hLLWYJ2NslI"
+  },
+  "cards/aeroporto.jpg": {
+    "credit": "CK Chen / Unsplash",
+    "source": "https://unsplash.com/photos/s7o9S4RtYHc"
+  },
+  "cards/porto.jpg": {
+    "credit": "Sean Sweeney / Unsplash",
+    "source": "https://unsplash.com/photos/HC338Uz4zGc"
+  },
+  "cards/strisce-pedonali.jpg": {
+    "credit": "Ryoji Iwata / Unsplash",
+    "source": "https://unsplash.com/photos/X53e51WfjlE"
+  },
+  "cards/verdura.jpg": {
+    "credit": "Shelley Pauls / Unsplash",
+    "source": "https://unsplash.com/photos/Zaiuy5dKeCk"
+  },
+  "cards/frutta.jpg": {
+    "credit": "Zoshua Colah / Unsplash",
+    "source": "https://unsplash.com/photos/W_H1sClALf0"
+  },
+  "cards/carne.jpg": {
+    "credit": "Madie Hamilton / Unsplash",
+    "source": "https://unsplash.com/photos/l9vXx8aEYJ8"
+  },
+  "cards/pesce.jpg": {
+    "credit": "Tapan Kumar Choudhury / Unsplash",
+    "source": "https://unsplash.com/photos/gFrrHuHMpTw"
+  },
+  "cards/pane.jpg": {
+    "credit": "Tommaso Urli / Unsplash",
+    "source": "https://unsplash.com/photos/USg-3Z9T4uY"
+  },
+  "cards/riso.jpg": {
+    "credit": "Rens D / Unsplash",
+    "source": "https://unsplash.com/photos/q5oFM2GYbWM"
+  },
+  "cards/uova.jpg": {
+    "credit": "Nik / Unsplash",
+    "source": "https://unsplash.com/photos/p1RQPfzCM5U"
+  },
+  "cards/latte.jpg": {
+    "credit": "Eiliv Aceron / Unsplash",
+    "source": "https://unsplash.com/photos/_8bnn1GqX70"
+  },
+  "cards/zucchero.jpg": {
+    "credit": "Elena Leya / Unsplash",
+    "source": "https://unsplash.com/photos/UE_Nl6Necnk"
+  },
+  "cards/ricevuta.jpg": {
+    "credit": "Am / Unsplash",
+    "source": "https://unsplash.com/photos/fK3R3T5KmIs"
+  },
+  "cards/cassa.jpg": {
+    "credit": "sq lim / Unsplash",
+    "source": "https://unsplash.com/photos/HaZhm6xIUgs"
+  },
+  "cards/promozione.jpg": {
+    "credit": "Arno Senoner / Unsplash",
+    "source": "https://unsplash.com/photos/UhvEJosq-Zo"
+  },
+  "cards/carrello.jpg": {
+    "credit": "Donald Giannatti / Unsplash",
+    "source": "https://unsplash.com/photos/ee0lGIc0CFE"
+  },
+  "cards/busta.jpg": {
+    "credit": "Archer Fu / Unsplash",
+    "source": "https://unsplash.com/photos/wjoIBMRjQ7s"
+  },
+  "cards/macelleria.jpg": {
+    "credit": "Kyle Mackie / Unsplash",
+    "source": "https://unsplash.com/photos/qgfjZUXup1M"
+  },
+  "cards/panetteria.jpg": {
+    "credit": "Yeh Xintong / Unsplash",
+    "source": "https://unsplash.com/photos/go3DT3PpIw4"
+  },
+  "cards/pescheria.jpg": {
+    "credit": "Beth Macdonald / Unsplash",
+    "source": "https://unsplash.com/photos/yzmAktusdug"
+  },
+  "cards/balcone.jpg": {
+    "credit": "Yuliia Rohozna / Unsplash",
+    "source": "https://unsplash.com/photos/53khcu03Ypc"
+  },
+  "cards/riscaldamento.jpg": {
+    "credit": "he gong / Unsplash",
+    "source": "https://unsplash.com/photos/2VCtLsPEaWI"
+  },
+  "cards/guasto.jpg": {
+    "credit": "Valentin Petkov / Unsplash",
+    "source": "https://unsplash.com/photos/z06oDT-8pKQ"
+  },
+  "cards/idraulico.jpg": {
+    "credit": "Timur Shakerzianov / Unsplash",
+    "source": "https://unsplash.com/photos/c314Gh8dXAo"
+  },
+  "cards/elettricista.jpg": {
+    "credit": "Raze Solar / Unsplash",
+    "source": "https://unsplash.com/photos/GXLPLG3_Vf4"
+  },
+  "cards/marito.jpg": {
+    "credit": "Carly Rae Hobbins / Unsplash",
+    "source": "https://unsplash.com/photos/zNHOIzjJiyA"
+  },
+  "cards/figlio.jpg": {
+    "credit": "Brittani Burns / Unsplash",
+    "source": "https://unsplash.com/photos/DfLtSZdWmDU"
+  },
+  "cards/fratello.jpg": {
+    "credit": "Patty Brito / Unsplash",
+    "source": "https://unsplash.com/photos/eHOZjZEx7u8"
+  },
+  "cards/nonni.jpg": {
+    "credit": "OPPO Find X5 Pro / Unsplash",
+    "source": "https://unsplash.com/photos/Nc-hc5g5yhw"
+  },
+  "cards/da-solo.jpg": {
+    "credit": "Noah Silliman / Unsplash",
+    "source": "https://unsplash.com/photos/gzhyKEo_cbU"
+  },
+  "cards/piazza.jpg": {
+    "credit": "Jane Ackerley / Unsplash",
+    "source": "https://unsplash.com/photos/eYiuZ5ZK7gg"
+  },
+  "cards/via.jpg": {
+    "credit": "Gabriella Clare Marino / Unsplash",
+    "source": "https://unsplash.com/photos/eZ9jfFg-G48"
+  },
+  "cards/incrocio.jpg": {
+    "credit": "Barry Talley / Unsplash",
+    "source": "https://unsplash.com/photos/iOjvdUbZ_v0"
+  },
+  "cards/banca.jpg": {
+    "credit": "Etienne Martin / Unsplash",
+    "source": "https://unsplash.com/photos/2_K82gx9Uk8"
+  },
+  "cards/sportello-bancomat.jpg": {
+    "credit": "Ali Mkumbwa / Unsplash",
+    "source": "https://unsplash.com/photos/OnRPps1wPus"
+  },
+  "cards/chiesa.jpg": {
+    "credit": "Stella Sky / Unsplash",
+    "source": "https://unsplash.com/photos/lfmyRiYIQUc"
+  },
+  "cards/scuola-elementare.jpg": {
+    "credit": "Jerry Wang / Unsplash",
+    "source": "https://unsplash.com/photos/jfnUC7s3iuw"
+  },
+  "cards/universita.jpg": {
+    "credit": "Nada / Unsplash",
+    "source": "https://unsplash.com/photos/LNkHyreGEDc"
+  },
+  "cards/teatro.jpg": {
+    "credit": "Diego L. / Unsplash",
+    "source": "https://unsplash.com/photos/mbSart49BNY"
+  },
+  "cards/cinema.jpg": {
+    "credit": "wong zihoo / Unsplash",
+    "source": "https://unsplash.com/photos/kRyJPPsLgbU"
+  },
+  "cards/museo.jpg": {
+    "credit": "Zalfa Imani / Unsplash",
+    "source": "https://unsplash.com/photos/1xp5VxvyKL0"
+  },
+  "cards/ospedale.jpg": {
+    "credit": "Adhy Savala / Unsplash",
+    "source": "https://unsplash.com/photos/zbpgmGe27p8"
+  },
+  "cards/questura.jpg": {
+    "credit": "Alex Suprun / Unsplash",
+    "source": "https://unsplash.com/photos/Fn57NtC4ddk"
+  },
+  "cards/ambasciata.jpg": {
+    "credit": "rishi / Unsplash",
+    "source": "https://unsplash.com/photos/Ws7PzdSfYf8"
+  },
+  "cards/centro-storico.jpg": {
+    "credit": "Isaac Maffeis / Unsplash",
+    "source": "https://unsplash.com/photos/oM6OL_TfQeQ"
+  },
+  "cards/periferia.jpg": {
+    "credit": "Pict4life / Unsplash",
+    "source": "https://unsplash.com/photos/P2vbqQC6nYs"
   }
 }

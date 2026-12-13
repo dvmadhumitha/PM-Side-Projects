@@ -125,5 +125,326 @@
   "x": 30,
   "y": 49,
   "z": 2.2
+ },
+ "la farmacia": {
+  "img": "cards/farmacia.jpg"
+ },
+ "l'ufficio postale": {
+  "img": "cards/ufficio-postale.jpg"
+ },
+ "il comune": {
+  "img": "cards/comune.jpg"
+ },
+ "lo sportello": {
+  "img": "cards/sportello.jpg"
+ },
+ "il quartiere": {
+  "img": "cards/quartiere.jpg"
+ },
+ "l'affitto": {
+  "img": "cards/affitto.jpg"
+ },
+ "il condominio": {
+  "img": "cards/condominio.jpg"
+ },
+ "la bolletta": {
+  "img": "cards/bolletta.jpg"
+ },
+ "la patente": {
+  "img": "cards/patente.jpg"
+ },
+ "il documento": {
+  "img": "cards/documento.jpg"
+ },
+ "la carta d'identità": {
+  "img": "cards/carta-d-identita.jpg"
+ },
+ "il permesso di soggiorno": {
+  "img": "cards/permesso-di-soggiorno.jpg"
+ },
+ "il certificato": {
+  "img": "cards/certificato.jpg"
+ },
+ "l'anagrafe": {
+  "img": "cards/anagrafe.jpg"
+ },
+ "l'ascensore": {
+  "img": "cards/ascensore.jpg"
+ },
+ "il piano": {
+  "img": "cards/piano.jpg"
+ },
+ "il campanello": {
+  "img": "cards/campanello.jpg"
+ },
+ "il portone": {
+  "img": "cards/portone.jpg"
+ },
+ "la cassetta delle lettere": {
+  "img": "cards/cassetta-delle-lettere.jpg"
+ },
+ "il vicino di casa": {
+  "img": "cards/vicino-di-casa.jpg"
+ },
+ "il pacco": {
+  "img": "cards/pacco.jpg"
+ },
+ "il corriere": {
+  "img": "cards/corriere.jpg"
+ },
+ "la spazzatura / i rifiuti": {
+  "img": "cards/spazzatura.jpg"
+ },
+ "la raccolta differenziata": {
+  "img": "cards/raccolta-differenziata.jpg"
+ },
+ "il garage": {
+  "img": "cards/garage.jpg"
+ },
+ "il canone": {
+  "img": "cards/canone.jpg"
+ },
+ "la visita medica": {
+  "img": "cards/visita-medica.jpg"
+ },
+ "la ricetta": {
+  "img": "cards/ricetta.jpg"
+ },
+ "la pastiglia / la compressa": {
+  "img": "cards/pastiglia.jpg"
+ },
+ "lo sciroppo": {
+  "img": "cards/sciroppo.jpg"
+ },
+ "la tosse": {
+  "img": "cards/tosse.jpg"
+ },
+ "il mal di testa": {
+  "img": "cards/mal-di-testa.jpg"
+ },
+ "il mal di stomaco": {
+  "img": "cards/mal-di-stomaco.jpg"
+ },
+ "il mal di gola": {
+  "img": "cards/mal-di-gola.jpg"
+ },
+ "la febbre": {
+  "img": "cards/febbre.jpg"
+ },
+ "l'ASL": {
+  "img": "cards/asl.jpg"
+ },
+ "il pronto soccorso": {
+  "img": "cards/pronto-soccorso.jpg"
+ },
+ "l'ambulanza": {
+  "img": "cards/ambulanza.jpg"
+ },
+ "la guardia medica": {
+  "img": "cards/guardia-medica.jpg"
+ },
+ "l'allergia": {
+  "img": "cards/allergia.jpg"
+ },
+ "la ferita": {
+  "img": "cards/ferita.jpg"
+ },
+ "il dolore": {
+  "img": "cards/dolore.jpg"
+ },
+ "stare male": {
+  "img": "cards/stare-male.jpg"
+ },
+ "guarire": {
+  "img": "cards/guarire.jpg"
+ },
+ "prenotare": {
+  "img": "cards/prenotare.jpg"
+ },
+ "l'appuntamento": {
+  "img": "cards/appuntamento.jpg"
+ },
+ "la sala d'aspetto": {
+  "img": "cards/sala-d-aspetto.jpg"
+ },
+ "la pressione": {
+  "img": "cards/pressione.jpg"
+ },
+ "il termometro": {
+  "img": "cards/termometro.jpg"
+ },
+ "in orario": {
+  "img": "cards/in-orario.jpg"
+ },
+ "in ritardo": {
+  "img": "cards/in-ritardo.jpg"
+ },
+ "l'abbonamento": {
+  "img": "cards/abbonamento.jpg"
+ },
+ "la fermata": {
+  "img": "cards/fermata.jpg"
+ },
+ "la coincidenza": {
+  "img": "cards/coincidenza.jpg"
+ },
+ "l'andata e ritorno": {
+  "img": "cards/andata-e-ritorno.jpg"
+ },
+ "solo andata": {
+  "img": "cards/solo-andata.jpg"
+ },
+ "la rotonda": {
+  "img": "cards/rotonda.jpg"
+ },
+ "il parcheggio": {
+  "img": "cards/parcheggio.jpg"
+ },
+ "la multa": {
+  "img": "cards/multa.jpg"
+ },
+ "spostarsi": {
+  "img": "cards/spostarsi.jpg"
+ },
+ "cambiare (treno/bus)": {
+  "img": "cards/cambiare.jpg"
+ },
+ "l'aeroporto": {
+  "img": "cards/aeroporto.jpg"
+ },
+ "il porto": {
+  "img": "cards/porto.jpg"
+ },
+ "le strisce pedonali": {
+  "img": "cards/strisce-pedonali.jpg"
+ },
+ "la verdura": {
+  "img": "cards/verdura.jpg"
+ },
+ "la frutta": {
+  "img": "cards/frutta.jpg"
+ },
+ "la carne": {
+  "img": "cards/carne.jpg"
+ },
+ "il pesce": {
+  "img": "cards/pesce.jpg"
+ },
+ "il pane": {
+  "img": "cards/pane.jpg"
+ },
+ "il riso": {
+  "img": "cards/riso.jpg"
+ },
+ "le uova": {
+  "img": "cards/uova.jpg"
+ },
+ "il latte": {
+  "img": "cards/latte.jpg"
+ },
+ "lo zucchero": {
+  "img": "cards/zucchero.jpg"
+ },
+ "la ricevuta / lo scontrino": {
+  "img": "cards/ricevuta.jpg"
+ },
+ "la cassa": {
+  "img": "cards/cassa.jpg"
+ },
+ "la promozione": {
+  "img": "cards/promozione.jpg"
+ },
+ "il carrello": {
+  "img": "cards/carrello.jpg"
+ },
+ "la busta (della spesa)": {
+  "img": "cards/busta.jpg"
+ },
+ "la macelleria": {
+  "img": "cards/macelleria.jpg"
+ },
+ "la panetteria / il forno": {
+  "img": "cards/panetteria.jpg"
+ },
+ "la pescheria": {
+  "img": "cards/pescheria.jpg"
+ },
+ "il balcone": {
+  "img": "cards/balcone.jpg"
+ },
+ "il riscaldamento": {
+  "img": "cards/riscaldamento.jpg"
+ },
+ "il guasto": {
+  "img": "cards/guasto.jpg"
+ },
+ "l'idraulico": {
+  "img": "cards/idraulico.jpg"
+ },
+ "l'elettricista": {
+  "img": "cards/elettricista.jpg"
+ },
+ "il marito / la moglie": {
+  "img": "cards/marito.jpg"
+ },
+ "il figlio / la figlia": {
+  "img": "cards/figlio.jpg"
+ },
+ "il fratello / la sorella": {
+  "img": "cards/fratello.jpg"
+ },
+ "i nonni": {
+  "img": "cards/nonni.jpg"
+ },
+ "da solo / da sola": {
+  "img": "cards/da-solo.jpg"
+ },
+ "la piazza": {
+  "img": "cards/piazza.jpg"
+ },
+ "la via / il viale": {
+  "img": "cards/via.jpg"
+ },
+ "l'incrocio": {
+  "img": "cards/incrocio.jpg"
+ },
+ "la banca": {
+  "img": "cards/banca.jpg"
+ },
+ "lo sportello bancomat": {
+  "img": "cards/sportello-bancomat.jpg"
+ },
+ "la chiesa": {
+  "img": "cards/chiesa.jpg"
+ },
+ "la scuola elementare": {
+  "img": "cards/scuola-elementare.jpg"
+ },
+ "l'università": {
+  "img": "cards/universita.jpg"
+ },
+ "il teatro": {
+  "img": "cards/teatro.jpg"
+ },
+ "il cinema": {
+  "img": "cards/cinema.jpg"
+ },
+ "il museo": {
+  "img": "cards/museo.jpg"
+ },
+ "l'ospedale": {
+  "img": "cards/ospedale.jpg"
+ },
+ "la questura": {
+  "img": "cards/questura.jpg"
+ },
+ "l'ambasciata": {
+  "img": "cards/ambasciata.jpg"
+ },
+ "il centro storico": {
+  "img": "cards/centro-storico.jpg"
+ },
+ "la periferia": {
+  "img": "cards/periferia.jpg"
  }
 }

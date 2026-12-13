@@ -3,14 +3,15 @@
  *
  *   #orale               the hub: Produzione, Esaminatore AI, then the Guida
  *   #orale-produzione    the speaking tracks by theme (screens/Speaking.jsx)
- *   #orale-esaminatore   the role-plays with the AI examiner: two views, a short row each
+ *   #orale-esaminatore   the role-plays with the AI examiner, as eight photo tiles
+ *   #orale-esaminatore-<group>   one group's situations, a short row each
  *   #orale-vita          Vita a Milano: drawn scenes you take part in (screens/Vita.jsx)
  *   #orale-guida         how the oral exam works
  *
  * The old addresses (#speaking, #esaminatore) lead to the same screens.
  */
-import { useState } from 'react';
-import { AiQuotaNote, Ha as examinerOn, Ua as SCENARIOS, eo as ExaminerChat, N as usePersistentState } from '../app.js';
+import { useEffect, useState } from 'react';
+import { AiQuotaNote, Ha as examinerOn, Ua as SCENARIOS, eo as ExaminerChat } from '../app.js';
 import { EnToggle } from '../shell/english.jsx';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { TASK_COUNT, THEMES } from './Speaking.jsx';
@@ -120,66 +121,108 @@ const PHOTO = {
   'colloquio-preferiti': 'aperitivo',
 };
 
-/* ---------- Esaminatore AI: two views (seen at the exam, all), a short row per situation ---------- */
+/* ---------- Esaminatore AI: eight photo tiles, each opening a short list ---------- */
 
-const EXAMINER_SEGMENTS = [
-  { id: 'esame', label: 'Uscite all’esame', keep: (s) => Boolean(s.seen) },
-  { id: 'tutte', label: 'Tutte', keep: () => true },
+// The thirty situations in eight groups of three to five, so no screen scrolls.
+export const EXAMINER_GROUPS = [
+  { id: 'te', title: 'Parlare di te', photo: 'presentarsi', ids: ['presentazione', 'colloquio-casa', 'colloquio-tempo', 'colloquio-citta', 'colloquio-preferiti'] },
+  { id: 'salute', title: 'Salute', photo: 'dialogo-medico', ids: ['medico', 'medico-base', 'prenotazione-medico', 'farmacia'] },
+  { id: 'lavoro', title: 'Lavoro', photo: 'colleghi', ids: ['colloquio', 'centro-impiego', 'centro-impiego-cv', 'ritardo-lavoro'] },
+  { id: 'scuola', title: 'Scuola e corsi', photo: 'classe', ids: ['scuola', 'segreteria-corso', 'scuola-guida'] },
+  { id: 'giro', title: 'In giro', photo: 'stazione', ids: ['stazione', 'autobus-fermata', 'strada', 'info-turista'] },
+  { id: 'negozi', title: 'Bar e negozi', photo: 'dialogo-bar', ids: ['bar', 'ristorante', 'mercato', 'negozio'] },
+  { id: 'uffici', title: 'Uffici', photo: 'dialogo-comune', ids: ['posta', 'banca', 'telefono'] },
+  { id: 'casa', title: 'Casa', photo: 'dialogo-affitto', ids: ['casa', 'vicino', 'emergenza'] },
 ];
+export const EXAMINER_GROUP_BY_ID = Object.fromEntries(EXAMINER_GROUPS.map((g) => [g.id, g]));
 
-export function ExaminerHome({ onBack }) {
-  const [segmentId, setSegmentId] = usePersistentState('es_segment', EXAMINER_SEGMENTS[0].id);
-  const [openId, setOpenId] = useState(null);
-  const open = SCENARIOS.find((s) => s.id === openId);
-  const segment = EXAMINER_SEGMENTS.find((x) => x.id === segmentId) || EXAMINER_SEGMENTS[0];
+export function OraleTop({ title, onBack }) {
+  return (
+    <div className="fc3-top">
+      <button type="button" className="im-task-back" onClick={onBack} aria-label="Indietro">
+        <IconBack />
+      </button>
+      <h1>{title}</h1>
+      <EnToggle />
+    </div>
+  );
+}
+
+export function ExaminerHome({ onBack, onOpen }) {
   if (!examinerOn()) {
     return (
       <div className="im-page es2">
-        <div className="fc3-top">
-          <button type="button" className="im-task-back" onClick={onBack} aria-label="Torna a Orale">
-            <IconBack />
-          </button>
-          <h1>Esaminatore AI</h1>
-          <EnToggle />
-        </div>
+        <OraleTop title="Esaminatore AI" onBack={onBack} />
         <p className="im-note">Questa funzione richiede l’esaminatore AI, non attivo in questa versione.</p>
-      </div>
-    );
-  }
-  if (open) {
-    return (
-      <div className="im-page">
-        <section className="card es-shell">
-          <ExaminerChat key={open.id} scenario={open} onExit={() => setOpenId(null)} />
-        </section>
       </div>
     );
   }
   return (
     <div className="im-page es2">
-      <div className="fc3-top">
-        <button type="button" className="im-task-back" onClick={onBack} aria-label="Torna a Orale">
-          <IconBack />
-        </button>
-        <h1>Esaminatore AI</h1>
-        <EnToggle />
-      </div>
-      <div className="im-seg2 gr-seg two" role="tablist" aria-label="Esaminatore AI">
-        {EXAMINER_SEGMENTS.map((item) => (
-          <button key={item.id} type="button" role="tab" aria-selected={item.id === segment.id} className={item.id === segment.id ? 'on' : ''} onClick={() => setSegmentId(item.id)}>
-            {item.label}
+      <OraleTop title="Esaminatore AI" onBack={onBack} />
+      <AiQuotaNote perSession={8} />
+      <div className="or-tiles es2-tiles">
+        {EXAMINER_GROUPS.map((g) => (
+          <button key={g.id} type="button" className="im-tile" onClick={() => onOpen(g.id)}>
+            <img src={scene(g.photo)} alt="" />
+            <span className="im-scrim" aria-hidden="true" />
+            <span className="im-tile-text">
+              <b>{g.title}</b>
+              <small>{g.ids.length} situazioni</small>
+            </span>
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+// One group: a short row per situation; the ones seen in sample exams say so.
+export function ExaminerGroup({ groupId, onBack }) {
+  const group = EXAMINER_GROUP_BY_ID[groupId];
+  const [openId, setOpenId] = useState(null);
+  const open = SCENARIOS.find((s) => s.id === openId);
+  // A conversation is one step in the history: the phone's back closes it and stays on this group.
+  useEffect(() => {
+    if (!openId) return undefined;
+    const close = () => setOpenId(null);
+    window.addEventListener('popstate', close);
+    return () => window.removeEventListener('popstate', close);
+  }, [openId]);
+  const start = (id) => {
+    window.history.pushState({ esChat: id }, '');
+    setOpenId(id);
+  };
+  const exit = () => {
+    if (window.history.state && window.history.state.esChat) window.history.back();
+    else setOpenId(null);
+  };
+  if (!group) return null;
+  if (open) {
+    return (
+      <div className="im-page">
+        <section className="card es-shell">
+          <ExaminerChat key={open.id} scenario={open} onExit={exit} />
+        </section>
+      </div>
+    );
+  }
+  const list = group.ids.map((id) => SCENARIOS.find((s) => s.id === id)).filter(Boolean);
+  return (
+    <div className="im-page es2">
+      <OraleTop title={group.title} onBack={onBack} />
       <AiQuotaNote perSession={8} />
       <ul className="pv-rows es2-rows">
-        {SCENARIOS.filter(segment.keep).map((s) => (
+        {list.map((s) => (
           <li key={s.id}>
-            <button type="button" className="pv-row" onClick={() => setOpenId(s.id)}>
+            <button type="button" className="pv-row" onClick={() => start(s.id)}>
               <img src={scene(PHOTO[s.id] || 'cortesia')} alt="" loading="lazy" />
               <span className="pv-t">
                 <b>{s.label}</b>
-                <small>Parli con {s.persona.name}</small>
+                <small>
+                  Parli con {s.persona.name}
+                  {s.seen ? <em> · uscita all’esame</em> : null}
+                </small>
               </span>
               <span className="pv-go" aria-hidden="true">
                 <IconChevron size={20} />

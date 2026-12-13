@@ -56,7 +56,7 @@ import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import Reading from '../screens/Reading.jsx';
-import { ExaminerHome, OraleHub } from '../screens/Orale.jsx';
+import { EXAMINER_GROUP_BY_ID, ExaminerGroup, ExaminerHome, OraleHub, OraleTop } from '../screens/Orale.jsx';
 import { VitaHome } from '../screens/Vita.jsx';
 import { ProgressHome } from '../screens/Progress.jsx';
 import Speaking, { SpeakingThemes, THEME_BY_ID } from '../screens/Speaking.jsx';
@@ -830,7 +830,10 @@ export default function App() {
       </div>
     );
   } else if (route === 'orale-esaminatore') {
-    screen = <ExaminerHome onBack={() => up('orale')} />;
+    screen = <ExaminerHome onBack={() => up('orale')} onOpen={(id) => go(`orale-esaminatore-${id}`)} />;
+  } else if (route.startsWith('orale-esaminatore-') && EXAMINER_GROUP_BY_ID[route.slice('orale-esaminatore-'.length)]) {
+    const groupId = route.slice('orale-esaminatore-'.length);
+    screen = <ExaminerGroup key={groupId} groupId={groupId} onBack={() => up('orale-esaminatore')} />;
   } else if (route === 'orale-vita') {
     // Vita a Milano: seven drawn scenes you take part in (screens/Vita.jsx).
     screen = <VitaHome level={current.level} onBack={() => up('orale')} />;
@@ -847,18 +850,9 @@ export default function App() {
       <SpeakingThemes onOpen={(id) => go(`orale-produzione-${id}`)} />
     );
     screen = (
-      <div className="im-page flush">
-        <PhotoHeader
-          compact
-          photo={view.photo}
-          overline={view.overline}
-          title={view.title}
-          onBack={() => up(view.parent)}
-          backLabel={view.back}
-        />
-        <div className="im-section-body">
-          <div className="im-content">{body}</div>
-        </div>
+      <div className="im-page or2">
+        <OraleTop title={view.title} onBack={() => up(view.parent)} />
+        {body}
       </div>
     );
   } else if (route === 'grammatica') {

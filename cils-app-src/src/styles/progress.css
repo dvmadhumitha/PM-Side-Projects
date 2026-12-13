@@ -430,3 +430,193 @@
 .im-app .ai-quota.done {
   color: #a6452a;
 }
+
+/* ---------- exam intro (exams/ExamPicker.jsx): Italy with the three exams' homes ---------- */
+
+.im-app .xp-italy {
+  display: block;
+  width: 100%;
+  height: clamp(170px, calc(100dvh - 520px), 260px);
+  margin: 10px 0 4px;
+  overflow: visible;
+}
+
+.im-app .xp-pin text {
+  font: 700 5.2px/1 var(--font-ui);
+  fill: var(--c);
+  paint-order: stroke;
+  stroke: #f7f4ec;
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+}
+
+.im-app .xp .xp-exams {
+  margin-top: 4px;
+}
+
+.im-app .xp .xp-exams li {
+  padding: 11px 0;
+}
+
+.im-app .xp-land {
+  fill: #d3e4d9;
+  stroke: #f7f4ec;
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.im-app .xp-pin.cils,
+.im-app .xp-exams li.cils {
+  --c: #1e6b4f;
+}
+
+.im-app .xp-pin.celi,
+.im-app .xp-exams li.celi {
+  --c: #c9603a;
+}
+
+.im-app .xp-pin.plida,
+.im-app .xp-exams li.plida {
+  --c: #c99a2e;
+}
+
+.im-app .xp-pin .dot {
+  fill: var(--c);
+  stroke: #fff;
+  stroke-width: 1;
+}
+
+.im-app .xp-pin .ring {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 0.8;
+  opacity: 0;
+}
+
+.im-app .xp-exams b {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: 100px;
+}
+
+.im-app .xp-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .im-app .xp-land {
+    animation: pg2-fade 0.6s ease-out both;
+  }
+
+  .im-app .xp-pin .dot,
+  .im-app .xp-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: xp-pop 0.35s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+    animation-delay: calc(0.45s + var(--i) * 0.2s);
+  }
+
+  .im-app .xp-pin text {
+    animation: pg2-fade 0.4s ease-out both;
+    animation-delay: calc(0.6s + var(--i) * 0.2s);
+  }
+
+  .im-app .xp-pin .ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: xp-ring 1s ease-out forwards;
+    animation-delay: calc(0.5s + var(--i) * 0.2s);
+  }
+}
+
+@keyframes xp-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes xp-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* ---------- Orale (screens/Orale.jsx, Speaking.jsx): plain top bar, tiles and short rows that fit ---------- */
+
+.im-app .or2 .or-tiles .im-tile {
+  height: clamp(116px, calc((100dvh - 300px) / 3), 160px);
+}
+
+.im-app .es2-tiles {
+  gap: 10px;
+}
+
+.im-app .es2-tiles .im-tile {
+  height: clamp(104px, calc((100dvh - 296px) / 4), 140px);
+}
+
+.im-app .or2 .im-sp-screen {
+  margin: 0;
+}
+
+.im-app .or2-tracks {
+  gap: 5px;
+}
+
+.im-app .or2-tracks .im-sp-row {
+  min-height: 0;
+  padding: 7px 12px;
+  gap: 10px;
+}
+
+.im-app .or2-tracks .im-sp-row-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.im-app .or2-tracks .im-row-text b {
+  font-size: 15.5px;
+}
+
+.im-app .or2-tracks .im-row-text small {
+  margin-top: 1px;
+}
+
+.im-app .es2-rows .pv-t small {
+  white-space: normal;
+}
+
+.im-app .es2-rows .pv-t small em {
+  font-style: normal;
+  font-weight: 600;
+  color: #a6452a;
+}
+
+/* the guide: just its rows, without the intro line and the group labels */
+.im-app .or2 .sh-desc,
+.im-app .or2 .sh-section-label {
+  display: none;
+}
+
+.im-app .or2 .sh-module {
+  padding: 12px 14px;
+}
+
+.im-app .or2 .sh-modules,
+.im-app .or2 .sh-foundations {
+  gap: 8px;
+}
+
+.im-app .or2 .sh-foundations {
+  margin-top: 8px;
+}

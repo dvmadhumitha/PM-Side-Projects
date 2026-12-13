@@ -11226,13 +11226,13 @@ function Oa({ scene: e, children: t, stageRef: n, full: r = !1, onGrow: i, onClo
     ratio = pdRatio(e),
     [size, setSize] = (0, S.useState)(null),
     [hint, setHint] = (0, S.useState)(!1);
-  // Inline: never shorter than the width gives, and about 40% of the screen's height.
+  // Inline: never shorter than the width gives, and what the screen has left over the words (180 to 360 px).
   // Full screen: the height left between the title and the words.
   (0, S.useLayoutEffect)(() => {
     let el = pan.current;
     if (!el) return;
     let measure = () => {
-      let h = r ? el.clientHeight : Math.max(el.clientWidth / ratio, Math.min(360, Math.round(window.innerHeight * 0.42)));
+      let h = r ? el.clientHeight : Math.max(el.clientWidth / ratio, Math.max(180, Math.min(360, window.innerHeight - 484)));
       h = Math.max(120, Math.round(h));
       let wd = Math.round(h * ratio);
       setSize((t) => (t && t.h === h && t.w === wd ? t : { w: wd, h }));

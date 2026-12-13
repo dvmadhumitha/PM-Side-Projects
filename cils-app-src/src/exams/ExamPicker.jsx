@@ -12,19 +12,26 @@ import { firstName } from '../shell/greetings.js';
 import { IconBack } from '../shell/icons.jsx';
 import { EXAMS, EXAM_BY_ID, LEVELS } from './catalog.js';
 import Certificate from './Certificate.jsx';
+import { ITALY, ITALY_PATH } from './italy-map.js';
 
-// Each exam in one line, from its pass rule in catalog.js.
+// Each exam in one short line, from its pass rule in catalog.js.
 const LINE = {
-  cils: '5 prove, da superare tutte',
-  celi: 'Scritto e orale, ognuno con la sua soglia',
+  cils: '5 prove, tutte da superare',
+  celi: 'Scritto e orale, due soglie',
   plida: '4 abilità, 18 su 30 in ognuna',
+};
+
+// Where each exam comes from, written beside its pin (viewBox units of italy-map.js).
+const CITY = {
+  cils: { name: 'Siena', dx: -4.5, dy: 1.6, anchor: 'end' },
+  celi: { name: 'Perugia', dx: 4.5, dy: 1.6, anchor: 'start' },
+  plida: { name: 'Roma', dx: 4.5, dy: 1.8, anchor: 'start' },
 };
 
 // What the law asks for: A2 for the EU long-term permit, B1 for citizenship.
 const NEED = { A2: 'permesso', B1: 'cittadinanza' };
 
 const TITLE = 'Tre esami, lo stesso valore';
-const SUB = 'CILS, CELI e PLIDA valgono allo stesso modo per il permesso UE e la cittadinanza.';
 
 export default function ExamPicker({ current, onPick, onClose }) {
   const [step, setStep] = useState(current ? 'choose' : 'about');
@@ -52,16 +59,33 @@ export default function ExamPicker({ current, onPick, onClose }) {
             lo stesso valore
           </h1>
           <En it={TITLE} />
-          <p className="xp-sub">{SUB}</p>
-          <En it={SUB} />
+          {/* Where each exam comes from: Siena, Perugia, Rome. The pins pop in once. */}
+          <svg className="xp-italy" viewBox={`-14 0 ${ITALY.w + 28} ${ITALY.h}`} aria-hidden="true">
+            <path className="xp-land" d={ITALY_PATH} />
+            {EXAMS.map((e, i) => {
+              const [x, y] = ITALY.pins[e.id] || [0, 0];
+              const city = CITY[e.id];
+              return (
+                <g key={e.id} className={`xp-pin ${e.id}`} style={{ '--i': i }}>
+                  <circle className="ring" cx={x} cy={y} r="2.4" />
+                  <circle className="dot" cx={x} cy={y} r="2.4" />
+                  {city && (
+                    <text x={x + city.dx} y={y + city.dy} textAnchor={city.anchor}>
+                      {city.name}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
           <ul className="xp-exams">
-            {EXAMS.map((e) => (
-              <li key={e.id}>
-                <b>{e.name}</b>
-                <span>
-                  {LINE[e.id]}
-                  <small>{e.body}</small>
-                </span>
+            {EXAMS.map((e, i) => (
+              <li key={e.id} className={e.id} style={{ '--i': i }}>
+                <b>
+                  <i className="xp-dot" aria-hidden="true" />
+                  {e.name}
+                </b>
+                <span>{LINE[e.id]}</span>
               </li>
             ))}
           </ul>

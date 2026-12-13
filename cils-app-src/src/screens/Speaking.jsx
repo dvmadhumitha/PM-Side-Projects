@@ -6,7 +6,6 @@
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import {
-  N as usePersistentState,
   isSpeechSupported,
   recordAttempt,
   speakLine,
@@ -24,6 +23,7 @@ import {
 } from '../app.js';
 import tasks from '../data/speaking-tasks.json';
 import { IconArrow, IconClock, IconPlay } from '../shell/icons.jsx';
+import { En } from '../shell/english.jsx';
 import LoadingPhrase from '../shell/LoadingPhrase.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
@@ -456,37 +456,14 @@ export const THEMES = [
 export const THEME_BY_ID = Object.fromEntries(THEMES.map((theme) => [theme.id, theme]));
 export const TASK_COUNT = tasks.length;
 
-const tasksOf = (theme, level) => tasks.filter((task) => theme.topics.includes(task.topic) && (!level || task.level === level));
+const tasksOf = (theme) => tasks.filter((task) => theme.topics.includes(task.topic));
 
-// The level chosen on the themes stays chosen on a theme's tracks (and next time).
-function useLevel() {
-  return usePersistentState('or_level', null);
-}
-
-function LevelPills({ level, setLevel, all = 'Tutti' }) {
-  return (
-    <div className="im-pills im-sp-levels" role="group" aria-label="Livello">
-      <button type="button" className={level === null ? 'on' : ''} aria-pressed={level === null} onClick={() => setLevel(null)}>
-        {all}
-      </button>
-      {LEVELS.map((n) => (
-        <button key={n} type="button" className={level === n ? 'on' : ''} aria-pressed={level === n} onClick={() => setLevel(n)}>
-          {LEVEL_LABEL[n]}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-// Produzione: the six themes as photo tiles, with how many tracks each has at the chosen level.
 export function SpeakingThemes({ onOpen }) {
-  const [level, setLevel] = useLevel();
   return (
     <div className="im-sp-screen">
-      <LevelPills level={level} setLevel={setLevel} />
       <div className="or-tiles">
         {THEMES.map((theme) => {
-          const count = tasksOf(theme, level).length;
+          const count = tasksOf(theme).length;
           if (!count) return null;
           return (
             <button key={theme.id} type="button" className="im-tile" onClick={() => onOpen(theme.id)}>
@@ -500,51 +477,47 @@ export function SpeakingThemes({ onOpen }) {
           );
         })}
       </div>
-      <p className="or-note">Ogni traccia: circa 1–2 minuti a voce, poi la tua trascrizione accanto a un modello.</p>
     </div>
   );
 }
 
 // One theme: its tracks, as before, each opening on its own screen.
+// "45–60 seconds" → "45–60 secondi"; the exam monologues say so.
+const DURATION_IT = [
+  [/seconds/, 'secondi'],
+  [/minutes/, 'minuti'],
+  [/(\d)\.(\d)/g, '$1,$2'],
+  [/^~/, 'circa '],
+];
+function trackLine(task) {
+  const time = DURATION_IT.reduce((text, [from, to]) => text.replace(from, to), task.duration || '');
+  return /exam monologue/.test(task.title) ? `Come all’esame · ${time}` : time;
+}
+
 export default function Speaking({ themeId }) {
-  const [level, setLevel] = useLevel();
   const [openId, setOpenId] = useState(null);
 
   const theme = THEME_BY_ID[themeId];
-  const visible = theme ? tasksOf(theme, level) : level ? tasks.filter((task) => task.level === level) : tasks;
+  const visible = theme ? tasksOf(theme) : tasks;
   const openTask = tasks.find((task) => task.id === openId);
 
   return (
     <div className="im-sp-screen">
-      <LevelPills level={level} setLevel={setLevel} />
-      {visible.length === 0 && <p className="or-note">Nessuna traccia di questo livello qui: scegli un altro livello.</p>}
-
-      <ul className="im-rows">
-        {visible.map((task) => {
-          // How often the topic has come up in the exam, where the content says so.
-          const frequency = task.seen
-            ? `Uscito in ${task.seen} esami campione`
-            : task.freq >= 3
-              ? 'Molto frequente all’esame'
-              : null;
-          return (
-            <li key={task.id}>
-              <button type="button" className="im-row im-sp-row" onClick={() => setOpenId(task.id)}>
-                <span className="im-sp-row-icon" aria-hidden="true">
-                  <IconMic size={20} />
-                </span>
-                <span className="im-row-text">
-                  <b>{task.title}</b>
-                  <small>
-                    {TYPE_LABEL[task.type]} · {task.topic} · {task.duration}
-                  </small>
-                  {frequency && <small className="im-sp-row-freq">{frequency}</small>}
-                </span>
-                <span className="im-sp-row-level">Liv. {task.level}</span>
-              </button>
-            </li>
-          );
-        })}
+      <ul className="im-rows or2-tracks">
+        {visible.map((task) => (
+          <li key={task.id}>
+            <button type="button" className="im-row im-sp-row" onClick={() => setOpenId(task.id)}>
+              <span className="im-sp-row-icon" aria-hidden="true">
+                <IconMic size={18} />
+              </span>
+              <span className="im-row-text">
+                <b>{task.it || task.title}</b>
+                <small>{trackLine(task)}</small>
+                <En it={task.it || task.title} en={task.title.replace(/ \(exam monologue\)$/, '')} />
+              </span>
+            </button>
+          </li>
+        ))}
       </ul>
 
       {openTask && <SpeakingTask key={openTask.id} task={openTask} onClose={() => setOpenId(null)} />}

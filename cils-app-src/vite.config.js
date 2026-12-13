@@ -10,11 +10,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const BASE = '/PM-Side-Projects/cils-app/';
 const WEB_OUT = path.resolve(here, '..', 'cils-app');
 
-const TYPES = { '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json', '.json': 'application/json' };
+const TYPES = { '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json', '.json': 'application/json', '.mp3': 'audio/mpeg' };
 
 /*
- * The photos, the icons and the map data live only in ../cils-app (img/, icons/
- * and italy-regions.geojson), next to the built files, so nothing is stored twice.
+ * The photos, the icons, the voices of Vita a Milano and the map data live only
+ * in ../cils-app (img/, icons/, audio/ and italy-regions.geojson), next to the
+ * built files, so nothing is stored twice.
  *   dev:   serve those files straight from ../cils-app
  *   build: write the new bundle into ../cils-app/assets, removing the old one
  */
@@ -26,7 +27,7 @@ function webFolder() {
         const url = decodeURIComponent((req.url || '').split('?')[0]);
         if (!url.startsWith(BASE)) return next();
         const rel = url.slice(BASE.length);
-        if (!rel.startsWith('img/') && !rel.startsWith('icons/') && rel !== 'italy-regions.geojson') return next();
+        if (!rel.startsWith('img/') && !rel.startsWith('icons/') && !rel.startsWith('audio/') && rel !== 'italy-regions.geojson') return next();
         const file = path.join(WEB_OUT, rel);
         if (!file.startsWith(WEB_OUT) || !existsSync(file) || !statSync(file).isFile()) return next();
         res.setHeader('Content-Type', TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream');

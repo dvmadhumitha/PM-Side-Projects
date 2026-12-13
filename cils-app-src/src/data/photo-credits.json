@@ -78,5 +78,9 @@
   "scenes/dialogo-fidanzato.jpg": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2"
+  },
+  "scenes/duomo.jpg": {
+    "credit": "Léa V / Unsplash",
+    "source": "The photo in img/regions/lombardia.jpg, cropped to the façade of the Duomo"
   }
 }

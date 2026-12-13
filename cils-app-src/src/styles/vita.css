@@ -1,0 +1,285 @@
+/*
+ * Vita a Milano (screens/Vita.jsx): the scenes as photo cards in two segments,
+ * "Chi sei?" in a sheet, then the film above the tab bar, and its end. The
+ * film's own styles live inside it (vita/engine.js). Design board 24.
+ */
+
+/* ---------- 1. the cards: three or four, sharing the screen ---------- */
+.im-app .vm-cards.n4 {
+  gap: 12px;
+}
+
+.im-app .vm-cards.n4 .gr-card {
+  height: clamp(100px, calc((100vh - 404px) / 4), 128px);
+  height: clamp(100px, calc((100dvh - 404px) / 4), 128px);
+}
+
+/* ---------- 2. "Chi sei?" ---------- */
+.im-app .vm-q {
+  margin: 2px 0 0;
+  font: 600 15px/1.2 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.im-app .vm-who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0 22px;
+}
+
+.im-app .vm-who button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  border: 1.5px solid #e1dbcc;
+  border-radius: 20px;
+  background: #fff;
+  font: 700 16px var(--font-ui);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.im-app .vm-who button.on {
+  border-color: var(--green);
+  background: #eaf2ec;
+  color: #175840;
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+
+.im-app .vm-face {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.im-app .vm-face .legs,
+.im-app .vm-face .arm,
+.im-app .vm-face .hand {
+  display: none;
+}
+
+.im-app .vm-cta {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.im-app .vm-cta .im-btn {
+  min-height: 54px;
+}
+
+/* ---------- 3. the scene, above the tab bar ---------- */
+.im-app .vf-layer {
+  display: flex;
+  flex-direction: column;
+}
+
+.im-app .vf-top {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--im-column);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: calc(62px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--im-gutter) 0;
+}
+
+.im-app .vf-top h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: 500 27px/1.1 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .vf-prog {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #e6e0d2;
+  overflow: hidden;
+}
+
+.im-app .vf-prog i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--green);
+  transition: width 0.8s ease;
+}
+
+.im-app .vf-host {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(62px + env(safe-area-inset-top));
+  bottom: calc(100px + env(safe-area-inset-bottom));
+  max-width: var(--im-column);
+  margin: 0 auto;
+}
+
+/* ---------- 4. the end: the marks, or the scene's words ---------- */
+.im-app .vf-end {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  max-width: var(--im-column);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 6px var(--im-gutter) calc(112px + env(safe-area-inset-bottom));
+}
+
+.im-app .vf-end h2 {
+  margin: 12px 0 0;
+  font: 500 34px/1.05 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .vf-wait {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font: 600 16px var(--font-ui);
+  color: var(--ink-2);
+}
+
+.im-app .vf-spin {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #eaf2ec;
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: vf-spin 1s linear infinite;
+}
+
+@keyframes vf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.im-app .vf-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.im-app .vf-stars b {
+  margin-left: 10px;
+  font: 800 17px var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .vf-good {
+  margin: 12px 0 0;
+  font: 500 15.5px/1.45 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.im-app .vf-good .im-en-line {
+  display: block;
+  margin-top: 2px;
+}
+
+.im-app .vf-fix {
+  margin-top: 18px;
+  padding: 4px 16px;
+  border: 1px solid #e7e2d6;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.im-app .vf-fix > div {
+  padding: 12px 0;
+  border-bottom: 1px solid #efeadf;
+}
+
+.im-app .vf-fix > div:last-child {
+  border-bottom: 0;
+}
+
+.im-app .vf-fix p {
+  margin: 0;
+  font: 500 17px/1.4 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .vf-fix s {
+  color: var(--terra-ink, #b5532f);
+  text-decoration-thickness: 2px;
+}
+
+.im-app .vf-fix ins {
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #e7f1ec;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.im-app .vf-fix small {
+  display: block;
+  margin-top: 4px;
+  font: 500 13.5px/1.35 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .vf-words {
+  margin: 18px 0 0;
+  padding: 6px 16px;
+  border: 1px solid #e7e2d6;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.im-app .vf-words div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #efeadf;
+}
+
+.im-app .vf-words div:last-child {
+  border-bottom: 0;
+}
+
+.im-app .vf-words dt {
+  font: 700 15px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .vf-words dd {
+  margin: 0;
+  font: 500 14px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .vf-foot {
+  margin-top: auto;
+  display: flex;
+  gap: 12px;
+  padding-top: 18px;
+}
+
+.im-app .vf-foot .im-btn {
+  height: 54px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-app .vf-spin {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@
  *   #orale               the hub: Produzione, Esaminatore AI, then the Guida
  *   #orale-produzione    the speaking tracks by theme (screens/Speaking.jsx)
  *   #orale-esaminatore   the role-plays with the AI examiner, as photo cards
+ *   #orale-vita          Vita a Milano: drawn scenes you take part in (screens/Vita.jsx)
  *   #orale-guida         how the oral exam works
  *
  * The old addresses (#speaking, #esaminatore) lead to the same screens.
@@ -15,7 +16,7 @@ import { TASK_COUNT, THEMES } from './Speaking.jsx';
 
 const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
 
-// The hub's rows. Vita a Milano joins them when its scenes are in the app.
+// The hub's rows.
 export const ORALE_ROWS = [
   {
     route: 'orale-produzione',
@@ -34,6 +35,14 @@ export const ORALE_ROWS = [
     blurb: 'Una conversazione con l’esaminatore, poi il voto con i consigli.',
     line: 'Una conversazione, poi il voto',
     meta: `${SCENARIOS.length} situazioni`,
+  },
+  {
+    route: 'orale-vita',
+    photo: scene('duomo'),
+    title: 'Vita a Milano',
+    en: 'Life in Milan',
+    line: 'Sette scene, dal taxi alla casa',
+    meta: '7 scene',
   },
 ];
 

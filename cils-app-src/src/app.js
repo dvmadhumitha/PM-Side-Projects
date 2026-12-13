@@ -8661,35 +8661,41 @@ function useAiQuota() {
     e
   );
 }
-function aiQuotaText(e, t) {
-  let n =
-    e.remaining == null
-      ? `${e.limit} chiamate AI al giorno`
-      : e.remaining === 0
-        ? `chiamate AI finite per oggi: domani ne avrai di nuovo ${e.limit}`
-        : `oggi ti restano ${e.remaining} chiamate AI su ${e.limit}`;
-  return `Mistral AI · ` + n + (t && e.remaining !== 0 ? ` · una conversazione ne usa circa ${t}` : ``);
+/* AI notes stay compact (Madhu, December 2026): no vendor, model or call counts.
+ * The note says one plain line until the first AI answer comes back, so the
+ * learner knows answers go online; after that, nothing, unless today's AI is
+ * used up (for a conversation, `perSession` calls must be left). */
+var AI_SEEN_KEY = `allora_ai_seen`;
+function aiSeen() {
+  try {
+    return localStorage.getItem(AI_SEEN_KEY) === `1`;
+  } catch {
+    return !0;
+  }
 }
-function AiQuotaNote({ perSession: e }) {
-  let t = useAiQuota();
-  // What happens to the answers sent to the AI (said on the welcome until December 2026).
-  return (0, w.jsxs)(`p`, {
-    className: `ai-quota`,
-    children: [
-      aiQuotaText(t, e),
-      (0, w.jsx)(`span`, {
-        className: `ai-privacy`,
-        children: `Le risposte le valuta il modello di Mistral su Cloudflare, che non le conserva e non le usa per l’addestramento.`,
-      }),
-    ],
-  });
+function markAiSeen() {
+  try {
+    localStorage.setItem(AI_SEEN_KEY, `1`);
+  } catch {}
+}
+function AiQuotaNote({ perSession: e = 1 }) {
+  let t = useAiQuota(),
+    n = t.remaining != null && t.remaining < e,
+    r = n
+      ? e > 1
+        ? `Per oggi le conversazioni con l’esaminatore sono finite: torna domani.`
+        : `Per oggi le correzioni sono finite: torna domani.`
+      : aiSeen()
+        ? null
+        : `Le risposte vengono corrette online e non vengono conservate.`;
+  return r ? (0, w.jsx)(`p`, { className: `ai-quota` + (n ? ` done` : ``), children: r }) : null;
 }
 /* What to tell the learner when a request fails; `code` is the error's message. */
 function aiErrorText(e, t = `Valutazione non riuscita: riprova.`) {
   return e === `limit`
-    ? `Hai usato le ${aiQuota.limit} chiamate AI di oggi: domani ne avrai di nuovo ${aiQuota.limit}.`
+    ? `Per oggi le correzioni sono finite: torna domani.`
     : e === `limit-all`
-      ? `L'esaminatore AI ha raggiunto il limite di oggi: riprova domani.`
+      ? `Per oggi le correzioni sono finite: torna domani.`
       : e === `rate-limit`
         ? `Troppe richieste: riprova tra qualche secondo.`
         : e === `network`
@@ -8719,7 +8725,7 @@ async function aiChat(e, { temperature: t = 0.6, json: n = !1, maxTokens: r } = 
             ? `rate-limit`
             : `api-error`,
     );
-  return a.content ?? ``;
+  return (markAiSeen(), a.content ?? ``);
 }
 /* The AI's JSON reply, or null if it is not valid JSON. */
 function aiJson(e) {
@@ -9891,11 +9897,7 @@ function ea({ prompt: e, onBack: t }) {
               onClick: h,
               children: `✨ Valuta la mia produzione orale`,
             }),
-            (0, w.jsx)(`span`, {
-              className: `wp-ai-cta-sub`,
-              children: `Punteggio CILS + correzioni, powered by Mistral AI`,
-            }),
-          ],
+            ],
         }),
       u &&
         (0, w.jsxs)(`div`, {
@@ -12727,10 +12729,6 @@ function eo({ scenario: e, onExit: t }) {
             children: `Termina e valuta`,
           }),
         ],
-      }),
-      (0, w.jsx)(`div`, {
-        className: `es-hint-row`,
-        children: `Rispondi a voce, poi l'esaminatore continua. Dopo almeno 2 risposte puoi terminare e ricevere la valutazione.`,
       }),
     ],
   });

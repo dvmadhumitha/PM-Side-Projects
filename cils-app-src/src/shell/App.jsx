@@ -19,7 +19,6 @@ import {
   ItalyExplorer,
   PhotoExplorer,
   PracticeTest,
-  ProgressReport,
   QuickReference,
   Shadowing,
   SkillGuide,
@@ -57,8 +56,9 @@ import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import Reading from '../screens/Reading.jsx';
-import { Examiner, OraleHub } from '../screens/Orale.jsx';
+import { ExaminerHome, OraleHub } from '../screens/Orale.jsx';
 import { VitaHome } from '../screens/Vita.jsx';
+import { ProgressHome } from '../screens/Progress.jsx';
 import Speaking, { SpeakingThemes, THEME_BY_ID } from '../screens/Speaking.jsx';
 import Writing from '../screens/Writing.jsx';
 import { oggiGreeting } from './greetings.js';
@@ -339,21 +339,33 @@ function ExamChip({ label, onClick }) {
   );
 }
 
-// The pass rule, once, in Progressi: "Per passare · devi superare ognuna delle cinque abilità."
-function PassLine({ text }) {
-  return (
-    <p className="im-passline">
-      <b>Per passare</b> · {text.charAt(0).toLowerCase() + text.slice(1)}.
-    </p>
-  );
-}
-
 const scenePhoto = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
 
 // "Parte A · Lettura" is too long for a small tile: keep the last part.
 const shortTitle = (paper) => paper.title.split(' · ').pop();
 
 const paperRoute = (paper) => `p-${paper.id}`;
+
+// The papers Progressi draws a bar for, and the results that count for each.
+const SKILL_SECTIONS = { ascolto: ['ascolto'], lettura: ['lettura'], strutture: ['grammatica'], scrittura: ['scrittura'], orale: ['orale', 'conversazione'] };
+const SKILL_LABEL = { ascolto: 'Ascolto', lettura: 'Lettura', strutture: 'Strutture', scrittura: 'Scrittura', orale: 'Orale' };
+// A bar's name has to fit under it: "Competenza linguistica" becomes "Strutture".
+const barLabel = (p) => (shortTitle(p).length <= 10 ? shortTitle(p) : SKILL_LABEL[p.skill] || shortTitle(p));
+const A2_BARS = [
+  { id: 'ascolto', title: 'Ascolto', sections: ['ascolto'], route: 'ascolto' },
+  { id: 'lettura', title: 'Lettura', sections: ['lettura'], route: 'lettura' },
+  { id: 'strutture', title: 'Strutture', sections: ['grammatica'], route: 'grammatica' },
+  { id: 'scrittura', title: 'Scrittura', sections: ['scrittura'], route: 'scrittura' },
+  { id: 'orale', title: 'Orale', sections: ['orale', 'conversazione'], route: 'orale' },
+];
+
+function progressExam(current, legacy) {
+  if (legacy) return { level: current.level, papers: A2_BARS };
+  return {
+    level: current.level,
+    papers: current.spec.papers.map((p) => ({ id: p.id, title: barLabel(p), sections: SKILL_SECTIONS[p.skill] || [p.skill], route: paperRoute(p) })),
+  };
+}
 
 /* ---------- Oggi, Prove and Progressi for an exam drawn from the catalog ---------- */
 
@@ -507,40 +519,6 @@ function ExamProve({ spec, level, chip, onGo }) {
             );
           })}
     </ProveFrame>
-  );
-}
-
-function ExamProgress({ spec, level }) {
-  const done = useDone();
-  return (
-    <>
-    <PassLine text={spec.pass} />
-    <ul className="im-lv-report">
-      {spec.papers.map((p) => {
-        const items = exercisesFor(level, p.skill);
-        const records = items.map((x) => done[x.id]).filter(Boolean);
-        const graded = items.some((x) => x.questions);
-        const right = records.reduce((sum, r) => sum + r.score, 0);
-        const asked = records.reduce((sum, r) => sum + r.max, 0);
-        return (
-          <li key={p.id}>
-            <div className="im-lv-report-head">
-              <b>{p.title}</b>
-              <span>
-                {records.length} di {items.length} esercizi
-              </span>
-            </div>
-            <progress value={records.length} max={items.length || 1} aria-label={`${p.title}: esercizi fatti`} />
-            {graded && asked > 0 && (
-              <small>
-                {right} risposte giuste su {asked}
-              </small>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-    </>
   );
 }
 
@@ -851,6 +829,8 @@ export default function App() {
         </div>
       </div>
     );
+  } else if (route === 'orale-esaminatore') {
+    screen = <ExaminerHome onBack={() => up('orale')} />;
   } else if (route === 'orale-vita') {
     // Vita a Milano: seven drawn scenes you take part in (screens/Vita.jsx).
     screen = <VitaHome level={current.level} onBack={() => up('orale')} />;
@@ -861,8 +841,6 @@ export default function App() {
       : ORALE_SCREENS[route] || ORALE_SCREENS['orale-produzione'];
     const body = theme ? (
       <Speaking key={theme.id} themeId={theme.id} />
-    ) : route === 'orale-esaminatore' ? (
-      <Examiner />
     ) : route === 'orale-guida' ? (
       <SkillGuide skillId="orale" onGo={go} />
     ) : (
@@ -977,12 +955,7 @@ export default function App() {
       </div>
     );
   } else if (route === 'progressi') {
-    screen = (
-      <div className="im-page">
-        <PageTitle overline={legacy ? 'Il tuo andamento' : `Il tuo andamento · ${choiceLabel(current)}`} title="Progressi" />
-        <div className="im-content">{legacy ? <ProgressReport onGo={go} /> : <ExamProgress spec={current.spec} level={current.level} />}</div>
-      </div>
-    );
+    screen = <ProgressHome exam={progressExam(current, legacy)} chip={chip} onGo={go} />;
   } else {
     // An address the app does not know: show home rather than a blank page.
     screen = home;

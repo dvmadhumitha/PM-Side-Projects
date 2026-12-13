@@ -13,7 +13,7 @@
  * a question the scene does not expect, and once at the end for the marks.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Ai as aiOn, At as recordAttempt, Pt as attemptsFor, N as usePersistentState, be as createRecognizer, j as speakLine, M as stopSpeech, ye as canRecognise, aiChat, aiJson } from '../app.js';
+import { AiQuotaNote, Ai as aiOn, At as recordAttempt, Pt as attemptsFor, N as usePersistentState, be as createRecognizer, j as speakLine, M as stopSpeech, ye as canRecognise, aiChat, aiJson } from '../app.js';
 import { En, EnToggle, useEnglish } from '../shell/english.jsx';
 import { IconBack } from '../shell/icons.jsx';
 import { FACES } from '../vita/faces.js';
@@ -135,6 +135,8 @@ export function VitaHome({ level, onBack }) {
               Guarda prima
             </button>
           </div>
+          {/* Only until the first AI answer: "Le risposte vengono corrette online…" (marks work without the AI too). */}
+          {aiOn() && <AiQuotaNote perSession={0} />}
         </Sheet>
       )}
       {film && (

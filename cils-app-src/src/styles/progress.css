@@ -1,0 +1,432 @@
+/*
+ * Progressi (screens/Progress.jsx): the headline, the week of espresso cups, the exam bars.
+ * One screen, no scrolling: the chart shrinks on short phones.
+ */
+
+.im-app .pg2 {
+  --coffee: #6b3f22;
+  --crema: #c8955b;
+  --cup-line: #5a4a3e;
+  --pg2-colh: clamp(104px, calc(100dvh - 590px), 190px);
+}
+
+/* ---------- headline ---------- */
+
+.im-app .pg2-greet h1 {
+  font-size: clamp(32px, 9.4vw, 38px);
+}
+
+.im-app .pg2-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+  vertical-align: 0.12em;
+}
+
+.im-app .pg2-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--terra, #c9603a);
+}
+
+.im-app .pg2-dots i:last-child {
+  background: var(--gold, #c99a2e);
+}
+
+/* ---------- the two cards ---------- */
+
+.im-app .pg2-week,
+.im-app .pg2-exam {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 1px 3px #00000014, 0 10px 30px #1e6b4f0f;
+}
+
+.im-app .pg2-week {
+  padding: 10px 10px 12px;
+  margin-bottom: 14px;
+}
+
+.im-app .pg2-exam {
+  padding: 16px 18px 14px;
+}
+
+/* ---------- the week: seven cups ---------- */
+
+.im-app .pg2-cups {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+}
+
+.im-app .pg2-cup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.im-app .pg2-cup:disabled {
+  cursor: default;
+}
+
+.im-app .pg2-body {
+  position: relative;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.im-app .pg2-cup.picked .pg2-body {
+  transform: translateY(-4px);
+}
+
+.im-app .pg2-mug {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 25px;
+  overflow: hidden;
+  border: 2.5px solid var(--cup-line);
+  border-radius: 3px 3px 14px 14px;
+  background: #fffdf8;
+}
+
+.im-app .pg2-handle {
+  position: absolute;
+  top: 5px;
+  right: -8px;
+  width: 9px;
+  height: 11px;
+  border: 2.5px solid var(--cup-line);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.im-app .pg2-coffee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: linear-gradient(var(--crema) 0 3px, var(--coffee) 3px);
+}
+
+.im-app .pg2.go .pg2-coffee {
+  height: calc(var(--fill) * 100%);
+}
+
+.im-app .pg2-saucer {
+  display: block;
+  width: 42px;
+  height: 6px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #e8dfd1;
+}
+
+.im-app .pg2-day {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 6px;
+  border-radius: 50%;
+  font: 600 13px/1 var(--font-ui);
+  color: #6b7a70;
+}
+
+.im-app .pg2-cup.today .pg2-mug,
+.im-app .pg2-cup.today .pg2-handle {
+  border-color: var(--green, #1e6b4f);
+}
+
+.im-app .pg2-cup.today .pg2-day {
+  background: var(--green, #1e6b4f);
+  color: #fff;
+}
+
+.im-app .pg2-cup.future .pg2-mug,
+.im-app .pg2-cup.future .pg2-handle {
+  border-style: dashed;
+  border-color: #c9c0b2;
+  background: transparent;
+}
+
+.im-app .pg2-cup.future .pg2-day {
+  color: #b5bdb7;
+}
+
+.im-app .pg2-steam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 24px;
+  height: 14px;
+  margin-left: -14px;
+  fill: none;
+  stroke: #c3b3a1;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.im-app .pg2-cup.full .pg2-steam {
+  opacity: 0.85;
+}
+
+.im-app .pg2-today {
+  margin: 8px 0 0;
+  text-align: center;
+  font: 400 15px/1.35 var(--font-ui);
+  color: #33443a;
+}
+
+.im-app .pg2-today b {
+  font-weight: 700;
+  color: var(--green, #1e6b4f);
+}
+
+.im-app .pg2-today.full b {
+  color: #a6452a;
+}
+
+.im-app .pg2-today .im-en-line {
+  display: block;
+}
+
+/* ---------- the exam: a bar per paper ---------- */
+
+.im-app .pg2-exam header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.im-app .pg2-exam h2 {
+  margin: 0;
+  font: 500 22px/1.15 var(--font-display);
+  color: #13241b;
+}
+
+.im-app .pg2-exam h2 .im-en-line {
+  display: block;
+}
+
+.im-app .pg2-passed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 15px/1 var(--font-ui);
+  color: #9aa89f;
+  white-space: nowrap;
+}
+
+.im-app .pg2-passed.some {
+  color: var(--green, #1e6b4f);
+}
+
+.im-app .pg2-chart {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  padding-top: 26px;
+}
+
+/* the pass mark: a dashed line at 6 out of 10, across every bar */
+.im-app .pg2-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(26px + var(--pass) * var(--pg2-colh));
+  height: 0;
+  border-top: 2px dashed #c7d3cb;
+  transform-origin: left;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.im-app .pg2-line b {
+  position: absolute;
+  left: -2px;
+  top: -9px;
+  padding: 0 3px;
+  background: #fff;
+  font: 700 11px/16px var(--font-ui);
+  color: #9aa89f;
+}
+
+.im-app .pg2-bar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.im-app .pg2-col {
+  position: relative;
+  display: block;
+  height: var(--pg2-colh);
+}
+
+.im-app .pg2-col > i {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 40px);
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 12px 12px 6px 6px;
+  background: #ece7dc;
+}
+
+.im-app .pg2.go .pg2-bar:not(.none) .pg2-col > i {
+  height: max(14px, calc(var(--h) * 100%));
+}
+
+.im-app .pg2-bar.ok .pg2-col > i {
+  background: linear-gradient(#2a8763, #1e6b4f);
+}
+
+.im-app .pg2-bar.low .pg2-col > i {
+  background: linear-gradient(#d9774f, #c9603a);
+}
+
+.im-app .pg2-bar.none .pg2-col > i {
+  border: 2px dashed #d5cdbf;
+  background: transparent;
+}
+
+.im-app .pg2-val {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 700 15px/1 var(--font-ui);
+  color: #13241b;
+  white-space: nowrap;
+}
+
+.im-app .pg2-bar.none .pg2-val {
+  color: #b5bdb7;
+}
+
+.im-app .pg2-tick {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green, #1e6b4f);
+}
+
+.im-app .pg2-tick svg {
+  stroke-width: 3;
+}
+
+.im-app .pg2-name {
+  display: block;
+  height: 18px;
+  margin-top: 8px;
+  font: 600 clamp(11px, 3.2vw, 12.5px)/18px var(--font-ui);
+  color: #33443a;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.im-app .pg2-bar.next .pg2-name {
+  color: #a6452a;
+}
+
+/* ---------- motion: small and quiet, once, when the screen opens ---------- */
+
+.im-app .pg2-cup:active .pg2-body,
+.im-app .pg2-bar:active .pg2-col > i {
+  filter: brightness(0.96);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .im-app .pg2-week,
+  .im-app .pg2-exam {
+    animation: pg2-rise 0.4s ease-out both;
+  }
+
+  .im-app .pg2-exam {
+    animation-delay: 0.06s;
+  }
+
+  .im-app .pg2-coffee {
+    transition: height 0.8s cubic-bezier(0.25, 0.8, 0.3, 1);
+    transition-delay: calc(0.15s + var(--i) * 0.05s);
+  }
+
+  .im-app .pg2-cup.full .pg2-steam {
+    animation: pg2-fade 0.8s ease-out 0.9s both;
+  }
+
+  .im-app .pg2-col > i {
+    transition: height 0.7s cubic-bezier(0.25, 0.8, 0.3, 1);
+    transition-delay: calc(0.25s + var(--i) * 0.06s);
+  }
+
+  .im-app .pg2-tick {
+    animation: pg2-fade 0.3s ease-out both;
+    animation-delay: calc(0.9s + var(--i) * 0.06s);
+  }
+
+  .im-app .pg2-pickline {
+    animation: pg2-fade 0.2s ease-out both;
+  }
+}
+
+@keyframes pg2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pg2-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- AI notes: one plain line, only when it matters (AiQuotaNote in app.js) ---------- */
+
+.im-app .es2 .ai-quota {
+  margin: -6px 4px 12px;
+}
+
+.im-app .vm-cta + .ai-quota {
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.im-app .ai-quota.done {
+  color: #a6452a;
+}

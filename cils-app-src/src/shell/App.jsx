@@ -13,16 +13,12 @@ import { useEffect, useRef, useState } from 'react';
 import {
   DailyExam,
   Dialogues,
-  Dictionary,
   ExamSeries,
   ExamSimulation,
   ItalyExplorer,
-  PhotoExplorer,
   PracticeTest,
-  QuickReference,
   Shadowing,
   SkillGuide,
-  VisualDictionary,
   emptyPracticeAnswers,
   gateEnabled,
   getCoachSuggestions,
@@ -55,6 +51,8 @@ import { GrammarCard, GrammarHome } from '../screens/Grammar.jsx';
 import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
+import { Dizionario, Scopri, VisivoHome, VisivoRoom } from '../screens/ParoleTools.jsx';
+import NumeriHome, { NumeriDrill, NumeriTopic, TOPIC_BY_ID } from '../screens/Numeri.jsx';
 import Reading from '../screens/Reading.jsx';
 import { EXAMINER_GROUP_BY_ID, ExaminerGroup, ExaminerHome, OraleHub, OraleTop } from '../screens/Orale.jsx';
 import { VitaHome } from '../screens/Vita.jsx';
@@ -621,24 +619,6 @@ function Parole({ onGo }) {
 
 // One Parole tool on its own screen, under a short photo header. "subtle" keeps the
 // header's shape but fades its photo, for a tool with its own picture (Carte's cards).
-function ParoleTool({ tool, onUp, children, subtle }) {
-  return (
-    <div className="im-page flush im-parole-tool">
-      <PhotoHeader
-        compact
-        subtle={subtle}
-        photo={tool.photo}
-        overline={tool.en}
-        title={tool.title}
-        onBack={() => onUp('vocabolario')}
-        backLabel="Torna a Parole"
-      />
-      <div className="im-section-body">
-        <div className="im-content">{children}</div>
-      </div>
-    </div>
-  );
-}
 
 // The screens under Orale: their header and where their back arrow goes.
 const ORALE_SCREENS = {
@@ -882,56 +862,43 @@ export default function App() {
   } else if (route === 'vocabolario') {
     screen = <Parole onGo={go} />;
   } else if (PAROLE_BY_ID[route]) {
+    // Every tool draws its own short top bar (back, title, EN), so it fits the screen.
+    const back = () => up('vocabolario');
     const tools = {
-      carte: () => <Flashcards onBack={() => up('vocabolario')} />,
-      visivo: () => <VisualDictionary onScene={(id) => go(`visivo-${id}`)} />,
-      scopri: () => <PhotoExplorer />,
-      frasi: () => <Phrases onOpen={(id) => go(`frasi-${id}`)} />,
-      dict: () => <Dictionary />,
-      ref: () => <QuickReference />,
+      carte: () => (
+        <div className="im-page im-carte-page">
+          <Flashcards onBack={back} />
+        </div>
+      ),
+      visivo: () => <VisivoHome onOpen={(id) => go(`visivo-${id}`)} onBack={back} />,
+      scopri: () => <Scopri onBack={back} />,
+      frasi: () => <Phrases onOpen={(id) => go(`frasi-${id}`)} onBack={back} />,
+      dict: () => <Dizionario onBack={back} />,
+      ref: () => <NumeriHome onGo={go} onBack={back} />,
     };
-    // Carte draws its own short header (back, deck, EN), so the card and its buttons fit the screen.
+    screen = tools[route]();
+  } else if (route.startsWith('ref-')) {
+    // Numeri: a drill (#ref-ascolta, #ref-leggi) or a topic (#ref-mesi).
+    const id = route.slice(4);
     screen =
-      route === 'carte' ? (
-        <div className="im-page im-carte-page">{tools.carte()}</div>
+      id === 'ascolta' || id === 'leggi' ? (
+        <NumeriDrill key={id} mode={id} onBack={() => up('ref')} />
+      ) : TOPIC_BY_ID[id] ? (
+        <NumeriTopic key={id} id={id} onBack={() => up('ref')} />
       ) : (
-        <ParoleTool tool={PAROLE_BY_ID[route]} onUp={up}>
-          {tools[route]()}
-        </ParoleTool>
+        <NumeriHome onGo={go} onBack={() => up('vocabolario')} />
       );
   } else if (route.startsWith('frasi-')) {
     // A phrase group; an address of a group that no longer exists shows all the groups.
     const group = phraseGroup(route.slice(6));
-    screen = !group ? (
-      <ParoleTool tool={PAROLE_BY_ID.frasi} onUp={up}>
-        <Phrases onOpen={(id) => replace(`frasi-${id}`)} />
-      </ParoleTool>
+    screen = group ? (
+      <PhraseList key={group.id} group={group} onBack={() => up('frasi')} />
     ) : (
-      <div className="im-page flush">
-        <PhotoHeader
-          compact
-          photo={group.photo}
-          tone={group.tone}
-          overline={group.en}
-          title={group.title}
-          onBack={() => up('frasi')}
-          backLabel="Torna alle frasi"
-        />
-        <div className="im-section-body">
-          <div className="im-content">
-            <PhraseList key={group.id} group={group} />
-          </div>
-        </div>
-      </div>
+      <Phrases onOpen={(id) => replace(`frasi-${id}`)} onBack={() => up('vocabolario')} />
     );
   } else if (route.startsWith('visivo-')) {
-    // One room of Visivo. Its own arrow goes back to the rooms; Precedente and
-    // Successivo swap the room in place, so "back" never walks through every room.
-    screen = (
-      <div className="im-page im-visivo-room">
-        <VisualDictionary sceneId={route.slice(7)} onScene={(id) => (id ? replace(`visivo-${id}`) : up('visivo'))} />
-      </div>
-    );
+    // One room of Visivo. Its own arrow goes back to the rooms.
+    screen = <VisivoRoom sceneId={route.slice(7)} onScene={(id) => (id ? replace(`visivo-${id}`) : up('visivo'))} onBack={() => up('visivo')} />;
   } else if (route === 'explore') {
     screen = (
       <div className="im-page flush im-explore">

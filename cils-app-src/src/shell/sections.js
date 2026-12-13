@@ -131,7 +131,7 @@ export const PAROLE = [
 export const PAROLE_BY_ID = Object.fromEntries(PAROLE.map((p) => [p.id, p]));
 
 // One phrase group (#frasi-medico) or one Visivo room (#visivo-cucina).
-export const isParoleDetail = (route) => route.startsWith('frasi-') || route.startsWith('visivo-');
+export const isParoleDetail = (route) => route.startsWith('frasi-') || route.startsWith('visivo-') || route.startsWith('ref-');
 
 // Where the coach's suggestions point, so the home card can show the right photo.
 export const TARGET_SECTION = {

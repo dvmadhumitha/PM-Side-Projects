@@ -14,18 +14,11 @@ import { EXAMS, EXAM_BY_ID, LEVELS } from './catalog.js';
 import Certificate from './Certificate.jsx';
 import { ITALY, ITALY_PATH } from './italy-map.js';
 
-// Each exam in one short line, from its pass rule in catalog.js.
-const LINE = {
-  cils: '5 prove, tutte da superare',
-  celi: 'Scritto e orale, due soglie',
-  plida: '4 abilità, 18 su 30 in ognuna',
-};
-
-// Where each exam comes from, written beside its pin (viewBox units of italy-map.js).
-const CITY = {
-  cils: { name: 'Siena', dx: -4.5, dy: 1.6, anchor: 'end' },
-  celi: { name: 'Perugia', dx: 4.5, dy: 1.6, anchor: 'start' },
-  plida: { name: 'Roma', dx: 4.5, dy: 1.8, anchor: 'start' },
+// Each exam sits beside its home on the map: which side, and its city.
+const PLACE = {
+  cils: { side: 'left', city: 'Siena' },
+  celi: { side: 'right', city: 'Perugia' },
+  plida: { side: 'right', city: 'Roma' },
 };
 
 // What the law asks for: A2 for the EU long-term permit, B1 for citizenship.
@@ -47,7 +40,7 @@ export default function ExamPicker({ current, onPick, onClose }) {
 
   if (step === 'about') {
     return (
-      <div className="im-pick xp">
+      <div className="im-pick xp xp-about">
         <div className="im-pick-column xp-column">
           <div className="xp-top">
             <span className="im-task-fill" />
@@ -59,36 +52,39 @@ export default function ExamPicker({ current, onPick, onClose }) {
             lo stesso valore
           </h1>
           <En it={TITLE} />
-          {/* Where each exam comes from: Siena, Perugia, Rome. The pins pop in once. */}
-          <svg className="xp-italy" viewBox={`-14 0 ${ITALY.w + 28} ${ITALY.h}`} aria-hidden="true">
-            <path className="xp-land" d={ITALY_PATH} />
-            {EXAMS.map((e, i) => {
-              const [x, y] = ITALY.pins[e.id] || [0, 0];
-              const city = CITY[e.id];
-              return (
-                <g key={e.id} className={`xp-pin ${e.id}`} style={{ '--i': i }}>
-                  <circle className="ring" cx={x} cy={y} r="2.4" />
-                  <circle className="dot" cx={x} cy={y} r="2.4" />
-                  {city && (
-                    <text x={x + city.dx} y={y + city.dy} textAnchor={city.anchor}>
-                      {city.name}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
-          </svg>
-          <ul className="xp-exams">
-            {EXAMS.map((e, i) => (
-              <li key={e.id} className={e.id} style={{ '--i': i }}>
-                <b>
-                  <i className="xp-dot" aria-hidden="true" />
-                  {e.name}
-                </b>
-                <span>{LINE[e.id]}</span>
-              </li>
-            ))}
-          </ul>
+          {/* Italy behind the text; each exam beside its home: Siena, Perugia, Rome. */}
+          <div className="xp-stage">
+            <div className="xp-mapbox">
+              <svg className="xp-italy" viewBox={`0 0 ${ITALY.w} ${ITALY.h}`} aria-hidden="true">
+                <path className="xp-land" d={ITALY_PATH} />
+                {EXAMS.map((e, i) => {
+                  const [x, y] = ITALY.pins[e.id] || [0, 0];
+                  return (
+                    <g key={e.id} className={`xp-pin ${e.id}`} style={{ '--i': i }}>
+                      <circle className="ring" cx={x} cy={y} r="1.5" />
+                      <circle className="dot" cx={x} cy={y} r="1.5" />
+                    </g>
+                  );
+                })}
+              </svg>
+              <ul className="xp-callouts">
+                {EXAMS.map((e, i) => {
+                  const [x, y] = ITALY.pins[e.id] || [0, 0];
+                  const place = PLACE[e.id] || { side: 'right' };
+                  return (
+                    <li
+                      key={e.id}
+                      className={`${e.id} ${place.side}`}
+                      style={{ left: `${(x / ITALY.w) * 100}%`, top: `${(y / ITALY.h) * 100}%`, '--i': i }}
+                    >
+                      <b>{e.name}</b>
+                      <span>{e.body}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
           <div className="xp-need">
             <div>
               <b>A2</b>

@@ -431,99 +431,142 @@
   color: #a6452a;
 }
 
-/* ---------- exam intro (exams/ExamPicker.jsx): Italy with the three exams' homes ---------- */
+/* ---------- exam intro (exams/ExamPicker.jsx): Italy behind the text, each exam beside its home ---------- */
+
+.im-app .xp-about {
+  position: relative;
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.im-app .xp-about .xp-column {
+  height: 100%;
+}
+
+.im-app .xp-about .xp-top,
+.im-app .xp-about .xp-h1,
+.im-app .xp-about .im-en-line,
+.im-app .xp-about .xp-need,
+.im-app .xp-about .xp-go {
+  position: relative;
+  z-index: 1;
+}
+
+.im-app .xp-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 200px;
+}
+
+/* the map: wider than the phone, its centre (Siena, Perugia, Rome) in the middle of the stage */
+.im-app .xp-mapbox {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(380px, 132vw, 600px);
+  aspect-ratio: 88.4 / 104.5;
+  transform: translate(-47%, -42%);
+  pointer-events: none;
+}
 
 .im-app .xp-italy {
   display: block;
   width: 100%;
-  height: clamp(170px, calc(100dvh - 520px), 260px);
-  margin: 10px 0 4px;
+  height: 100%;
   overflow: visible;
 }
 
-.im-app .xp-pin text {
-  font: 700 5.2px/1 var(--font-ui);
-  fill: var(--c);
-  paint-order: stroke;
-  stroke: #f7f4ec;
-  stroke-width: 1.6px;
-  stroke-linejoin: round;
-}
-
-.im-app .xp .xp-exams {
-  margin-top: 4px;
-}
-
-.im-app .xp .xp-exams li {
-  padding: 11px 0;
-}
-
 .im-app .xp-land {
-  fill: #d3e4d9;
+  fill: #dbe8df;
   stroke: #f7f4ec;
-  stroke-width: 0.6;
+  stroke-width: 0.4;
   stroke-linejoin: round;
 }
 
 .im-app .xp-pin.cils,
-.im-app .xp-exams li.cils {
+.im-app .xp-callouts li.cils {
   --c: #1e6b4f;
 }
 
 .im-app .xp-pin.celi,
-.im-app .xp-exams li.celi {
+.im-app .xp-callouts li.celi {
   --c: #c9603a;
 }
 
 .im-app .xp-pin.plida,
-.im-app .xp-exams li.plida {
-  --c: #c99a2e;
+.im-app .xp-callouts li.plida {
+  --c: #b5861f;
 }
 
 .im-app .xp-pin .dot {
   fill: var(--c);
   stroke: #fff;
-  stroke-width: 1;
+  stroke-width: 0.6;
 }
 
 .im-app .xp-pin .ring {
   fill: none;
   stroke: var(--c);
-  stroke-width: 0.8;
+  stroke-width: 0.5;
   opacity: 0;
 }
 
-.im-app .xp-exams b {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  width: 100px;
+.im-app .xp-callouts {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.im-app .xp-dot {
+.im-app .xp-callouts li {
+  position: absolute;
+  width: max-content;
+  max-width: 140px;
+  transform: translate(14px, -50%);
+  text-shadow:
+    0 0 6px #f7f4ec,
+    0 0 3px #f7f4ec;
+}
+
+.im-app .xp-callouts li.left {
+  max-width: 108px;
+  transform: translate(calc(-100% - 14px), -50%);
+  text-align: right;
+}
+
+.im-app .xp-about .xp-need,
+.im-app .xp-about .xp-go {
   flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--c);
+}
+
+.im-app .xp-about .xp-go {
+  height: 56px;
+}
+
+.im-app .xp-callouts b {
+  display: block;
+  font: 600 25px/1 var(--font-display);
+  color: var(--c);
+}
+
+.im-app .xp-callouts span {
+  display: block;
+  margin-top: 3px;
+  font: 600 12.5px/1.25 var(--font-ui);
+  color: #33443a;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .im-app .xp-land {
-    animation: pg2-fade 0.6s ease-out both;
+  .im-app .xp-italy {
+    animation: xp-settle 0.7s ease-out both;
   }
 
-  .im-app .xp-pin .dot,
-  .im-app .xp-dot {
+  .im-app .xp-pin .dot {
     transform-box: fill-box;
     transform-origin: center;
     animation: xp-pop 0.35s cubic-bezier(0.3, 1.4, 0.6, 1) both;
     animation-delay: calc(0.45s + var(--i) * 0.2s);
-  }
-
-  .im-app .xp-pin text {
-    animation: pg2-fade 0.4s ease-out both;
-    animation-delay: calc(0.6s + var(--i) * 0.2s);
   }
 
   .im-app .xp-pin .ring {
@@ -531,6 +574,18 @@
     transform-origin: center;
     animation: xp-ring 1s ease-out forwards;
     animation-delay: calc(0.5s + var(--i) * 0.2s);
+  }
+
+  .im-app .xp-callouts li {
+    animation: pg2-fade 0.45s ease-out both;
+    animation-delay: calc(0.55s + var(--i) * 0.2s);
+  }
+}
+
+@keyframes xp-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
   }
 }
 
@@ -547,7 +602,7 @@
   }
   to {
     opacity: 0;
-    transform: scale(3);
+    transform: scale(3.2);
   }
 }
 

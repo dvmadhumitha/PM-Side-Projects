@@ -51,6 +51,7 @@ import { GrammarCard, GrammarHome } from '../screens/Grammar.jsx';
 import LevelPractice from '../screens/LevelPractice.jsx';
 import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
+import { TenseCompare, tenseSituation } from '../screens/Tempi.jsx';
 import { Dizionario, Scopri, VisivoHome, VisivoRoom } from '../screens/ParoleTools.jsx';
 import NumeriHome, { NumeriDrill, NumeriTopic, TOPIC_BY_ID } from '../screens/Numeri.jsx';
 import Reading from '../screens/Reading.jsx';
@@ -888,6 +889,10 @@ export default function App() {
       ) : (
         <NumeriHome onGo={go} onBack={() => up('vocabolario')} />
       );
+  } else if (route.startsWith('frasi-tempo-') && tenseSituation(route.slice(12))) {
+    // Frasi · Tempi: one sentence in the five tenses.
+    const situation = tenseSituation(route.slice(12));
+    screen = <TenseCompare key={situation.id} situation={situation} onBack={() => up('frasi')} />;
   } else if (route.startsWith('frasi-')) {
     // A phrase group; an address of a group that no longer exists shows all the groups.
     const group = phraseGroup(route.slice(6));

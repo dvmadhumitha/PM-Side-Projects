@@ -1,0 +1,74 @@
+[
+ {
+  "id": "lavorare",
+  "title": "Lavoro da casa",
+  "img": "cards/lavorare.jpg",
+  "rows": [
+   { "t": "imperfetto", "cue": "prima", "verb": "Lavor[avo]", "rest": "da casa.", "say": "Prima lavoravo da casa.", "en": "I used to work from home." },
+   { "t": "passato", "cue": "ieri", "verb": "[Ho] lavor[ato]", "rest": "da casa.", "say": "Ieri ho lavorato da casa.", "en": "Yesterday I worked from home." },
+   { "t": "presente", "cue": "il venerdì", "verb": "Lavor[o]", "rest": "da casa.", "say": "Il venerdì lavoro da casa.", "en": "On Fridays I work from home." },
+   { "t": "futuro", "cue": "domani", "verb": "Lavor[erò]", "rest": "da casa.", "say": "Domani lavorerò da casa.", "en": "Tomorrow I'll work from home." },
+   { "t": "condizionale", "cue": "se potessi", "verb": "Lavor[erei]", "rest": "da casa.", "say": "Se potessi, lavorerei da casa.", "en": "If I could, I'd work from home." }
+  ]
+ },
+ {
+  "id": "mangiare",
+  "title": "Mangio una pizza",
+  "img": "scenes/pizza.jpg",
+  "rows": [
+   { "t": "imperfetto", "cue": "a Napoli, ogni sera", "verb": "Mangi[avo]", "rest": "una pizza.", "say": "A Napoli, ogni sera mangiavo una pizza.", "en": "In Naples I used to eat a pizza every evening." },
+   { "t": "passato", "cue": "ieri sera", "verb": "[Ho] mangi[ato]", "rest": "una pizza.", "say": "Ieri sera ho mangiato una pizza.", "en": "Last night I ate a pizza." },
+   { "t": "presente", "cue": "ogni venerdì", "verb": "Mangi[o]", "rest": "una pizza.", "say": "Ogni venerdì mangio una pizza.", "en": "Every Friday I eat a pizza." },
+   { "t": "futuro", "cue": "domenica", "verb": "Mang[erò]", "rest": "una pizza.", "say": "Domenica mangerò una pizza.", "en": "On Sunday I'll eat a pizza." },
+   { "t": "condizionale", "cue": "adesso", "verb": "Mang[erei]", "rest": "una pizza!", "say": "Adesso mangerei una pizza!", "en": "I could eat a pizza right now!" }
+  ]
+ },
+ {
+  "id": "prendere",
+  "title": "Prendo il treno",
+  "img": "scenes/stazione.jpg",
+  "rows": [
+   { "t": "imperfetto", "cue": "all'università", "verb": "Prend[evo]", "rest": "il treno.", "say": "All'università prendevo il treno.", "en": "At university I used to take the train." },
+   { "t": "passato", "cue": "stamattina", "verb": "[Ho preso]", "rest": "il treno.", "say": "Stamattina ho preso il treno.", "en": "This morning I took the train." },
+   { "t": "presente", "cue": "ogni mattina", "verb": "Prend[o]", "rest": "il treno.", "say": "Ogni mattina prendo il treno.", "en": "Every morning I take the train." },
+   { "t": "futuro", "cue": "lunedì", "verb": "Prend[erò]", "rest": "il treno.", "say": "Lunedì prenderò il treno.", "en": "On Monday I'll take the train." },
+   { "t": "condizionale", "cue": "se fossi in te", "verb": "Prend[erei]", "rest": "il treno.", "say": "Se fossi in te, prenderei il treno.", "en": "If I were you, I'd take the train." }
+  ]
+ },
+ {
+  "id": "fare",
+  "title": "Faccio la spesa",
+  "img": "scenes/supermercato.jpg",
+  "rows": [
+   { "t": "imperfetto", "cue": "con la nonna", "verb": "Fac[evo]", "rest": "la spesa.", "say": "Con la nonna facevo la spesa.", "en": "With my grandmother I used to do the shopping." },
+   { "t": "passato", "cue": "sabato", "verb": "[Ho fatto]", "rest": "la spesa.", "say": "Sabato ho fatto la spesa.", "en": "On Saturday I did the shopping." },
+   { "t": "presente", "cue": "il sabato", "verb": "[Faccio]", "rest": "la spesa.", "say": "Il sabato faccio la spesa.", "en": "On Saturdays I do the shopping." },
+   { "t": "futuro", "cue": "sabato prossimo", "verb": "Fa[rò]", "rest": "la spesa.", "say": "Sabato prossimo farò la spesa.", "en": "Next Saturday I'll do the shopping." },
+   { "t": "condizionale", "cue": "se avessi tempo", "verb": "Fa[rei]", "rest": "la spesa.", "say": "Se avessi tempo, farei la spesa.", "en": "If I had time, I'd do the shopping." }
+  ]
+ },
+ {
+  "id": "andare",
+  "title": "Vado al mare",
+  "img": "cards/estate.jpg",
+  "rows": [
+   { "t": "imperfetto", "cue": "da piccolo/a", "verb": "And[avo]", "rest": "al mare.", "say": { "f": "Da piccola andavo al mare.", "m": "Da piccolo andavo al mare." }, "en": "As a child I used to go to the seaside." },
+   { "t": "passato", "cue": "l'estate scorsa", "verb": "[Sono] and[ato/a]", "rest": "al mare.", "say": { "f": "L'estate scorsa sono andata al mare.", "m": "L'estate scorsa sono andato al mare." }, "en": "Last summer I went to the seaside." },
+   { "t": "presente", "cue": "ogni estate", "verb": "[Vado]", "rest": "al mare.", "say": "Ogni estate vado al mare.", "en": "Every summer I go to the seaside." },
+   { "t": "futuro", "cue": "l'estate prossima", "verb": "And[rò]", "rest": "al mare.", "say": "L'estate prossima andrò al mare.", "en": "Next summer I'll go to the seaside." },
+   { "t": "condizionale", "cue": "con questo caldo", "verb": "And[rei]", "rest": "al mare!", "say": "Con questo caldo andrei al mare!", "en": "In this heat I'd go to the seaside!" }
+  ]
+ },
+ {
+  "id": "uscire",
+  "title": "Esco con gli amici",
+  "img": "scenes/aperitivo.jpg",
+  "rows": [
+   { "t": "imperfetto", "cue": "da ragazzo/a", "verb": "Usc[ivo]", "rest": "con gli amici.", "say": { "f": "Da ragazza uscivo con gli amici.", "m": "Da ragazzo uscivo con gli amici." }, "en": "As a teenager I used to go out with friends." },
+   { "t": "passato", "cue": "venerdì sera", "verb": "[Sono] usc[ito/a]", "rest": "con gli amici.", "say": { "f": "Venerdì sera sono uscita con gli amici.", "m": "Venerdì sera sono uscito con gli amici." }, "en": "On Friday evening I went out with friends." },
+   { "t": "presente", "cue": "il venerdì", "verb": "[Esco]", "rest": "con gli amici.", "say": "Il venerdì esco con gli amici.", "en": "On Fridays I go out with friends." },
+   { "t": "futuro", "cue": "dopo l'esame", "verb": "Usc[irò]", "rest": "con gli amici.", "say": "Dopo l'esame uscirò con gli amici.", "en": "After the exam I'll go out with friends." },
+   { "t": "condizionale", "cue": "con più tempo", "verb": "Usc[irei]", "rest": "con gli amici.", "say": "Con più tempo, uscirei con gli amici.", "en": "With more time, I'd go out with friends." }
+  ]
+ }
+]

@@ -9,62 +9,74 @@
       {
         "it": "Abito in Italia da tre anni.",
         "en": "I have been living in Italy for three years.",
-        "note": "da + presente = ongoing since past"
+        "note": "da + presente = ongoing since past",
+        "mark": "[Abito] in Italia da tre anni."
       },
       {
         "it": "Ogni mattina prendo l'autobus alle 8.",
         "en": "Every morning I take the bus at 8.",
-        "note": "habitual action"
+        "note": "habitual action",
+        "mark": "Ogni mattina [prendo] l'autobus alle 8."
       },
       {
         "it": "Lavoro come cameriere in un bar in centro.",
         "en": "I work as a waiter in a bar in the centre.",
-        "note": "stating your job"
+        "note": "stating your job",
+        "mark": "[Lavoro] come cameriere in un bar in centro."
       },
       {
         "it": "Mi chiamo Priya e vengo dall'India.",
         "en": "My name is Priya and I come from India.",
-        "note": "introducing yourself"
+        "note": "introducing yourself",
+        "mark": "[Mi chiamo] Priya e [vengo] dall'India."
       },
       {
         "it": "Parlo italiano, inglese e un po' di hindi.",
         "en": "I speak Italian, English and a little Hindi.",
-        "note": "listing languages"
+        "note": "listing languages",
+        "mark": "[Parlo] italiano, inglese e un po' di hindi."
       },
       {
         "it": "Studio italiano da sei mesi.",
         "en": "I have been studying Italian for six months.",
-        "note": "da + duration"
+        "note": "da + duration",
+        "mark": "[Studio] italiano da sei mesi."
       },
       {
         "it": "Di solito faccio la spesa il venerdì sera.",
         "en": "I usually do the shopping on Friday evenings.",
-        "note": "di solito + presente"
+        "note": "di solito + presente",
+        "mark": "Di solito [faccio] la spesa il venerdì sera."
       },
       {
         "it": "Non capisco quando parlano troppo veloce.",
         "en": "I don't understand when they speak too fast.",
-        "note": "expressing difficulty"
+        "note": "expressing difficulty",
+        "mark": "Non [capisco] quando [parlano] troppo veloce."
       },
       {
         "it": "Devo rinnovare il permesso di soggiorno.",
         "en": "I need to renew my residence permit.",
-        "note": "dovere + infinito"
+        "note": "dovere + infinito",
+        "mark": "[Devo] rinnovare il permesso di soggiorno."
       },
       {
         "it": "Voglio imparare a guidare.",
         "en": "I want to learn to drive.",
-        "note": "volere + infinito"
+        "note": "volere + infinito",
+        "mark": "[Voglio] imparare a guidare."
       },
       {
         "it": "Posso pagare con la carta?",
         "en": "Can I pay by card?",
-        "note": "potere + infinito"
+        "note": "potere + infinito",
+        "mark": "[Posso] pagare con la carta?"
       },
       {
         "it": "Quante volte a settimana va in palestra?",
         "en": "How many times a week do you go to the gym?",
-        "note": "asking frequency"
+        "note": "asking frequency",
+        "mark": "Quante volte a settimana [va] in palestra?"
       }
     ]
   },
@@ -78,62 +90,74 @@
       {
         "it": "Mi sono trasferito/a in Italia due anni fa.",
         "en": "I moved to Italy two years ago.",
-        "note": "trasferirsi → essere"
+        "note": "trasferirsi → essere",
+        "mark": "[Mi sono trasferito/a] in Italia due anni fa."
       },
       {
         "it": "Ieri sono andato/a al comune con i documenti.",
         "en": "Yesterday I went to the town hall with my documents.",
-        "note": "andare → essere"
+        "note": "andare → essere",
+        "mark": "Ieri [sono andato/a] al comune con i documenti."
       },
       {
         "it": "Ho trovato lavoro in una piccola azienda.",
         "en": "I found work in a small company.",
-        "note": "trovare → avere"
+        "note": "trovare → avere",
+        "mark": "[Ho trovato] lavoro in una piccola azienda."
       },
       {
         "it": "Ho già compilato il modulo online.",
         "en": "I have already filled in the form online.",
-        "note": "già = already"
+        "note": "già = already",
+        "mark": "[Ho] già [compilato] il modulo online."
       },
       {
         "it": "Non ho ancora rinnovato il passaporto.",
         "en": "I haven't renewed my passport yet.",
-        "note": "non … ancora = not yet"
+        "note": "non … ancora = not yet",
+        "mark": "Non [ho] ancora [rinnovato] il passaporto."
       },
       {
         "it": "Stamattina mi sono svegliato/a tardi.",
         "en": "This morning I woke up late.",
-        "note": "reflexive → essere"
+        "note": "reflexive → essere",
+        "mark": "Stamattina [mi sono svegliato/a] tardi."
       },
       {
         "it": "Ho lavorato per tre anni in un ristorante.",
         "en": "I worked for three years in a restaurant.",
-        "note": "lavorare → avere"
+        "note": "lavorare → avere",
+        "mark": "[Ho lavorato] per tre anni in un ristorante."
       },
       {
         "it": "Mia moglie è arrivata in Italia sei mesi dopo di me.",
         "en": "My wife arrived in Italy six months after me.",
-        "note": "arrivare → essere"
+        "note": "arrivare → essere",
+        "mark": "Mia moglie [è arrivata] in Italia sei mesi dopo di me."
       },
       {
         "it": "Ho preso la patente il mese scorso.",
         "en": "I got my driving licence last month.",
-        "note": "prendere → preso (irregular)"
+        "note": "prendere → preso (irregular)",
+        "mark": "[Ho preso] la patente il mese scorso."
       },
       {
         "it": "Abbiamo aperto un conto in banca la settimana scorsa.",
         "en": "We opened a bank account last week.",
-        "note": "aprire → aperto (irregular)"
+        "note": "aprire → aperto (irregular)",
+        "mark": "[Abbiamo aperto] un conto in banca la settimana scorsa."
       },
       {
         "it": "Non sono mai stato/a a Roma.",
         "en": "I have never been to Rome.",
-        "note": "non … mai = never"
+        "note": "non … mai = never",
+        "mark": "Non [sono] mai [stato/a] a Roma."
       },
       {
         "it": "Ho chiamato il medico perché stavo male.",
         "en": "I called the doctor because I was feeling unwell.",
-        "note": "PP + imperfetto for reason"
+        "note": "PP + imperfetto for reason",
+        "mark": "[Ho chiamato] il medico perché stavo male."
       }
     ]
   },
@@ -147,52 +171,62 @@
       {
         "it": "Da bambino/a vivevo in un piccolo paese.",
         "en": "As a child I lived in a small village.",
-        "note": "da bambino + imperfetto"
+        "note": "da bambino + imperfetto",
+        "mark": "Da bambino/a [vivevo] in un piccolo paese."
       },
       {
         "it": "Prima lavoravo in fabbrica, poi ho cambiato lavoro.",
         "en": "Before I worked in a factory, then I changed jobs.",
-        "note": "contrast: imp. → PP"
+        "note": "contrast: imp. → PP",
+        "mark": "Prima [lavoravo] in fabbrica, poi ho cambiato lavoro."
       },
       {
         "it": "Ogni giorno prendevo il treno delle 7.",
         "en": "Every day I used to take the 7 o'clock train.",
-        "note": "every day → imperfetto"
+        "note": "every day → imperfetto",
+        "mark": "Ogni giorno [prendevo] il treno delle 7."
       },
       {
         "it": "Nel mio paese faceva sempre caldo.",
         "en": "In my home country it was always hot.",
-        "note": "weather description"
+        "note": "weather description",
+        "mark": "Nel mio paese [faceva] sempre caldo."
       },
       {
         "it": "Quando sono arrivato/a, non parlavo italiano.",
         "en": "When I arrived, I didn't speak Italian.",
-        "note": "quando + PP, background = imp."
+        "note": "quando + PP, background = imp.",
+        "mark": "Quando sono arrivato/a, non [parlavo] italiano."
       },
       {
         "it": "Dormivo quando ha suonato il telefono.",
         "en": "I was sleeping when the phone rang.",
-        "note": "ongoing (imp.) + event (PP)"
+        "note": "ongoing (imp.) + event (PP)",
+        "mark": "[Dormivo] quando ha suonato il telefono."
       },
       {
         "it": "La casa dove abitavo era molto grande.",
         "en": "The house where I lived was very big.",
-        "note": "describing past home"
+        "note": "describing past home",
+        "mark": "La casa dove [abitavo] [era] molto grande."
       },
       {
         "it": "Mia nonna mi preparava sempre la pasta fatta in casa.",
         "en": "My grandmother always used to make me homemade pasta.",
-        "note": "repeated past habit"
+        "note": "repeated past habit",
+        "mark": "Mia nonna mi [preparava] sempre la pasta fatta in casa."
       },
       {
         "it": "Erano le 10 quando sono arrivato/a in ufficio.",
         "en": "It was 10 o'clock when I arrived at the office.",
-        "note": "clock time → imperfetto"
+        "note": "clock time → imperfetto",
+        "mark": "[Erano] le 10 quando sono arrivato/a in ufficio."
       },
       {
         "it": "Non sapevo che il corso era gratuito.",
         "en": "I didn't know that the course was free.",
-        "note": "mental state → imperfetto"
+        "note": "mental state → imperfetto",
+        "mark": "Non [sapevo] che il corso [era] gratuito."
       }
     ]
   },
@@ -206,58 +240,68 @@
       {
         "it": "Vorrei prenotare una visita, per favore.",
         "en": "I would like to book an appointment, please.",
-        "note": "polite request — most common"
+        "note": "polite request — most common",
+        "mark": "[Vorrei] prenotare una visita, per favore."
       },
       {
         "it": "Potrebbe parlare più lentamente?",
         "en": "Could you speak more slowly?",
-        "note": "potere condizionale = could you"
+        "note": "potere condizionale = could you",
+        "mark": "[Potrebbe] parlare più lentamente?"
       },
       {
         "it": "Avrei bisogno di alcune informazioni.",
         "en": "I would need some information.",
-        "note": "avere bisogno condizionale"
+        "note": "avere bisogno condizionale",
+        "mark": "[Avrei] bisogno di alcune informazioni."
       },
       {
         "it": "Dovrei rinnovare il permesso — dove vado?",
         "en": "I should renew my permit — where do I go?",
-        "note": "dovere condizionale = should"
+        "note": "dovere condizionale = should",
+        "mark": "[Dovrei] rinnovare il permesso — dove vado?"
       },
       {
         "it": "Mi piacerebbe imparare a cucinare la pasta.",
         "en": "I would like to learn to cook pasta.",
-        "note": "piacere condizionale"
+        "note": "piacere condizionale",
+        "mark": "Mi [piacerebbe] imparare a cucinare la pasta."
       },
       {
         "it": "Potrei avere il modulo da compilare?",
         "en": "Could I have the form to fill in?",
-        "note": "making a polite request"
+        "note": "making a polite request",
+        "mark": "[Potrei] avere il modulo da compilare?"
       },
       {
         "it": "Preferirei un appuntamento al mattino.",
         "en": "I would prefer a morning appointment.",
-        "note": "expressing preference"
+        "note": "expressing preference",
+        "mark": "[Preferirei] un appuntamento al mattino."
       },
       {
         "it": "Se potessi, studierei di più ogni giorno.",
         "en": "If I could, I would study more every day.",
-        "note": "hypothetical: se + cond."
+        "note": "hypothetical: se + cond.",
+        "mark": "Se potessi, [studierei] di più ogni giorno."
       },
       {
         "it": "Vorrei sapere se c'è un corso gratuito.",
         "en": "I would like to know if there is a free course.",
-        "note": "indirect question"
+        "note": "indirect question",
+        "mark": "[Vorrei] sapere se c'è un corso gratuito."
       },
       {
         "it": "Sarebbe possibile avere una copia del documento?",
         "en": "Would it be possible to have a copy of the document?",
-        "note": "very formal polite request"
+        "note": "very formal polite request",
+        "mark": "[Sarebbe] possibile avere una copia del documento?"
       }
     ]
   },
   {
     "id": "futuro",
-    "label": "Futuro (andare + inf.)",
+    "label": "Futuro",
     "emoji": "➡️",
     "color": "#e65100",
     "note": "At A2 level, the future is usually expressed with \"stare per + infinito\" or \"andare + infinito\" or simply the present tense.",
@@ -265,42 +309,62 @@
       {
         "it": "Il mese prossimo vado a trovare la mia famiglia.",
         "en": "Next month I am going to visit my family.",
-        "note": "present for planned future"
+        "note": "present for planned future",
+        "mark": "Il mese prossimo [vado] a trovare la mia famiglia."
       },
       {
         "it": "Domani mattina vado al comune a ritirare i documenti.",
         "en": "Tomorrow morning I am going to the town hall to pick up my documents.",
-        "note": "domani + presente"
+        "note": "domani + presente",
+        "mark": "Domani mattina [vado] al comune a ritirare i documenti."
       },
       {
         "it": "La prossima settimana inizia il corso di italiano.",
         "en": "Next week the Italian course starts.",
-        "note": "la prossima settimana + presente"
+        "note": "la prossima settimana + presente",
+        "mark": "La prossima settimana [inizia] il corso di italiano."
       },
       {
         "it": "Sto per uscire — richiamo tra dieci minuti.",
         "en": "I'm about to leave — I'll call back in ten minutes.",
-        "note": "stare per + infinito = about to"
+        "note": "stare per + infinito = about to",
+        "mark": "[Sto per] uscire — [richiamo] tra dieci minuti."
       },
       {
         "it": "L'anno prossimo voglio prendere la patente.",
         "en": "Next year I want to get my driving licence.",
-        "note": "voglio + infinito for intentions"
+        "note": "voglio + infinito for intentions",
+        "mark": "L'anno prossimo [voglio prendere] la patente."
       },
       {
         "it": "Tra poco arriva il treno — sbrigati!",
         "en": "The train is arriving soon — hurry up!",
-        "note": "tra poco = soon"
+        "note": "tra poco = soon",
+        "mark": "Tra poco [arriva] il treno — sbrigati!"
       },
       {
         "it": "Quest'estate andremo al mare per due settimane.",
         "en": "This summer we will go to the seaside for two weeks.",
-        "note": "andare future tense"
+        "note": "andare future tense",
+        "mark": "Quest'estate [andremo] al mare per due settimane."
       },
       {
         "it": "Quando avrò la patente, comprerò una macchina.",
         "en": "When I have my licence, I will buy a car.",
-        "note": "future plans sequence"
+        "note": "future plans sequence",
+        "mark": "Quando [avrò] la patente, [comprerò] una macchina."
+      },
+      {
+        "it": "Non lo so ancora: vedremo.",
+        "en": "I don't know yet: we'll see.",
+        "note": "vedere → vedremo",
+        "mark": "Non lo so ancora: [vedremo]."
+      },
+      {
+        "it": "Non ti preoccupare, andrà tutto bene.",
+        "en": "Don't worry, everything will be fine.",
+        "note": "andare → andrà",
+        "mark": "Non ti preoccupare, [andrà] tutto bene."
       }
     ]
   }

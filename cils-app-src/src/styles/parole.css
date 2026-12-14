@@ -62,14 +62,6 @@
   line-height: 1.2;
 }
 
-.im-app .pt-tiles .pt-colour {
-  background: var(--tone, var(--deep));
-}
-
-.im-app .pt-tiles .pt-colour .im-tile-text small {
-  font-style: italic;
-}
-
 /* ---------- search (Frasi, Dizionario) ---------- */
 
 .im-app .pt-search {
@@ -949,4 +941,183 @@
   border-color: var(--green);
   background: var(--green);
   color: #fff;
+}
+
+/* ---------- Frasi · Tempi: one sentence in the five tenses (screens/Tempi.jsx) ---------- */
+
+/* Past on the left, today at the tick, the future on the right: one size everywhere. */
+.im-app .tc-line {
+  display: block;
+  width: 56px;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.im-app .tc-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 0 0 10px;
+}
+
+.im-app .tc-tense {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 0 7px;
+  border: 1px solid #e7e2d6;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 10.5px/1.15 var(--font-ui);
+  text-align: center;
+  cursor: pointer;
+}
+
+.im-app .tc-tense span {
+  display: grid;
+  place-items: center;
+  min-height: 2.3em;
+  padding: 0 2px;
+}
+
+.im-app .pt-tiles.tc-tiles .im-tile {
+  height: clamp(72px, calc((100dvh - 414px) / 3), 136px);
+}
+
+/* The same height with EN on or off: the rows make room, not the photo. */
+.im-app .tc-photo {
+  height: clamp(56px, calc(100dvh - 645px), 200px);
+  margin: 14px 0 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e9e4d8;
+}
+
+.im-app .tc-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.im-app .tc-rows {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .tc-row,
+.im-app .tc-head {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px 9px 8px;
+  border: 1px solid #e7e2d6;
+  border-radius: 16px;
+}
+
+.im-app .tc-row {
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+.im-app .tc-row.on {
+  border-color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 7%, #fff);
+}
+
+.im-app .tc-row.on .tc-mark-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tc-pop 0.45s ease-out;
+}
+
+@keyframes tc-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+.im-app .tc-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.im-app .tc-cue {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 12.5px/1.25 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .tc-cue small {
+  font: 700 10px/1.4 var(--font-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tc);
+}
+
+.im-app .tc-it {
+  margin-top: 1px;
+  font: 500 17px/1.25 var(--font-ui);
+}
+
+.im-app .tc-verb {
+  font-weight: 700;
+}
+
+.im-app .tc-mark {
+  font-style: normal;
+  color: var(--tc);
+}
+
+.im-app .pt-ph-text .tc-mark {
+  font-weight: 800;
+}
+
+.im-app .tc-text .im-en-line {
+  margin-top: 2px;
+}
+
+/* A tense's own phrases start with its line and the words that call for it. */
+.im-app .tc-head {
+  margin: 8px 0 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tc) 8%, #fff);
+}
+
+.im-app .tc-head + .pt-ph-list {
+  margin-top: 8px;
+}
+
+.im-app .tc-head p {
+  margin: 0;
+  font: 600 13.5px/1.35 var(--font-ui);
+  color: var(--tc);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .im-app .tc-row.on .tc-mark-shape {
+    animation: none;
+  }
 }

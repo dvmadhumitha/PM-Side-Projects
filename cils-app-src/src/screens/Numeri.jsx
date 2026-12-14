@@ -295,17 +295,83 @@ const COLOURS = [
   ['azzurro', 'light blue', '#4c9bd6'], ['blu', 'blue', '#22408f'], ['viola', 'purple', '#7d4a9e'], ['rosa', 'pink', '#e88aa8'],
   ['marrone', 'brown', '#7a4b2a'], ['grigio', 'grey', '#8f9895'], ['nero', 'black', '#1d1f1e'], ['bianco', 'white', '#ffffff'],
 ];
+// The clock's times. 8:30 answers a different question, so it brings its own.
 const TIMES = [
-  ['?', 'Che ore sono?', 'What time is it?'],
-  ['1:00', 'È l’una.', 'It’s one o’clock.'],
-  ['2:00', 'Sono le due.', 'It’s two o’clock.'],
-  ['3:15', 'Sono le tre e un quarto.', 'It’s quarter past three.'],
-  ['4:30', 'Sono le quattro e mezza.', 'It’s half past four.'],
-  ['4:45', 'Sono le cinque meno un quarto.', 'It’s quarter to five.'],
-  ['12:00', 'È mezzogiorno.', 'It’s noon.'],
-  ['0:00', 'È mezzanotte.', 'It’s midnight.'],
-  ['8:30', 'Alle otto e mezza.', 'At half past eight.'],
+  { t: '1:00', h: 1, m: 0, it: 'È l’una.', en: 'It’s one o’clock.' },
+  { t: '2:00', h: 2, m: 0, it: 'Sono le due.', en: 'It’s two o’clock.' },
+  { t: '3:15', h: 3, m: 15, it: 'Sono le tre e un quarto.', en: 'It’s quarter past three.' },
+  { t: '4:30', h: 4, m: 30, it: 'Sono le quattro e mezza.', en: 'It’s half past four.' },
+  { t: '4:45', h: 4, m: 45, it: 'Sono le cinque meno un quarto.', en: 'It’s quarter to five.' },
+  { t: '12:00', h: 12, m: 0, it: 'È mezzogiorno.', en: 'It’s noon.' },
+  { t: '0:00', h: 0, m: 0, it: 'È mezzanotte.', en: 'It’s midnight.', night: true },
+  { t: '8:30', h: 8, m: 30, it: 'Alle otto e mezza.', en: 'At half past eight.', q: 'A che ora parte il treno?', qen: 'What time does the train leave?' },
 ];
+const ASK = { q: 'Che ore sono?', qen: 'What time is it?' };
+
+// An analogue clock in the app's colours. The hands always turn forward to a new time.
+function Clock({ h, m, night }) {
+  const [turn, setTurn] = useState({ hour: 0, minute: 0 });
+  useEffect(() => {
+    const ahead = (from, to) => from + ((((to - from) % 360) + 360) % 360);
+    setTurn((prev) => ({ hour: ahead(prev.hour, (h % 12) * 30 + m * 0.5), minute: ahead(prev.minute, m * 6) }));
+  }, [h, m]);
+  return (
+    <svg className={`pt-dial${night ? ' night' : ''}`} viewBox="0 0 200 200" aria-hidden="true">
+      <circle className="pt-dial-face" cx="100" cy="100" r="94" />
+      {[...Array(60).keys()].map((i) => (
+        <line key={i} className={i % 5 ? 'pt-dial-min' : 'pt-dial-hour'} x1="100" y1={i % 5 ? 12 : 13} x2="100" y2={i % 5 ? 17 : 25} transform={`rotate(${i * 6} 100 100)`} />
+      ))}
+      {[12, 3, 6, 9].map((n, i) => {
+        const a = (i * Math.PI) / 2;
+        return (
+          <text key={n} className="pt-dial-num" x={100 + 62 * Math.sin(a)} y={100 - 62 * Math.cos(a) + 8}>
+            {n}
+          </text>
+        );
+      })}
+      {night ? (
+        <path className="pt-dial-sky" d="M118 128a16 16 0 1 1-12-24 13 13 0 0 0 12 24z" />
+      ) : h === 12 && m === 0 ? (
+        <circle className="pt-dial-sky" cx="100" cy="132" r="8" />
+      ) : null}
+      <line className="pt-dial-h" x1="100" y1="108" x2="100" y2="58" style={{ transform: `rotate(${turn.hour}deg)` }} />
+      <line className="pt-dial-m" x1="100" y1="112" x2="100" y2="30" style={{ transform: `rotate(${turn.minute}deg)` }} />
+      <circle className="pt-dial-pin" cx="100" cy="100" r="5" />
+    </svg>
+  );
+}
+
+function OreTopic() {
+  const [i, setI] = useState(0);
+  const time = TIMES[i];
+  const ask = time.q ? time : ASK;
+  const pick = (k) => {
+    setI(k);
+    say(TIMES[k].it);
+  };
+  return (
+    <>
+      <button type="button" className="pt-clock-card" onClick={() => say(`${ask.q} ${time.it}`)} aria-label={`Ascolta: ${ask.q} ${time.it}`}>
+        <span className="pt-clock-q">
+          <b lang="it">{ask.q}</b>
+          <En it={ask.q} en={ask.qen} />
+        </span>
+        <Clock h={time.h} m={time.m} night={time.night} />
+        <span className="pt-clock-a">
+          <b lang="it">{time.it}</b>
+          <En it={time.it} en={time.en} />
+        </span>
+      </button>
+      <div className="pt-times" role="group" aria-label="Orari">
+        {TIMES.map((x, k) => (
+          <button key={x.t} type="button" className={k === i ? 'on' : ''} onClick={() => pick(k)} aria-pressed={k === i}>
+            {x.t}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export const TOPICS = [
   { id: 'alfabeto', title: 'Alfabeto', mark: 'Abc' },
@@ -445,16 +511,7 @@ export function NumeriTopic({ id, onBack }) {
       </div>
     );
   } else if (id === 'ore') {
-    body = (
-      <div className="pt-list">
-        {TIMES.map(([time, it, en]) => (
-          <Say key={it} it={it} en={en} className="pt-row pt-time">
-            <span className="pt-clock">{time}</span>
-            <b lang="it">{it}</b>
-          </Say>
-        ))}
-      </div>
-    );
+    body = <OreTopic />;
   }
   return (
     <div className="im-page pt">

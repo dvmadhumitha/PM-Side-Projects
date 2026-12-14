@@ -7,6 +7,7 @@
  *                tap on a group opens it right there and "back" returns here
  *
  * Same data as before: phrases-by-situation.json and phrases-by-tense.json.
+ * Tempi shows the tenses differently: see Tempi.jsx.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { isSpeechSupported, speakLine, stopSpeech } from '../app.js';
@@ -15,6 +16,7 @@ import tenses from '../data/phrases-by-tense.json';
 import { En } from '../shell/english.jsx';
 import { IconClose, IconSearch, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop, { Segments } from '../shell/ToolTop.jsx';
+import { Marked, SITUATIONS, TENSES, TenseHead, TenseStrip, forWho } from './Tempi.jsx';
 
 // One photo per situation, like every place in the app (no drawings).
 // Credits for the newer photos are in data/photo-credits.json.
@@ -59,15 +61,6 @@ const SHORT = {
   futuro: 'Futuro',
 };
 
-// A verb form that names each tense on its tile.
-const TENSE_HINT = {
-  presente: 'abito',
-  passato: 'ho fatto',
-  imperfetto: 'vivevo',
-  condizionale: 'vorrei',
-  futuro: 'vado a trovare',
-};
-
 const VIEWS = [
   { id: 'giorno', label: 'Ogni giorno', ids: ['presentarsi', 'quotidiana', 'casa', 'cortesia', 'pasti', 'amici', 'telefono'] },
   { id: 'fuori', label: 'Fuori casa', ids: ['lavoro', 'lavoro-small', 'medico', 'comune', 'trasporti', 'shopping', 'turismo'] },
@@ -97,7 +90,7 @@ export function phraseGroup(id) {
   }
   const tense = tenses.find((g) => g.id === id);
   if (tense) {
-    return { id, kind: 'tense', title: shortTitle(id, tense.label), tone: tense.color, phrases: tense.phrases };
+    return { id, kind: 'tense', title: shortTitle(id, tense.label), phrases: tense.phrases };
   }
   return null;
 }
@@ -106,18 +99,18 @@ export function phraseGroup(id) {
 const viewOf = (id) => (VIEWS.find((v) => v.ids.includes(id)) || VIEWS[0]).id;
 let lastView = 'giorno';
 
-// One phrase: the Italian, its English while EN is on, and a speaker.
-function PhraseRow({ phrase }) {
+// One phrase: the Italian (a tense's verb in its colour), its English while EN is on, and a speaker.
+function PhraseRow({ phrase, tone }) {
   const canSpeak = isSpeechSupported();
   const say = () => {
     stopSpeech();
-    speakLine(phrase.it);
+    speakLine(forWho(phrase.it));
   };
   return (
     <li className="pt-ph-row">
       <button type="button" className="pt-ph-say" onClick={say} disabled={!canSpeak} aria-label={`Ascolta: ${phrase.it}`}>
-        <span className="pt-ph-text">
-          <b lang="it">{phrase.it}</b>
+        <span className="pt-ph-text" style={tone ? { '--tc': tone } : undefined}>
+          <b lang="it">{phrase.mark ? <Marked text={phrase.mark} /> : phrase.it}</b>
           <En it={phrase.it} en={phrase.en} />
         </span>
         <span className="pt-ph-icon" aria-hidden="true">
@@ -137,9 +130,10 @@ export function PhraseList({ group, onBack }) {
   return (
     <div className="im-page pt">
       <ToolTop title={group.title} onBack={onBack} />
+      {group.kind === 'tense' && TENSES[group.id] && <TenseHead t={group.id} />}
       <ul className="pt-ph-list">
         {group.phrases.map((p, i) => (
-          <PhraseRow key={i} phrase={p} />
+          <PhraseRow key={i} phrase={p} tone={group.kind === 'tense' && TENSES[group.id] ? TENSES[group.id].color : null} />
         ))}
       </ul>
     </div>
@@ -208,28 +202,34 @@ export default function Phrases({ onOpen, onBack }) {
       ) : (
         <>
           <Segments items={VIEWS} value={view} onChange={pick} label="Frasi" />
+          {view === 'tempi' ? (
+            <div key="tempi">
+              <TenseStrip onOpen={onOpen} />
+              <div className="pt-tiles tc-tiles">
+                {SITUATIONS.map((s) => (
+                  <button key={s.id} type="button" className="im-tile" onClick={() => onOpen(`tempo-${s.id}`)}>
+                    <img src={img(s.img)} alt="" />
+                    <span className="im-scrim" aria-hidden="true" />
+                    <span className="im-tile-text">
+                      <b lang="it">{s.title}</b>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
           <div className="pt-tiles" key={view}>
-            {current.ids.map((id) => {
-              const tense = tenses.find((t) => t.id === id);
-              const photo = photoFor(id);
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  className={`im-tile${photo ? '' : ' pt-colour'}`}
-                  style={photo ? undefined : { '--tone': tense && tense.color }}
-                  onClick={() => onOpen(id)}
-                >
-                  {photo && <img src={photo} alt="" />}
-                  {photo && <span className="im-scrim" aria-hidden="true" />}
-                  <span className="im-tile-text">
-                    <b>{shortTitle(id, id)}</b>
-                    {tense && <small>{TENSE_HINT[id]}</small>}
-                  </span>
-                </button>
-              );
-            })}
+            {current.ids.map((id) => (
+              <button key={id} type="button" className="im-tile" onClick={() => onOpen(id)}>
+                <img src={photoFor(id)} alt="" />
+                <span className="im-scrim" aria-hidden="true" />
+                <span className="im-tile-text">
+                  <b>{shortTitle(id, id)}</b>
+                </span>
+              </button>
+            ))}
           </div>
+          )}
         </>
       )}
     </div>

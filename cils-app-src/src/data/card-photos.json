@@ -446,5 +446,383 @@
  },
  "la periferia": {
   "img": "cards/periferia.jpg"
+ },
+ "la maglietta": {
+  "img": "cards/maglietta.jpg"
+ },
+ "la giacca": {
+  "img": "cards/giacca.jpg"
+ },
+ "il cappotto": {
+  "img": "cards/cappotto.jpg"
+ },
+ "i jeans": {
+  "img": "cards/jeans.jpg"
+ },
+ "la gonna": {
+  "img": "cards/gonna.jpg"
+ },
+ "il vestito": {
+  "img": "cards/vestito.jpg"
+ },
+ "i calzini": {
+  "img": "cards/calzini.jpg"
+ },
+ "i guanti": {
+  "img": "cards/guanti.jpg"
+ },
+ "la sciarpa": {
+  "img": "cards/sciarpa.jpg"
+ },
+ "gli stivali": {
+  "img": "cards/stivali.jpg"
+ },
+ "il portafoglio": {
+  "img": "cards/portafoglio.jpg"
+ },
+ "la taglia": {
+  "img": "cards/taglia.jpg"
+ },
+ "la vetrina": {
+  "img": "cards/vetrina.jpg"
+ },
+ "il camerino": {
+  "img": "cards/camerino.jpg"
+ },
+ "la primavera": {
+  "img": "cards/primavera.jpg"
+ },
+ "l'estate": {
+  "img": "cards/estate.jpg"
+ },
+ "l'autunno": {
+  "img": "cards/autunno.jpg"
+ },
+ "l'inverno": {
+  "img": "cards/inverno.jpg"
+ },
+ "fa caldo": {
+  "img": "cards/fa-caldo.jpg"
+ },
+ "fa freddo": {
+  "img": "cards/fa-freddo.jpg"
+ },
+ "piove / la pioggia": {
+  "img": "cards/piove.jpg"
+ },
+ "nevica / la neve": {
+  "img": "cards/nevica.jpg"
+ },
+ "c'è il sole": {
+  "img": "cards/c-e-il-sole.jpg"
+ },
+ "è nuvoloso": {
+  "img": "cards/e-nuvoloso.jpg"
+ },
+ "c'è vento": {
+  "img": "cards/c-e-vento.jpg"
+ },
+ "la temperatura": {
+  "img": "cards/temperatura.jpg"
+ },
+ "svegliarsi": {
+  "img": "cards/svegliarsi.jpg"
+ },
+ "vestirsi": {
+  "img": "cards/vestirsi.jpg"
+ },
+ "fare colazione": {
+  "img": "cards/fare-colazione.jpg"
+ },
+ "andare al lavoro": {
+  "img": "cards/andare-al-lavoro.jpg"
+ },
+ "pulire": {
+  "img": "cards/pulire.jpg"
+ },
+ "lavare i piatti": {
+  "img": "cards/lavare-i-piatti.jpg"
+ },
+ "stirare": {
+  "img": "cards/stirare.jpg"
+ },
+ "riposarsi": {
+  "img": "cards/riposarsi.jpg"
+ },
+ "addormentarsi": {
+  "img": "cards/addormentarsi.jpg"
+ },
+ "studiare": {
+  "img": "cards/studiare.jpg"
+ },
+ "lavorare": {
+  "img": "cards/lavorare.jpg"
+ },
+ "giocare": {
+  "img": "cards/giocare.jpg"
+ },
+ "guardare": {
+  "img": "cards/guardare.jpg"
+ },
+ "ascoltare": {
+  "img": "cards/ascoltare.jpg"
+ },
+ "leggere": {
+  "img": "cards/leggere.jpg"
+ },
+ "scrivere": {
+  "img": "cards/scrivere.jpg"
+ },
+ "il colloquio": {
+  "img": "cards/colloquio.jpg"
+ },
+ "il curriculum (vitae)": {
+  "img": "cards/curriculum.jpg"
+ },
+ "l'annuncio": {
+  "img": "cards/annuncio.jpg"
+ },
+ "il contratto": {
+  "img": "cards/contratto.jpg"
+ },
+ "lo stipendio": {
+  "img": "cards/stipendio.jpg"
+ },
+ "il cameriere / la cameriera": {
+  "img": "cards/cameriere.jpg"
+ },
+ "la ditta / l'azienda": {
+  "img": "cards/ditta.jpg"
+ },
+ "la lezione": {
+  "img": "cards/lezione.jpg"
+ },
+ "i compiti": {
+  "img": "cards/compiti.jpg"
+ },
+ "l'esame": {
+  "img": "cards/esame.jpg"
+ },
+ "la password": {
+  "img": "cards/password.jpg"
+ },
+ "la connessione / il Wi-Fi": {
+  "img": "cards/connessione.jpg"
+ },
+ "l'email / la mail": {
+  "img": "cards/email.jpg"
+ },
+ "il messaggio": {
+  "img": "cards/messaggio.jpg"
+ },
+ "guardare un film": {
+  "img": "cards/guardare-un-film.jpg"
+ },
+ "andare in bicicletta": {
+  "img": "cards/andare-in-bicicletta.jpg"
+ },
+ "dipingere": {
+  "img": "cards/dipingere.jpg"
+ },
+ "fare giardinaggio": {
+  "img": "cards/fare-giardinaggio.jpg"
+ },
+ "la metropolitana": {
+  "img": "cards/metropolitana.jpg"
+ },
+ "il biglietto": {
+  "img": "cards/biglietto.jpg"
+ },
+ "il monopattino elettrico": {
+  "img": "cards/monopattino-elettrico.jpg"
+ },
+ "il parrucchiere": {
+  "img": "cards/parrucchiere.jpg"
+ },
+ "il ritiro": {
+  "img": "cards/ritiro.jpg"
+ },
+ "partire": {
+  "img": "cards/partire.jpg"
+ },
+ "arrivare": {
+  "img": "cards/arrivare.jpg"
+ },
+ "uscire": {
+  "img": "cards/uscire.jpg"
+ },
+ "salire / scendere": {
+  "img": "cards/salire.jpg"
+ },
+ "attraversare": {
+  "img": "cards/attraversare.jpg"
+ },
+ "parlare (con / di)": {
+  "img": "cards/parlare.jpg"
+ },
+ "salutare": {
+  "img": "cards/salutare.jpg"
+ },
+ "invitare": {
+  "img": "cards/invitare.jpg"
+ },
+ "trasferirsi": {
+  "img": "cards/trasferirsi.jpg"
+ },
+ "compilare": {
+  "img": "cards/compilare.jpg"
+ },
+ "riparare": {
+  "img": "cards/riparare.jpg"
+ },
+ "aspettare": {
+  "img": "cards/aspettare.jpg"
+ },
+ "portare": {
+  "img": "cards/portare.jpg"
+ },
+ "aiutare": {
+  "img": "cards/aiutare.jpg"
+ },
+ "firmare": {
+  "img": "cards/firmare.jpg"
+ },
+ "aprire / chiudere": {
+  "img": "cards/aprire.jpg"
+ },
+ "spiegare": {
+  "img": "cards/spiegare.jpg"
+ },
+ "abbracciare": {
+  "img": "cards/abbracciare.jpg"
+ },
+ "ballare": {
+  "img": "cards/ballare.jpg"
+ },
+ "bussare": {
+  "img": "cards/bussare.jpg"
+ },
+ "cantare": {
+  "img": "cards/cantare.jpg"
+ },
+ "correre": {
+  "img": "cards/correre.jpg"
+ },
+ "dormire": {
+  "img": "cards/dormire.jpg"
+ },
+ "insegnare": {
+  "img": "cards/insegnare.jpg"
+ },
+ "arrabbiarsi": {
+  "img": "cards/arrabbiarsi.jpg"
+ },
+ "annoiarsi": {
+  "img": "cards/annoiarsi.jpg"
+ },
+ "condividere": {
+  "img": "cards/condividere.jpg"
+ },
+ "aperto / chiuso": {
+  "img": "cards/aperto.jpg"
+ },
+ "pieno / vuoto": {
+  "img": "cards/pieno.jpg"
+ },
+ "tranquillo": {
+  "img": "cards/tranquillo.jpg"
+ },
+ "rumoroso": {
+  "img": "cards/rumoroso.jpg"
+ },
+ "luminoso": {
+  "img": "cards/luminoso.jpg"
+ },
+ "il nonno / la nonna": {
+  "img": "cards/nonno.jpg"
+ },
+ "il compagno / la compagna": {
+  "img": "cards/compagno.jpg"
+ },
+ "il volontario / la volontaria": {
+  "img": "cards/volontario.jpg"
+ },
+ "la fila / la coda": {
+  "img": "cards/fila.jpg"
+ },
+ "chiedere informazioni": {
+  "img": "cards/chiedere-informazioni.jpg"
+ },
+ "di mattina / al mattino": {
+  "img": "cards/di-mattina.jpg"
+ },
+ "di sera / la sera": {
+  "img": "cards/di-sera.jpg"
+ },
+ "il corso": {
+  "img": "cards/lezione.jpg"
+ },
+ "il padre / la madre": {
+  "img": "scenes/famiglia.jpg"
+ },
+ "il collega / la collega": {
+  "img": "scenes/colleghi.jpg"
+ },
+ "cucinare": {
+  "img": "scenes/in-cucina.jpg"
+ },
+ "comprare / vendere": {
+  "img": "scenes/mercato.jpg"
+ },
+ "fare la spesa": {
+  "img": "scenes/supermercato.jpg"
+ },
+ "chiamare": {
+  "img": "scenes/telefono.jpg"
+ },
+ "fare una passeggiata": {
+  "img": "scenes/parco.jpg"
+ },
+ "il fidanzato / la fidanzata": {
+  "img": "scenes/dialogo-fidanzato.jpg"
+ },
+ "il vicino / la vicina": {
+  "img": "cards/vicino-di-casa.jpg"
+ },
+ "la consegna": {
+  "img": "cards/corriere.jpg"
+ },
+ "lo scontrino": {
+  "img": "cards/ricevuta.jpg"
+ },
+ "il saldo / i saldi": {
+  "img": "cards/promozione.jpg"
+ },
+ "la firma / firmare": {
+  "img": "cards/firmare.jpg"
+ },
+ "la firma": {
+  "img": "cards/firmare.jpg"
+ },
+ "compilare il modulo": {
+  "img": "cards/compilare.jpg"
+ },
+ "iscriversi": {
+  "img": "cards/compilare.jpg"
+ },
+ "il modulo": {
+  "img": "cards/compilare.jpg"
+ },
+ "la prova": {
+  "img": "cards/esame.jpg"
+ },
+ "il compito": {
+  "img": "cards/compiti.jpg"
+ },
+ "ascoltare due volte": {
+  "img": "cards/ascoltare.jpg"
+ },
+ "il foglio delle risposte": {
+  "img": "cards/esame.jpg"
  }
 }

@@ -35,7 +35,7 @@ import TaskScreen from './TaskScreen.jsx';
 const LEVELS = [1, 2, 3];
 
 // One of the app's scene photos for each task.
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 const PHOTO = {
   w1: 'classe',
   w2: 'pizza',

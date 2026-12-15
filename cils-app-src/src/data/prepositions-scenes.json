@@ -2,7 +2,7 @@
   {
     "id": "cucina",
     "title": "In cucina",
-    "img": "/PM-Side-Projects/cils-app/img/scenes/cucina.jpg",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/cucina.webp",
     "lines": [
       {
         "pre": "Il latte è ",
@@ -39,7 +39,7 @@
   {
     "id": "soggiorno",
     "title": "In soggiorno",
-    "img": "/PM-Side-Projects/cils-app/img/scenes/soggiorno.jpg",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/soggiorno.webp",
     "lines": [
       {
         "pre": "Il gatto dorme ",
@@ -76,7 +76,7 @@
   {
     "id": "strada",
     "title": "Per strada",
-    "img": "/PM-Side-Projects/cils-app/img/scenes/strada.jpg",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/strada.webp",
     "lines": [
       {
         "pre": "La farmacia è accanto ",
@@ -113,7 +113,7 @@
   {
     "id": "bar",
     "title": "Al bar",
-    "img": "/PM-Side-Projects/cils-app/img/scenes/bar.jpg",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/bar.webp",
     "lines": [
       {
         "pre": "Il cornetto è ",

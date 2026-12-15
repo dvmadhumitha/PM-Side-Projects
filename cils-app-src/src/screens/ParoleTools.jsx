@@ -206,7 +206,7 @@ export function Dizionario({ onBack }) {
 
 export function Scopri({ onBack }) {
   return (
-    <div className="im-page pt pt-scopri" style={{ '--scopri-photo': `url(${import.meta.env.BASE_URL}img/scenes/strada.jpg)` }}>
+    <div className="im-page pt pt-scopri" style={{ '--scopri-photo': `url(${import.meta.env.BASE_URL}img/scenes/strada.webp)` }}>
       <ToolTop title="Scopri" onBack={onBack} />
       <PhotoExplorer />
     </div>

@@ -4,16 +4,16 @@
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
 
 export const PHOTOS = {
-  stazione: img('scenes/stazione.jpg'),
-  biblioteca: img('scenes/biblioteca.jpg'),
-  ufficio: img('scenes/ufficio.jpg'),
-  bar: img('scenes/bar.jpg'),
-  classe: img('scenes/classe.jpg'),
-  medico: img('scenes/medico.jpg'),
-  strada: img('scenes/strada.jpg'),
-  parco: img('scenes/parco.jpg'),
-  supermercato: img('scenes/supermercato.jpg'),
-  toscana: img('regions/toscana.jpg'),
+  stazione: img('scenes/stazione.webp'),
+  biblioteca: img('scenes/biblioteca.webp'),
+  ufficio: img('scenes/ufficio.webp'),
+  bar: img('scenes/bar.webp'),
+  classe: img('scenes/classe.webp'),
+  medico: img('scenes/medico.webp'),
+  strada: img('scenes/strada.webp'),
+  parco: img('scenes/parco.webp'),
+  supermercato: img('scenes/supermercato.webp'),
+  toscana: img('regions/toscana.webp'),
 };
 
 // The four exam papers, plus grammar and the exam itself: the "Prove" tab.
@@ -66,13 +66,13 @@ export const PROVE_BY_ID = Object.fromEntries(PROVE.map((p) => [p.id, p]));
 
 // The "continue from here" card on Oggi has its own photo, so it never repeats the tile below it.
 export const RESUME_PHOTO = {
-  ascolto: img('scenes/telefono.jpg'),
-  lettura: img('scenes/via-negozi.jpg'),
-  scrittura: img('scenes/colleghi.jpg'),
-  orale: img('scenes/cortesia.jpg'),
-  grammatica: img('scenes/presentarsi.jpg'),
-  strutture: img('scenes/presentarsi.jpg'),
-  esame: img('scenes/municipio.jpg'),
+  ascolto: img('scenes/telefono.webp'),
+  lettura: img('scenes/via-negozi.webp'),
+  scrittura: img('scenes/colleghi.webp'),
+  orale: img('scenes/cortesia.webp'),
+  grammatica: img('scenes/presentarsi.webp'),
+  strutture: img('scenes/presentarsi.webp'),
+  esame: img('scenes/municipio.webp'),
 };
 
 // The tools on the "Parole" tab. Each opens on its own screen, so the phone's
@@ -90,7 +90,7 @@ export const PAROLE = [
     id: 'visivo',
     title: 'Visivo',
     en: 'Picture dictionary',
-    photo: img('scenes/soggiorno.jpg'),
+    photo: img('scenes/soggiorno.webp'),
     blurb: 'Tocca gli oggetti nelle foto e ascolta come si chiamano.',
     group: 'impara',
   },

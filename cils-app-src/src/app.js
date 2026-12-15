@@ -115,7 +115,7 @@ var T = c({
   E = practiceTest1ListeningStatementsData,
   D = practiceTest1ClozeData,
   te = practiceTest1MatchingData,
-  ne = `<img src="/PM-Side-Projects/cils-app/img/scenes/parco-fontana.jpg" alt="Un parco in città: un grande albero, una fontana, due ragazzi seduti sotto l'albero e persone sulle panchine" loading="lazy"><span class="imgbox-credit">Foto: Rebecca Winter / Unsplash</span>`,
+  ne = `<img src="/PM-Side-Projects/cils-app/img/scenes/parco-fontana.webp" alt="Un parco in città: un grande albero, una fontana, due ragazzi seduti sotto l'albero e persone sulle panchine" loading="lazy"><span class="imgbox-credit">Foto: Rebecca Winter / Unsplash</span>`,
   re = [
     `Ciao! Domani è il mio compleanno e faccio una piccola festa a casa mia. Vuoi venire?`,
     `Buongiorno, sono il suo vicino di casa. Domani aspetto un pacco ma non ci sono. Può ritirarlo lei, per favore?`,
@@ -10809,7 +10809,7 @@ function _a({ onDone: e }) {
      (0, w.jsxs)(`div`, {
       className: `gate-photo`,
       children: [
-        (0, w.jsx)(`img`, { src: `/PM-Side-Projects/cils-app/img/regions/toscana.jpg`, alt: `` }),
+        (0, w.jsx)(`img`, { src: `/PM-Side-Projects/cils-app/img/regions/toscana.webp`, alt: `` }),
         (0, w.jsx)(`div`, { className: `gate-scrim`, 'aria-hidden': !0 }),
         (0, w.jsxs)(`div`, {
           className: `gate-brand`,
@@ -13158,7 +13158,7 @@ var co = c({
   uo = practiceTest2ListeningStatementsData,
   fo = practiceTest2ClozeData,
   po = practiceTest2MatchingData,
-  L = `<img src="/PM-Side-Projects/cils-app/img/scenes/in-cucina.jpg" alt="Una cucina moderna: una ragazza cucina, sul tavolo ci sono limoni, insalata e pentole arancioni" loading="lazy"><span class="imgbox-credit">Foto: Jason Briscoe / Unsplash</span>`,
+  L = `<img src="/PM-Side-Projects/cils-app/img/scenes/in-cucina.webp" alt="Una cucina moderna: una ragazza cucina, sul tavolo ci sono limoni, insalata e pentole arancioni" loading="lazy"><span class="imgbox-credit">Foto: Jason Briscoe / Unsplash</span>`,
   mo = [
     `Ciao! Il prossimo fine settimana organizzo una gita in montagna con alcuni amici. Ti va di venire?`,
     `Gentile inquilino, le ricordiamo che il pagamento dell'affitto di questo mese non è ancora arrivato. La preghiamo di provvedere entro venerdì.`,
@@ -13180,7 +13180,7 @@ var co = c({
   go = practiceTest3ListeningStatementsData,
   _o = practiceTest3ClozeData,
   vo = practiceTest3MatchingData,
-  yo = `<img src="/PM-Side-Projects/cils-app/img/scenes/mercato.jpg" alt="Un mercato all'aperto in città: una bancarella di frutta e verdura, una signora e il venditore" loading="lazy"><span class="imgbox-credit">Foto: Teo Zac / Unsplash</span>`,
+  yo = `<img src="/PM-Side-Projects/cils-app/img/scenes/mercato.webp" alt="Un mercato all'aperto in città: una bancarella di frutta e verdura, una signora e il venditore" loading="lazy"><span class="imgbox-credit">Foto: Teo Zac / Unsplash</span>`,
   bo = [
     `Ciao! Non ti ho visto ieri a lezione di italiano. Ti è successo qualcosa? Come stai?`,
     `Nabil, esco tardi dal lavoro stasera. Puoi preparare tu qualcosa per cena per tutti e due?`,
@@ -13202,7 +13202,7 @@ var co = c({
   wo = practiceTest4ListeningStatementsData,
   To = practiceTest4ClozeData,
   Eo = practiceTest4MatchingData,
-  Do = `<div class="imgbox-pair"><figure><img src="/PM-Side-Projects/cils-app/img/scenes/famiglia.jpg" alt="Immagine 1, in casa: una famiglia, padre, madre e bambino, seduta sul divano in soggiorno" loading="lazy"><figcaption>Immagine 1 · In casa</figcaption></figure><figure><img src="/PM-Side-Projects/cils-app/img/scenes/via-negozi.jpg" alt="Immagine 2, in città: una via pedonale con negozi, una farmacia e persone che camminano" loading="lazy"><figcaption>Immagine 2 · In città</figcaption></figure></div><span class="imgbox-credit">Foto: Vitaly Gariev, Alain ROUILLER / Unsplash</span>`,
+  Do = `<div class="imgbox-pair"><figure><img src="/PM-Side-Projects/cils-app/img/scenes/famiglia.webp" alt="Immagine 1, in casa: una famiglia, padre, madre e bambino, seduta sul divano in soggiorno" loading="lazy"><figcaption>Immagine 1 · In casa</figcaption></figure><figure><img src="/PM-Side-Projects/cils-app/img/scenes/via-negozi.webp" alt="Immagine 2, in città: una via pedonale con negozi, una farmacia e persone che camminano" loading="lazy"><figcaption>Immagine 2 · In città</figcaption></figure></div><span class="imgbox-credit">Foto: Vitaly Gariev, Alain ROUILLER / Unsplash</span>`,
   Oo = practiceTest4WritingMessagesData,
   ko = practiceTest4WritingModelsData,
   Ao = (e) => e.script.map((e) => e[1]),
@@ -13785,7 +13785,7 @@ function Bo({ title: e, onHome: t }) {
   return (0, w.jsxs)(`header`, {
     className: `top`,
     children: [
-      (0, w.jsx)(`img`, { className: `top-photo`, src: `/PM-Side-Projects/cils-app/img/scenes/classe.jpg`, alt: `` }),
+      (0, w.jsx)(`img`, { className: `top-photo`, src: `/PM-Side-Projects/cils-app/img/scenes/classe.webp`, alt: `` }),
       (0, w.jsxs)(`div`, {
         className: `top-text`,
         children: [(0, w.jsx)(`p`, { children: `CILS A2 · Modulo Integrazione` }), (0, w.jsx)(`h1`, { children: e })],

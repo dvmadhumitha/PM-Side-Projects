@@ -16,7 +16,7 @@ import { EnToggle } from '../shell/english.jsx';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { TASK_COUNT, THEMES } from './Speaking.jsx';
 
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 
 // The hub's rows.
 export const ORALE_ROWS = [

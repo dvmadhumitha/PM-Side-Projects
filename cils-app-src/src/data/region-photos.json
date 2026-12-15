@@ -1,34 +1,34 @@
 {
   "lombardia": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/lombardia.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/lombardia.webp",
     "credit": "Léa V / Unsplash"
   },
   "veneto": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/veneto.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/veneto.webp",
     "credit": "Ricardo Gomez Angel / Unsplash"
   },
   "toscana": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/toscana.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/toscana.webp",
     "credit": "Sue Winston / Unsplash"
   },
   "lazio": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/lazio.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/lazio.webp",
     "credit": "David Köhler / Unsplash"
   },
   "campania": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/campania.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/campania.webp",
     "credit": "Fabio Fistarol / Unsplash"
   },
   "sicilia": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/sicilia.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/sicilia.webp",
     "credit": "Michael Getreu / Unsplash"
   },
   "piemonte": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/piemonte.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/piemonte.webp",
     "credit": "Fabio Fistarol / Unsplash"
   },
   "emilia": {
-    "src": "/PM-Side-Projects/cils-app/img/regions/emilia.jpg",
+    "src": "/PM-Side-Projects/cils-app/img/regions/emilia.webp",
     "credit": "Petr Slováček / Unsplash"
   }
 }

@@ -2,7 +2,7 @@
  {
   "id": "lavorare",
   "title": "Lavoro da casa",
-  "img": "cards/lavorare.jpg",
+  "img": "cards/lavorare.webp",
   "rows": [
    { "t": "imperfetto", "cue": "prima", "verb": "Lavor[avo]", "rest": "da casa.", "say": "Prima lavoravo da casa.", "en": "I used to work from home." },
    { "t": "passato", "cue": "ieri", "verb": "[Ho] lavor[ato]", "rest": "da casa.", "say": "Ieri ho lavorato da casa.", "en": "Yesterday I worked from home." },
@@ -14,7 +14,7 @@
  {
   "id": "mangiare",
   "title": "Mangio una pizza",
-  "img": "scenes/pizza.jpg",
+  "img": "scenes/pizza.webp",
   "rows": [
    { "t": "imperfetto", "cue": "a Napoli, ogni sera", "verb": "Mangi[avo]", "rest": "una pizza.", "say": "A Napoli, ogni sera mangiavo una pizza.", "en": "In Naples I used to eat a pizza every evening." },
    { "t": "passato", "cue": "ieri sera", "verb": "[Ho] mangi[ato]", "rest": "una pizza.", "say": "Ieri sera ho mangiato una pizza.", "en": "Last night I ate a pizza." },
@@ -26,7 +26,7 @@
  {
   "id": "prendere",
   "title": "Prendo il treno",
-  "img": "scenes/stazione.jpg",
+  "img": "scenes/stazione.webp",
   "rows": [
    { "t": "imperfetto", "cue": "all'università", "verb": "Prend[evo]", "rest": "il treno.", "say": "All'università prendevo il treno.", "en": "At university I used to take the train." },
    { "t": "passato", "cue": "stamattina", "verb": "[Ho preso]", "rest": "il treno.", "say": "Stamattina ho preso il treno.", "en": "This morning I took the train." },
@@ -38,7 +38,7 @@
  {
   "id": "fare",
   "title": "Faccio la spesa",
-  "img": "scenes/supermercato.jpg",
+  "img": "scenes/supermercato.webp",
   "rows": [
    { "t": "imperfetto", "cue": "con la nonna", "verb": "Fac[evo]", "rest": "la spesa.", "say": "Con la nonna facevo la spesa.", "en": "With my grandmother I used to do the shopping." },
    { "t": "passato", "cue": "sabato", "verb": "[Ho fatto]", "rest": "la spesa.", "say": "Sabato ho fatto la spesa.", "en": "On Saturday I did the shopping." },
@@ -50,7 +50,7 @@
  {
   "id": "andare",
   "title": "Vado al mare",
-  "img": "cards/estate.jpg",
+  "img": "cards/estate.webp",
   "rows": [
    { "t": "imperfetto", "cue": "da piccolo/a", "verb": "And[avo]", "rest": "al mare.", "say": { "f": "Da piccola andavo al mare.", "m": "Da piccolo andavo al mare." }, "en": "As a child I used to go to the seaside." },
    { "t": "passato", "cue": "l'estate scorsa", "verb": "[Sono] and[ato/a]", "rest": "al mare.", "say": { "f": "L'estate scorsa sono andata al mare.", "m": "L'estate scorsa sono andato al mare." }, "en": "Last summer I went to the seaside." },
@@ -62,7 +62,7 @@
  {
   "id": "uscire",
   "title": "Esco con gli amici",
-  "img": "scenes/aperitivo.jpg",
+  "img": "scenes/aperitivo.webp",
   "rows": [
    { "t": "imperfetto", "cue": "da ragazzo/a", "verb": "Usc[ivo]", "rest": "con gli amici.", "say": { "f": "Da ragazza uscivo con gli amici.", "m": "Da ragazzo uscivo con gli amici." }, "en": "As a teenager I used to go out with friends." },
    { "t": "passato", "cue": "venerdì sera", "verb": "[Sono] usc[ito/a]", "rest": "con gli amici.", "say": { "f": "Venerdì sera sono uscita con gli amici.", "m": "Venerdì sera sono uscito con gli amici." }, "en": "On Friday evening I went out with friends." },

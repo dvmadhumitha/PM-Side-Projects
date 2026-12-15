@@ -14,7 +14,7 @@
  *   PLIDA  "Quaderno delle specifiche" and sample papers, Società Dante Alighieri
  */
 
-const img = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const img = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 
 const PHOTO = {
   ascolto: img('stazione'),

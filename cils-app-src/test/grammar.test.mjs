@@ -23,7 +23,7 @@ for (const segment of GRAMMAR_SEGMENTS) {
   check(segment.cards.length === 3, `${segment.id}: three cards, not ${segment.cards.length}`);
   for (const card of segment.cards) {
     check(card.rows.length >= 2 && card.rows.length <= 6, `${card.id}: 2 to 6 rows, not ${card.rows.length}`);
-    check(existsSync(new URL(`../../cils-app/img/scenes/${card.photo}.jpg`, import.meta.url)), `${card.id}: photo ${card.photo} missing`);
+    check(existsSync(new URL(`../../cils-app/img/scenes/${card.photo}.webp`, import.meta.url)), `${card.id}: photo ${card.photo} missing`);
     for (const row of card.rows) {
       if (row.translation) {
         usedTranslations.push(row.translation);

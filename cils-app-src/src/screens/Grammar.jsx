@@ -21,7 +21,7 @@ import { TopicTask } from './GrammarExercises.jsx';
 import TaskScreen from './TaskScreen.jsx';
 import TranslationTask from './Traduci.jsx';
 
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 const SET_BY_ID = Object.fromEntries(legacyTopics.flatMap((topic) => topic.sets).map((set) => [set.id, set]));
 const TRANSLATION_BY_ID = Object.fromEntries(translationSets.map((set) => [set.id, set]));
 

@@ -338,7 +338,7 @@ function ExamChip({ label, onClick }) {
   );
 }
 
-const scenePhoto = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scenePhoto = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 
 // "Parte A · Lettura" is too long for a small tile: keep the last part.
 const shortTitle = (paper) => paper.title.split(' · ').pop();
@@ -624,14 +624,14 @@ function Parole({ onGo }) {
 // The screens under Orale: their header and where their back arrow goes.
 const ORALE_SCREENS = {
   'orale-produzione': {
-    photo: `${import.meta.env.BASE_URL}img/scenes/presentarsi.jpg`,
+    photo: `${import.meta.env.BASE_URL}img/scenes/presentarsi.webp`,
     overline: 'Monologue',
     title: 'Produzione',
     parent: 'orale',
     back: 'Torna a Orale',
   },
   'orale-esaminatore': {
-    photo: `${import.meta.env.BASE_URL}img/scenes/cortesia.jpg`,
+    photo: `${import.meta.env.BASE_URL}img/scenes/cortesia.webp`,
     overline: 'Role-play',
     title: 'Esaminatore AI',
     parent: 'orale',

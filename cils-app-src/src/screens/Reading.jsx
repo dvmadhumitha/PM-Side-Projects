@@ -48,7 +48,7 @@ const TYPES = {
 
 
 // One of the app's scene photos for each exercise.
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 const PHOTO = {
   'cloze-lavoro': 'bar',
   'cloze-salute': 'medico',

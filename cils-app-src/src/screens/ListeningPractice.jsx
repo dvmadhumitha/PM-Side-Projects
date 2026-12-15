@@ -14,7 +14,7 @@ import ExamChoice from './ExamChoice.jsx';
 const TYPE_LABEL = { dialogo: 'Dialogo', annuncio: 'Annuncio', messaggio: 'Messaggio' };
 
 // One of the app's scene photos for each recording.
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 const PHOTO = {
   'l-treno': 'stazione',
   'l-bar': 'bar',

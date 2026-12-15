@@ -21,7 +21,7 @@ import { nextChapter, scriptLevel, VITA_BY_ID, VITA_CHAPTERS, VITA_SEGMENTS } fr
 import Sheet from './Sheet.jsx';
 
 const BASE = import.meta.env.BASE_URL;
-const scene = (name) => `${BASE}img/scenes/${name}.jpg`;
+const scene = (name) => `${BASE}img/scenes/${name}.webp`;
 const loadEngine = () => import('../vita/engine.js');
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 

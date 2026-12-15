@@ -22,20 +22,20 @@ import { Marked, SITUATIONS, TENSES, TenseHead, TenseStrip, forWho } from './Tem
 // Credits for the newer photos are in data/photo-credits.json.
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
 const PHOTO_OF = {
-  presentarsi: img('scenes/presentarsi.jpg'),
-  quotidiana: img('scenes/strada.jpg'),
-  casa: img('scenes/soggiorno.jpg'),
-  cortesia: img('scenes/cortesia.jpg'),
-  pasti: img('scenes/pizza.jpg'),
-  amici: img('scenes/aperitivo.jpg'),
-  'lavoro-small': img('scenes/colleghi.jpg'),
-  lavoro: img('scenes/ufficio.jpg'),
-  medico: img('scenes/medico.jpg'),
-  comune: img('scenes/municipio.jpg'),
-  trasporti: img('scenes/stazione.jpg'),
-  telefono: img('scenes/telefono.jpg'),
-  shopping: img('scenes/salumeria.jpg'),
-  turismo: img('regions/lazio.jpg'),
+  presentarsi: img('scenes/presentarsi.webp'),
+  quotidiana: img('scenes/strada.webp'),
+  casa: img('scenes/soggiorno.webp'),
+  cortesia: img('scenes/cortesia.webp'),
+  pasti: img('scenes/pizza.webp'),
+  amici: img('scenes/aperitivo.webp'),
+  'lavoro-small': img('scenes/colleghi.webp'),
+  lavoro: img('scenes/ufficio.webp'),
+  medico: img('scenes/medico.webp'),
+  comune: img('scenes/municipio.webp'),
+  trasporti: img('scenes/stazione.webp'),
+  telefono: img('scenes/telefono.webp'),
+  shopping: img('scenes/salumeria.webp'),
+  turismo: img('regions/lazio.webp'),
 };
 
 // Short names that fit a tile on one line.

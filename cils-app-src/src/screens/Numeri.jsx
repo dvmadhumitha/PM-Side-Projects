@@ -524,8 +524,8 @@ export function NumeriTopic({ id, onBack }) {
 /* ---------- the hub ---------- */
 
 const DRILLS = [
-  { id: 'ascolta', title: 'Ascolta e scrivi', sub: 'Numeri, prezzi, ore e date', photo: img('scenes/supermercato.jpg') },
-  { id: 'leggi', title: 'Leggi e di’', sub: 'Dici il numero, poi lo ascolti', photo: img('scenes/stazione.jpg') },
+  { id: 'ascolta', title: 'Ascolta e scrivi', sub: 'Numeri, prezzi, ore e date', photo: img('scenes/supermercato.webp') },
+  { id: 'leggi', title: 'Leggi e di’', sub: 'Dici il numero, poi lo ascolti', photo: img('scenes/stazione.webp') },
 ];
 
 export default function NumeriHome({ onGo, onBack }) {

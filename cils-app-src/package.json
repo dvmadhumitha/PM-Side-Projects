@@ -1,8 +1,8 @@
 ﻿{
-  "name": "ascolto",
+  "name": "allora",
   "version": "2.0.0",
   "private": true,
-  "description": "ASCOLTO, the Italian exam simulator (CILS, CELI, PLIDA; A1 to B2): source of the web app in ../cils-app (which the Android and iOS apps in ../cils-mobile wrap).",
+  "description": "Allora, practice for the Italian exams CILS, CELI and PLIDA (A1 to B2): source of the web app in ../cils-app, which the Android and iOS apps in ../cils-mobile wrap.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1020,12 +1020,6 @@
   font-size: 40px;
 }
 
-.im-app .pv-sub {
-  margin: 10px 0 0;
-  font: 600 14.5px/1.35 var(--font-ui);
-  color: var(--muted);
-}
-
 .im-app .pv-seg {
   margin: 18px 0 14px;
 }

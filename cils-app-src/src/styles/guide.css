@@ -1,0 +1,277 @@
+/* ---------- Com'è l'esame (exams/ExamGuide.jsx) ---------- */
+
+.im-app .xg {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+/* the first time: full screen, before the tabs, with Inizia at the bottom */
+.im-app .xg.first {
+  box-sizing: border-box;
+  max-width: 560px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.im-app .xg-hero {
+  position: relative;
+  flex: none;
+  height: clamp(132px, 22dvh, 212px);
+  overflow: hidden;
+  border-radius: 0 0 28px 28px;
+  background: var(--deep);
+}
+
+.im-app .xg-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.im-app .xg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 36, 27, 0.08) 30%, rgba(19, 36, 27, 0.78));
+}
+
+.im-app .xg-hero .im-en.on-photo {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  border: 0;
+}
+
+.im-app .xg-title {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  color: #fff;
+}
+
+.im-app .xg-title h1 {
+  margin: 0;
+  font: 500 clamp(30px, 8.6vw, 36px)/1.02 var(--font-display);
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.im-app .xg-title p {
+  margin: 6px 0 0;
+  font: 600 15px/1.3 var(--font-ui);
+  color: #e9f0eb;
+}
+
+.im-app .xg-title .im-en-line {
+  color: #cfdcd3;
+}
+
+.im-app .xg-parts {
+  list-style: none;
+  margin: 0;
+  padding: clamp(12px, 2.2dvh, 20px) 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.3dvh, 11px);
+}
+
+.im-app .xg-parts li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 9px;
+  padding: clamp(10px, 1.6dvh, 14px) 16px;
+  border: 1px solid #e6e0d2;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.im-app .xg-parts b {
+  font: 700 16px/1.2 var(--font-ui);
+}
+
+/* English beside the name, not under it: five papers still fit a small phone */
+.im-app .xg-parts b .im-en-line {
+  display: inline;
+  margin: 0 0 0 8px;
+  font-size: 13px;
+}
+
+.im-app .xg-n {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font: 500 24px/1 var(--font-display);
+  color: #5d6b62;
+  white-space: nowrap;
+}
+
+.im-app .xg-n span {
+  font-weight: 600;
+  color: var(--gold-ink);
+}
+
+/* a bar as long as its points; tinted up to the pass mark, which is the gold line */
+.im-app .xg-bar {
+  grid-column: 1;
+  position: relative;
+  display: block;
+  width: calc(var(--w, 1) * 100%);
+  height: 10px;
+  border-radius: 6px;
+  background: #efeadf;
+}
+
+.im-app .xg-bar > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--pass) * 100%);
+  border-radius: 6px 0 0 6px;
+  background: #d6e7dc;
+}
+
+.im-app .xg-bar > s {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--a) * 100%);
+  width: calc((var(--b) - var(--a)) * 100%);
+  background: var(--c);
+  opacity: 0.32;
+  text-decoration: none;
+}
+
+.im-app .xg-bar > s:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.im-app .xg-bar > s:last-of-type {
+  border-radius: 0 6px 6px 0;
+}
+
+.im-app .xg-bar > s:first-child:last-of-type {
+  border-radius: 6px;
+}
+
+.im-app .xg-bar > s + s {
+  box-shadow: inset 2px 0 0 #fff;
+}
+
+.im-app .xg-bar > em {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: calc(var(--pass) * 100%);
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.im-app .xg-legend {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: -1px;
+  font: 600 12.5px/1.2 var(--font-ui);
+  color: #5d6b62;
+}
+
+.im-app .xg-legend > span {
+  white-space: nowrap;
+}
+
+.im-app .xg-legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.75;
+}
+
+.im-app .xg-rule {
+  margin: clamp(12px, 2dvh, 18px) 22px 0;
+  font: 500 15.5px/1.35 var(--font-ui);
+  color: var(--ink-2);
+}
+
+.im-app .xg-go {
+  flex: none;
+  height: 56px;
+  margin: auto 20px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 28px;
+  font-size: 17px;
+}
+
+.im-app .xg.first .xg-rule {
+  margin-bottom: 18px;
+}
+
+/* ---------- Prove: the exam in one row, opening the guide ---------- */
+
+.im-app .pv-exam {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #e7e2d6;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .pv-mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  width: 58px;
+  height: 40px;
+}
+
+.im-app .pv-mini i {
+  position: relative;
+  display: block;
+  width: calc(var(--w, 1) * 100%);
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d6e7dc calc(var(--p) * 100%), #efeadf 0);
+}
+
+.im-app .pv-mini i::after {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  bottom: -2.5px;
+  left: calc(var(--p) * 100%);
+  width: 2.5px;
+  margin-left: -1.25px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.im-app .pv-exam .pv-t small {
+  display: block;
+  margin-top: 3px;
+  font: 500 14px/1.3 var(--font-ui);
+  color: var(--muted);
+}

@@ -41,7 +41,7 @@ New and rewritten screens live in `src/screens/`, one file each. `ListeningPract
 - **A list** is `ul.im-rows` of `button.im-row` (photo thumbnail, title, one line of detail).
 - **One exercise** is a `<TaskScreen>`: full screen, a photo with the title on it, the exercise in the sheet below, the main action in the `footer`. It closes with the back button.
 - **Controls** come from `src/styles/screens.css`: `.im-btn primary|secondary`, `.im-option` (with `chosen`, `correct`, `wrong`), `.im-pills`, `.im-linkbtn`, `.im-note`, `.im-overline`.
-- **Photos** are `${import.meta.env.BASE_URL}img/scenes/<name>.jpg` (bagno, bar, biblioteca, camera, classe, cucina, dolci, medico, parco, pasta, persona, pizza, salumeria, soggiorno, stazione, strada, sugo, supermercato, ufficio) and `img/regions/<name>.jpg`.
+- **Photos** are `${import.meta.env.BASE_URL}img/scenes/<name>.webp` (bagno, bar, biblioteca, camera, classe, cucina, dolci, medico, parco, pasta, persona, pizza, salumeria, soggiorno, stazione, strada, sugo, supermercato, ufficio) and `img/regions/<name>.webp`.
 - **Logic** is imported from `../app.js`, which exports every recovered function under its short name: `import { At as recordAttempt } from '../app.js'`. Content comes from `src/data/`.
 - **Rules:** no emoji (icons are in `src/shell/icons.jsx`), real `button` and `input` elements, touch targets of 44px or more, text contrast of 4.5:1 or more, and the same storage keys and scoring as the code being replaced.
 

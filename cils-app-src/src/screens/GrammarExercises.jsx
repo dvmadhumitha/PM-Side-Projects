@@ -23,7 +23,7 @@ import { IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
 import { examPace, useTimerDone } from '../shell/timer.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
-const PHOTO = `${import.meta.env.BASE_URL}img/scenes/classe.jpg`;
+const PHOTO = `${import.meta.env.BASE_URL}img/scenes/classe.webp`;
 
 // Options this short sit side by side, as in the design; longer ones get a row each.
 const SHORT_OPTION = 12;

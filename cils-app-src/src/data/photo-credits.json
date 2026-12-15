@@ -1,930 +1,1150 @@
 {
-  "scenes/telefono.jpg": {
+  "scenes/telefono.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/young-woman-talking-on-a-cell-phone-at-home-aWY55S07SZg"
   },
-  "scenes/municipio.jpg": {
+  "scenes/municipio.webp": {
     "credit": "Gabriele Romano / Unsplash",
     "source": "https://unsplash.com/photos/a-yellow-building-with-municipio-sign-and-italian-flag-wrEHpKjn1Ls"
   },
-  "scenes/presentarsi.jpg": {
+  "scenes/presentarsi.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/a-group-of-people-sitting-around-a-wooden-table-bIjUx614tj0"
   },
-  "scenes/cortesia.jpg": {
+  "scenes/cortesia.webp": {
     "credit": "Cova Software / Unsplash",
     "source": "https://unsplash.com/photos/a-woman-showing-a-tablet-to-another-woman-ddA5Xh7yWrQ"
   },
-  "scenes/aperitivo.jpg": {
+  "scenes/aperitivo.webp": {
     "credit": "Diana Díaz / Unsplash",
     "source": "https://unsplash.com/photos/friends-toasting-with-cocktails-and-snacks-at-a-table-JHezbrzFErw"
   },
-  "scenes/colleghi.jpg": {
+  "scenes/colleghi.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/two-women-talking-at-a-desk-in-an-office-aoweP90-XwM"
   },
-  "scenes/parco-fontana.jpg": {
+  "scenes/parco-fontana.webp": {
     "credit": "Rebecca Winter / Unsplash",
     "source": "https://unsplash.com/photos/relaxing-park-scene-with-people-large-tree-and-fountain-xGpv2UKv2eY"
   },
-  "scenes/in-cucina.jpg": {
+  "scenes/in-cucina.webp": {
     "credit": "Jason Briscoe / Unsplash",
     "source": "https://unsplash.com/photos/woman-standing-in-front-of-fruits-holding-pots-lid-KTrov7eujms"
   },
-  "scenes/mercato.jpg": {
+  "scenes/mercato.webp": {
     "credit": "Teo Zac / Unsplash",
     "source": "https://unsplash.com/photos/vibrant-street-market-selling-fresh-produce-in-a-city-82ykdboZ9Tw"
   },
-  "scenes/famiglia.jpg": {
+  "scenes/famiglia.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/a-happy-family-of-three-sitting-on-a-couch-tdkQ_CLYtCc"
   },
-  "scenes/via-negozi.jpg": {
+  "scenes/via-negozi.webp": {
     "credit": "Alain ROUILLER / Unsplash",
     "source": "https://unsplash.com/photos/people-walk-along-a-charming-european-street-lined-with-shops-bViAc1QGo3s"
   },
-  "scenes/dialogo-presentarsi.jpg": {
+  "scenes/dialogo-presentarsi.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac"
   },
-  "scenes/dialogo-bar.jpg": {
+  "scenes/dialogo-bar.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1509042239860-f550ce710b93"
   },
-  "scenes/dialogo-abbigliamento.jpg": {
+  "scenes/dialogo-abbigliamento.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04"
   },
-  "scenes/dialogo-ristorante.jpg": {
+  "scenes/dialogo-ristorante.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0"
   },
-  "scenes/dialogo-medico.jpg": {
+  "scenes/dialogo-medico.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d"
   },
-  "scenes/dialogo-affitto.jpg": {
+  "scenes/dialogo-affitto.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2"
   },
-  "scenes/dialogo-amici-piano.jpg": {
+  "scenes/dialogo-amici-piano.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1543269865-cbf427effbad"
   },
-  "scenes/dialogo-comune.jpg": {
+  "scenes/dialogo-comune.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1497366216548-37526070297c"
   },
-  "scenes/dialogo-fidanzato.jpg": {
+  "scenes/dialogo-fidanzato.webp": {
     "credit": "Unsplash",
     "source": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2"
   },
-  "scenes/duomo.jpg": {
+  "scenes/duomo.webp": {
     "credit": "Léa V / Unsplash",
-    "source": "The photo in img/regions/lombardia.jpg, cropped to the façade of the Duomo"
+    "source": "The photo in img/regions/lombardia.webp, cropped to the façade of the Duomo"
   },
-  "cards/farmacia.jpg": {
+  "cards/farmacia.webp": {
     "credit": "Markus Winkler / Unsplash",
     "source": "https://unsplash.com/photos/pOu_UmkOG-0"
   },
-  "cards/ufficio-postale.jpg": {
+  "cards/ufficio-postale.webp": {
     "credit": "T / Unsplash",
     "source": "https://unsplash.com/photos/Y_cazJRS7AM"
   },
-  "cards/comune.jpg": {
+  "cards/comune.webp": {
     "credit": "alexey turenkov / Unsplash",
     "source": "https://unsplash.com/photos/nSp4fnUluLg"
   },
-  "cards/sportello.jpg": {
+  "cards/sportello.webp": {
     "credit": "Blake Wisz / Unsplash",
     "source": "https://unsplash.com/photos/Kx3o6_m1Yv8"
   },
-  "cards/quartiere.jpg": {
+  "cards/quartiere.webp": {
     "credit": "Ágatha Depiné / Unsplash",
     "source": "https://unsplash.com/photos/Vff5ZIazcd8"
   },
-  "cards/affitto.jpg": {
+  "cards/affitto.webp": {
     "credit": "Jakub Żerdzicki / Unsplash",
     "source": "https://unsplash.com/photos/bqUZEAeWuok"
   },
-  "cards/condominio.jpg": {
+  "cards/condominio.webp": {
     "credit": "Yuma Solar / Unsplash",
     "source": "https://unsplash.com/photos/CvTfrb8Vpuo"
   },
-  "cards/bolletta.jpg": {
+  "cards/bolletta.webp": {
     "credit": "Kelly Sikkema / Unsplash",
     "source": "https://unsplash.com/photos/M98NRBuzbpc"
   },
-  "cards/patente.jpg": {
+  "cards/patente.webp": {
     "credit": "Bas Peperzak / Unsplash",
     "source": "https://unsplash.com/photos/tyhpK_QelPo"
   },
-  "cards/documento.jpg": {
+  "cards/documento.webp": {
     "credit": "Kit (formerly ConvertKit) / Unsplash",
     "source": "https://unsplash.com/photos/htQznS-Rx7w"
   },
-  "cards/carta-d-identita.jpg": {
+  "cards/carta-d-identita.webp": {
     "credit": "Erik Mclean / Unsplash",
     "source": "https://unsplash.com/photos/H2q9ATeaC5M"
   },
-  "cards/permesso-di-soggiorno.jpg": {
+  "cards/permesso-di-soggiorno.webp": {
     "credit": "Kit (formerly ConvertKit) / Unsplash",
     "source": "https://unsplash.com/photos/QMU1z6ReS5A"
   },
-  "cards/certificato.jpg": {
+  "cards/certificato.webp": {
     "credit": "Markus Spiske / Unsplash",
     "source": "https://unsplash.com/photos/7PMGUqYQpYc"
   },
-  "cards/anagrafe.jpg": {
+  "cards/anagrafe.webp": {
     "credit": "Anushree Deshpande / Unsplash",
     "source": "https://unsplash.com/photos/fJNyAR0WjT8"
   },
-  "cards/ascensore.jpg": {
+  "cards/ascensore.webp": {
     "credit": "Derrick Treadwell / Unsplash",
     "source": "https://unsplash.com/photos/m01bajOe8E0"
   },
-  "cards/piano.jpg": {
+  "cards/piano.webp": {
     "credit": "Rico Van de Voorde / Unsplash",
     "source": "https://unsplash.com/photos/2o241wxDR40"
   },
-  "cards/campanello.jpg": {
+  "cards/campanello.webp": {
     "credit": "Jack Gardner / Unsplash",
     "source": "https://unsplash.com/photos/e5Lq11USENs"
   },
-  "cards/portone.jpg": {
+  "cards/portone.webp": {
     "credit": "Ruben Hanssen / Unsplash",
     "source": "https://unsplash.com/photos/EVnw-Y1Bxyg"
   },
-  "cards/cassetta-delle-lettere.jpg": {
+  "cards/cassetta-delle-lettere.webp": {
     "credit": "the blowup / Unsplash",
     "source": "https://unsplash.com/photos/xBqM6cfgP4U"
   },
-  "cards/vicino-di-casa.jpg": {
+  "cards/vicino-di-casa.webp": {
     "credit": "Beth Macdonald / Unsplash",
     "source": "https://unsplash.com/photos/7qkTpESaZp4"
   },
-  "cards/pacco.jpg": {
+  "cards/pacco.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/Kd27X69pYyo"
   },
-  "cards/corriere.jpg": {
+  "cards/corriere.webp": {
     "credit": "Tri Vo / Unsplash",
     "source": "https://unsplash.com/photos/oSvJbfbRl-g"
   },
-  "cards/spazzatura.jpg": {
+  "cards/spazzatura.webp": {
     "credit": "Maven Cost Segregation / Unsplash",
     "source": "https://unsplash.com/photos/LZ-rEkjmz8I"
   },
-  "cards/raccolta-differenziata.jpg": {
+  "cards/raccolta-differenziata.webp": {
     "credit": "Pawel Czerwinski / Unsplash",
     "source": "https://unsplash.com/photos/RkIsyD_AVvc"
   },
-  "cards/garage.jpg": {
+  "cards/garage.webp": {
     "credit": "Dan Akuna / Unsplash",
     "source": "https://unsplash.com/photos/0ujK6DGzWBE"
   },
-  "cards/canone.jpg": {
+  "cards/canone.webp": {
     "credit": "Chanhee Lee / Unsplash",
     "source": "https://unsplash.com/photos/vkvHBK8n_gs"
   },
-  "cards/visita-medica.jpg": {
+  "cards/visita-medica.webp": {
     "credit": "National Cancer Institute / Unsplash",
     "source": "https://unsplash.com/photos/DK--4VWK1tw"
   },
-  "cards/ricetta.jpg": {
+  "cards/ricetta.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/8WYkI3cEZm8"
   },
-  "cards/pastiglia.jpg": {
+  "cards/pastiglia.webp": {
     "credit": "Ksenia Yakovleva / Unsplash",
     "source": "https://unsplash.com/photos/YT6COuf1gY0"
   },
-  "cards/sciroppo.jpg": {
+  "cards/sciroppo.webp": {
     "credit": "Fulvio Ciccolo / Unsplash",
     "source": "https://unsplash.com/photos/BOIP6fvL6AE"
   },
-  "cards/tosse.jpg": {
+  "cards/tosse.webp": {
     "credit": "Towfiqu barbhuiya / Unsplash",
     "source": "https://unsplash.com/photos/-jthScuVWT0"
   },
-  "cards/mal-di-testa.jpg": {
+  "cards/mal-di-testa.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/gK_ifZrZ0oc"
   },
-  "cards/mal-di-stomaco.jpg": {
+  "cards/mal-di-stomaco.webp": {
     "credit": "Sasun Bughdaryan / Unsplash",
     "source": "https://unsplash.com/photos/dLfwYP33vi4"
   },
-  "cards/mal-di-gola.jpg": {
+  "cards/mal-di-gola.webp": {
     "credit": "Sasun Bughdaryan / Unsplash",
     "source": "https://unsplash.com/photos/I42Vb-7r1cU"
   },
-  "cards/febbre.jpg": {
+  "cards/febbre.webp": {
     "credit": "Kelly Sikkema / Unsplash",
     "source": "https://unsplash.com/photos/DyabOTMZfNw"
   },
-  "cards/asl.jpg": {
+  "cards/asl.webp": {
     "credit": "Erik Mclean / Unsplash",
     "source": "https://unsplash.com/photos/AW7p7dXwG5U"
   },
-  "cards/pronto-soccorso.jpg": {
+  "cards/pronto-soccorso.webp": {
     "credit": "Aconitum / Unsplash",
     "source": "https://unsplash.com/photos/KlOvB5yZTs4"
   },
-  "cards/ambulanza.jpg": {
+  "cards/ambulanza.webp": {
     "credit": "Lalithmalhaar Gudi / Unsplash",
     "source": "https://unsplash.com/photos/T1C9zpFpky4"
   },
-  "cards/guardia-medica.jpg": {
+  "cards/guardia-medica.webp": {
     "credit": "Valentin Fernandez / Unsplash",
     "source": "https://unsplash.com/photos/vOQd3Wl87JM"
   },
-  "cards/allergia.jpg": {
+  "cards/allergia.webp": {
     "credit": "Maria Kovalets / Unsplash",
     "source": "https://unsplash.com/photos/1BE0TZMa448"
   },
-  "cards/ferita.jpg": {
+  "cards/ferita.webp": {
     "credit": "Diana Polekhina / Unsplash",
     "source": "https://unsplash.com/photos/SwWjCbIIoFE"
   },
-  "cards/dolore.jpg": {
+  "cards/dolore.webp": {
     "credit": "Sasun Bughdaryan / Unsplash",
     "source": "https://unsplash.com/photos/xWlsYJU4ynE"
   },
-  "cards/stare-male.jpg": {
+  "cards/stare-male.webp": {
     "credit": "Rex Pickar / Unsplash",
     "source": "https://unsplash.com/photos/9RKmE8RYYlk"
   },
-  "cards/guarire.jpg": {
+  "cards/guarire.webp": {
     "credit": "Navy Medicine / Unsplash",
     "source": "https://unsplash.com/photos/9PyBDABuVoQ"
   },
-  "cards/prenotare.jpg": {
+  "cards/prenotare.webp": {
     "credit": "Priscilla Du Preez 🇨🇦 / Unsplash",
     "source": "https://unsplash.com/photos/JbAv3nAKOtc"
   },
-  "cards/appuntamento.jpg": {
+  "cards/appuntamento.webp": {
     "credit": "Towfiqu barbhuiya / Unsplash",
     "source": "https://unsplash.com/photos/bwOAixLG0uc"
   },
-  "cards/sala-d-aspetto.jpg": {
+  "cards/sala-d-aspetto.webp": {
     "credit": "smallbox / Unsplash",
     "source": "https://unsplash.com/photos/FFA8yd4OynY"
   },
-  "cards/pressione.jpg": {
+  "cards/pressione.webp": {
     "credit": "CDC / Unsplash",
     "source": "https://unsplash.com/photos/XdErxxR6Xog"
   },
-  "cards/termometro.jpg": {
+  "cards/termometro.webp": {
     "credit": "Winel Sutanto / Unsplash",
     "source": "https://unsplash.com/photos/2oegF67ikOM"
   },
-  "cards/in-orario.jpg": {
+  "cards/in-orario.webp": {
     "credit": "Lula Wanitama / Unsplash",
     "source": "https://unsplash.com/photos/ZvhOZCqt2jw"
   },
-  "cards/in-ritardo.jpg": {
+  "cards/in-ritardo.webp": {
     "credit": "JESHOOTS.COM / Unsplash",
     "source": "https://unsplash.com/photos/9qQTUYm4ss4"
   },
-  "cards/abbonamento.jpg": {
+  "cards/abbonamento.webp": {
     "credit": "Nathana Rebouças / Unsplash",
     "source": "https://unsplash.com/photos/3YSDTzqnVtQ"
   },
-  "cards/fermata.jpg": {
+  "cards/fermata.webp": {
     "credit": "Sandy Ravaloniaina / Unsplash",
     "source": "https://unsplash.com/photos/qQ7b0nHorD8"
   },
-  "cards/coincidenza.jpg": {
+  "cards/coincidenza.webp": {
     "credit": "Sergio Teixeira / Unsplash",
     "source": "https://unsplash.com/photos/DFPN0nbiUSI"
   },
-  "cards/andata-e-ritorno.jpg": {
+  "cards/andata-e-ritorno.webp": {
     "credit": "Amir Hanna / Unsplash",
     "source": "https://unsplash.com/photos/dbuDVc96wsc"
   },
-  "cards/solo-andata.jpg": {
+  "cards/solo-andata.webp": {
     "credit": "Jp Valery / Unsplash",
     "source": "https://unsplash.com/photos/xO5V-7tI1gg"
   },
-  "cards/rotonda.jpg": {
+  "cards/rotonda.webp": {
     "credit": "Ádám Berkecz / Unsplash",
     "source": "https://unsplash.com/photos/ybnBznISRCU"
   },
-  "cards/parcheggio.jpg": {
+  "cards/parcheggio.webp": {
     "credit": "Michael Fousert / Unsplash",
     "source": "https://unsplash.com/photos/CrU3lUW2jRk"
   },
-  "cards/multa.jpg": {
+  "cards/multa.webp": {
     "credit": "Samuel Isaacs / Unsplash",
     "source": "https://unsplash.com/photos/qv-lBPNEQoE"
   },
-  "cards/spostarsi.jpg": {
+  "cards/spostarsi.webp": {
     "credit": "Jorge Vasconez / Unsplash",
     "source": "https://unsplash.com/photos/buYlndcNnjM"
   },
-  "cards/cambiare.jpg": {
+  "cards/cambiare.webp": {
     "credit": "Olga Nayda / Unsplash",
     "source": "https://unsplash.com/photos/hLLWYJ2NslI"
   },
-  "cards/aeroporto.jpg": {
+  "cards/aeroporto.webp": {
     "credit": "CK Chen / Unsplash",
     "source": "https://unsplash.com/photos/s7o9S4RtYHc"
   },
-  "cards/porto.jpg": {
+  "cards/porto.webp": {
     "credit": "Sean Sweeney / Unsplash",
     "source": "https://unsplash.com/photos/HC338Uz4zGc"
   },
-  "cards/strisce-pedonali.jpg": {
+  "cards/strisce-pedonali.webp": {
     "credit": "Ryoji Iwata / Unsplash",
     "source": "https://unsplash.com/photos/X53e51WfjlE"
   },
-  "cards/verdura.jpg": {
+  "cards/verdura.webp": {
     "credit": "Shelley Pauls / Unsplash",
     "source": "https://unsplash.com/photos/Zaiuy5dKeCk"
   },
-  "cards/frutta.jpg": {
+  "cards/frutta.webp": {
     "credit": "Zoshua Colah / Unsplash",
     "source": "https://unsplash.com/photos/W_H1sClALf0"
   },
-  "cards/carne.jpg": {
+  "cards/carne.webp": {
     "credit": "Madie Hamilton / Unsplash",
     "source": "https://unsplash.com/photos/l9vXx8aEYJ8"
   },
-  "cards/pesce.jpg": {
+  "cards/pesce.webp": {
     "credit": "Tapan Kumar Choudhury / Unsplash",
     "source": "https://unsplash.com/photos/gFrrHuHMpTw"
   },
-  "cards/pane.jpg": {
+  "cards/pane.webp": {
     "credit": "Tommaso Urli / Unsplash",
     "source": "https://unsplash.com/photos/USg-3Z9T4uY"
   },
-  "cards/riso.jpg": {
+  "cards/riso.webp": {
     "credit": "Rens D / Unsplash",
     "source": "https://unsplash.com/photos/q5oFM2GYbWM"
   },
-  "cards/uova.jpg": {
+  "cards/uova.webp": {
     "credit": "Nik / Unsplash",
     "source": "https://unsplash.com/photos/p1RQPfzCM5U"
   },
-  "cards/latte.jpg": {
+  "cards/latte.webp": {
     "credit": "Eiliv Aceron / Unsplash",
     "source": "https://unsplash.com/photos/_8bnn1GqX70"
   },
-  "cards/zucchero.jpg": {
+  "cards/zucchero.webp": {
     "credit": "Elena Leya / Unsplash",
     "source": "https://unsplash.com/photos/UE_Nl6Necnk"
   },
-  "cards/ricevuta.jpg": {
+  "cards/ricevuta.webp": {
     "credit": "Am / Unsplash",
     "source": "https://unsplash.com/photos/fK3R3T5KmIs"
   },
-  "cards/cassa.jpg": {
+  "cards/cassa.webp": {
     "credit": "sq lim / Unsplash",
     "source": "https://unsplash.com/photos/HaZhm6xIUgs"
   },
-  "cards/promozione.jpg": {
+  "cards/promozione.webp": {
     "credit": "Arno Senoner / Unsplash",
     "source": "https://unsplash.com/photos/UhvEJosq-Zo"
   },
-  "cards/carrello.jpg": {
+  "cards/carrello.webp": {
     "credit": "Donald Giannatti / Unsplash",
     "source": "https://unsplash.com/photos/ee0lGIc0CFE"
   },
-  "cards/busta.jpg": {
+  "cards/busta.webp": {
     "credit": "Archer Fu / Unsplash",
     "source": "https://unsplash.com/photos/wjoIBMRjQ7s"
   },
-  "cards/macelleria.jpg": {
+  "cards/macelleria.webp": {
     "credit": "Kyle Mackie / Unsplash",
     "source": "https://unsplash.com/photos/qgfjZUXup1M"
   },
-  "cards/panetteria.jpg": {
+  "cards/panetteria.webp": {
     "credit": "Yeh Xintong / Unsplash",
     "source": "https://unsplash.com/photos/go3DT3PpIw4"
   },
-  "cards/pescheria.jpg": {
+  "cards/pescheria.webp": {
     "credit": "Beth Macdonald / Unsplash",
     "source": "https://unsplash.com/photos/yzmAktusdug"
   },
-  "cards/balcone.jpg": {
+  "cards/balcone.webp": {
     "credit": "Yuliia Rohozna / Unsplash",
     "source": "https://unsplash.com/photos/53khcu03Ypc"
   },
-  "cards/riscaldamento.jpg": {
+  "cards/riscaldamento.webp": {
     "credit": "he gong / Unsplash",
     "source": "https://unsplash.com/photos/2VCtLsPEaWI"
   },
-  "cards/guasto.jpg": {
+  "cards/guasto.webp": {
     "credit": "Valentin Petkov / Unsplash",
     "source": "https://unsplash.com/photos/z06oDT-8pKQ"
   },
-  "cards/idraulico.jpg": {
+  "cards/idraulico.webp": {
     "credit": "Timur Shakerzianov / Unsplash",
     "source": "https://unsplash.com/photos/c314Gh8dXAo"
   },
-  "cards/elettricista.jpg": {
+  "cards/elettricista.webp": {
     "credit": "Raze Solar / Unsplash",
     "source": "https://unsplash.com/photos/GXLPLG3_Vf4"
   },
-  "cards/marito.jpg": {
+  "cards/marito.webp": {
     "credit": "Carly Rae Hobbins / Unsplash",
     "source": "https://unsplash.com/photos/zNHOIzjJiyA"
   },
-  "cards/figlio.jpg": {
+  "cards/figlio.webp": {
     "credit": "Brittani Burns / Unsplash",
     "source": "https://unsplash.com/photos/DfLtSZdWmDU"
   },
-  "cards/fratello.jpg": {
+  "cards/fratello.webp": {
     "credit": "Patty Brito / Unsplash",
     "source": "https://unsplash.com/photos/eHOZjZEx7u8"
   },
-  "cards/nonni.jpg": {
+  "cards/nonni.webp": {
     "credit": "OPPO Find X5 Pro / Unsplash",
     "source": "https://unsplash.com/photos/Nc-hc5g5yhw"
   },
-  "cards/da-solo.jpg": {
+  "cards/da-solo.webp": {
     "credit": "Noah Silliman / Unsplash",
     "source": "https://unsplash.com/photos/gzhyKEo_cbU"
   },
-  "cards/piazza.jpg": {
+  "cards/piazza.webp": {
     "credit": "Jane Ackerley / Unsplash",
     "source": "https://unsplash.com/photos/eYiuZ5ZK7gg"
   },
-  "cards/via.jpg": {
+  "cards/via.webp": {
     "credit": "Gabriella Clare Marino / Unsplash",
     "source": "https://unsplash.com/photos/eZ9jfFg-G48"
   },
-  "cards/incrocio.jpg": {
+  "cards/incrocio.webp": {
     "credit": "Barry Talley / Unsplash",
     "source": "https://unsplash.com/photos/iOjvdUbZ_v0"
   },
-  "cards/banca.jpg": {
+  "cards/banca.webp": {
     "credit": "Etienne Martin / Unsplash",
     "source": "https://unsplash.com/photos/2_K82gx9Uk8"
   },
-  "cards/sportello-bancomat.jpg": {
+  "cards/sportello-bancomat.webp": {
     "credit": "Ali Mkumbwa / Unsplash",
     "source": "https://unsplash.com/photos/OnRPps1wPus"
   },
-  "cards/chiesa.jpg": {
+  "cards/chiesa.webp": {
     "credit": "Stella Sky / Unsplash",
     "source": "https://unsplash.com/photos/lfmyRiYIQUc"
   },
-  "cards/scuola-elementare.jpg": {
+  "cards/scuola-elementare.webp": {
     "credit": "Jerry Wang / Unsplash",
     "source": "https://unsplash.com/photos/jfnUC7s3iuw"
   },
-  "cards/universita.jpg": {
+  "cards/universita.webp": {
     "credit": "Nada / Unsplash",
     "source": "https://unsplash.com/photos/LNkHyreGEDc"
   },
-  "cards/teatro.jpg": {
+  "cards/teatro.webp": {
     "credit": "Diego L. / Unsplash",
     "source": "https://unsplash.com/photos/mbSart49BNY"
   },
-  "cards/cinema.jpg": {
+  "cards/cinema.webp": {
     "credit": "wong zihoo / Unsplash",
     "source": "https://unsplash.com/photos/kRyJPPsLgbU"
   },
-  "cards/museo.jpg": {
+  "cards/museo.webp": {
     "credit": "Zalfa Imani / Unsplash",
     "source": "https://unsplash.com/photos/1xp5VxvyKL0"
   },
-  "cards/ospedale.jpg": {
+  "cards/ospedale.webp": {
     "credit": "Adhy Savala / Unsplash",
     "source": "https://unsplash.com/photos/zbpgmGe27p8"
   },
-  "cards/questura.jpg": {
+  "cards/questura.webp": {
     "credit": "Alex Suprun / Unsplash",
     "source": "https://unsplash.com/photos/Fn57NtC4ddk"
   },
-  "cards/ambasciata.jpg": {
+  "cards/ambasciata.webp": {
     "credit": "rishi / Unsplash",
     "source": "https://unsplash.com/photos/Ws7PzdSfYf8"
   },
-  "cards/centro-storico.jpg": {
+  "cards/centro-storico.webp": {
     "credit": "Isaac Maffeis / Unsplash",
     "source": "https://unsplash.com/photos/oM6OL_TfQeQ"
   },
-  "cards/periferia.jpg": {
+  "cards/periferia.webp": {
     "credit": "Pict4life / Unsplash",
     "source": "https://unsplash.com/photos/P2vbqQC6nYs"
   },
-  "cards/maglietta.jpg": {
+  "cards/maglietta.webp": {
     "credit": "Mediamodifier / Unsplash",
     "source": "https://unsplash.com/photos/TvL5vIgwiwo"
   },
-  "cards/giacca.jpg": {
+  "cards/giacca.webp": {
     "credit": "Tobias Tullius / Unsplash",
     "source": "https://unsplash.com/photos/Fg15LdqpWrs"
   },
-  "cards/cappotto.jpg": {
+  "cards/cappotto.webp": {
     "credit": "Mina Rad / Unsplash",
     "source": "https://unsplash.com/photos/IithPUsncOk"
   },
-  "cards/jeans.jpg": {
+  "cards/jeans.webp": {
     "credit": "Claire Abdo / Unsplash",
     "source": "https://unsplash.com/photos/aWLTXw6kbDw"
   },
-  "cards/gonna.jpg": {
+  "cards/gonna.webp": {
     "credit": "Sarah Crego / Unsplash",
     "source": "https://unsplash.com/photos/Aiaz3O6I8Y0"
   },
-  "cards/vestito.jpg": {
+  "cards/vestito.webp": {
     "credit": "Alessandra Caretto / Unsplash",
     "source": "https://unsplash.com/photos/pHA6KL_HpoE"
   },
-  "cards/calzini.jpg": {
+  "cards/calzini.webp": {
     "credit": "Mockup Graphics / Unsplash",
     "source": "https://unsplash.com/photos/YHmZBuNCLvQ"
   },
-  "cards/guanti.jpg": {
+  "cards/guanti.webp": {
     "credit": "Sarune Sedereviciute / Unsplash",
     "source": "https://unsplash.com/photos/q3mKvvxRBnc"
   },
-  "cards/sciarpa.jpg": {
+  "cards/sciarpa.webp": {
     "credit": "Altansukh E / Unsplash",
     "source": "https://unsplash.com/photos/T20advlKBkQ"
   },
-  "cards/stivali.jpg": {
+  "cards/stivali.webp": {
     "credit": "Emmanuel M / Unsplash",
     "source": "https://unsplash.com/photos/NIpNs-qpmec"
   },
-  "cards/portafoglio.jpg": {
+  "cards/portafoglio.webp": {
     "credit": "Emil Kalibradov / Unsplash",
     "source": "https://unsplash.com/photos/K05Udh2LhFA"
   },
-  "cards/taglia.jpg": {
+  "cards/taglia.webp": {
     "credit": "Anastasiya Doicheva / Unsplash",
     "source": "https://unsplash.com/photos/GzMZ86vsVjk"
   },
-  "cards/vetrina.jpg": {
+  "cards/vetrina.webp": {
     "credit": "Eric Prouzet / Unsplash",
     "source": "https://unsplash.com/photos/qGlYIDIYE_o"
   },
-  "cards/camerino.jpg": {
+  "cards/camerino.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/YRr1UrKq_s4"
   },
-  "cards/primavera.jpg": {
+  "cards/primavera.webp": {
     "credit": "Tatiana Rodriguez / Unsplash",
     "source": "https://unsplash.com/photos/5bXUxtRXi8w"
   },
-  "cards/estate.jpg": {
+  "cards/estate.webp": {
     "credit": "Ian Badenhorst / Unsplash",
     "source": "https://unsplash.com/photos/AxRUhmC50K4"
   },
-  "cards/autunno.jpg": {
+  "cards/autunno.webp": {
     "credit": "Johannes Plenio / Unsplash",
     "source": "https://unsplash.com/photos/RwHv7LgeC7s"
   },
-  "cards/inverno.jpg": {
+  "cards/inverno.webp": {
     "credit": "Alexander Fastovets / Unsplash",
     "source": "https://unsplash.com/photos/zhYw013Oy68"
   },
-  "cards/fa-caldo.jpg": {
+  "cards/fa-caldo.webp": {
     "credit": "Tandem X Visuals / Unsplash",
     "source": "https://unsplash.com/photos/4fM_bgJCIMg"
   },
-  "cards/fa-freddo.jpg": {
+  "cards/fa-freddo.webp": {
     "credit": "Andrew Measham / Unsplash",
     "source": "https://unsplash.com/photos/WxjN6oDyJxY"
   },
-  "cards/piove.jpg": {
+  "cards/piove.webp": {
     "credit": "Craig Whitehead / Unsplash",
     "source": "https://unsplash.com/photos/JwEfmd6aFzY"
   },
-  "cards/nevica.jpg": {
+  "cards/nevica.webp": {
     "credit": "Chandler Cruttenden / Unsplash",
     "source": "https://unsplash.com/photos/w8hWTFpGtpY"
   },
-  "cards/c-e-il-sole.jpg": {
+  "cards/c-e-il-sole.webp": {
     "credit": "Rajiv Bajaj / Unsplash",
     "source": "https://unsplash.com/photos/i4QIqfcTkN8"
   },
-  "cards/e-nuvoloso.jpg": {
+  "cards/e-nuvoloso.webp": {
     "credit": "engin akyurt / Unsplash",
     "source": "https://unsplash.com/photos/jYjuUXgi2NU"
   },
-  "cards/c-e-vento.jpg": {
+  "cards/c-e-vento.webp": {
     "credit": "Khamkéo / Unsplash",
     "source": "https://unsplash.com/photos/WtwSsqwYlA0"
   },
-  "cards/temperatura.jpg": {
+  "cards/temperatura.webp": {
     "credit": "Immo Wegmann / Unsplash",
     "source": "https://unsplash.com/photos/V2AMRkAUCnA"
   },
-  "cards/svegliarsi.jpg": {
+  "cards/svegliarsi.webp": {
     "credit": "Jen Theodore / Unsplash",
     "source": "https://unsplash.com/photos/pSGmANK36LQ"
   },
-  "cards/vestirsi.jpg": {
+  "cards/vestirsi.webp": {
     "credit": "Ruthson Zimmerman / Unsplash",
     "source": "https://unsplash.com/photos/hDANeGXvWRw"
   },
-  "cards/fare-colazione.jpg": {
+  "cards/fare-colazione.webp": {
     "credit": "João Marcelo Martins / Unsplash",
     "source": "https://unsplash.com/photos/pDC7vQrW-EM"
   },
-  "cards/andare-al-lavoro.jpg": {
+  "cards/andare-al-lavoro.webp": {
     "credit": "Yasima Matsaeva / Unsplash",
     "source": "https://unsplash.com/photos/b3SHDHxbIpI"
   },
-  "cards/pulire.jpg": {
+  "cards/pulire.webp": {
     "credit": "JESHOOTS.COM / Unsplash",
     "source": "https://unsplash.com/photos/__ZMnefoI3k"
   },
-  "cards/lavare-i-piatti.jpg": {
+  "cards/lavare-i-piatti.webp": {
     "credit": "Laura Ohlman / Unsplash",
     "source": "https://unsplash.com/photos/Je6tljZPtGM"
   },
-  "cards/stirare.jpg": {
+  "cards/stirare.webp": {
     "credit": "Filip Mroz / Unsplash",
     "source": "https://unsplash.com/photos/gma1zfS3_6E"
   },
-  "cards/riposarsi.jpg": {
+  "cards/riposarsi.webp": {
     "credit": "Alexander Grey / Unsplash",
     "source": "https://unsplash.com/photos/cfKO58M1QpY"
   },
-  "cards/addormentarsi.jpg": {
+  "cards/addormentarsi.webp": {
     "credit": "Hayley Murray / Unsplash",
     "source": "https://unsplash.com/photos/v5oafxFZQqc"
   },
-  "cards/studiare.jpg": {
+  "cards/studiare.webp": {
     "credit": "Unseen Studio / Unsplash",
     "source": "https://unsplash.com/photos/s9CC2SKySJM"
   },
-  "cards/lavorare.jpg": {
+  "cards/lavorare.webp": {
     "credit": "Zan Lazarevic / Unsplash",
     "source": "https://unsplash.com/photos/AmEeEB1g3XQ"
   },
-  "cards/giocare.jpg": {
+  "cards/giocare.webp": {
     "credit": "Quilia / Unsplash",
     "source": "https://unsplash.com/photos/otYC4eoGJGg"
   },
-  "cards/guardare.jpg": {
+  "cards/guardare.webp": {
     "credit": "Erik Mclean / Unsplash",
     "source": "https://unsplash.com/photos/U-Vu_r6qyyU"
   },
-  "cards/ascoltare.jpg": {
+  "cards/ascoltare.webp": {
     "credit": "Jair Medina Nossa / Unsplash",
     "source": "https://unsplash.com/photos/-7Kkov230I0"
   },
-  "cards/leggere.jpg": {
+  "cards/leggere.webp": {
     "credit": "Blaz Photo / Unsplash",
     "source": "https://unsplash.com/photos/zMRLZh40kms"
   },
-  "cards/scrivere.jpg": {
+  "cards/scrivere.webp": {
     "credit": "lilartsy / Unsplash",
     "source": "https://unsplash.com/photos/333oj7zFsdg"
   },
-  "cards/colloquio.jpg": {
+  "cards/colloquio.webp": {
     "credit": "Resume Genius / Unsplash",
     "source": "https://unsplash.com/photos/IESB4iFVuzA"
   },
-  "cards/curriculum.jpg": {
+  "cards/curriculum.webp": {
     "credit": "Resume Genius / Unsplash",
     "source": "https://unsplash.com/photos/9si2noVCVH8"
   },
-  "cards/annuncio.jpg": {
+  "cards/annuncio.webp": {
     "credit": "Eric Prouzet / Unsplash",
     "source": "https://unsplash.com/photos/B3UFXwcVbc4"
   },
-  "cards/contratto.jpg": {
+  "cards/contratto.webp": {
     "credit": "Mina Rad / Unsplash",
     "source": "https://unsplash.com/photos/qFSQFSmfZkA"
   },
-  "cards/stipendio.jpg": {
+  "cards/stipendio.webp": {
     "credit": "Ibrahim Boran / Unsplash",
     "source": "https://unsplash.com/photos/kkACMU0GYko"
   },
-  "cards/cameriere.jpg": {
+  "cards/cameriere.webp": {
     "credit": "Roshan Chakkeeri / Unsplash",
     "source": "https://unsplash.com/photos/H9q_XcRpHNo"
   },
-  "cards/ditta.jpg": {
+  "cards/ditta.webp": {
     "credit": "Diogo Brandao / Unsplash",
     "source": "https://unsplash.com/photos/Yc5mnBO-Jjc"
   },
-  "cards/lezione.jpg": {
+  "cards/lezione.webp": {
     "credit": "Quilia / Unsplash",
     "source": "https://unsplash.com/photos/zFSo6bnZJTw"
   },
-  "cards/compiti.jpg": {
+  "cards/compiti.webp": {
     "credit": "Annie Spratt / Unsplash",
     "source": "https://unsplash.com/photos/ORDz1m1-q0I"
   },
-  "cards/esame.jpg": {
+  "cards/esame.webp": {
     "credit": "Billy Albert / Unsplash",
     "source": "https://unsplash.com/photos/5lNKe_pE3oA"
   },
-  "cards/password.jpg": {
+  "cards/password.webp": {
     "credit": "Franck / Unsplash",
     "source": "https://unsplash.com/photos/DoWZMPZ-M9s"
   },
-  "cards/connessione.jpg": {
+  "cards/connessione.webp": {
     "credit": "Dreamlike Street / Unsplash",
     "source": "https://unsplash.com/photos/sOdVYQQo4UU"
   },
-  "cards/email.jpg": {
+  "cards/email.webp": {
     "credit": "Viva Reella / Unsplash",
     "source": "https://unsplash.com/photos/O3eGXAUeGGg"
   },
-  "cards/messaggio.jpg": {
+  "cards/messaggio.webp": {
     "credit": "Darya Ezerskaya / Unsplash",
     "source": "https://unsplash.com/photos/hgz7pZkQoQc"
   },
-  "cards/guardare-un-film.jpg": {
+  "cards/guardare-un-film.webp": {
     "credit": "Kevin Woblick / Unsplash",
     "source": "https://unsplash.com/photos/439WmdedHVA"
   },
-  "cards/andare-in-bicicletta.jpg": {
+  "cards/andare-in-bicicletta.webp": {
     "credit": "Brent Olson / Unsplash",
     "source": "https://unsplash.com/photos/_aV5y0nLNew"
   },
-  "cards/dipingere.jpg": {
+  "cards/dipingere.webp": {
     "credit": "Muhammad Rahim Ali / Unsplash",
     "source": "https://unsplash.com/photos/NRBBze-P0Sc"
   },
-  "cards/fare-giardinaggio.jpg": {
+  "cards/fare-giardinaggio.webp": {
     "credit": "Land O'Lakes, Inc. / Unsplash",
     "source": "https://unsplash.com/photos/7BXmH9YzNAI"
   },
-  "cards/metropolitana.jpg": {
+  "cards/metropolitana.webp": {
     "credit": "Julian Dik / Unsplash",
     "source": "https://unsplash.com/photos/Be99QIIBIeM"
   },
-  "cards/biglietto.jpg": {
+  "cards/biglietto.webp": {
     "credit": "Jonathan Borba / Unsplash",
     "source": "https://unsplash.com/photos/ZJfsIhtKNv8"
   },
-  "cards/monopattino-elettrico.jpg": {
+  "cards/monopattino-elettrico.webp": {
     "credit": "pony / Unsplash",
     "source": "https://unsplash.com/photos/zeQfj24Tr60"
   },
-  "cards/parrucchiere.jpg": {
+  "cards/parrucchiere.webp": {
     "credit": "Adam Winger / Unsplash",
     "source": "https://unsplash.com/photos/FkAZqQJTbXM"
   },
-  "cards/ritiro.jpg": {
+  "cards/ritiro.webp": {
     "credit": "RoseBox رز باکس / Unsplash",
     "source": "https://unsplash.com/photos/BFdSCxmqvYc"
   },
-  "cards/partire.jpg": {
+  "cards/partire.webp": {
     "credit": "Tim Mossholder / Unsplash",
     "source": "https://unsplash.com/photos/rUc0PQMM2No"
   },
-  "cards/arrivare.jpg": {
+  "cards/arrivare.webp": {
     "credit": "Anna Gru / Unsplash",
     "source": "https://unsplash.com/photos/EzTGFKfEdmM"
   },
-  "cards/uscire.jpg": {
+  "cards/uscire.webp": {
     "credit": "Daniil Korbut / Unsplash",
     "source": "https://unsplash.com/photos/TWtPjEBV_aU"
   },
-  "cards/salire.jpg": {
+  "cards/salire.webp": {
     "credit": "Teemu Laukkarinen / Unsplash",
     "source": "https://unsplash.com/photos/eBi0v1D_po8"
   },
-  "cards/attraversare.jpg": {
+  "cards/attraversare.webp": {
     "credit": "Chris Barbalis / Unsplash",
     "source": "https://unsplash.com/photos/eZsT7oQhG4I"
   },
-  "cards/parlare.jpg": {
+  "cards/parlare.webp": {
     "credit": "Aarón Blanco Tejedor / Unsplash",
     "source": "https://unsplash.com/photos/aocUkMcxeqI"
   },
-  "cards/salutare.jpg": {
+  "cards/salutare.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/FR8X8-xenL0"
   },
-  "cards/invitare.jpg": {
+  "cards/invitare.webp": {
     "credit": "Mediamodifier / Unsplash",
     "source": "https://unsplash.com/photos/ehI8qokwP7s"
   },
-  "cards/trasferirsi.jpg": {
+  "cards/trasferirsi.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/wS40ELZROLE"
   },
-  "cards/compilare.jpg": {
+  "cards/compilare.webp": {
     "credit": "Kelly Sikkema / Unsplash",
     "source": "https://unsplash.com/photos/SiOW0btU0zk"
   },
-  "cards/riparare.jpg": {
+  "cards/riparare.webp": {
     "credit": "Bohdan Kadun / Unsplash",
     "source": "https://unsplash.com/photos/d284XSho6gU"
   },
-  "cards/aspettare.jpg": {
+  "cards/aspettare.webp": {
     "credit": "Luis Pinho / Unsplash",
     "source": "https://unsplash.com/photos/Gruo-xYKD9k"
   },
-  "cards/portare.jpg": {
+  "cards/portare.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/lbOaKbGNcrk"
   },
-  "cards/aiutare.jpg": {
+  "cards/aiutare.webp": {
     "credit": "Age Cymru / Unsplash",
     "source": "https://unsplash.com/photos/bSXk1lOp8T0"
   },
-  "cards/firmare.jpg": {
+  "cards/firmare.webp": {
     "credit": "Scott Graham / Unsplash",
     "source": "https://unsplash.com/photos/OQMZwNd3ThU"
   },
-  "cards/aprire.jpg": {
+  "cards/aprire.webp": {
     "credit": "Jan Tinneberg / Unsplash",
     "source": "https://unsplash.com/photos/tVIv23vcuz4"
   },
-  "cards/spiegare.jpg": {
+  "cards/spiegare.webp": {
     "credit": "ThisisEngineering / Unsplash",
     "source": "https://unsplash.com/photos/DbLlKd8u2Rw"
   },
-  "cards/abbracciare.jpg": {
+  "cards/abbracciare.webp": {
     "credit": "Priscilla Du Preez / Unsplash",
     "source": "https://unsplash.com/photos/9vHPCKymSh0"
   },
-  "cards/ballare.jpg": {
+  "cards/ballare.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/pgKPP7r8l7Y"
   },
-  "cards/bussare.jpg": {
+  "cards/bussare.webp": {
     "credit": "林生 黄 / Unsplash",
     "source": "https://unsplash.com/photos/yx6-oS9EXeQ"
   },
-  "cards/cantare.jpg": {
+  "cards/cantare.webp": {
     "credit": "Josias Garibay / Unsplash",
     "source": "https://unsplash.com/photos/2oC8EdyZ21s"
   },
-  "cards/correre.jpg": {
+  "cards/correre.webp": {
     "credit": "Arnaud STECKLE / Unsplash",
     "source": "https://unsplash.com/photos/NUkrKjQXRgE"
   },
-  "cards/dormire.jpg": {
+  "cards/dormire.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/k1gJ1x8e81o"
   },
-  "cards/insegnare.jpg": {
+  "cards/insegnare.webp": {
     "credit": "Adam Winger / Unsplash",
     "source": "https://unsplash.com/photos/7fF0iei80AQ"
   },
-  "cards/arrabbiarsi.jpg": {
+  "cards/arrabbiarsi.webp": {
     "credit": "Vitaly Gariev / Unsplash",
     "source": "https://unsplash.com/photos/2NU8l2jDrIk"
   },
-  "cards/annoiarsi.jpg": {
+  "cards/annoiarsi.webp": {
     "credit": "Adrian Swancar / Unsplash",
     "source": "https://unsplash.com/photos/roCfgvkBLVY"
   },
-  "cards/condividere.jpg": {
+  "cards/condividere.webp": {
     "credit": "Juan Pablo Lara / Unsplash",
     "source": "https://unsplash.com/photos/h0T3O31gEv4"
   },
-  "cards/aperto.jpg": {
+  "cards/aperto.webp": {
     "credit": "Tim Mossholder / Unsplash",
     "source": "https://unsplash.com/photos/4TsDHnlUfqc"
   },
-  "cards/pieno.jpg": {
+  "cards/pieno.webp": {
     "credit": "Nolan Simmons / Unsplash",
     "source": "https://unsplash.com/photos/gY4vFNK5ky8"
   },
-  "cards/tranquillo.jpg": {
+  "cards/tranquillo.webp": {
     "credit": "Nejc Soklič / Unsplash",
     "source": "https://unsplash.com/photos/2x8gR0aRQPo"
   },
-  "cards/rumoroso.jpg": {
+  "cards/rumoroso.webp": {
     "credit": "Derek Lee / Unsplash",
     "source": "https://unsplash.com/photos/C031beKcwdQ"
   },
-  "cards/luminoso.jpg": {
+  "cards/luminoso.webp": {
     "credit": "Julia / Unsplash",
     "source": "https://unsplash.com/photos/skAv-NHClaE"
   },
-  "cards/nonno.jpg": {
+  "cards/nonno.webp": {
     "credit": "Ekaterina Shakharova / Unsplash",
     "source": "https://unsplash.com/photos/L4nwL3195U0"
   },
-  "cards/compagno.jpg": {
+  "cards/compagno.webp": {
     "credit": "Becca Tapert / Unsplash",
     "source": "https://unsplash.com/photos/kYh-O1Jk7EE"
   },
-  "cards/volontario.jpg": {
+  "cards/volontario.webp": {
     "credit": "Joel Muniz / Unsplash",
     "source": "https://unsplash.com/photos/A4Ax1ApccfA"
   },
-  "cards/fila.jpg": {
+  "cards/fila.webp": {
     "credit": "Levi Jones / Unsplash",
     "source": "https://unsplash.com/photos/n0CTq0rroso"
   },
-  "cards/chiedere-informazioni.jpg": {
+  "cards/chiedere-informazioni.webp": {
     "credit": "Jametlene Reskp / Unsplash",
     "source": "https://unsplash.com/photos/b1VDquOq90w"
   },
-  "cards/di-mattina.jpg": {
+  "cards/di-mattina.webp": {
     "credit": "Sixteen Miles Out / Unsplash",
     "source": "https://unsplash.com/photos/NSDC6XTcF3M"
   },
-  "cards/di-sera.jpg": {
+  "cards/di-sera.webp": {
     "credit": "dominik hofbauer / Unsplash",
     "source": "https://unsplash.com/photos/AaceTp_LRAM"
+  },
+  "cards/caricatore.webp": {
+    "credit": "Andreas Haslinger / Unsplash",
+    "source": "https://unsplash.com/photos/W9Z87k4hV08"
+  },
+  "cards/videochiamata.webp": {
+    "credit": "Dylan Ferreira / Unsplash",
+    "source": "https://unsplash.com/photos/HJmxky8Fvmo"
+  },
+  "cards/tastiera.webp": {
+    "credit": "Sebastian Bednarek / Unsplash",
+    "source": "https://unsplash.com/photos/x2Z0uNj-Quo"
+  },
+  "cards/cuffie.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/KKOAE8q2iKs"
+  },
+  "cards/fare-fotografie.webp": {
+    "credit": "Michael Henry / Unsplash",
+    "source": "https://unsplash.com/photos/5OyGRn_r9Y4"
+  },
+  "cards/taglio.webp": {
+    "credit": "Michael DeMoya / Unsplash",
+    "source": "https://unsplash.com/photos/J99pG-3RHwc"
+  },
+  "cards/barba.webp": {
+    "credit": "Mr Shave / Unsplash",
+    "source": "https://unsplash.com/photos/4k60yfGy7fU"
+  },
+  "cards/orario.webp": {
+    "credit": "L N / Unsplash",
+    "source": "https://unsplash.com/photos/hjEvgSDpCoU"
+  },
+  "cards/entrare.webp": {
+    "credit": "Milo Bauman / Unsplash",
+    "source": "https://unsplash.com/photos/36kkkG28oN0"
+  },
+  "cards/pagare.webp": {
+    "credit": "Towfiqu barbhuiya / Unsplash",
+    "source": "https://unsplash.com/photos/HNPrWOH2Z8U"
+  },
+  "cards/amico.webp": {
+    "credit": "Baylee Gramling / Unsplash",
+    "source": "https://unsplash.com/photos/aMPjULm0XzI"
+  },
+  "cards/consegna-a-domicilio.webp": {
+    "credit": "Jack Krzysik / Unsplash",
+    "source": "https://unsplash.com/photos/h1p9F7HZtnU"
+  },
+  "cards/alzarsi.webp": {
+    "credit": "bruce mars / Unsplash",
+    "source": "https://unsplash.com/photos/wBuPCQiweuA"
+  },
+  "cards/dipendente.webp": {
+    "credit": "ZBRA Marketing / Unsplash",
+    "source": "https://unsplash.com/photos/N4AK7Vy1McM"
+  },
+  "cards/datore-di-lavoro.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/8k5j5z6ZYT4"
+  },
+  "cards/numero-verde.webp": {
+    "credit": "Charanjeet Dhiman / Unsplash",
+    "source": "https://unsplash.com/photos/mHusyBu4bxM"
+  },
+  "cards/offerta.webp": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/SNfWzvh7yiM"
+  },
+  "cards/associazione.webp": {
+    "credit": "Ismael Paramo / Unsplash",
+    "source": "https://unsplash.com/photos/Cns0h4ypRyA"
+  },
+  "cards/cittadino.webp": {
+    "credit": "Gabriella Clare Marino / Unsplash",
+    "source": "https://unsplash.com/photos/ScDCa7KnqC4"
+  },
+  "cards/straniero.webp": {
+    "credit": "Nick Seagrave / Unsplash",
+    "source": "https://unsplash.com/photos/1tpLdmxki-c"
+  },
+  "cards/modulistica.webp": {
+    "credit": "2H Media / Unsplash",
+    "source": "https://unsplash.com/photos/spScdgWY-_c"
+  },
+  "cards/controllare.webp": {
+    "credit": "Amina Atar / Unsplash",
+    "source": "https://unsplash.com/photos/Mqc-m8kgxkg"
+  },
+  "cards/suonare-il-campanello.webp": {
+    "credit": "the blowup / Unsplash",
+    "source": "https://unsplash.com/photos/i3aWyVDKAVg"
+  },
+  "cards/organizzare.webp": {
+    "credit": "Renáta-Adrienn / Unsplash",
+    "source": "https://unsplash.com/photos/ebvCsRypmxM"
+  },
+  "cards/scegliere.webp": {
+    "credit": "Raquel Martínez / Unsplash",
+    "source": "https://unsplash.com/photos/SQM0sS0htzw"
+  },
+  "cards/partecipare.webp": {
+    "credit": "Kat von Wood / Unsplash",
+    "source": "https://unsplash.com/photos/W1HWLCLDeN4"
+  },
+  "cards/frequentare.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/RDf6Cvns88Q"
+  },
+  "cards/fresco.webp": {
+    "credit": "Randy Fath / Unsplash",
+    "source": "https://unsplash.com/photos/5aJVJvJ9rG8"
+  },
+  "cards/comodo.webp": {
+    "credit": "Adrian Swancar / Unsplash",
+    "source": "https://unsplash.com/photos/imAfCYq7KH0"
+  },
+  "cards/puntuale.webp": {
+    "credit": "Jaelynn Castillo / Unsplash",
+    "source": "https://unsplash.com/photos/xfNeB1stZ_0"
+  },
+  "cards/lavarsi.webp": {
+    "credit": "kevin turcios / Unsplash",
+    "source": "https://unsplash.com/photos/iY57M792MeA"
+  },
+  "cards/tornare-a-casa.webp": {
+    "credit": "Jakub Żerdzicki / Unsplash",
+    "source": "https://unsplash.com/photos/3HfGnyPfWqQ"
+  },
+  "cards/sognare.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/VsPUVN5QlVY"
+  },
+  "cards/imparare.webp": {
+    "credit": "Jeswin Thomas / Unsplash",
+    "source": "https://unsplash.com/photos/-hgJu2ykh4E"
+  },
+  "cards/spendere.webp": {
+    "credit": "Iuliia Pilipeichenko / Unsplash",
+    "source": "https://unsplash.com/photos/uaWMyAIpF2g"
+  },
+  "cards/risparmiare.webp": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/EmGF98ckNSU"
+  },
+  "cards/rispondere.webp": {
+    "credit": "Lynn Van den Broeck / Unsplash",
+    "source": "https://unsplash.com/photos/wIrTa_D3uNU"
+  },
+  "cards/raccontare.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/3jPqcPmtDKI"
+  },
+  "cards/mandare.webp": {
+    "credit": "Mihai Moisa / Unsplash",
+    "source": "https://unsplash.com/photos/Mz1IUOgOvKU"
+  },
+  "cards/incontrare.webp": {
+    "credit": "Joshua Koblin / Unsplash",
+    "source": "https://unsplash.com/photos/oAbvkTcystE"
+  },
+  "cards/ringraziare.webp": {
+    "credit": "Wilhelm Gunkel / Unsplash",
+    "source": "https://unsplash.com/photos/L04Kczg_Jvs"
+  },
+  "cards/preoccuparsi.webp": {
+    "credit": "BĀBI / Unsplash",
+    "source": "https://unsplash.com/photos/NW61v3xF0-0"
+  },
+  "cards/fermarsi.webp": {
+    "credit": "Nensi Patel / Unsplash",
+    "source": "https://unsplash.com/photos/2CuelIGEFEg"
+  },
+  "cards/numero.webp": {
+    "credit": "Rosie Sun / Unsplash",
+    "source": "https://unsplash.com/photos/IPcGLLgcABk"
+  },
+  "cards/prenotare-online.webp": {
+    "credit": "Content Pixie / Unsplash",
+    "source": "https://unsplash.com/photos/wnaNPxM6bn8"
+  },
+  "cards/sito-web.webp": {
+    "credit": "Carriza Maiquez / Unsplash",
+    "source": "https://unsplash.com/photos/RTdvy9izXvw"
+  },
+  "cards/nipote.webp": {
+    "credit": "Isaac Quesada / Unsplash",
+    "source": "https://unsplash.com/photos/FiIgXyC3t84"
+  },
+  "cards/ricongiungimento-familiare.webp": {
+    "credit": "Gylain Omer / Unsplash",
+    "source": "https://unsplash.com/photos/bZg_EjTYMTM"
+  },
+  "cards/prenotazione.webp": {
+    "credit": "Christiann Koepke / Unsplash",
+    "source": "https://unsplash.com/photos/dQyS2pMYtok"
+  },
+  "cards/piega.webp": {
+    "credit": "Baylee Gramling / Unsplash",
+    "source": "https://unsplash.com/photos/MMz03PyCOZg"
+  },
+  "cards/umido.webp": {
+    "credit": "Kristaps Ungurs / Unsplash",
+    "source": "https://unsplash.com/photos/PHUp7DRsucw"
+  },
+  "cards/secco.webp": {
+    "credit": "redcharlie / Unsplash",
+    "source": "https://unsplash.com/photos/HxxmKwvUbgI"
+  },
+  "cards/baciare.webp": {
+    "credit": "Andriyko Podilnyk / Unsplash",
+    "source": "https://unsplash.com/photos/yhk_zsfgw0g"
+  },
+  "cards/aggiungere.webp": {
+    "credit": "Becca Tapert / Unsplash",
+    "source": "https://unsplash.com/photos/RjmGzTg4_mw"
+  },
+  "cards/accompagnare.webp": {
+    "credit": "micheile henderson / Unsplash",
+    "source": "https://unsplash.com/photos/PpZasS086os"
   }
 }

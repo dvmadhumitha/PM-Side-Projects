@@ -8,6 +8,7 @@
  */
 import * as S from 'react';
 import { matchesModelAnswer } from './lib/answers.js';
+import { LEVEL_SPEECH, LEVEL_STANDARD, examinerFor } from './exams/examiner.js';
 import { leaderLine, placeLabels, spreadDots } from './shell/label-layout.js';
 import LoadingPhrase from './shell/LoadingPhrase.jsx';
 import { AnswerScore, CelebrationCard, CHEER_FROM } from './shell/celebrate.jsx';
@@ -115,7 +116,7 @@ var T = c({
   E = practiceTest1ListeningStatementsData,
   D = practiceTest1ClozeData,
   te = practiceTest1MatchingData,
-  ne = `<img src="/PM-Side-Projects/cils-app/img/scenes/parco-fontana.jpg" alt="Un parco in città: un grande albero, una fontana, due ragazzi seduti sotto l'albero e persone sulle panchine" loading="lazy"><span class="imgbox-credit">Foto: Rebecca Winter / Unsplash</span>`,
+  ne = `<img src="/PM-Side-Projects/cils-app/img/scenes/parco-fontana.webp" alt="Un parco in città: un grande albero, una fontana, due ragazzi seduti sotto l'albero e persone sulle panchine" loading="lazy"><span class="imgbox-credit">Foto: Rebecca Winter / Unsplash</span>`,
   re = [
     `Ciao! Domani è il mio compleanno e faccio una piccola festa a casa mia. Vuoi venire?`,
     `Buongiorno, sono il suo vicino di casa. Domani aspetto un pacco ma non ci sono. Può ritirarlo lei, per favore?`,
@@ -8749,7 +8750,18 @@ function aiOutcome(e, t, n) {
 function Ai() {
   return !!AI_ENDPOINT;
 }
-/* Marks a written answer like a CILS A2 writing examiner (the Writing screen). */
+/* The exam and level the learner chose: every AI examiner works to them (see
+   src/exams/examiner.js). */
+function examNow() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(`exam_choice`));
+  } catch {}
+  return examinerFor(saved);
+}
+var examinerName = (x) => x.name + (x.module ? ` (${x.module})` : ``);
+
+/* Marks a written answer like a writing examiner of the chosen exam and level (the Writing screen). */
 async function ji(e, t) {
   let n;
   try {
@@ -8757,7 +8769,7 @@ async function ji(e, t) {
       [
         {
           role: `user`,
-          content: `You are a CILS A2 (integrazione) writing examiner. Mark this learner's text realistically: A2 is elementary, so small slips are normal; judge above all whether the message does the task clearly.
+          content: `You are a ${examinerName(examNow())} writing examiner. Mark this learner's text realistically against CEFR ${examNow().level}: ${LEVEL_STANDARD[examNow().level]} Judge above all whether the text does the task clearly.
 
 Task (${t.type}, level ${Fi[t.level] || t.level}): ${t.prompt}
 Target length: ${t.wordTarget ? t.wordTarget.join(`–`) : `30–60`} words. The learner wrote ${F(e)} words.
@@ -8774,11 +8786,11 @@ Respond ONLY with valid JSON in exactly this shape:
   "esito": "promosso" | "borderline" | "non promosso",
   "verdict": "<one honest, encouraging sentence in English>",
   "scores": { "adeguatezza": <1-5 task done>, "grammatica": <1-5>, "lessico": <1-5>, "ortografia": <1-5 spelling and punctuation> },
-  "corrected": "<the learner's whole text corrected, keeping their ideas and an A2 level>",
+  "corrected": "<the learner's whole text corrected, keeping their ideas and a ${examNow().level} level>",
   "sentences": [ { "original": "<one sentence exactly as written>", "corrected": "<that sentence corrected>", "rating": "good" | "weak" | "error", "mistakes": ["<short English explanation with the Italian fix>"] } ],
   "strengths": ["<short specific point in English>"],
   "tip": "<one concrete thing to practise next, in English>",
-  "overall": "<a natural A2 model version of the whole text, in Italian>"
+  "overall": "<a natural ${examNow().level} model version of the whole text, in Italian>"
 }
 Rules: one entry in "sentences" for every sentence, in order; "mistakes" is empty for good sentences; esito is promosso from 6, borderline from 5 to 5.9, non promosso below 5. If the text is not in Italian or ignores the task, give low scores and say so in the verdict.`,
         },
@@ -8819,7 +8831,7 @@ async function Mi(e, t, n, r = ``) {
       [
         {
           role: `user`,
-          content: `You are checking an Italian learner's translation (CILS A2 level).
+          content: `You are checking an Italian learner's translation (${examinerName(examNow())}, CEFR ${examNow().level}).
 English sentence: "${e}"
 Model translation: "${n}"
 Grammar point being practised: ${r || `general`}
@@ -8854,7 +8866,7 @@ Respond ONLY with valid JSON:
         tip: aiText(a.tip),
       };
 }
-/* Marks a spoken answer (a speech-to-text transcript) like a CILS A2 oral examiner (the Speaking screen). */
+/* Marks a spoken answer (a speech-to-text transcript) like an oral examiner of the chosen exam and level (the Speaking screen). */
 async function Ni(e, t) {
   let n;
   try {
@@ -8862,7 +8874,7 @@ async function Ni(e, t) {
       [
         {
           role: `user`,
-          content: `You are a CILS A2 (integrazione) oral examiner. The learner answered a speaking task. The text is a speech-to-text transcript (or typed), so ignore punctuation, capitals and accents and judge the Italian itself. A2 is elementary: be realistic and encouraging.
+          content: `You are a ${examinerName(examNow())} oral examiner. The learner answered a speaking task. The text is a speech-to-text transcript (or typed), so ignore punctuation, capitals and accents and judge the Italian itself. Judge it against CEFR ${examNow().level}: ${LEVEL_STANDARD[examNow().level]} Be realistic and encouraging.
 
 Task (${t.type}): ${t.prompt}
 Cue shown to the learner: ${t.cue}
@@ -8881,7 +8893,7 @@ Respond ONLY with valid JSON in exactly this shape:
   "verdict": "<one honest, encouraging sentence in English>",
   "corrections": [ { "said": "<the learner's words>", "better": "<correct, natural Italian>", "why": "<short English reason>" } ],
   "tip": "<one concrete thing to do on the next attempt, in English>",
-  "overall": "<a natural A2 answer to the task in Italian, 3 to 5 sentences, close to what the learner wanted to say>"
+  "overall": "<a natural ${examNow().level} answer to the task in Italian, 3 to 5 sentences, close to what the learner wanted to say>"
 }
 Rules: at most 5 corrections, most important first; if there were no real errors, use corrections to show 1 or 2 richer ways to say their sentences. esito is promosso when the average score is 3 or more, borderline from 2.5 to 2.9, otherwise non promosso.`,
         },
@@ -10809,7 +10821,7 @@ function _a({ onDone: e }) {
      (0, w.jsxs)(`div`, {
       className: `gate-photo`,
       children: [
-        (0, w.jsx)(`img`, { src: `/PM-Side-Projects/cils-app/img/regions/toscana.jpg`, alt: `` }),
+        (0, w.jsx)(`img`, { src: `/PM-Side-Projects/cils-app/img/regions/toscana.webp`, alt: `` }),
         (0, w.jsx)(`div`, { className: `gate-scrim`, 'aria-hidden': !0 }),
         (0, w.jsxs)(`div`, {
           className: `gate-brand`,
@@ -12241,12 +12253,14 @@ function Ha() {
 var Ua = examinerScenariosData,
   Wa = 7;
 function Ga(e) {
-  return `Sei ${e.persona.name}, cioè ${e.examinerRole}, in un role-play dell'esame orale CILS A2 (livello A2 QCER, modulo integrazione). L'utente interpreta questo ruolo: "${e.you}" (${e.userRole}).
+  let x = examNow(),
+    most = x.level === `B1` || x.level === `B2` ? 3 : 2;
+  return `Sei ${e.persona.name}, cioè ${e.examinerRole}, in un role-play dell'esame orale ${x.base}${x.module ? `, modulo ${x.module}` : ``} (livello ${x.level} del QCER). L'utente interpreta questo ruolo: "${e.you}" (${e.userRole}).
 
 REGOLE FERREE:
 - Resta SEMPRE nel personaggio di ${e.persona.name}. Non dire MAI di essere un'intelligenza artificiale o un esaminatore: sei il personaggio della scena.
-- Parla SOLO italiano. Livello A2: frasi corte e chiare, lessico quotidiano, presente/passato prossimo. Niente congiuntivo, niente frasi lunghe.
-${e.lead === `user` ? `- IN QUESTA SCENA È L'UTENTE CHE FA LE DOMANDE (come all'esame CILS quando il candidato deve chiedere informazioni). Tu sei chi RISPONDE: risposte brevi, concrete e realistiche (max 2 frasi), e NON trasformare la scena in un'intervista. Se l'utente si blocca o resta vago, invitalo gentilmente a chiedere ("Mi dica pure", "Vuole sapere altro?").` : `- Una sola domanda o battuta per turno. Massimo 2 frasi per risposta.`}
+- Parla SOLO italiano. ${LEVEL_SPEECH[x.level]}
+${e.lead === `user` ? `- IN QUESTA SCENA È L'UTENTE CHE FA LE DOMANDE (come all'esame quando il candidato deve chiedere informazioni). Tu sei chi RISPONDE: risposte brevi, concrete e realistiche (max ${most} frasi), e NON trasformare la scena in un'intervista. Se l'utente si blocca o resta vago, invitalo gentilmente a chiedere ("Mi dica pure", "Vuole sapere altro?").` : `- Una sola domanda o battuta per turno. Massimo ${most} frasi per risposta.`}
 - Se l'utente non capisce o risponde in modo confuso, riformula più semplicemente. Non correggere gli errori durante la conversazione.
 - Se l'utente fa errori, capisci comunque l'intenzione e prosegui naturalmente nella scena.
 - Dopo circa ${Wa} scambi, concludi gentilmente la conversazione (saluta o ringrazia), sempre nel personaggio.
@@ -12275,19 +12289,20 @@ async function Ja(e, t) {
   ).trim();
 }
 async function Ya(e, t) {
-  let n = t.map((t) => (t.role === `examiner` ? e.persona.name + `: ` : `Candidato: `) + t.text).join(`
+  let x = examNow(),
+    n = t.map((t) => (t.role === `examiner` ? e.persona.name + `: ` : `Candidato: `) + t.text).join(`
 `),
     r = await qa(
       [
         {
           role: `user`,
-          content: `You are a CILS A2 oral examiner. Below is the transcript of a roleplay ("${e.label}" — ${e.desc}). The candidate was playing this role: "${e.you}". The other speaker (${e.persona.name}) is the character, not the candidate. Evaluate ONLY the candidate's turns against the CEFR A2 speaking standard (interact in simple routine tasks, exchange direct information, basic sentence patterns).
+          content: `You are a ${examinerName(x)} oral examiner. Below is the transcript of a roleplay ("${e.label}" — ${e.desc}). The candidate was playing this role: "${e.you}". The other speaker (${e.persona.name}) is the character, not the candidate. Evaluate ONLY the candidate's turns against the CEFR ${x.level} speaking standard. ${LEVEL_STANDARD[x.level]}
 
-This is a spoken transcript (speech-to-text): IGNORE punctuation, accents and capitalisation — judge the ITALIAN itself. Grade REALISTICALLY and holistically, as a real CILS A2 examiner would: A2 is elementary and errors are EXPECTED and TOLERATED. What matters most is whether the candidate kept the conversation going, understood the questions, and got their meaning across. A candidate who interacts and is understandable PASSES, even with several grammar mistakes. Only lower the score substantially for frequent meaning-blocking errors, one-word answers, or ignoring the character's questions. Do NOT be a perfectionist about small slips.
+This is a spoken transcript (speech-to-text): IGNORE punctuation, accents and capitalisation — judge the ITALIAN itself. Grade REALISTICALLY and holistically, as a real ${examinerName(x)} examiner would, against what a ${x.level} candidate can do. What matters most is whether the candidate kept the conversation going, understood the questions, and got their meaning across at that level. ${x.level === `A1` || x.level === `A2` ? `A candidate who interacts and is understandable PASSES, even with several grammar mistakes. Only lower the score substantially for frequent meaning-blocking errors, one-word answers, or ignoring the character's questions.` : `At ${x.level} a pass also needs connected, developed answers (reasons, examples, details) and a range of language; lower the score for short or bare answers, a narrow range, or errors that blur the meaning.`} Do NOT be a perfectionist about small slips.
 ${
   e.lead === `user`
     ? `
-IMPORTANT: in this roleplay the CANDIDATE was supposed to ASK the questions and drive the conversation (a CILS "chiedere informazioni" task). Score "interazione" mainly on whether they asked clear, polite questions, followed up on the answers, and got the information they needed. Not asking questions at all is the main failure mode here.`
+IMPORTANT: in this roleplay the CANDIDATE was supposed to ASK the questions and drive the conversation (a "chiedere informazioni" task, as in the exam). Score "interazione" mainly on whether they asked clear, polite questions, followed up on the answers, and got the information they needed. Not asking questions at all is the main failure mode here.`
     : ``
 }
 
@@ -12302,18 +12317,18 @@ Respond ONLY with valid JSON (no markdown fences):
 {
   "scores": {
     "comprensione": <1-5, did they understand and answer what was asked>,
-    "lessico": <1-5, vocabulary range for A2>,
-    "grammatica": <1-5, grammatical control expected at A2 — some errors are normal (ignore accents/punctuation — spoken)>,
+    "lessico": <1-5, vocabulary range for ${x.level}>,
+    "grammatica": <1-5, grammatical control expected at ${x.level} — some errors are normal (ignore accents/punctuation — spoken)>,
     "interazione": <1-5, did they keep the conversation going, ask back, use polite forms>
   },
-  "verdict": "<one sentence: would this pass the A2 oral? honest but encouraging>",
+  "verdict": "<one sentence: would this pass the ${examinerName(x)} oral? honest but encouraging>",
   "turns": [
     {
       "question": "<the character's question this turn>",
       "said": "<exactly what the candidate answered>",
-      "rating": "good" | "weak" | "error" | "blank",   // good = fine or minor A2 slips; weak = understandable but improvable; error = ONLY if broken/unclear; blank = nothing/one-word/off-topic
+      "rating": "good" | "weak" | "error" | "blank",   // good = fine or minor ${x.level} slips; weak = understandable but improvable; error = ONLY if broken/unclear; blank = nothing/one-word/off-topic
 
-      "better": "<a natural, correct A2 answer they could have given — always provide one, even if theirs was good (show a richer version)>",
+      "better": "<a natural, correct ${x.level} answer they could have given — always provide one, even if theirs was good (show a richer version)>",
       "note": "<short English explanation: what was missing/wrong, or why it worked>"
     }
   ],
@@ -12370,7 +12385,10 @@ function eo({ scenario: e, onExit: t }) {
   }
   ((0, S.useEffect)(() => (T(e.opening), () => M()), []),
     (0, S.useEffect)(() => {
-      x.current?.scrollIntoView({ behavior: `smooth`, block: `end` });
+      // Only the chat box scrolls to its newest line: scrollIntoView also moved
+      // the page, back to the top, after every reply.
+      let box = x.current?.parentElement;
+      box && box.scrollTo({ top: box.scrollHeight, behavior: `smooth` });
     }, [n, c, i]));
   let ee = n.filter((e) => e.role === `user`).length;
   async function E(t) {
@@ -13158,7 +13176,7 @@ var co = c({
   uo = practiceTest2ListeningStatementsData,
   fo = practiceTest2ClozeData,
   po = practiceTest2MatchingData,
-  L = `<img src="/PM-Side-Projects/cils-app/img/scenes/in-cucina.jpg" alt="Una cucina moderna: una ragazza cucina, sul tavolo ci sono limoni, insalata e pentole arancioni" loading="lazy"><span class="imgbox-credit">Foto: Jason Briscoe / Unsplash</span>`,
+  L = `<img src="/PM-Side-Projects/cils-app/img/scenes/in-cucina.webp" alt="Una cucina moderna: una ragazza cucina, sul tavolo ci sono limoni, insalata e pentole arancioni" loading="lazy"><span class="imgbox-credit">Foto: Jason Briscoe / Unsplash</span>`,
   mo = [
     `Ciao! Il prossimo fine settimana organizzo una gita in montagna con alcuni amici. Ti va di venire?`,
     `Gentile inquilino, le ricordiamo che il pagamento dell'affitto di questo mese non è ancora arrivato. La preghiamo di provvedere entro venerdì.`,
@@ -13180,7 +13198,7 @@ var co = c({
   go = practiceTest3ListeningStatementsData,
   _o = practiceTest3ClozeData,
   vo = practiceTest3MatchingData,
-  yo = `<img src="/PM-Side-Projects/cils-app/img/scenes/mercato.jpg" alt="Un mercato all'aperto in città: una bancarella di frutta e verdura, una signora e il venditore" loading="lazy"><span class="imgbox-credit">Foto: Teo Zac / Unsplash</span>`,
+  yo = `<img src="/PM-Side-Projects/cils-app/img/scenes/mercato.webp" alt="Un mercato all'aperto in città: una bancarella di frutta e verdura, una signora e il venditore" loading="lazy"><span class="imgbox-credit">Foto: Teo Zac / Unsplash</span>`,
   bo = [
     `Ciao! Non ti ho visto ieri a lezione di italiano. Ti è successo qualcosa? Come stai?`,
     `Nabil, esco tardi dal lavoro stasera. Puoi preparare tu qualcosa per cena per tutti e due?`,
@@ -13202,7 +13220,7 @@ var co = c({
   wo = practiceTest4ListeningStatementsData,
   To = practiceTest4ClozeData,
   Eo = practiceTest4MatchingData,
-  Do = `<div class="imgbox-pair"><figure><img src="/PM-Side-Projects/cils-app/img/scenes/famiglia.jpg" alt="Immagine 1, in casa: una famiglia, padre, madre e bambino, seduta sul divano in soggiorno" loading="lazy"><figcaption>Immagine 1 · In casa</figcaption></figure><figure><img src="/PM-Side-Projects/cils-app/img/scenes/via-negozi.jpg" alt="Immagine 2, in città: una via pedonale con negozi, una farmacia e persone che camminano" loading="lazy"><figcaption>Immagine 2 · In città</figcaption></figure></div><span class="imgbox-credit">Foto: Vitaly Gariev, Alain ROUILLER / Unsplash</span>`,
+  Do = `<div class="imgbox-pair"><figure><img src="/PM-Side-Projects/cils-app/img/scenes/famiglia.webp" alt="Immagine 1, in casa: una famiglia, padre, madre e bambino, seduta sul divano in soggiorno" loading="lazy"><figcaption>Immagine 1 · In casa</figcaption></figure><figure><img src="/PM-Side-Projects/cils-app/img/scenes/via-negozi.webp" alt="Immagine 2, in città: una via pedonale con negozi, una farmacia e persone che camminano" loading="lazy"><figcaption>Immagine 2 · In città</figcaption></figure></div><span class="imgbox-credit">Foto: Vitaly Gariev, Alain ROUILLER / Unsplash</span>`,
   Oo = practiceTest4WritingMessagesData,
   ko = practiceTest4WritingModelsData,
   Ao = (e) => e.script.map((e) => e[1]),
@@ -13785,7 +13803,7 @@ function Bo({ title: e, onHome: t }) {
   return (0, w.jsxs)(`header`, {
     className: `top`,
     children: [
-      (0, w.jsx)(`img`, { className: `top-photo`, src: `/PM-Side-Projects/cils-app/img/scenes/classe.jpg`, alt: `` }),
+      (0, w.jsx)(`img`, { className: `top-photo`, src: `/PM-Side-Projects/cils-app/img/scenes/classe.webp`, alt: `` }),
       (0, w.jsxs)(`div`, {
         className: `top-text`,
         children: [(0, w.jsx)(`p`, { children: `CILS A2 · Modulo Integrazione` }), (0, w.jsx)(`h1`, { children: e })],

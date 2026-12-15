@@ -28,7 +28,7 @@ import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx'
 import Sheet from './Sheet.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 const QUIZ_PHOTO = scene('biblioteca');
 
 /*

@@ -338,12 +338,14 @@ function ExamChip({ label, onClick }) {
   );
 }
 
-const scenePhoto = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scenePhoto = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 
 // "Parte A · Lettura" is too long for a small tile: keep the last part.
 const shortTitle = (paper) => paper.title.split(' · ').pop();
 
 const paperRoute = (paper) => `p-${paper.id}`;
+// Orale opens its hub (the exam's own tasks, Produzione, Esaminatore AI, Vita a Milano), every exam and level.
+const paperGo = (paper) => (paper.skill === 'orale' ? 'orale' : paperRoute(paper));
 
 // The papers Progressi draws a bar for, and the results that count for each.
 const SKILL_SECTIONS = { ascolto: ['ascolto'], lettura: ['lettura'], strutture: ['grammatica'], scrittura: ['scrittura'], orale: ['orale', 'conversazione'] };
@@ -362,7 +364,7 @@ function progressExam(current, legacy) {
   if (legacy) return { level: current.level, papers: A2_BARS };
   return {
     level: current.level,
-    papers: current.spec.papers.map((p) => ({ id: p.id, title: barLabel(p), sections: SKILL_SECTIONS[p.skill] || [p.skill], route: paperRoute(p) })),
+    papers: current.spec.papers.map((p) => ({ id: p.id, title: barLabel(p), sections: SKILL_SECTIONS[p.skill] || [p.skill], route: paperGo(p) })),
   };
 }
 
@@ -418,7 +420,7 @@ function ExamOggi({ spec, level, chip, onGo }) {
               photo={p.photo}
               title={shortTitle(p)}
               progress={items.length ? finished / items.length : null}
-              onClick={() => onGo(paperRoute(p))}
+              onClick={() => onGo(paperGo(p))}
             />
           );
         })}
@@ -513,7 +515,7 @@ function ExamProve({ spec, level, chip, onGo }) {
                 sub={paperTime(p)}
                 progress={items.length ? finished / items.length : null}
                 label={`${p.title}, ${paperTime(p)}: ${finished} di ${items.length} esercizi fatti`}
-                onClick={() => onGo(paperRoute(p))}
+                onClick={() => onGo(paperGo(p))}
               />
             );
           })}
@@ -624,14 +626,14 @@ function Parole({ onGo }) {
 // The screens under Orale: their header and where their back arrow goes.
 const ORALE_SCREENS = {
   'orale-produzione': {
-    photo: `${import.meta.env.BASE_URL}img/scenes/presentarsi.jpg`,
+    photo: `${import.meta.env.BASE_URL}img/scenes/presentarsi.webp`,
     overline: 'Monologue',
     title: 'Produzione',
     parent: 'orale',
     back: 'Torna a Orale',
   },
   'orale-esaminatore': {
-    photo: `${import.meta.env.BASE_URL}img/scenes/cortesia.jpg`,
+    photo: `${import.meta.env.BASE_URL}img/scenes/cortesia.webp`,
     overline: 'Role-play',
     title: 'Esaminatore AI',
     parent: 'orale',
@@ -781,8 +783,8 @@ export default function App() {
           overline={`${choiceLabel(current)} · ${paper.en}`}
           title={paper.title}
           blurb={paper.detail}
-          onBack={() => up('prove')}
-          backLabel="Torna alle prove"
+          onBack={() => up(paper.skill === 'orale' ? 'orale' : 'prove')}
+          backLabel={paper.skill === 'orale' ? 'Torna all’orale' : 'Torna alle prove'}
         />
         <div className="im-section-body">
           <div className="im-content">
@@ -793,19 +795,22 @@ export default function App() {
     );
   } else if (route === 'orale') {
     const section = PROVE_BY_ID.orale;
+    // Every exam and level: its own oral tasks first; the Guida describes the CILS A2 oral only.
+    const oral = legacy ? null : current.spec.papers.find((p) => p.skill === 'orale');
+    const first = oral && { route: paperRoute(oral), photo: `${import.meta.env.BASE_URL}img/scenes/classe.webp`, title: 'Prova d’esame', line: oral.detail };
     screen = (
       <div className="im-page flush">
         <PhotoHeader
           photo={section.photo}
           overline={section.en}
-          title={section.title}
+          title={oral ? oral.title : section.title}
           blurb={section.blurb}
           onBack={() => up('prove')}
           backLabel="Torna alle prove"
         />
         <div className="im-section-body">
           <div className="im-content">
-            <OraleHub onGo={go} />
+            <OraleHub onGo={go} first={first} guide={!oral} />
           </div>
         </div>
       </div>

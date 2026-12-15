@@ -28,7 +28,7 @@ import { takeOpenRequest } from '../shell/resume.js';
 import ExamChoice from './ExamChoice.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 
 // The section name an attempt is filed under in the progress records.
 const SECTION = { ascolto: 'ascolto', lettura: 'lettura', strutture: 'grammatica', scrittura: 'scrittura', orale: 'orale' };

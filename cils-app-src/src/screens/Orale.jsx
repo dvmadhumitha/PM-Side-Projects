@@ -16,7 +16,7 @@ import { EnToggle } from '../shell/english.jsx';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { TASK_COUNT, THEMES } from './Speaking.jsx';
 
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.jpg`;
+const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 
 // The hub's rows.
 export const ORALE_ROWS = [
@@ -76,10 +76,11 @@ function HubRow({ row, onGo }) {
   );
 }
 
-export function OraleHub({ onGo, extraRows = [] }) {
+// first: the chosen exam's own oral tasks (every exam but CILS A2); guide: CILS A2's Guida.
+export function OraleHub({ onGo, extraRows = [], first = null, guide = true }) {
   return (
     <ul className="pv-rows">
-      {[...ORALE_ROWS, ...extraRows, GUIDE_ROW].map((row) => (
+      {[first, ...ORALE_ROWS, ...extraRows, guide && GUIDE_ROW].filter(Boolean).map((row) => (
         <HubRow key={row.route} row={row} onGo={onGo} />
       ))}
     </ul>

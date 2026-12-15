@@ -865,7 +865,7 @@
     "instruction": "Look at each photo and choose the correct preposition of place, with its article when it needs one.",
     "items": [
       {
-        "visual": "<span class=\"gr-photo\" style=\"--x:40%;--y:62%;--z:1.45\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bar.jpg\" alt=\"Un cornetto, un piatto e un cappuccino su un tavolo di legno\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Gabriel Forsberg / Unsplash</span></span>",
+        "visual": "<span class=\"gr-photo\" style=\"--x:40%;--y:62%;--z:1.45\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bar.webp\" alt=\"Un cornetto, un piatto e un cappuccino su un tavolo di legno\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Gabriel Forsberg / Unsplash</span></span>",
         "q": "Il cornetto è ___ piatto.",
         "opts": [
           "sotto il",
@@ -878,7 +878,7 @@
         "explain": "\"Su\" + \"il\" becomes \"sul\": the croissant is on the plate. \"Sotto il\" would mean under it. Es: Il libro è sul tavolo."
       },
       {
-        "visual": "<span class=\"gr-photo\" style=\"--x:60%;--y:36%;--z:2.2\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bar.jpg\" alt=\"Una tazza di cappuccino, un piattino e un cornetto\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Gabriel Forsberg / Unsplash</span></span>",
+        "visual": "<span class=\"gr-photo\" style=\"--x:60%;--y:36%;--z:2.2\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bar.webp\" alt=\"Una tazza di cappuccino, un piattino e un cornetto\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Gabriel Forsberg / Unsplash</span></span>",
         "q": "Il piattino è ___ tazza.",
         "opts": [
           "sulla",
@@ -891,7 +891,7 @@
         "explain": "\"Sotto\" means under: the saucer is under the cup. \"Sulla\" would put it on top. Es: Il gatto dorme sotto il letto."
       },
       {
-        "visual": "<span class=\"gr-photo\" style=\"--x:36%;--y:55%;--z:1.3\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bagno.jpg\" alt=\"Un flacone di sapone, un rubinetto nero e un lavandino\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Andrea Davis / Unsplash</span></span>",
+        "visual": "<span class=\"gr-photo\" style=\"--x:36%;--y:55%;--z:1.3\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/bagno.webp\" alt=\"Un flacone di sapone, un rubinetto nero e un lavandino\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Andrea Davis / Unsplash</span></span>",
         "q": "Il sapone è ___ rubinetto.",
         "opts": [
           "sul",
@@ -904,7 +904,7 @@
         "explain": "\"Accanto a\" means next to; with \"il rubinetto\" it becomes \"accanto al rubinetto\". Es: La sedia è accanto al tavolo."
       },
       {
-        "visual": "<span class=\"gr-photo\" style=\"--x:12%;--y:80%;--z:1.9\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/in-cucina.jpg\" alt=\"Una ragazza in cucina: una padella arancione, dei limoni e una pentola\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Jason Briscoe / Unsplash</span></span>",
+        "visual": "<span class=\"gr-photo\" style=\"--x:12%;--y:80%;--z:1.9\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/in-cucina.webp\" alt=\"Una ragazza in cucina: una padella arancione, dei limoni e una pentola\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Jason Briscoe / Unsplash</span></span>",
         "q": "L'insalata è ___ padella.",
         "opts": [
           "accanto alla",
@@ -917,7 +917,7 @@
         "explain": "\"Dentro\" means inside: the salad is in the pan (\"nella padella\" says the same). \"Accanto alla\" would mean next to it. Es: Le chiavi sono dentro la borsa."
       },
       {
-        "visual": "<span class=\"gr-photo\" style=\"--x:50%;--y:55%;--z:1.0\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/ufficio.jpg\" alt=\"Una sedia, una scrivania con un computer portatile e una finestra\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Mikey Harris / Unsplash</span></span>",
+        "visual": "<span class=\"gr-photo\" style=\"--x:50%;--y:55%;--z:1.0\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/ufficio.webp\" alt=\"Una sedia, una scrivania con un computer portatile e una finestra\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Mikey Harris / Unsplash</span></span>",
         "q": "La sedia è ___ scrivania; la finestra è ___ computer.",
         "opts": [
           "davanti alla / dietro il",
@@ -930,7 +930,7 @@
         "explain": "\"Davanti a\" means in front of (with \"la scrivania\": davanti alla) and \"dietro\" means behind: the chair is in front of the desk, the window behind the computer. Swapping them describes the opposite. Es: Il cane è davanti alla porta; il gatto è dietro la porta."
       },
       {
-        "visual": "<span class=\"gr-photo\" style=\"--x:52%;--y:60%;--z:1.35\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/camera.jpg\" alt=\"Una camera da letto: un letto e due comodini\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Ali Moradi / Unsplash</span></span>",
+        "visual": "<span class=\"gr-photo\" style=\"--x:52%;--y:60%;--z:1.35\"><img src=\"/PM-Side-Projects/cils-app/img/scenes/camera.webp\" alt=\"Una camera da letto: un letto e due comodini\" loading=\"lazy\"><span class=\"gr-credit\">Foto: Ali Moradi / Unsplash</span></span>",
         "q": "Il letto è ___ due comodini.",
         "opts": [
           "sui",

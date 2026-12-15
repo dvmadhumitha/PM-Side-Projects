@@ -1414,6 +1414,33 @@
   background: rgba(255, 255, 255, 0.86);
 }
 
+/* A conversation fits above the tab bar: the chat takes the height that is
+   left and is the only part that scrolls, so the newest line, the microphone
+   and "Termina e valuta" stay in view. The card around it goes; the session
+   is the card (the evaluation keeps it). */
+.im-app .es-shell:has(> .es-session) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.im-app .es-shell > .es-session {
+  box-sizing: border-box;
+  height: calc(100dvh - 136px - env(safe-area-inset-bottom));
+}
+
+.im-app .es-session > :not(.es-chat) {
+  flex: none;
+}
+
+.im-app .es-shell > .es-session .es-chat {
+  flex: 1 1 0;
+  min-height: 120px;
+  max-height: none;
+}
+
 .im-app .es-msg {
   max-width: 100%;
   padding: 12px 14px;

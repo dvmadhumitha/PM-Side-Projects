@@ -31,7 +31,7 @@ check(order.replace(/['\s]/g, '') === VITA_CHAPTERS.map((c) => c.id).join(','), 
 
 for (const chapter of VITA_CHAPTERS) {
   const { id } = chapter;
-  check(existsSync(new URL(`../../cils-app/img/scenes/${chapter.photo}.jpg`, import.meta.url)), `${id}: photo ${chapter.photo} missing`);
+  check(existsSync(new URL(`../../cils-app/img/scenes/${chapter.photo}.webp`, import.meta.url)), `${id}: photo ${chapter.photo} missing`);
   check(new RegExp(`\\n    ${id}: \\{`).test(engine), `${id}: no chapter in engine.js`);
   check(Boolean(chapter.role && chapter.me), `${id}: role and me are needed for the AI`);
   for (const lvl of ['A2', 'B1']) {

@@ -13,7 +13,7 @@
       "emoji": "👨‍🏫"
     },
     "you": "Sei te stesso/a. Presentati: nome, da dove vieni, cosa fai, la tua famiglia.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#2E6B5E",
     "opening": "Buongiorno! Benvenuto. Come si chiama e di dove è?"
   },
@@ -30,7 +30,7 @@
       "emoji": "👩‍⚕️"
     },
     "you": "Sei un/una paziente: hai la febbre e mal di gola da due giorni.",
-    "scene": "medico.jpg",
+    "scene": "medico.webp",
     "accent": "#3E7CB1",
     "opening": "Buongiorno, si accomodi. Mi dica, che problema ha?"
   },
@@ -64,7 +64,7 @@
       "emoji": "👨‍💼"
     },
     "you": "Devi andare a Roma domani mattina. Compra il biglietto e chiedi orario e binario.",
-    "scene": "stazione.jpg",
+    "scene": "stazione.webp",
     "accent": "#4A6FA5",
     "opening": "Buongiorno, mi dica. Dove deve andare?"
   },
@@ -82,7 +82,7 @@
       "emoji": "👴"
     },
     "you": "Cerchi un appartamento per due persone, non troppo caro. Chiedi affitto, zona e quando vederlo.",
-    "scene": "soggiorno.jpg",
+    "scene": "soggiorno.webp",
     "accent": "#B07A3E",
     "opening": "Pronto? Sì, buongiorno. Chiama per l'annuncio dell'appartamento?"
   },
@@ -98,7 +98,7 @@
       "emoji": "🧔"
     },
     "you": "Sei un/una cliente abituale: ordini la colazione e fai due chiacchiere.",
-    "scene": "bar.jpg",
+    "scene": "bar.webp",
     "accent": "#A9703C",
     "opening": "Buongiorno! Il solito caffè, o oggi qualcosa di diverso?"
   },
@@ -115,7 +115,7 @@
       "emoji": "👩"
     },
     "you": "Sei perso/a. Chiedi dove è la farmacia più vicina e come arrivarci.",
-    "scene": "strada.jpg",
+    "scene": "strada.webp",
     "accent": "#5E8A6A",
     "opening": "Mi scusi, ha bisogno di aiuto? La vedo un po' persa."
   },
@@ -131,7 +131,7 @@
       "emoji": "👩‍💼"
     },
     "you": "Devi spedire un pacco a un amico e ritirare una raccomandata.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#C0603A",
     "opening": "Buongiorno, numero 42! Venga pure. Mi dica."
   },
@@ -147,7 +147,7 @@
       "emoji": "🧓"
     },
     "you": "Sei il nuovo inquilino/a del terzo piano. Saluti il vicino e fai due chiacchiere.",
-    "scene": "soggiorno.jpg",
+    "scene": "soggiorno.webp",
     "accent": "#7A6A9E",
     "opening": "Oh, buongiorno! Lei è quello nuovo del terzo piano, vero? Come si trova qui?"
   },
@@ -164,7 +164,7 @@
       "emoji": "🤵"
     },
     "you": "Hai prenotato un tavolo per due. Ordina la cena e alla fine chiedi il conto.",
-    "scene": "pasta.jpg",
+    "scene": "pasta.webp",
     "accent": "#B5473C",
     "opening": "Buonasera! Ha prenotato? Mi dice il nome, per favore?"
   },
@@ -196,7 +196,7 @@
       "emoji": "🧑‍💼"
     },
     "you": "Cerchi un lavoro part-time in un negozio. Parla di te, della tua esperienza e degli orari.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#4E6A8A",
     "opening": "Buongiorno, grazie di essere venuto. Allora, mi parli un po' di lei."
   },
@@ -213,7 +213,7 @@
       "emoji": "👩‍🏫"
     },
     "you": "Sei il genitore di Luca (8 anni). Chiedi come va a scuola e come sono i compiti.",
-    "scene": "classe.jpg",
+    "scene": "classe.webp",
     "accent": "#C98A2E",
     "opening": "Buongiorno! Lei è il papà o la mamma di Luca, vero? Prego, si sieda."
   },
@@ -230,7 +230,7 @@
       "emoji": "🧑‍💻"
     },
     "you": "Telefoni per prenotare una visita al museo per sabato. Chiedi orari e prezzo.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#5A7A9E",
     "opening": "Pronto, ufficio informazioni, buongiorno. Come posso aiutarla?"
   },
@@ -246,7 +246,7 @@
       "emoji": "👨‍💼"
     },
     "you": "Vuoi aprire un conto corrente. Rispondi alle domande e chiedi i documenti necessari.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#3E6B7A",
     "opening": "Buongiorno, prego, si accomodi. Mi dica, di cosa ha bisogno?"
   },
@@ -262,7 +262,7 @@
       "emoji": "👮"
     },
     "you": "Hai perso il portafoglio per strada. Spiega cosa è successo e chiedi aiuto.",
-    "scene": "strada.jpg",
+    "scene": "strada.webp",
     "accent": "#C0503A",
     "opening": "Mi scusi, la vedo preoccupata. È successo qualcosa?"
   },
@@ -279,7 +279,7 @@
       "emoji": "👨‍🌾"
     },
     "you": "Compri frutta e verdura per la settimana. Chiedi prezzi, quantità e qualità.",
-    "scene": "supermercato.jpg",
+    "scene": "supermercato.webp",
     "accent": "#7A9B3E",
     "opening": "Buongiorno signora... o signore! Guardi che belle queste pesche. Cosa le do?"
   },
@@ -297,7 +297,7 @@
       "emoji": "👩‍🏫"
     },
     "you": "Sei te stesso/a. Rispondi a domande sulla tua casa in Italia: con chi vivi, com'è la casa, qual è la tua stanza preferita.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#7A5A48",
     "opening": "Buongiorno, si accomodi. Iniziamo con una domanda semplice: con chi vive qui in Italia?"
   },
@@ -315,7 +315,7 @@
       "emoji": "👨‍🏫"
     },
     "you": "Sei te stesso/a. Parla del tuo tempo libero: cosa fai di solito nel weekend e quali sono i tuoi hobby.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#5A9E6E",
     "opening": "Buongiorno! Parliamo un po' del tempo libero. Cosa fa di solito nel fine settimana?"
   },
@@ -333,7 +333,7 @@
       "emoji": "🧑‍🏫"
     },
     "you": "Sei te stesso/a. Parla della città dove abiti e di come ti sposti per andare al lavoro.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#3A5A8A",
     "opening": "Buongiorno, benvenuto/a. Le faccio qualche domanda sulla città. Dove abita?"
   },
@@ -350,7 +350,7 @@
       "emoji": "🙋‍♀️"
     },
     "you": "Vuoi visitare un museo. Chiedi gli orari di apertura, il prezzo del biglietto e come arrivarci.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#2E8A9E",
     "opening": "Buongiorno! Mi dica pure."
   },
@@ -368,7 +368,7 @@
       "emoji": "👩‍💼"
     },
     "you": "Vuoi iscriverti a un corso d'italiano. Chiedi i giorni, gli orari, il costo e come iscriverti.",
-    "scene": "classe.jpg",
+    "scene": "classe.webp",
     "accent": "#8A5A9E",
     "opening": "Buongiorno, prego, si accomodi. Mi dica pure."
   },
@@ -386,7 +386,7 @@
       "emoji": "🗂️"
     },
     "you": "Cerchi lavoro come cameriere/a in un bar. Chiedi all'impiegato/a le offerte disponibili nella tua città e quali documenti servono per lavorare.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#9E7A3E",
     "opening": "Buongiorno, si accomodi pure. Mi dica, che tipo di lavoro cerca?"
   },
@@ -404,7 +404,7 @@
       "emoji": "🗃️"
     },
     "you": "Ti sei trasferito/a da due settimane in una nuova città. Vuoi iscriverti a un medico di base: rispondi alle domande e scegli un medico.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#3E8A6B",
     "opening": "Buongiorno, mi dica pure. Come posso aiutarla oggi?"
   },
@@ -422,7 +422,7 @@
       "emoji": "🚌"
     },
     "you": "Devi scendere in Via Rossi ma non sai a quale fermata. Chiedi informazioni all'autista: quale fermata, quanto tempo ci vuole e come si fa il biglietto.",
-    "scene": "strada.jpg",
+    "scene": "strada.webp",
     "accent": "#4E7A9E",
     "opening": "Buongiorno, prego, mi dica. Ha bisogno di aiuto?"
   },
@@ -457,7 +457,7 @@
       "emoji": "📋"
     },
     "you": "Sei momentaneamente disoccupato/a. Rispondi alle domande sui tuoi studi, le lingue che parli e le tue esperienze di lavoro.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#6A8A3E",
     "opening": "Certo, si accomodi. Allora, mi dica: cosa ha studiato?"
   },
@@ -474,7 +474,7 @@
       "emoji": "📞"
     },
     "you": "Sei bloccato/a alla stazione: i treni sono in sciopero. Chiama il responsabile, spiega perché sei in ritardo e cosa puoi fare fino al tuo arrivo.",
-    "scene": "stazione.jpg",
+    "scene": "stazione.webp",
     "accent": "#9E5A2E",
     "opening": "Pronto? Ciao, come mai non sei ancora arrivato/a? Ti stiamo aspettando."
   },
@@ -509,7 +509,7 @@
       "emoji": "👩‍🏫"
     },
     "you": "Rispondi con frasi complete e aggiungi sempre un perché: il tuo posto preferito, la stagione che preferisci, il tuo piatto preferito, dove vorresti viaggiare.",
-    "scene": "ufficio.jpg",
+    "scene": "ufficio.webp",
     "accent": "#6A8A5E",
     "opening": "Bene, parliamo un po' di lei. Qual è il suo posto preferito nella città dove vive?"
   }

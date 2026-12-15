@@ -145,6 +145,7 @@ export function VitaHome({ level, onBack }) {
           first={film}
           g={g}
           lvl={scriptLevel(level)}
+          level={level}
           onClose={() => {
             setFilm(null);
             setVersion((v) => v + 1);
@@ -180,13 +181,14 @@ function basicMarks(mine, lvl, lines) {
   };
 }
 
-async function markScene({ ep, lvl, npc, log }) {
+// goal: the learner's own level (the scene's script is A2 or B1, the marks follow the learner).
+async function markScene({ ep, lvl, npc, log, goal = lvl }) {
   const chapter = VITA_BY_ID[ep];
   const mine = log.filter((x) => x.who === 'P').map((x) => x.it);
   const lines = log.filter((x) => x.who === 'D').length;
   if (!aiOn()) return basicMarks(mine, lvl, lines);
   const script = log.map((x) => `${x.who === 'D' ? npc : 'Learner'}: ${x.it}`).join('\n');
-  const prompt = `You are an examiner for Italian speaking exams (CILS, CELI, PLIDA). A learner preparing level ${lvl} role-played ${chapter.me}, talking to ${chapter.role}. Assess ONLY the learner's lines, for level ${lvl}: is each reply clear, right for the situation, polite (Lei), and correct for ${lvl}? Be encouraging, concrete and brief.
+  const prompt = `You are an examiner for Italian speaking exams (CILS, CELI, PLIDA). A learner preparing level ${goal} role-played ${chapter.me}, talking to ${chapter.role}. Assess ONLY the learner's lines, for level ${goal}: is each reply clear, right for the situation, polite (Lei), and correct for ${lvl}? Be encouraging, concrete and brief.
 
 Transcript:
 ${script}
@@ -214,7 +216,7 @@ If the learner made no real errors, a correction may instead show a more natural
 
 /* ---------- the scene, above the tab bar ---------- */
 
-function VitaFilm({ first, g, lvl, onClose }) {
+function VitaFilm({ first, g, lvl, level, onClose }) {
   const [now, setNow] = useState({ ...first, run: 0 }); // the scene playing: id, mode, run
   const [phase, setPhase] = useState('film'); // film | marking | result | seen
   const [progress, setProgress] = useState(0);
@@ -281,7 +283,7 @@ function VitaFilm({ first, g, lvl, onClose }) {
           if (!end.turns) return;
           setPhase('marking');
           setProgress(1);
-          markScene(end).then((marks) => {
+          markScene({ ...end, goal: level || end.lvl }).then((marks) => {
             recordAttempt({ section: 'conversazione', taskId: `vita-${end.ep}`, score: marks.overall * 2, max: 10 });
             setResult({ ...marks, ep: end.ep });
             setPhase((p) => (p === 'marking' ? 'result' : p));

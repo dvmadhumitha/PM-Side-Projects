@@ -14,7 +14,9 @@
  *   PLIDA  "Quaderno delle specifiche" and sample papers, Società Dante Alighieri
  */
 
-const img = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
+// import.meta.env is there in the app's build; the tests read this file in Node.
+const BASE_URL = (import.meta.env && import.meta.env.BASE_URL) || '/';
+const img = (name) => `${BASE_URL}img/scenes/${name}.webp`;
 
 const PHOTO = {
   ascolto: img('stazione'),

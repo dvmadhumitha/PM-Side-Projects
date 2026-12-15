@@ -76,10 +76,11 @@ function HubRow({ row, onGo }) {
   );
 }
 
-export function OraleHub({ onGo, extraRows = [] }) {
+// first: the chosen exam's own oral tasks (every exam but CILS A2); guide: CILS A2's Guida.
+export function OraleHub({ onGo, extraRows = [], first = null, guide = true }) {
   return (
     <ul className="pv-rows">
-      {[...ORALE_ROWS, ...extraRows, GUIDE_ROW].map((row) => (
+      {[first, ...ORALE_ROWS, ...extraRows, guide && GUIDE_ROW].filter(Boolean).map((row) => (
         <HubRow key={row.route} row={row} onGo={onGo} />
       ))}
     </ul>

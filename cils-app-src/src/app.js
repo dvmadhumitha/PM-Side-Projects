@@ -12370,7 +12370,10 @@ function eo({ scenario: e, onExit: t }) {
   }
   ((0, S.useEffect)(() => (T(e.opening), () => M()), []),
     (0, S.useEffect)(() => {
-      x.current?.scrollIntoView({ behavior: `smooth`, block: `end` });
+      // Only the chat box scrolls to its newest line: scrollIntoView also moved
+      // the page, back to the top, after every reply.
+      let box = x.current?.parentElement;
+      box && box.scrollTo({ top: box.scrollHeight, behavior: `smooth` });
     }, [n, c, i]));
   let ee = n.filter((e) => e.role === `user`).length;
   async function E(t) {

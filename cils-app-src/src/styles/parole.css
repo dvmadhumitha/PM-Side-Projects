@@ -1233,3 +1233,14 @@
   color: var(--green);
   font-weight: 800;
 }
+
+/* Each turn's speaker: the Esaminatore AI chat's picture, by the turn's last line. */
+.im-app .pk-line {
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.im-app .pk-face-gap {
+  flex: none;
+  width: 30px;
+}

@@ -6,9 +6,11 @@
  * one turn, its linking words picked out ([Poi], [Alla fine]). Tap a line to
  * hear it, with your own first name and your own ending (andata or andato);
  * in a monologue the rest of your answer follows, each line lit as it is read.
+ * Each turn has its speaker's picture, the one the Esaminatore AI chat uses,
+ * beside its last line; it moves while that turn is read aloud.
  */
 import { useEffect, useRef, useState } from 'react';
-import { speakLine, stopSpeech } from '../app.js';
+import { Xa as Avatar, speakLine, stopSpeech } from '../app.js';
 import talks from '../data/phrase-dialogues.json';
 import { En, useEnglish } from '../shell/english.jsx';
 import { firstName } from '../shell/greetings.js';
@@ -18,6 +20,8 @@ import { Marked, forWho } from './Tempi.jsx';
 export const talkFor = (id) => talks[id] || null;
 
 const withName = (text) => text.replace(/\{nome\}/g, firstName() || 'Priya');
+// The Esaminatore AI chat's colours: the other person's default, yours.
+const ACCENT = { loro: '#2E6B5E', tu: '#1E6B4F' };
 const plain = (text) => text.replace(/[[\]]/g, '');
 
 // Every line of every conversation and monologue as a plain phrase, for Frasi search.
@@ -31,6 +35,7 @@ export default function PhraseTalk({ id, title, photo, onBack }) {
   const mono = kind === 'monologo';
   const [m, setM] = useState(0);
   const [on, setOn] = useState(-1);
+  const [talking, setTalking] = useState(-1);
   const [english] = useEnglish();
   // The reading in progress: a new tap, a new moment or leaving ends it.
   const reading = useRef(0);
@@ -38,6 +43,7 @@ export default function PhraseTalk({ id, title, photo, onBack }) {
   const stop = () => {
     reading.current += 1;
     busy.current = false;
+    setTalking(-1);
     stopSpeech();
   };
   useEffect(() => stop, []);
@@ -59,10 +65,20 @@ export default function PhraseTalk({ id, title, photo, onBack }) {
     const last = mono && lines[i].who === 'tu' ? lines.length - 1 : i;
     for (let k = i; k <= last; k += 1) {
       setOn(k);
+      setTalking(k);
       await speakLine(forWho(plain(withName(lines[k].it))));
       if (reading.current !== mine) return;
     }
     busy.current = false;
+    setTalking(-1);
+  };
+  const lines = moments[m].lines;
+  // A turn is a run of lines by the same speaker; its picture sits by its last line.
+  const turnEnd = (i) => i === lines.length - 1 || lines[i + 1].who !== lines[i].who;
+  const turnOf = (i) => {
+    let a = i;
+    while (a > 0 && lines[a - 1].who === lines[i].who) a -= 1;
+    return [a, i];
   };
   return (
     <div className={`im-page pt pk${mono ? ' mono' : ''}${english ? ' en' : ''}`}>
@@ -72,16 +88,27 @@ export default function PhraseTalk({ id, title, photo, onBack }) {
       </div>
       <Segments items={moments.map((x, k) => ({ id: String(k), label: x.label }))} value={String(m)} onChange={pick} label={title} />
       <ol className="pk-talk" key={m}>
-        {moments[m].lines.map((line, i) => (
-          <li key={i} className={`pk-line ${line.who === 'tu' ? 'tu' : 'loro'}`}>
-            <button type="button" className={`pk-bubble${on === i ? ' on' : ''}`} onClick={() => say(i)}>
-              <span lang="it">
-                <Marked text={withName(line.it)} />
-              </span>
-              <En it={plain(withName(line.it))} en={withName(line.en)} />
-            </button>
-          </li>
-        ))}
+        {lines.map((line, i) => {
+          const who = line.who === 'tu' ? 'tu' : 'loro';
+          const [a, b] = turnOf(i);
+          const face = turnEnd(i) ? (
+            <Avatar accent={ACCENT[who]} size={30} state={talking >= a && talking <= b ? 'speaking' : 'idle'} />
+          ) : (
+            <span className="pk-face-gap" aria-hidden="true" />
+          );
+          return (
+            <li key={i} className={`pk-line ${who}`}>
+              {who === 'loro' && face}
+              <button type="button" className={`pk-bubble${on === i ? ' on' : ''}`} onClick={() => say(i)}>
+                <span lang="it">
+                  <Marked text={withName(line.it)} />
+                </span>
+                <En it={plain(withName(line.it))} en={withName(line.en)} />
+              </button>
+              {who === 'tu' && face}
+            </li>
+          );
+        })}
       </ol>
     </div>
   );

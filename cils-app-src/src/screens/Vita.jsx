@@ -13,7 +13,7 @@
  * a question the scene does not expect, and once at the end for the marks.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AiQuotaNote, Ai as aiOn, At as recordAttempt, Pt as attemptsFor, N as usePersistentState, be as createRecognizer, j as speakLine, M as stopSpeech, ye as canRecognise, aiChat, aiJson } from '../app.js';
+import { AiQuotaNote, Ai as aiOn, At as recordAttempt, Dt as readProgress, kt as profileOf, N as usePersistentState, be as createRecognizer, j as speakLine, M as stopSpeech, ye as canRecognise, chosenLevel, aiChat, aiJson } from '../app.js';
 import { En, EnToggle, useEnglish } from '../shell/english.jsx';
 import { IconBack } from '../shell/icons.jsx';
 import { FACES } from '../vita/faces.js';
@@ -41,10 +41,11 @@ function unlockedPlayer() {
   return sharedPlayer;
 }
 
-// The best marks so far for each scene (0 to 1), from the progress report.
+// The best marks so far for each scene (0 to 1), from the progress report: the
+// scenes are the same for every exam, so whichever level they were filed under.
 function bestScores() {
   const best = {};
-  for (const attempt of attemptsFor('A2')) {
+  for (const attempt of profileOf(readProgress()).attempts || []) {
     if (attempt.section !== 'conversazione' || !String(attempt.taskId || '').startsWith('vita-') || !attempt.max) continue;
     const id = attempt.taskId.slice(5);
     const ratio = Math.min(1, attempt.score / attempt.max);
@@ -284,7 +285,7 @@ function VitaFilm({ first, g, lvl, level, onClose }) {
           setPhase('marking');
           setProgress(1);
           markScene({ ...end, goal: level || end.lvl }).then((marks) => {
-            recordAttempt({ section: 'conversazione', taskId: `vita-${end.ep}`, score: marks.overall * 2, max: 10 });
+            recordAttempt({ level: chosenLevel(), section: 'conversazione', taskId: `vita-${end.ep}`, score: marks.overall * 2, max: 10 });
             setResult({ ...marks, ep: end.ep });
             setPhase((p) => (p === 'marking' ? 'result' : p));
           });

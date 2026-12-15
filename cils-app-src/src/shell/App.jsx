@@ -42,7 +42,7 @@ import {
 } from './icons.jsx';
 import { exercisesFor } from '../exams/bank.js';
 import { openRequest, useResume } from './resume.js';
-import { choiceLabel, resolveChoice } from '../exams/catalog.js';
+import { choiceLabel, markFor, resolveChoice } from '../exams/catalog.js';
 import { grammarCard } from '../data/grammar-map.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
 import ExamGuide, { ExamRow } from '../exams/ExamGuide.jsx';
@@ -348,24 +348,25 @@ const paperRoute = (paper) => `p-${paper.id}`;
 // Orale opens its hub (the exam's own tasks, Produzione, Esaminatore AI, Vita a Milano), every exam and level.
 const paperGo = (paper) => (paper.skill === 'orale' ? 'orale' : paperRoute(paper));
 
-// The papers Progressi draws a bar for, and the results that count for each.
+// The papers Progressi draws a line for, the results that count for each, and the
+// points they are marked on.
 const SKILL_SECTIONS = { ascolto: ['ascolto'], lettura: ['lettura'], strutture: ['grammatica'], scrittura: ['scrittura'], orale: ['orale', 'conversazione'] };
 const SKILL_LABEL = { ascolto: 'Ascolto', lettura: 'Lettura', strutture: 'Strutture', scrittura: 'Scrittura', orale: 'Orale' };
-// A bar's name has to fit under it: "Competenza linguistica" becomes "Strutture".
-const barLabel = (p) => (shortTitle(p).length <= 10 ? shortTitle(p) : SKILL_LABEL[p.skill] || shortTitle(p));
-const A2_BARS = [
-  { id: 'ascolto', title: 'Ascolto', sections: ['ascolto'], route: 'ascolto' },
-  { id: 'lettura', title: 'Lettura', sections: ['lettura'], route: 'lettura' },
-  { id: 'strutture', title: 'Strutture', sections: ['grammatica'], route: 'grammatica' },
-  { id: 'scrittura', title: 'Scrittura', sections: ['scrittura'], route: 'scrittura' },
-  { id: 'orale', title: 'Orale', sections: ['orale', 'conversazione'], route: 'orale' },
+// A row's name has to fit its column: "Competenza linguistica" becomes "Strutture".
+const rowLabel = (p) => (shortTitle(p).length <= 10 ? shortTitle(p) : SKILL_LABEL[p.skill] || shortTitle(p));
+// CILS A2 Integrazione has four papers, and its own screens for each.
+const A2_ROWS = [
+  { id: 'ascolto', skill: 'ascolto', title: 'Ascolto', en: 'Listening', route: 'ascolto' },
+  { id: 'lettura', skill: 'lettura', title: 'Lettura', en: 'Reading', route: 'lettura' },
+  { id: 'scrittura', skill: 'scrittura', title: 'Scrittura', en: 'Writing', route: 'scrittura' },
+  { id: 'orale', skill: 'orale', title: 'Orale', en: 'Speaking', route: 'orale' },
 ];
 
 function progressExam(current, legacy) {
-  if (legacy) return { level: current.level, papers: A2_BARS };
+  const rows = legacy ? A2_ROWS : current.spec.papers.map((p) => ({ id: p.id, skill: p.skill, title: rowLabel(p), en: p.en, route: paperGo(p) }));
   return {
     level: current.level,
-    papers: current.spec.papers.map((p) => ({ id: p.id, title: barLabel(p), sections: SKILL_SECTIONS[p.skill] || [p.skill], route: paperGo(p) })),
+    papers: rows.map((r) => ({ ...r, sections: SKILL_SECTIONS[r.skill] || [r.skill], ...markFor(current.spec.score, r.skill) })),
   };
 }
 

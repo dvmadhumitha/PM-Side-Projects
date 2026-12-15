@@ -236,3 +236,34 @@ export function choiceLabel(choice) {
   const exam = EXAM_BY_ID[choice.exam] || CILS;
   return `${exam.name} · ${choice.level}`;
 }
+
+// Which practice (a paper's `skill`) each marked part is.
+const PART_SKILLS = {
+  Ascolto: ['ascolto'],
+  Ascoltare: ['ascolto'],
+  Lettura: ['lettura'],
+  Leggere: ['lettura'],
+  'Analisi delle strutture': ['strutture'],
+  'Competenza linguistica': ['strutture'],
+  Scrittura: ['scrittura'],
+  Scrivere: ['scrittura'],
+  Orale: ['orale'],
+  Parlare: ['orale'],
+  'Ascolto e parlato': ['ascolto', 'orale'],
+};
+
+// The points a paper is marked on and the line to clear, for Progressi.
+// A CELI written paper has no pass mark of its own (the written half passes on
+// its total), so it gets the same share of its own points: 18 of 30 when the
+// half needs 54 of 90.
+export function markFor(score, skill) {
+  const part = score.parts.find((p) => (PART_SKILLS[p.name] || []).includes(skill));
+  if (part) return { max: part.max, pass: part.pass };
+  for (const half of score.parts) {
+    const sub = (half.of || []).find((o) => (PART_SKILLS[o.name] || []).includes(skill));
+    if (!sub) continue;
+    if (sub.max === half.max) return { max: half.max, pass: half.pass };
+    return { max: sub.max, pass: Math.round((sub.max * half.pass) / half.max), shared: true };
+  }
+  return null;
+}

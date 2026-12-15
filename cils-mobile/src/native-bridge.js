@@ -154,6 +154,19 @@ function installSpeechSynthesis() {
 function installSpeechRecognition() {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // Once a native session ends, its results keep coming for a moment, and the
+  // last one is the full transcript: the in-between ones lag behind the voice
+  // and leave out the last word. How long to wait for it:
+  //   phrase  a pause between phrases: briefly, as the next phrase may be coming
+  //   stop    the learner pressed stop mid-phrase: long enough for the final
+  //           transcript, which can take a second or two to arrive
+  //   empty   stop with nothing new heard since the last phrase
+  const SETTLE = {
+    phrase: { patience: 900, quiet: 150 },
+    stop: { patience: 3500, quiet: 600 },
+    empty: { patience: 700, quiet: 300 },
+  };
+
   function makeResult(text, isFinal) {
     const result = [{ transcript: text, confidence: isFinal ? 0.9 : 0 }];
     result.isFinal = isFinal;
@@ -174,8 +187,11 @@ function installSpeechRecognition() {
       this._run = 0; // bumps on every start(), so stale loops stop
       this._finals = []; // finished segments, each delivered once
       this._partial = ''; // text of the segment in progress
-      this._partialAt = 0;
+      this._partialAt = 0; // when the last result arrived
+      this._pausedAt = 0; // when the speaker paused and the native session ended
+      this._stopAt = 0; // when stop() was called
       this._handle = null;
+      this._stateHandle = null;
     }
 
     _emit(name, payload) {
@@ -229,15 +245,33 @@ function installSpeechRecognition() {
 
       this._handle = await NativeSpeech.addListener('partialResults', (data) => {
         if (run !== this._run) return;
-        const text = (data && data.matches && data.matches[0]) || '';
+        const text = ((data && data.matches && data.matches[0]) || '').trim();
         if (!text) return;
         this._partial = text;
         this._partialAt = Date.now();
         this._emitInterim();
       });
+      // The plugin says when the speaker pauses ("stopped"): the session is over,
+      // and the sooner the next one opens, the fewer words fall in the gap.
+      try {
+        this._stateHandle = await NativeSpeech.addListener('listeningState', (data) => {
+          if (run === this._run && data && data.status === 'stopped') this._pausedAt = Date.now();
+        });
+      } catch (e) {
+        this._stateHandle = null; // older plugins: the loop asks isListening() instead
+      }
 
       this._emit('onstart', { type: 'start' });
       this._loop(run);
+    }
+
+    // Wait until a result has arrived after `from` and then nothing for `quiet` ms,
+    // or until `patience` ms have passed.
+    async _settle(run, from, { patience, quiet }) {
+      while (run === this._run && Date.now() - from < patience) {
+        if (this._partialAt > from && Date.now() - this._partialAt >= quiet) return;
+        await wait(50);
+      }
     }
 
     // One native session ends on its own after a pause in speech. While the
@@ -245,6 +279,8 @@ function installSpeechRecognition() {
     async _loop(run) {
       let failures = 0;
       while (run === this._run && this._active) {
+        this._pausedAt = 0;
+        const startedAt = Date.now();
         try {
           await NativeSpeech.start({
             language: this.lang || 'it-IT',
@@ -262,9 +298,13 @@ function installSpeechRecognition() {
           continue;
         }
 
-        // Wait for the session to finish (or for stop()).
-        await wait(600);
-        while (run === this._run && this._active) {
+        // The session runs until the speaker pauses (an event), the recogniser
+        // gives up on silence (no event: seen by asking) or stop() is called.
+        let askedAt = 0;
+        while (run === this._run && this._active && !this._pausedAt) {
+          await wait(80);
+          if (Date.now() - startedAt < 500 || Date.now() - askedAt < 300) continue;
+          askedAt = Date.now();
           let listening = true;
           try {
             listening = (await NativeSpeech.isListening()).listening;
@@ -272,13 +312,15 @@ function installSpeechRecognition() {
             listening = false;
           }
           if (!listening) break;
-          await wait(350);
         }
         if (run !== this._run) return;
 
-        // The last, most accurate result arrives just after listening stops.
-        const endedAt = Date.now();
-        while (Date.now() - endedAt < 900 && this._partialAt < endedAt) await wait(100);
+        if (this._active) {
+          // A pause between phrases: take the phrase's final words, then listen again.
+          if (this._pausedAt) await this._settle(run, this._pausedAt, SETTLE.phrase);
+        } else {
+          await this._settle(run, this._stopAt, this._partial ? SETTLE.stop : SETTLE.empty);
+        }
         if (run !== this._run) return;
         this._commit();
 
@@ -291,9 +333,11 @@ function installSpeechRecognition() {
     _finish() {
       this._active = false;
       this._run++;
-      if (this._handle) {
-        this._handle.remove().catch(() => {});
-        this._handle = null;
+      for (const key of ['_handle', '_stateHandle']) {
+        if (this[key]) {
+          this[key].remove().catch(() => {});
+          this[key] = null;
+        }
       }
       this._emit('onend', { type: 'end' });
     }
@@ -301,6 +345,7 @@ function installSpeechRecognition() {
     stop() {
       if (!this._active) return;
       this._active = false; // the loop sees this, collects the last result, then finishes
+      this._stopAt = Date.now();
       // Never awaited: on Android this call does not report back.
       NativeSpeech.stop().catch(() => {});
     }

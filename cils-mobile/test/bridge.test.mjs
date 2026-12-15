@@ -29,8 +29,11 @@ const fake = {
   permission: 'prompt',
   listening: false,
   srStarts: 0,
-  srListener: null,
+  startTimes: [], // when each native session started
+  pauseTimes: [], // when the recogniser reported a pause ("stopped")
+  srListeners: {}, // the bridge's listeners, by event name
   sessions: [], // scripted recognition sessions, one per start()
+  voice: null, // or a learner speaking on a timeline (see speakAlong below)
   backHandler: null,
   minimized: 0,
 };
@@ -62,30 +65,69 @@ const mocks = {
     };`,
   '@capacitor-community/speech-recognition': `
     const f = globalThis.__fake;
-    const emit = (text) => f.srListener && f.srListener({ matches: [text] });
+    const emit = (name, data) => f.srListeners[name] && f.srListeners[name](data);
+    const result = (text) => emit('partialResults', { matches: [text] });
+    let session = null; // the native recogniser; start() replaces it, as on Android
+    function endSession(s) { clearInterval(s.tick); s.timers.forEach(clearTimeout); }
+    // A learner speaking on a timeline (f.voice): the recogniser hears only the words
+    // said while it is ready, ends the session after a pause (endpoint), sends results
+    // that lag a word behind, and the full transcript a moment after the session ends.
+    function listenToVoice(s) {
+      const v = f.voice;
+      const ready = Date.now() + v.readyMs;
+      let lastHeard = 0;
+      let seen = Date.now() - v.t0;
+      const finish = () => {
+        if (!s.heard.length) return;
+        s.timers.push(setTimeout(() => session === s && result(s.heard.join(' ')), v.finalDelay));
+      };
+      s.stopHearing = () => { clearInterval(s.tick); f.listening = false; finish(); };
+      s.tick = setInterval(() => {
+        const now = Date.now() - v.t0;
+        for (const w of v.words) {
+          if (w.at > seen && w.at <= now && Date.now() >= ready) {
+            s.heard.push(w.w); lastHeard = Date.now();
+            const lagging = s.heard.slice(0, Math.max(0, s.heard.length - v.lag));
+            if (lagging.length) result(lagging.join(' '));
+          }
+        }
+        seen = now;
+        if (lastHeard && Date.now() - lastHeard >= v.endpointMs) {
+          clearInterval(s.tick); f.listening = false; f.pauseTimes.push(Date.now()); emit('listeningState', { status: 'stopped' }); finish();
+        } else if (!lastHeard && Date.now() - s.startedAt >= v.silenceMs) {
+          clearInterval(s.tick); f.listening = false; // no speech: an error, which sends nothing
+        }
+      }, 20);
+    }
     export const SpeechRecognition = {
       checkPermissions: async () => ({ speechRecognition: f.permission }),
       requestPermissions: async () => { if (f.permission === 'prompt') f.permission = 'granted'; return { speechRecognition: f.permission }; },
       available: async () => ({ available: true }),
-      addListener: async (name, fn) => { f.srListener = fn; return { remove: async () => { f.srListener = null; } }; },
+      addListener: async (name, fn) => { f.srListeners[name] = fn; return { remove: async () => { delete f.srListeners[name]; } }; },
       isListening: async () => ({ listening: f.listening }),
       // Like Android with partialResults: resolves at once, results come as events,
       // listening ends on a pause, the final text lands a moment later.
       start: async () => {
         f.srStarts++;
-        const script = f.sessions.shift();
+        f.startTimes.push(Date.now());
+        if (session) endSession(session);
+        const s = (session = { heard: [], timers: [], startedAt: Date.now() });
         f.listening = true;
+        if (f.voice) return listenToVoice(s);
+        const script = f.sessions.shift();
         if (!script) return; // silence: stays "listening" until stop()
         (async () => {
-          for (const partial of script.partials) { await new Promise(r => setTimeout(r, 30)); emit(partial); }
+          for (const partial of script.partials) { await new Promise(r => setTimeout(r, 30)); if (session === s) result(partial); }
           await new Promise(r => setTimeout(r, 30));
+          if (session !== s) return;
           f.listening = false;
+          emit('listeningState', { status: 'stopped' });
           await new Promise(r => setTimeout(r, 60));
-          emit(script.final);
+          if (session === s) result(script.final);
         })();
       },
       // Like Android: never resolves.
-      stop: () => { f.listening = false; return new Promise(() => {}); },
+      stop: () => { if (session && session.stopHearing) session.stopHearing(); f.listening = false; return new Promise(() => {}); },
     };`,
 };
 
@@ -244,7 +286,61 @@ await test('a long answer across two pauses becomes one transcript, each part co
   rec.stop();
   await wait(1700);
   assert.equal(ended, 'Mi chiamo Anna sono di Milano');
-  assert.equal(fake.srListener, null, 'listener released');
+  assert.deepEqual(Object.keys(fake.srListeners), [], 'listeners released');
+});
+
+// A learner speaking on a timeline: one word every `gap` ms, with longer pauses
+// before the words named in `pauses` (index → extra ms). Returns when the last word is said.
+function speakAlong(text, { start = 300, gap = 280, pauses = {}, readyMs = 250, endpointMs = 1000, silenceMs = 5000, finalDelay = 300, lag = 1 } = {}) {
+  const words = [];
+  let at = start;
+  text.split(' ').forEach((w, i) => {
+    at += pauses[i] || 0;
+    words.push({ w, at });
+    at += gap;
+  });
+  fake.voice = { t0: Date.now(), words, readyMs, endpointMs, silenceMs, finalDelay, lag };
+  return words[words.length - 1].at;
+}
+
+await test('stop right after speaking keeps every word, even when the full transcript is slow', async () => {
+  // Android with partial results (dictation): results lag two words behind the voice
+  // and the full transcript arrives 1.3 s after stop. Before, the bridge waited 0.9 s
+  // and sent the lagging words: "only a few words".
+  fake.startTimes = [];
+  const said = 'vorrei prenotare una visita per giovedì mattina';
+  const last = speakAlong(said, { endpointMs: 60000, lag: 2, finalDelay: 1300 });
+  let ended = null;
+  const updates = [];
+  const rec = appRecogniser({ onUpdate: (t) => updates.push(t), onEnd: (t) => (ended = t) });
+  rec.start();
+  await wait(last + 300);
+  assert.ok(updates.length && updates.at(-1).split(' ').length < 7, 'the live text lags behind');
+  rec.stop();
+  await wait(2600);
+  assert.equal(ended, said);
+  assert.equal(fake.startTimes.length, 1, 'one session: no pause long enough to end it');
+  fake.voice = null;
+});
+
+await test('pauses between phrases: every phrase kept, the next session opens at once', async () => {
+  fake.startTimes = [];
+  fake.pauseTimes = [];
+  const said = 'mi chiamo anna vengo dall’india e lavoro a milano';
+  const last = speakAlong(said, { pauses: { 3: 2000, 5: 2000 }, endpointMs: 1000, finalDelay: 300 });
+  let ended = null;
+  const rec = appRecogniser({ onEnd: (t) => (ended = t) });
+  rec.start();
+  await wait(last + 400);
+  rec.stop();
+  await wait(1500);
+  assert.equal(ended, said);
+  assert.equal(fake.pauseTimes.length, 2, 'the recogniser ended two sessions on the pauses');
+  fake.pauseTimes.forEach((t, i) => {
+    const next = fake.startTimes[i + 1];
+    assert.ok(next - t < 650, `session ${i + 2} opened ${next - t} ms after the pause`);
+  });
+  fake.voice = null;
 });
 
 await test('stopping mid-sentence keeps what was heard so far', async () => {

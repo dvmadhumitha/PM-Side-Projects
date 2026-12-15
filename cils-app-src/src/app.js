@@ -220,39 +220,85 @@ var recognitionBroken = !1;
 function ye() {
   return !recognitionBroken && typeof window < `u` && (`SpeechRecognition` in window || `webkitSpeechRecognition` in window);
 }
+/* Speech to text for every speaking screen. It listens until the screen calls
+ * stop(), keeping everything heard. Chrome on Android ignores `continuous` and
+ * ends a session at the first pause, and other browsers end one after a long
+ * silence, so a session that ends on its own is started again. Listening stops
+ * by itself after three sessions in a row hear nothing, after five minutes, or
+ * when the screen changes or the app goes to the background. */
+var LISTEN_MAX_MS = 5 * 60 * 1e3;
+var LISTEN_QUIET_SESSIONS = 3;
 function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
   let r = typeof window < `u` ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
   if (!r) return null;
-  let i = new r();
-  ((i.lang = e), (i.continuous = !0), (i.interimResults = !0));
-  let a = ``;
-  return (
-    (i.onresult = (e) => {
-      let n = ``;
-      for (let t = e.resultIndex; t < e.results.length; t++) {
-        let r = e.results[t][0].transcript;
-        e.results[t].isFinal ? (a += r + ` `) : (n += r);
+  // Chrome on Android can repeat a phrase as it grows ("ciao", then "ciao come stai").
+  let growing = /Android/i.test(navigator.userAgent) && !document.documentElement.classList.contains(`native-app`);
+  let heard = ``,
+    live = ``,
+    wanted = !1,
+    since = 0,
+    quiet = 0,
+    route = ``,
+    rec = null;
+  let open = () => {
+    let i = new r();
+    ((i.lang = e), (i.continuous = !0), (i.interimResults = !0));
+    let got = !1,
+      last = ``;
+    i.onresult = (ev) => {
+      let now = ``;
+      for (let k = ev.resultIndex; k < ev.results.length; k++) {
+        let text = ev.results[k][0].transcript.trim();
+        if (!text) continue;
+        got = !0;
+        if (!ev.results[k].isFinal) now += (now ? ` ` : ``) + text;
+        else {
+          if (growing && last && text.toLowerCase().startsWith(last.toLowerCase())) heard = heard.slice(0, heard.length - last.length - 1);
+          ((heard += text + ` `), (last = text));
+        }
       }
-      t && t((a + n).trim());
-    }),
-    (i.onerror = (e) => {
-      [`not-allowed`, `service-not-allowed`, `audio-capture`].includes(e && e.error) && (recognitionBroken = !0);
-    }),
-    (i.onend = () => n && n(a.trim())),
-    {
-      start: () => {
-        a = ``;
+      live = now;
+      t && t((heard + live).trim());
+    };
+    i.onerror = (ev) => {
+      [`not-allowed`, `service-not-allowed`, `audio-capture`].includes(ev && ev.error) && ((recognitionBroken = !0), (wanted = !1));
+    };
+    i.onend = () => {
+      if (rec !== i) return;
+      // Words still showing when a session ends count as heard.
+      live && ((heard += live + ` `), (live = ``));
+      quiet = got ? 0 : quiet + 1;
+      let again =
+        wanted &&
+        quiet < LISTEN_QUIET_SESSIONS &&
+        Date.now() - since < LISTEN_MAX_MS &&
+        location.hash === route &&
+        document.visibilityState !== `hidden`;
+      if (again)
         try {
-          i.start();
+          ((rec = open()), rec.start());
+          return;
         } catch {}
-      },
-      stop: () => {
-        try {
-          i.stop();
-        } catch {}
-      },
-    }
-  );
+      ((wanted = !1), (rec = null), n && n(heard.trim()));
+    };
+    return i;
+  };
+  return {
+    start: () => {
+      ((heard = ``), (live = ``), (quiet = 0), (wanted = !0), (since = Date.now()), (route = location.hash), (rec = open()));
+      try {
+        rec.start();
+      } catch {
+        wanted = !1;
+      }
+    },
+    stop: () => {
+      wanted = !1;
+      try {
+        rec && rec.stop();
+      } catch {}
+    },
+  };
 }
 var xe = `ABC`;
 function Se({ ans: e, setAns: t, mode: n = `practice`, graded: r = !1, testData: i }) {

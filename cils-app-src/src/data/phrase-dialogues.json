@@ -1,0 +1,727 @@
+{
+ "presentarsi": {
+  "kind": "monologo",
+  "moments": [
+   {
+    "label": "Chi sono",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Si presenti, per favore.",
+      "en": "Please introduce yourself."
+     },
+     {
+      "who": "tu",
+      "it": "[Allora,] mi chiamo {nome} e vengo dall'India.",
+      "en": "Well, my name is {nome} and I come from India."
+     },
+     {
+      "who": "tu",
+      "it": "Sono nato/a a Mumbai, [ma adesso] abito a Firenze.",
+      "en": "I was born in Mumbai, but now I live in Florence."
+     },
+     {
+      "who": "tu",
+      "it": "Vivo in Italia [da tre anni].",
+      "en": "I have lived in Italy for three years."
+     },
+     {
+      "who": "tu",
+      "it": "Sono sposato/a e ho due figli.",
+      "en": "I am married and have two children."
+     }
+    ]
+   },
+   {
+    "label": "Cosa faccio",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Che cosa fa nella vita?",
+      "en": "What do you do?"
+     },
+     {
+      "who": "tu",
+      "it": "Lavoro come cuoco/a in un ristorante.",
+      "en": "I work as a cook in a restaurant."
+     },
+     {
+      "who": "tu",
+      "it": "Parlo italiano, inglese [e anche] un po' di francese.",
+      "en": "I speak Italian, English and also a little French."
+     },
+     {
+      "who": "tu",
+      "it": "[Da sei mesi] studio italiano al corso serale.",
+      "en": "I have been studying Italian at an evening class for six months."
+     },
+     {
+      "who": "tu",
+      "it": "[Nel tempo libero] mi piace cucinare e fare passeggiate.",
+      "en": "In my free time I like cooking and going for walks."
+     }
+    ]
+   },
+   {
+    "label": "La mia storia",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Perché è venuto/a in Italia?",
+      "en": "Why did you come to Italy?"
+     },
+     {
+      "who": "tu",
+      "it": "Mi sono trasferito/a qui per lavoro.",
+      "en": "I moved here for work."
+     },
+     {
+      "who": "tu",
+      "it": "[Prima di] venire qui, vivevo a Londra.",
+      "en": "Before coming here, I lived in London."
+     },
+     {
+      "who": "tu",
+      "it": "[Adesso] mi trovo bene e ho molti amici.",
+      "en": "Now I feel at home and I have lots of friends."
+     },
+     {
+      "who": "tu",
+      "it": "[In futuro] mi piacerebbe ottenere la cittadinanza.",
+      "en": "In the future I would like to get citizenship."
+     }
+    ]
+   }
+  ]
+ },
+ "quotidiana": {
+  "kind": "monologo",
+  "moments": [
+   {
+    "label": "Di solito",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Mi parli della sua giornata.",
+      "en": "Tell me about your day."
+     },
+     {
+      "who": "tu",
+      "it": "[Di solito] mi sveglio alle sette e faccio colazione.",
+      "en": "I usually wake up at seven and have breakfast."
+     },
+     {
+      "who": "tu",
+      "it": "[Poi] porto i bambini a scuola.",
+      "en": "Then I take the children to school."
+     },
+     {
+      "who": "tu",
+      "it": "[A mezzogiorno] mangio spesso a casa.",
+      "en": "At midday I often eat at home."
+     },
+     {
+      "who": "tu",
+      "it": "[La sera] guardo la televisione o leggo un libro.",
+      "en": "In the evening I watch television or read a book."
+     }
+    ]
+   },
+   {
+    "label": "Prima",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "E com'era la vita nel suo paese?",
+      "en": "And what was life like in your country?"
+     },
+     {
+      "who": "tu",
+      "it": "[Quando] ero nel mio paese, la vita era diversa.",
+      "en": "When I was in my country, life was different."
+     },
+     {
+      "who": "tu",
+      "it": "[Da piccolo/a] abitavo in campagna.",
+      "en": "When I was little I lived in the countryside."
+     },
+     {
+      "who": "tu",
+      "it": "[Ogni mattina] andavo a scuola a piedi.",
+      "en": "Every morning I walked to school."
+     },
+     {
+      "who": "tu",
+      "it": "[Adesso invece] prendo l'autobus ogni giorno.",
+      "en": "Now, instead, I take the bus every day."
+     }
+    ]
+   },
+   {
+    "label": "In futuro",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "E quali sono i suoi progetti?",
+      "en": "And what are your plans?"
+     },
+     {
+      "who": "tu",
+      "it": "[Il mese prossimo] vado a trovare la mia famiglia.",
+      "en": "Next month I am going to visit my family."
+     },
+     {
+      "who": "tu",
+      "it": "[Poi] vorrei imparare a guidare.",
+      "en": "Then I would like to learn to drive."
+     },
+     {
+      "who": "tu",
+      "it": "[E se potessi,] vivrei vicino al mare.",
+      "en": "And if I could, I would live by the sea."
+     },
+     {
+      "who": "tu",
+      "it": "[Insomma,] ho tanti progetti!",
+      "en": "In short, I have lots of plans!"
+     }
+    ]
+   }
+  ]
+ },
+ "casa": {
+  "kind": "monologo",
+  "moments": [
+   {
+    "label": "La casa",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Mi descriva la sua casa.",
+      "en": "Describe your home to me."
+     },
+     {
+      "who": "tu",
+      "it": "Abito in un appartamento al secondo piano.",
+      "en": "I live in a flat on the second floor."
+     },
+     {
+      "who": "tu",
+      "it": "È piccolo, [però] è molto luminoso.",
+      "en": "It is small, but it is very bright."
+     },
+     {
+      "who": "tu",
+      "it": "Ha due camere da letto, un bagno e la cucina.",
+      "en": "It has two bedrooms, a bathroom and a kitchen."
+     },
+     {
+      "who": "tu",
+      "it": "[In tutto] pago 700 euro al mese, spese incluse.",
+      "en": "All in, I pay 700 euros a month, bills included."
+     }
+    ]
+   },
+   {
+    "label": "Il quartiere",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "E com'è il quartiere?",
+      "en": "And what is the neighbourhood like?"
+     },
+     {
+      "who": "tu",
+      "it": "È tranquillo e ci sono molti servizi.",
+      "en": "It is quiet and there are lots of services."
+     },
+     {
+      "who": "tu",
+      "it": "[Vicino a] casa mia c'è una farmacia.",
+      "en": "Near my home there's a pharmacy."
+     },
+     {
+      "who": "tu",
+      "it": "[Di fronte] c'è un supermercato.",
+      "en": "Opposite there's a supermarket."
+     },
+     {
+      "who": "tu",
+      "it": "Mi trovo bene qui, [perché] la gente è gentile.",
+      "en": "I like it here, because the people are kind."
+     }
+    ]
+   },
+   {
+    "label": "Un guasto",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Ha mai avuto un problema in casa?",
+      "en": "Have you ever had a problem at home?"
+     },
+     {
+      "who": "tu",
+      "it": "Sì, [il mese scorso] si è rotto il riscaldamento.",
+      "en": "Yes, last month the heating broke down."
+     },
+     {
+      "who": "tu",
+      "it": "[Allora] ho chiamato il proprietario.",
+      "en": "So I called the landlord."
+     },
+     {
+      "who": "tu",
+      "it": "[Il giorno dopo] è venuto il tecnico.",
+      "en": "The next day the technician came."
+     },
+     {
+      "who": "tu",
+      "it": "[Alla fine] ha riparato tutto in un'ora.",
+      "en": "In the end he fixed everything in an hour."
+     }
+    ]
+   }
+  ]
+ },
+ "cortesia": {
+  "kind": "dialogo",
+  "moments": [
+   {
+    "label": "Non ho capito",
+    "lines": [
+     {
+      "who": "tu",
+      "it": "Scusi, può ripetere più lentamente?",
+      "en": "Excuse me, could you repeat that more slowly?"
+     },
+     {
+      "who": "loro",
+      "it": "Certo: lunedì alle nove.",
+      "en": "Of course: on Monday at nine."
+     },
+     {
+      "who": "tu",
+      "it": "Come si dice \"appointment\" in italiano?",
+      "en": "How do you say \"appointment\" in Italian?"
+     },
+     {
+      "who": "loro",
+      "it": "Si dice \"appuntamento\".",
+      "en": "You say \"appuntamento\"."
+     },
+     {
+      "who": "tu",
+      "it": "Non ho capito bene: può spiegare?",
+      "en": "I didn't quite understand: could you explain?"
+     },
+     {
+      "who": "loro",
+      "it": "Sì, glielo spiego con calma.",
+      "en": "Yes, I'll explain it to you slowly."
+     }
+    ]
+   },
+   {
+    "label": "Chiedere",
+    "lines": [
+     {
+      "who": "tu",
+      "it": "Potrei avere un modulo da compilare?",
+      "en": "Could I have a form to fill in?"
+     },
+     {
+      "who": "loro",
+      "it": "Eccolo, prego.",
+      "en": "Here you are."
+     },
+     {
+      "who": "tu",
+      "it": "Avrei bisogno di un interprete.",
+      "en": "I would need an interpreter."
+     },
+     {
+      "who": "loro",
+      "it": "Va bene, chiamo subito un collega.",
+      "en": "All right, I'll call a colleague right away."
+     },
+     {
+      "who": "tu",
+      "it": "Con permesso, posso passare?",
+      "en": "Excuse me, may I get through?"
+     },
+     {
+      "who": "loro",
+      "it": "Prego, si accomodi.",
+      "en": "Please, go ahead."
+     }
+    ]
+   },
+   {
+    "label": "Grazie",
+    "lines": [
+     {
+      "who": "tu",
+      "it": "Grazie mille per l'aiuto!",
+      "en": "Thank you so much for your help!"
+     },
+     {
+      "who": "loro",
+      "it": "Prego! Non c'è di che.",
+      "en": "You're welcome! Don't mention it."
+     },
+     {
+      "who": "tu",
+      "it": "Mi dispiace per il ritardo.",
+      "en": "I'm sorry I'm late."
+     },
+     {
+      "who": "loro",
+      "it": "Non si preoccupi.",
+      "en": "Don't worry."
+     },
+     {
+      "who": "tu",
+      "it": "Arrivederci e grazie!",
+      "en": "Goodbye and thank you!"
+     },
+     {
+      "who": "loro",
+      "it": "Buona giornata!",
+      "en": "Have a nice day!"
+     }
+    ]
+   }
+  ]
+ },
+ "pasti": {
+  "kind": "dialogo",
+  "moments": [
+   {
+    "label": "A casa",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "A che ora fai colazione?",
+      "en": "What time do you have breakfast?"
+     },
+     {
+      "who": "tu",
+      "it": "Alle sette: un caffè e un cornetto.",
+      "en": "At seven: a coffee and a croissant."
+     },
+     {
+      "who": "loro",
+      "it": "E a pranzo cosa mangi?",
+      "en": "And what do you have for lunch?"
+     },
+     {
+      "who": "tu",
+      "it": "Un panino o un piatto caldo.",
+      "en": "A sandwich or a hot dish."
+     },
+     {
+      "who": "tu",
+      "it": "Ho fame! Cosa c'è per cena?",
+      "en": "I'm hungry! What's for dinner?"
+     },
+     {
+      "who": "loro",
+      "it": "Pasta al pomodoro: è quasi pronta!",
+      "en": "Pasta with tomato sauce: it's almost ready!"
+     }
+    ]
+   },
+   {
+    "label": "Al ristorante",
+    "lines": [
+     {
+      "who": "tu",
+      "it": "Buonasera, un tavolo per due, per favore.",
+      "en": "Good evening, a table for two, please."
+     },
+     {
+      "who": "loro",
+      "it": "Certo, prego. Ecco il menù.",
+      "en": "Of course, this way. Here's the menu."
+     },
+     {
+      "who": "loro",
+      "it": "Cosa prendete?",
+      "en": "What will you have?"
+     },
+     {
+      "who": "tu",
+      "it": "Vorrei la pasta al pomodoro e un'acqua minerale.",
+      "en": "I'd like the pasta with tomato sauce and a mineral water."
+     },
+     {
+      "who": "loro",
+      "it": "Avete allergie?",
+      "en": "Do you have any allergies?"
+     },
+     {
+      "who": "tu",
+      "it": "Sì, sono allergico/a alle noci.",
+      "en": "Yes, I'm allergic to nuts."
+     }
+    ]
+   },
+   {
+    "label": "Il conto",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Tutto bene? Vi è piaciuto?",
+      "en": "Is everything all right? Did you enjoy it?"
+     },
+     {
+      "who": "tu",
+      "it": "Era buonissimo! Complimenti allo chef.",
+      "en": "It was delicious! Compliments to the chef."
+     },
+     {
+      "who": "loro",
+      "it": "Volete un caffè o un dolce?",
+      "en": "Would you like a coffee or a dessert?"
+     },
+     {
+      "who": "tu",
+      "it": "No, grazie. Il conto, per favore.",
+      "en": "No, thanks. The bill, please."
+     },
+     {
+      "who": "loro",
+      "it": "Pagate insieme?",
+      "en": "Are you paying together?"
+     },
+     {
+      "who": "tu",
+      "it": "No, paghiamo separati.",
+      "en": "No, we'll pay separately."
+     }
+    ]
+   }
+  ]
+ },
+ "amici": {
+  "kind": "dialogo",
+  "moments": [
+   {
+    "label": "Ciao!",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Ciao {nome}! Non ci vediamo da una vita!",
+      "en": "Hi {nome}! We haven't seen each other in ages!"
+     },
+     {
+      "who": "tu",
+      "it": "È vero! Mi fa piacere rivederti.",
+      "en": "That's true! It's great to see you again."
+     },
+     {
+      "who": "loro",
+      "it": "Come stai? Tutto bene?",
+      "en": "How are you? All good?"
+     },
+     {
+      "who": "tu",
+      "it": "Sì, ma venerdì ho l'esame d'italiano.",
+      "en": "Yes, but on Friday I have my Italian exam."
+     },
+     {
+      "who": "loro",
+      "it": "Allora in bocca al lupo!",
+      "en": "Good luck, then! (lit. into the wolf's mouth)"
+     },
+     {
+      "who": "tu",
+      "it": "Crepi! Grazie mille.",
+      "en": "Thanks a lot! (crepi is the set reply)"
+     }
+    ]
+   },
+   {
+    "label": "Usciamo?",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Cosa fai questo weekend?",
+      "en": "What are you doing this weekend?"
+     },
+     {
+      "who": "tu",
+      "it": "Niente di speciale. Perché?",
+      "en": "Nothing special. Why?"
+     },
+     {
+      "who": "loro",
+      "it": "Ti va di prendere un aperitivo sabato?",
+      "en": "Do you feel like an aperitivo on Saturday?"
+     },
+     {
+      "who": "tu",
+      "it": "Volentieri! A che ora?",
+      "en": "Gladly! What time?"
+     },
+     {
+      "who": "loro",
+      "it": "Alle sette, al bar in piazza?",
+      "en": "At seven, at the bar in the square?"
+     },
+     {
+      "who": "tu",
+      "it": "Perfetto. Ti mando un messaggio dopo!",
+      "en": "Perfect. I'll message you later!"
+     }
+    ]
+   },
+   {
+    "label": "Al bar",
+    "lines": [
+     {
+      "who": "tu",
+      "it": "Scusa il ritardo, c'era traffico!",
+      "en": "Sorry I'm late, there was traffic!"
+     },
+     {
+      "who": "loro",
+      "it": "Non ti preoccupare, sono qui da poco.",
+      "en": "Don't worry, I've only just got here."
+     },
+     {
+      "who": "tu",
+      "it": "Hai sentito di Luca? Ha trovato lavoro a Roma!",
+      "en": "Have you heard about Luca? He found a job in Rome!"
+     },
+     {
+      "who": "loro",
+      "it": "Davvero? Che bella notizia!",
+      "en": "Really? What great news!"
+     },
+     {
+      "who": "loro",
+      "it": "Andiamo a mangiare qualcosa dopo?",
+      "en": "Shall we go and eat something afterwards?"
+     },
+     {
+      "who": "tu",
+      "it": "Sì, ho una fame da lupo!",
+      "en": "Yes, I'm starving! (lit. a wolf's hunger)"
+     }
+    ]
+   }
+  ]
+ },
+ "telefono": {
+  "kind": "dialogo",
+  "moments": [
+   {
+    "label": "Pronto",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Pronto, studio medico.",
+      "en": "Hello, doctor's surgery."
+     },
+     {
+      "who": "tu",
+      "it": "Buongiorno, sono {nome}. Posso parlare con il dottor Rossi?",
+      "en": "Good morning, this is {nome}. May I speak to Dr Rossi?"
+     },
+     {
+      "who": "loro",
+      "it": "Mi dispiace, adesso è con un paziente.",
+      "en": "I'm sorry, he's with a patient right now."
+     },
+     {
+      "who": "tu",
+      "it": "Mi può richiamare quando è libero?",
+      "en": "Can he call me back when he's free?"
+     },
+     {
+      "who": "loro",
+      "it": "Certo. Qual è il suo numero?",
+      "en": "Of course. What's your number?"
+     },
+     {
+      "who": "tu",
+      "it": "Il mio numero è 333 456 7890.",
+      "en": "My number is 333 456 7890."
+     }
+    ]
+   },
+   {
+    "label": "La visita",
+    "lines": [
+     {
+      "who": "tu",
+      "it": "Chiamo per prenotare una visita.",
+      "en": "I'm calling to book an appointment."
+     },
+     {
+      "who": "loro",
+      "it": "Va bene martedì alle quattro e mezza?",
+      "en": "Is Tuesday at half past four all right?"
+     },
+     {
+      "who": "tu",
+      "it": "Scusi, non sento bene: può parlare più forte?",
+      "en": "Sorry, I can't hear well: could you speak louder?"
+     },
+     {
+      "who": "loro",
+      "it": "Martedì, alle sedici e trenta!",
+      "en": "Tuesday, at 4.30 pm!"
+     },
+     {
+      "who": "tu",
+      "it": "Perfetto, grazie. Devo portare qualcosa?",
+      "en": "Perfect, thank you. Do I need to bring anything?"
+     },
+     {
+      "who": "loro",
+      "it": "Solo la tessera sanitaria.",
+      "en": "Just your health card."
+     }
+    ]
+   },
+   {
+    "label": "Chi parla?",
+    "lines": [
+     {
+      "who": "loro",
+      "it": "Pronto? Chi parla?",
+      "en": "Hello? Who's speaking?"
+     },
+     {
+      "who": "tu",
+      "it": "Sono {nome}. È lo studio del dottor Rossi?",
+      "en": "This is {nome}. Is this Dr Rossi's surgery?"
+     },
+     {
+      "who": "loro",
+      "it": "No, guardi, qui è una pizzeria!",
+      "en": "No, look, this is a pizzeria!"
+     },
+     {
+      "who": "tu",
+      "it": "Oh, mi scusi, ho sbagliato numero.",
+      "en": "Oh, I'm sorry, I've dialled the wrong number."
+     },
+     {
+      "who": "loro",
+      "it": "Non si preoccupi. Buona serata!",
+      "en": "Don't worry. Have a nice evening!"
+     },
+     {
+      "who": "tu",
+      "it": "Grazie, anche a lei!",
+      "en": "Thank you, you too!"
+     }
+    ]
+   }
+  ]
+ }
+}

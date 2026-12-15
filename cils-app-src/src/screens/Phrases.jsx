@@ -16,6 +16,7 @@ import tenses from '../data/phrases-by-tense.json';
 import { En } from '../shell/english.jsx';
 import { IconClose, IconSearch, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop, { Segments } from '../shell/ToolTop.jsx';
+import PhraseTalk, { talkFor, talkPhrases } from './PhraseTalk.jsx';
 import { Marked, SITUATIONS, TENSES, TenseHead, TenseStrip, forWho } from './Tempi.jsx';
 
 // One photo per situation, like every place in the app (no drawings).
@@ -23,7 +24,7 @@ import { Marked, SITUATIONS, TENSES, TenseHead, TenseStrip, forWho } from './Tem
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
 const PHOTO_OF = {
   presentarsi: img('scenes/presentarsi.webp'),
-  quotidiana: img('scenes/strada.webp'),
+  quotidiana: img('scenes/via-negozi.webp'),
   casa: img('scenes/soggiorno.webp'),
   cortesia: img('scenes/cortesia.webp'),
   pasti: img('scenes/pizza.webp'),
@@ -77,10 +78,15 @@ const fold = (text) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase();
 
-const EVERY_PHRASE = [
+const LISTED = [
   ...situations.flatMap((group) => group.phrases.map((p) => ({ ...p, group: group.label }))),
   ...tenses.flatMap((group) => group.phrases.map((p) => ({ ...p, group: group.label }))),
-].map((p) => ({ ...p, key: fold(`${p.it} ${p.en}`) }));
+];
+// The conversations' and monologues' lines too; every phrase once.
+const seen = new Set();
+const EVERY_PHRASE = [...LISTED, ...talkPhrases()]
+  .filter((p) => !seen.has(fold(p.it)) && seen.add(fold(p.it)))
+  .map((p) => ({ ...p, key: fold(`${p.it} ${p.en}`) }));
 
 // What a group's own screen needs: its title, photo or colour, phrases.
 export function phraseGroup(id) {
@@ -127,6 +133,7 @@ export function PhraseList({ group, onBack }) {
     lastView = viewOf(group.id);
     return () => stopSpeech();
   }, [group.id]);
+  if (talkFor(group.id)) return <PhraseTalk id={group.id} title={group.title} photo={photoFor(group.id)} onBack={onBack} />;
   return (
     <div className="im-page pt">
       <ToolTop title={group.title} onBack={onBack} />

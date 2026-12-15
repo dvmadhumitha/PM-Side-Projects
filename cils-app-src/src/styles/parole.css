@@ -988,9 +988,10 @@
   height: clamp(72px, calc((100dvh - 414px) / 3), 136px);
 }
 
-/* The same height with EN on or off: the rows make room, not the photo. */
+/* The same height with EN on or off, and on every Frasi screen with a photo
+   (a sentence in five tenses, a group's conversations): the rows make room. */
 .im-app .tc-photo {
-  height: clamp(56px, calc(100dvh - 645px), 200px);
+  height: clamp(48px, calc(100dvh - 680px), 170px);
   margin: 14px 0 10px;
   overflow: hidden;
   border-radius: 18px;
@@ -1120,4 +1121,115 @@
   .im-app .tc-row.on .tc-mark-shape {
     animation: none;
   }
+}
+
+/* ---------- Frasi · a group as short conversations (screens/PhraseTalk.jsx) ---------- */
+
+.im-app .pk-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .pk-line {
+  display: flex;
+}
+
+.im-app .pk-line.tu {
+  justify-content: flex-end;
+}
+
+/* a little more room between one exchange and the next */
+.im-app .pk-line:nth-child(2n + 1):not(:first-child) {
+  margin-top: 8px;
+}
+
+.im-app .pk-bubble {
+  max-width: 86%;
+  padding: 8px 13px 9px;
+  border: 1px solid #e7e2d6;
+  border-radius: 16px;
+  background: #fff;
+  color: #3a4a40;
+  font: 500 15px/1.35 var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.im-app .loro .pk-bubble {
+  border-bottom-left-radius: 5px;
+}
+
+.im-app .tu .pk-bubble {
+  border-color: transparent;
+  border-bottom-right-radius: 5px;
+  background: var(--green-l);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.im-app .pk-bubble.on {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.im-app .pk-bubble .im-en-line {
+  display: block;
+  margin-top: 2px;
+}
+
+/* With EN the bubbles get denser, so the photo keeps its height. */
+.im-app .pk.en .pk-talk {
+  gap: 3px;
+}
+
+.im-app .pk.en .pk-line:nth-child(2n + 1):not(:first-child) {
+  margin-top: 5px;
+}
+
+.im-app .pk.en .pk-bubble {
+  max-width: 92%;
+  padding: 5px 11px 6px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.im-app .pk.en .tu .pk-bubble {
+  font-size: 15px;
+}
+
+.im-app .pk.en .pk-bubble .im-en-line {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+/* A monologue: one question, then your answer as one turn of joined bubbles. */
+.im-app .pk.mono .pk-talk {
+  gap: 2px;
+}
+
+.im-app .pk.mono .pk-line:nth-child(2n + 1):not(:first-child) {
+  margin-top: 0;
+}
+
+.im-app .pk.mono .pk-line.loro + .pk-line.tu {
+  margin-top: 6px;
+}
+
+.im-app .pk.mono .pk-line.tu + .pk-line.tu .pk-bubble {
+  border-top-right-radius: 5px;
+}
+
+/* the words that link one sentence to the next */
+.im-app .pk .tc-mark {
+  color: var(--green);
+  font-weight: 800;
 }

@@ -824,5 +824,185 @@
  },
  "il foglio delle risposte": {
   "img": "cards/esame.webp"
+ },
+ "il caricatore": {
+  "img": "cards/caricatore.webp"
+ },
+ "la videochiamata": {
+  "img": "cards/videochiamata.webp"
+ },
+ "la tastiera / lo schermo": {
+  "img": "cards/tastiera.webp"
+ },
+ "le cuffie": {
+  "img": "cards/cuffie.webp"
+ },
+ "fare fotografie": {
+  "img": "cards/fare-fotografie.webp"
+ },
+ "il taglio": {
+  "img": "cards/taglio.webp"
+ },
+ "la barba": {
+  "img": "cards/barba.webp"
+ },
+ "l'orario": {
+  "img": "cards/orario.webp"
+ },
+ "entrare": {
+  "img": "cards/entrare.webp"
+ },
+ "pagare": {
+  "img": "cards/pagare.webp"
+ },
+ "l'amico / l'amica": {
+  "img": "cards/amico.webp"
+ },
+ "la consegna a domicilio": {
+  "img": "cards/consegna-a-domicilio.webp"
+ },
+ "alzarsi": {
+  "img": "cards/alzarsi.webp"
+ },
+ "il dipendente": {
+  "img": "cards/dipendente.webp"
+ },
+ "il datore di lavoro": {
+  "img": "cards/datore-di-lavoro.webp"
+ },
+ "il numero verde": {
+  "img": "cards/numero-verde.webp"
+ },
+ "l'offerta": {
+  "img": "cards/offerta.webp"
+ },
+ "l'associazione": {
+  "img": "cards/associazione.webp"
+ },
+ "il cittadino": {
+  "img": "cards/cittadino.webp"
+ },
+ "straniero / straniera": {
+  "img": "cards/straniero.webp"
+ },
+ "la modulistica": {
+  "img": "cards/modulistica.webp"
+ },
+ "controllare": {
+  "img": "cards/controllare.webp"
+ },
+ "suonare il campanello": {
+  "img": "cards/suonare-il-campanello.webp"
+ },
+ "organizzare": {
+  "img": "cards/organizzare.webp"
+ },
+ "scegliere": {
+  "img": "cards/scegliere.webp"
+ },
+ "partecipare (a)": {
+  "img": "cards/partecipare.webp"
+ },
+ "frequentare": {
+  "img": "cards/frequentare.webp"
+ },
+ "fresco": {
+  "img": "cards/fresco.webp"
+ },
+ "comodo": {
+  "img": "cards/comodo.webp"
+ },
+ "puntuale": {
+  "img": "cards/puntuale.webp"
+ },
+ "lavarsi": {
+  "img": "cards/lavarsi.webp"
+ },
+ "tornare a casa": {
+  "img": "cards/tornare-a-casa.webp"
+ },
+ "sognare": {
+  "img": "cards/sognare.webp"
+ },
+ "imparare": {
+  "img": "cards/imparare.webp"
+ },
+ "spendere": {
+  "img": "cards/spendere.webp"
+ },
+ "risparmiare": {
+  "img": "cards/risparmiare.webp"
+ },
+ "rispondere": {
+  "img": "cards/rispondere.webp"
+ },
+ "raccontare": {
+  "img": "cards/raccontare.webp"
+ },
+ "mandare": {
+  "img": "cards/mandare.webp"
+ },
+ "incontrare": {
+  "img": "cards/incontrare.webp"
+ },
+ "ringraziare": {
+  "img": "cards/ringraziare.webp"
+ },
+ "preoccuparsi": {
+  "img": "cards/preoccuparsi.webp"
+ },
+ "fermarsi": {
+  "img": "cards/fermarsi.webp"
+ },
+ "il numero": {
+  "img": "cards/numero.webp"
+ },
+ "prenotare online": {
+  "img": "cards/prenotare-online.webp"
+ },
+ "il sito web": {
+  "img": "cards/sito-web.webp"
+ },
+ "il nipote / la nipote": {
+  "img": "cards/nipote.webp"
+ },
+ "il ricongiungimento familiare": {
+  "img": "cards/ricongiungimento-familiare.webp"
+ },
+ "la prenotazione": {
+  "img": "cards/prenotazione.webp"
+ },
+ "la piega": {
+  "img": "cards/piega.webp"
+ },
+ "umido": {
+  "img": "cards/umido.webp"
+ },
+ "secco": {
+  "img": "cards/secco.webp"
+ },
+ "baciare": {
+  "img": "cards/baciare.webp"
+ },
+ "aggiungere": {
+  "img": "cards/aggiungere.webp"
+ },
+ "accompagnare": {
+  "img": "cards/accompagnare.webp"
+ },
+ "straniero": {
+  "img": "cards/straniero.webp"
+ },
+ "ritirare": {
+  "img": "cards/ritiro.webp"
+ },
+ "consegnare": {
+  "img": "cards/corriere.webp"
+ },
+ "chiedere": {
+  "img": "cards/chiedere-informazioni.webp"
+ },
+ "ricevere": {
+  "img": "cards/pacco.webp"
  }
 }

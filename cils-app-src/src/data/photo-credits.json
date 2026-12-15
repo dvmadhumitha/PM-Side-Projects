@@ -926,5 +926,225 @@
   "cards/di-sera.webp": {
     "credit": "dominik hofbauer / Unsplash",
     "source": "https://unsplash.com/photos/AaceTp_LRAM"
+  },
+  "cards/caricatore.webp": {
+    "credit": "Andreas Haslinger / Unsplash",
+    "source": "https://unsplash.com/photos/W9Z87k4hV08"
+  },
+  "cards/videochiamata.webp": {
+    "credit": "Dylan Ferreira / Unsplash",
+    "source": "https://unsplash.com/photos/HJmxky8Fvmo"
+  },
+  "cards/tastiera.webp": {
+    "credit": "Sebastian Bednarek / Unsplash",
+    "source": "https://unsplash.com/photos/x2Z0uNj-Quo"
+  },
+  "cards/cuffie.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/KKOAE8q2iKs"
+  },
+  "cards/fare-fotografie.webp": {
+    "credit": "Michael Henry / Unsplash",
+    "source": "https://unsplash.com/photos/5OyGRn_r9Y4"
+  },
+  "cards/taglio.webp": {
+    "credit": "Michael DeMoya / Unsplash",
+    "source": "https://unsplash.com/photos/J99pG-3RHwc"
+  },
+  "cards/barba.webp": {
+    "credit": "Mr Shave / Unsplash",
+    "source": "https://unsplash.com/photos/4k60yfGy7fU"
+  },
+  "cards/orario.webp": {
+    "credit": "L N / Unsplash",
+    "source": "https://unsplash.com/photos/hjEvgSDpCoU"
+  },
+  "cards/entrare.webp": {
+    "credit": "Milo Bauman / Unsplash",
+    "source": "https://unsplash.com/photos/36kkkG28oN0"
+  },
+  "cards/pagare.webp": {
+    "credit": "Towfiqu barbhuiya / Unsplash",
+    "source": "https://unsplash.com/photos/HNPrWOH2Z8U"
+  },
+  "cards/amico.webp": {
+    "credit": "Baylee Gramling / Unsplash",
+    "source": "https://unsplash.com/photos/aMPjULm0XzI"
+  },
+  "cards/consegna-a-domicilio.webp": {
+    "credit": "Jack Krzysik / Unsplash",
+    "source": "https://unsplash.com/photos/h1p9F7HZtnU"
+  },
+  "cards/alzarsi.webp": {
+    "credit": "bruce mars / Unsplash",
+    "source": "https://unsplash.com/photos/wBuPCQiweuA"
+  },
+  "cards/dipendente.webp": {
+    "credit": "ZBRA Marketing / Unsplash",
+    "source": "https://unsplash.com/photos/N4AK7Vy1McM"
+  },
+  "cards/datore-di-lavoro.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/8k5j5z6ZYT4"
+  },
+  "cards/numero-verde.webp": {
+    "credit": "Charanjeet Dhiman / Unsplash",
+    "source": "https://unsplash.com/photos/mHusyBu4bxM"
+  },
+  "cards/offerta.webp": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/SNfWzvh7yiM"
+  },
+  "cards/associazione.webp": {
+    "credit": "Ismael Paramo / Unsplash",
+    "source": "https://unsplash.com/photos/Cns0h4ypRyA"
+  },
+  "cards/cittadino.webp": {
+    "credit": "Gabriella Clare Marino / Unsplash",
+    "source": "https://unsplash.com/photos/ScDCa7KnqC4"
+  },
+  "cards/straniero.webp": {
+    "credit": "Nick Seagrave / Unsplash",
+    "source": "https://unsplash.com/photos/1tpLdmxki-c"
+  },
+  "cards/modulistica.webp": {
+    "credit": "2H Media / Unsplash",
+    "source": "https://unsplash.com/photos/spScdgWY-_c"
+  },
+  "cards/controllare.webp": {
+    "credit": "Amina Atar / Unsplash",
+    "source": "https://unsplash.com/photos/Mqc-m8kgxkg"
+  },
+  "cards/suonare-il-campanello.webp": {
+    "credit": "the blowup / Unsplash",
+    "source": "https://unsplash.com/photos/i3aWyVDKAVg"
+  },
+  "cards/organizzare.webp": {
+    "credit": "Renáta-Adrienn / Unsplash",
+    "source": "https://unsplash.com/photos/ebvCsRypmxM"
+  },
+  "cards/scegliere.webp": {
+    "credit": "Raquel Martínez / Unsplash",
+    "source": "https://unsplash.com/photos/SQM0sS0htzw"
+  },
+  "cards/partecipare.webp": {
+    "credit": "Kat von Wood / Unsplash",
+    "source": "https://unsplash.com/photos/W1HWLCLDeN4"
+  },
+  "cards/frequentare.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/RDf6Cvns88Q"
+  },
+  "cards/fresco.webp": {
+    "credit": "Randy Fath / Unsplash",
+    "source": "https://unsplash.com/photos/5aJVJvJ9rG8"
+  },
+  "cards/comodo.webp": {
+    "credit": "Adrian Swancar / Unsplash",
+    "source": "https://unsplash.com/photos/imAfCYq7KH0"
+  },
+  "cards/puntuale.webp": {
+    "credit": "Jaelynn Castillo / Unsplash",
+    "source": "https://unsplash.com/photos/xfNeB1stZ_0"
+  },
+  "cards/lavarsi.webp": {
+    "credit": "kevin turcios / Unsplash",
+    "source": "https://unsplash.com/photos/iY57M792MeA"
+  },
+  "cards/tornare-a-casa.webp": {
+    "credit": "Jakub Żerdzicki / Unsplash",
+    "source": "https://unsplash.com/photos/3HfGnyPfWqQ"
+  },
+  "cards/sognare.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/VsPUVN5QlVY"
+  },
+  "cards/imparare.webp": {
+    "credit": "Jeswin Thomas / Unsplash",
+    "source": "https://unsplash.com/photos/-hgJu2ykh4E"
+  },
+  "cards/spendere.webp": {
+    "credit": "Iuliia Pilipeichenko / Unsplash",
+    "source": "https://unsplash.com/photos/uaWMyAIpF2g"
+  },
+  "cards/risparmiare.webp": {
+    "credit": "Sasun Bughdaryan / Unsplash",
+    "source": "https://unsplash.com/photos/EmGF98ckNSU"
+  },
+  "cards/rispondere.webp": {
+    "credit": "Lynn Van den Broeck / Unsplash",
+    "source": "https://unsplash.com/photos/wIrTa_D3uNU"
+  },
+  "cards/raccontare.webp": {
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/3jPqcPmtDKI"
+  },
+  "cards/mandare.webp": {
+    "credit": "Mihai Moisa / Unsplash",
+    "source": "https://unsplash.com/photos/Mz1IUOgOvKU"
+  },
+  "cards/incontrare.webp": {
+    "credit": "Joshua Koblin / Unsplash",
+    "source": "https://unsplash.com/photos/oAbvkTcystE"
+  },
+  "cards/ringraziare.webp": {
+    "credit": "Wilhelm Gunkel / Unsplash",
+    "source": "https://unsplash.com/photos/L04Kczg_Jvs"
+  },
+  "cards/preoccuparsi.webp": {
+    "credit": "BĀBI / Unsplash",
+    "source": "https://unsplash.com/photos/NW61v3xF0-0"
+  },
+  "cards/fermarsi.webp": {
+    "credit": "Nensi Patel / Unsplash",
+    "source": "https://unsplash.com/photos/2CuelIGEFEg"
+  },
+  "cards/numero.webp": {
+    "credit": "Rosie Sun / Unsplash",
+    "source": "https://unsplash.com/photos/IPcGLLgcABk"
+  },
+  "cards/prenotare-online.webp": {
+    "credit": "Content Pixie / Unsplash",
+    "source": "https://unsplash.com/photos/wnaNPxM6bn8"
+  },
+  "cards/sito-web.webp": {
+    "credit": "Carriza Maiquez / Unsplash",
+    "source": "https://unsplash.com/photos/RTdvy9izXvw"
+  },
+  "cards/nipote.webp": {
+    "credit": "Isaac Quesada / Unsplash",
+    "source": "https://unsplash.com/photos/FiIgXyC3t84"
+  },
+  "cards/ricongiungimento-familiare.webp": {
+    "credit": "Gylain Omer / Unsplash",
+    "source": "https://unsplash.com/photos/bZg_EjTYMTM"
+  },
+  "cards/prenotazione.webp": {
+    "credit": "Christiann Koepke / Unsplash",
+    "source": "https://unsplash.com/photos/dQyS2pMYtok"
+  },
+  "cards/piega.webp": {
+    "credit": "Baylee Gramling / Unsplash",
+    "source": "https://unsplash.com/photos/MMz03PyCOZg"
+  },
+  "cards/umido.webp": {
+    "credit": "Kristaps Ungurs / Unsplash",
+    "source": "https://unsplash.com/photos/PHUp7DRsucw"
+  },
+  "cards/secco.webp": {
+    "credit": "redcharlie / Unsplash",
+    "source": "https://unsplash.com/photos/HxxmKwvUbgI"
+  },
+  "cards/baciare.webp": {
+    "credit": "Andriyko Podilnyk / Unsplash",
+    "source": "https://unsplash.com/photos/yhk_zsfgw0g"
+  },
+  "cards/aggiungere.webp": {
+    "credit": "Becca Tapert / Unsplash",
+    "source": "https://unsplash.com/photos/RjmGzTg4_mw"
+  },
+  "cards/accompagnare.webp": {
+    "credit": "micheile henderson / Unsplash",
+    "source": "https://unsplash.com/photos/PpZasS086os"
   }
 }

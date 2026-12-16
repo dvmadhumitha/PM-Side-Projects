@@ -8,10 +8,10 @@ Side projects by Madhumitha D V, a product manager in Milan. Each page takes one
 
 | | Page | What is on it |
 |---|---|---|
-| 01 | [ASCOLTO: Language Exam Simulator](https://dvmadhumitha.github.io/PM-Side-Projects/demo-examsim.html) | A CILS A2 exam simulator: four timed sections in the exam's order, with the listening played twice, as on the day. The app itself is live in [`cils-app/`](https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/). |
+| 01 | [Allora: Italian Exam Practice](https://dvmadhumitha.github.io/PM-Side-Projects/demo-examsim.html) | Practice for the Italian exams CILS, CELI and PLIDA, from A1 to B2, on the web, Android and iPhone: each exam's papers in its own order and timing, listening that plays twice, and an AI examiner to talk to. The app itself is live in [`cils-app/`](https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/). |
 | 02 | [Route Stops](https://dvmadhumitha.github.io/PM-Side-Projects/demo-vegroute.html) | A Chrome extension that lists every place to eat within a corridor of your route. Its code is in [`restaurants-on-your-way/`](restaurants-on-your-way/). |
 | 03 | [A PM’s city plan](https://dvmadhumitha.github.io/PM-Side-Projects/city-planning.html) | How a product manager would plan a city: a new city of ten lakh beside Hyderabad, as six questions answered in order. Where it sits, the land and the people, how many, who has done it, what goes in a cluster (residential, business, education, city centre, shopping and entertainment, transport, industry, green), and how the clusters come together as one system. |
-| 04 | [Currency Design Breakdown](https://dvmadhumitha.github.io/PM-Side-Projects/demo-currency.html) | The ₹10, ₹20 and ₹100 notes at real size: flipped, rotated, sized by value and set against the euro and the dollar. |
+| 04 | [Rethinking the currency note](https://dvmadhumitha.github.io/PM-Side-Projects/demo-currency.html) | Ten notes from around the world drawn to one scale in their own colours and compared, today’s ₹500 taken apart, the spec, and a new rupee family to pick, flip, fold and see as some users do. |
 | 05 | [Boarding Pass Design Analysis](https://dvmadhumitha.github.io/PM-Side-Projects/demo-boardingpass.html) | One printed pass, three readers, and the fields that change after printing. The first write up is in [`case-study-boarding-pass.md`](case-study-boarding-pass.md). |
 | 06 | [Elevator Call Buttons, Fixed](https://dvmadhumitha.github.io/PM-Side-Projects/demo-elevator.html) | Two call panels on one building: press either and see what the rider is told. |
 | 07 | [A product manager's map of payments](https://dvmadhumitha.github.io/PM-Side-Projects/demo-payments.html) | Five ways money actually moves. Follow a $100 payment hop by hop and see who takes a cut. |
@@ -24,12 +24,12 @@ Side projects by Madhumitha D V, a product manager in Milan. Each page takes one
 ## How it is built
 
 - Plain HTML, CSS and JavaScript: no framework and no build step. GitHub Pages serves the repository as it is.
-- One shared stylesheet, `styles.css`. The teardowns add `teardowns.css` and `teardowns.js`; the homepage and the payments page share `globe.js`; the ASCOLTO screenshots are in `assets/`.
+- One shared stylesheet, `styles.css`. The teardowns add `teardowns.css` and `teardowns.js`; the homepage and the payments page share `globe.js`; the Allora screenshots are in `assets/`.
 - Add `?static=1` to any address to switch the motion off.
 
 ## Also in this repo
 
-- [`cils-mobile/`](cils-mobile/): the Android and iOS apps for Allora (first called ASCOLTO). They wrap the web app in `cils-app/`, so a feature added to the web app reaches all three with `npm run sync`. See its README.
+- [`cils-app-src/`](cils-app-src/), [`cils-mobile/`](cils-mobile/) and [`allora-ai/`](allora-ai/): Allora's source, its Android and iOS apps, and the server that runs its AI examiner. The apps wrap the web app in `cils-app/`, so a feature added to the web app reaches all three. Each folder has its own README.
 - `demo-cityplanning.html` and `demo-matchmaking.html`: earlier pages on city planning and ride hailing matchmaking, kept at their addresses but no longer linked from the site.
 
 ## Run it locally

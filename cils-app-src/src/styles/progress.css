@@ -1,13 +1,21 @@
 /*
- * Progressi (screens/Progress.jsx): the headline, the week of espresso cups, the exam bars.
- * One screen, no scrolling: the chart shrinks on short phones.
+ * Progressi (screens/Progress.jsx): the headline, the week of espresso cups, a line per paper.
+ * One screen, no scrolling: the lines shrink on short phones.
  */
 
 .im-app .pg2 {
   --coffee: #6b3f22;
   --crema: #c8955b;
   --cup-line: #5a4a3e;
-  --pg2-colh: clamp(104px, calc(100dvh - 590px), 190px);
+  /* the lines shrink on short phones, so the screen never scrolls */
+  --pg2-sparkh: clamp(28px, calc((100dvh - 600px) / 4), 48px);
+  --pg2-gap: clamp(4px, calc((100dvh - 640px) / 16), 10px);
+}
+
+/* with EN on every title has its English under it, and the lines give up the room */
+.im-app .pg2.en {
+  --pg2-sparkh: clamp(24px, calc((100dvh - 690px) / 4), 48px);
+  --pg2-gap: clamp(4px, calc((100dvh - 740px) / 16), 10px);
 }
 
 /* ---------- headline ---------- */
@@ -202,14 +210,14 @@
   display: block;
 }
 
-/* ---------- the exam: a bar per paper ---------- */
+/* ---------- the exam: a line per paper, over the last three weeks ---------- */
 
 .im-app .pg2-exam header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .im-app .pg2-exam h2 {
@@ -220,152 +228,189 @@
 
 .im-app .pg2-exam h2 .im-en-line {
   display: block;
+  margin-top: 2px;
+  font-size: 15px;
 }
 
-.im-app .pg2-passed {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font: 700 15px/1 var(--font-ui);
-  color: #9aa89f;
+.im-app .pg2-span {
+  font: 600 13.5px/1.2 var(--font-ui);
+  color: #5d6b62;
+  text-align: right;
   white-space: nowrap;
 }
 
-.im-app .pg2-passed.some {
-  color: var(--green, #1e6b4f);
-}
-
-.im-app .pg2-chart {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 8px;
-  padding-top: 26px;
-}
-
-/* the pass mark: a dashed line at 6 out of 10, across every bar */
-.im-app .pg2-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(26px + var(--pass) * var(--pg2-colh));
-  height: 0;
-  border-top: 2px dashed #c7d3cb;
-  transform-origin: left;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.im-app .pg2-line b {
-  position: absolute;
-  left: -2px;
-  top: -9px;
-  padding: 0 3px;
-  background: #fff;
-  font: 700 11px/16px var(--font-ui);
-  color: #9aa89f;
-}
-
-.im-app .pg2-bar {
-  min-width: 0;
+.im-app .pg2-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  gap: var(--pg2-gap);
+}
+
+.im-app .pg2-row button {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) minmax(52px, auto);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
+  text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.im-app .pg2-col {
-  position: relative;
-  display: block;
-  height: var(--pg2-colh);
-}
-
-.im-app .pg2-col > i {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(100%, 40px);
-  height: 8px;
-  transform: translateX(-50%);
-  border-radius: 12px 12px 6px 6px;
-  background: #ece7dc;
-}
-
-.im-app .pg2.go .pg2-bar:not(.none) .pg2-col > i {
-  height: max(14px, calc(var(--h) * 100%));
-}
-
-.im-app .pg2-bar.ok .pg2-col > i {
-  background: linear-gradient(#2a8763, #1e6b4f);
-}
-
-.im-app .pg2-bar.low .pg2-col > i {
-  background: linear-gradient(#d9774f, #c9603a);
-}
-
-.im-app .pg2-bar.none .pg2-col > i {
-  border: 2px dashed #d5cdbf;
-  background: transparent;
-}
-
-.im-app .pg2-val {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%);
-  font: 700 15px/1 var(--font-ui);
-  color: #13241b;
-  white-space: nowrap;
-}
-
-.im-app .pg2-bar.none .pg2-val {
-  color: #b5bdb7;
-}
-
-.im-app .pg2-tick {
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  margin-left: -9px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--green, #1e6b4f);
-}
-
-.im-app .pg2-tick svg {
-  stroke-width: 3;
+.im-app .pg2-row button:active {
+  opacity: 0.7;
 }
 
 .im-app .pg2-name {
-  display: block;
-  height: 18px;
-  margin-top: 8px;
-  font: 600 clamp(11px, 3.2vw, 12.5px)/18px var(--font-ui);
-  color: #33443a;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font: 700 14.5px/1.1 var(--font-ui);
+  color: #1c2b23;
+  overflow-wrap: anywhere;
 }
 
-.im-app .pg2-bar.next .pg2-name {
+/* with EN on, the English fits beside the line, so the rows keep their height */
+.im-app .pg2-name .im-en-line {
+  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+
+/* the line's box: the pass mark dashed across it, the points on the exam's own scale */
+.im-app .pg2-spark {
+  position: relative;
+  display: block;
+  height: var(--pg2-sparkh);
+  color: #b5bdb7;
+}
+
+.im-app .pg2-row.ok .pg2-spark {
+  color: var(--green, #1e6b4f);
+}
+
+.im-app .pg2-row.low .pg2-spark {
+  color: var(--terra, #c9603a);
+}
+
+.im-app .pg2-soglia {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  margin-top: -1px;
+  border-top: 2px dashed var(--gold, #c99a2e);
+}
+
+.im-app .pg2-spark svg {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 12px);
+  overflow: visible;
+}
+
+.im-app .pg2-spark polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.im-app .pg2-pt {
+  position: absolute;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.im-app .pg2-pt.last {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: currentColor;
+}
+
+/* a full test: the simulation or a practice test */
+.im-app .pg2-pt.sim {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-color: #13241b;
+  background: #13241b;
+}
+
+.im-app .pg2-n {
+  font: 500 21px/1 var(--font-display);
+  color: #5d6b62;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.im-app .pg2-n span {
+  font-weight: 600;
+  color: var(--green, #1e6b4f);
+}
+
+.im-app .pg2-row.low .pg2-n span {
   color: #a6452a;
+}
+
+.im-app .pg2-row.none .pg2-n span {
+  color: #b5bdb7;
+}
+
+.im-app .pg2-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  font: 600 12.5px/1.3 var(--font-ui);
+  color: #6b7a70;
+}
+
+.im-app .pg2.en .pg2-key {
+  margin-top: 6px;
+}
+
+.im-app .pg2-key-soglia::before,
+.im-app .pg2-key-sim::before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.im-app .pg2-key-soglia::before {
+  width: 14px;
+  border-top: 2.5px dashed var(--gold, #c99a2e);
+}
+
+.im-app .pg2-key-sim::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #13241b;
+}
+
+.im-app .pg2-span .im-en-line,
+.im-app .pg2-key .im-en-line {
+  margin-top: 1px;
+  font-size: 12px;
 }
 
 /* ---------- motion: small and quiet, once, when the screen opens ---------- */
 
-.im-app .pg2-cup:active .pg2-body,
-.im-app .pg2-bar:active .pg2-col > i {
+.im-app .pg2-cup:active .pg2-body {
   filter: brightness(0.96);
 }
 
@@ -388,14 +433,15 @@
     animation: pg2-fade 0.8s ease-out 0.9s both;
   }
 
-  .im-app .pg2-col > i {
-    transition: height 0.7s cubic-bezier(0.25, 0.8, 0.3, 1);
-    transition-delay: calc(0.25s + var(--i) * 0.06s);
+  /* each line draws from left to right, its dots appearing as it reaches them */
+  .im-app .pg2-spark svg {
+    animation: pg2-draw 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+    animation-delay: calc(0.25s + var(--i) * 0.08s);
   }
 
-  .im-app .pg2-tick {
-    animation: pg2-fade 0.3s ease-out both;
-    animation-delay: calc(0.9s + var(--i) * 0.06s);
+  .im-app .pg2-pt {
+    animation: pg2-pop 0.25s ease-out both;
+    animation-delay: calc(0.25s + var(--i) * 0.08s + var(--x) * 0.75s);
   }
 
   .im-app .pg2-pickline {
@@ -413,6 +459,22 @@
 @keyframes pg2-fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes pg2-draw {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px -8px -8px -8px);
+  }
+}
+
+@keyframes pg2-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
   }
 }
 

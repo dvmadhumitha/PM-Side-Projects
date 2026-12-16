@@ -42,9 +42,10 @@ import {
 } from './icons.jsx';
 import { exercisesFor } from '../exams/bank.js';
 import { openRequest, useResume } from './resume.js';
-import { choiceLabel, resolveChoice } from '../exams/catalog.js';
+import { choiceLabel, markFor, resolveChoice } from '../exams/catalog.js';
 import { grammarCard } from '../data/grammar-map.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
+import ExamGuide, { ExamRow } from '../exams/ExamGuide.jsx';
 import { useDone } from '../exams/progress.js';
 import Flashcards from '../screens/Flashcards.jsx';
 import { GrammarCard, GrammarHome } from '../screens/Grammar.jsx';
@@ -347,24 +348,25 @@ const paperRoute = (paper) => `p-${paper.id}`;
 // Orale opens its hub (the exam's own tasks, Produzione, Esaminatore AI, Vita a Milano), every exam and level.
 const paperGo = (paper) => (paper.skill === 'orale' ? 'orale' : paperRoute(paper));
 
-// The papers Progressi draws a bar for, and the results that count for each.
+// The papers Progressi draws a line for, the results that count for each, and the
+// points they are marked on.
 const SKILL_SECTIONS = { ascolto: ['ascolto'], lettura: ['lettura'], strutture: ['grammatica'], scrittura: ['scrittura'], orale: ['orale', 'conversazione'] };
 const SKILL_LABEL = { ascolto: 'Ascolto', lettura: 'Lettura', strutture: 'Strutture', scrittura: 'Scrittura', orale: 'Orale' };
-// A bar's name has to fit under it: "Competenza linguistica" becomes "Strutture".
-const barLabel = (p) => (shortTitle(p).length <= 10 ? shortTitle(p) : SKILL_LABEL[p.skill] || shortTitle(p));
-const A2_BARS = [
-  { id: 'ascolto', title: 'Ascolto', sections: ['ascolto'], route: 'ascolto' },
-  { id: 'lettura', title: 'Lettura', sections: ['lettura'], route: 'lettura' },
-  { id: 'strutture', title: 'Strutture', sections: ['grammatica'], route: 'grammatica' },
-  { id: 'scrittura', title: 'Scrittura', sections: ['scrittura'], route: 'scrittura' },
-  { id: 'orale', title: 'Orale', sections: ['orale', 'conversazione'], route: 'orale' },
+// A row's name has to fit its column: "Competenza linguistica" becomes "Strutture".
+const rowLabel = (p) => (shortTitle(p).length <= 10 ? shortTitle(p) : SKILL_LABEL[p.skill] || shortTitle(p));
+// CILS A2 Integrazione has four papers, and its own screens for each.
+const A2_ROWS = [
+  { id: 'ascolto', skill: 'ascolto', title: 'Ascolto', en: 'Listening', route: 'ascolto' },
+  { id: 'lettura', skill: 'lettura', title: 'Lettura', en: 'Reading', route: 'lettura' },
+  { id: 'scrittura', skill: 'scrittura', title: 'Scrittura', en: 'Writing', route: 'scrittura' },
+  { id: 'orale', skill: 'orale', title: 'Orale', en: 'Speaking', route: 'orale' },
 ];
 
 function progressExam(current, legacy) {
-  if (legacy) return { level: current.level, papers: A2_BARS };
+  const rows = legacy ? A2_ROWS : current.spec.papers.map((p) => ({ id: p.id, skill: p.skill, title: rowLabel(p), en: p.en, route: paperGo(p) }));
   return {
     level: current.level,
-    papers: current.spec.papers.map((p) => ({ id: p.id, title: barLabel(p), sections: SKILL_SECTIONS[p.skill] || [p.skill], route: paperGo(p) })),
+    papers: rows.map((r) => ({ ...r, sections: SKILL_SECTIONS[r.skill] || [r.skill], ...markFor(current.spec.score, r.skill) })),
   };
 }
 
@@ -429,17 +431,6 @@ function ExamOggi({ spec, level, chip, onGo }) {
   );
 }
 
-// How the exam is made, in one line, from catalog.js: "4 prove scritte (3 ore e 30) e un orale di circa 10 minuti."
-function structureLine(spec) {
-  const oral = spec.papers.find((p) => p.skill === 'orale');
-  const written = spec.papers.filter((p) => p !== oral);
-  const noun = /parti/.test(spec.heading || '') ? 'parti scritte' : 'prove scritte';
-  const time = spec.written ? ` (${spec.written.replace(/^Scritto:\s*/, '')})` : '';
-  const minutes = oral && /(circa\s+)?(\d+)\s*min/.exec(oral.detail || '');
-  const oralText = minutes ? `un orale di ${minutes[1] || ''}${minutes[2]} minuti` : 'un orale';
-  return `${written.length} ${noun}${time} e ${oralText}.`;
-}
-
 // "3 prove · 30 min" shows as "30 min"; a detail that is not a time shows whole.
 const paperTime = (paper) => {
   const last = paper.detail.split(' · ').pop();
@@ -475,13 +466,12 @@ function ProveRow({ photo, title, sub, progress, label, onClick }) {
   );
 }
 
-// Prove: one line on the exam, then Esercizi (the papers) or Concetti (grammar, words, phrases).
-function ProveFrame({ chip, line, tab, onTab, children }) {
+// Prove: how the exam is marked (a row that opens the guide), then Esercizi (the papers) or Concetti (grammar, words, phrases).
+function ProveFrame({ chip, score, onGuide, tab, onTab, children }) {
   return (
     <div className="im-page im-prove2">
       <PageTitle chip={chip} title="Prove" />
-      <p className="pv-sub">{line}</p>
-      <En it={line} />
+      <ExamRow score={score} onClick={onGuide} />
       <div className="im-seg2 two pv-seg" role="tablist" aria-label="Prove">
         {[
           ['esercizi', 'Esercizi'],
@@ -501,7 +491,7 @@ function ExamProve({ spec, level, chip, onGo }) {
   const done = useDone();
   const [tab, setTab] = usePersistentState('prove_tab', 'esercizi');
   return (
-    <ProveFrame chip={chip} line={structureLine(spec)} tab={tab} onTab={setTab}>
+    <ProveFrame chip={chip} score={spec.score} onGuide={() => onGo('esame-guida')} tab={tab} onTab={setTab}>
       {tab === 'concetti'
         ? CONCETTI.map((c) => <ProveRow key={c.id} photo={c.photo} title={c.title} sub={c.sub} onClick={() => onGo(c.id)} />)
         : spec.papers.map((p) => {
@@ -576,9 +566,7 @@ function SimulationStart({ onStart }) {
 }
 
 // CILS A2 keeps its own screens: the four papers, then the exam itself (simulation and tests).
-const A2_LINE = '4 prove scritte (2 ore e 30) e un orale.';
-
-function Prove({ onGo, chip }) {
+function Prove({ onGo, chip, score }) {
   const [tab, setTab] = usePersistentState('prove_tab', 'esercizi');
   const rows =
     tab === 'concetti'
@@ -588,7 +576,7 @@ function Prove({ onGo, chip }) {
           return { id, title: p.title, sub: id === 'esame' ? 'Simulazione e test completi' : p.en, photo: p.photo, go: () => onGo(id) };
         });
   return (
-    <ProveFrame chip={chip} line={A2_LINE} tab={tab} onTab={setTab}>
+    <ProveFrame chip={chip} score={score} onGuide={() => onGo('esame-guida')} tab={tab} onTab={setTab}>
       {rows.map((r) => (
         <ProveRow key={r.id} photo={r.photo} title={r.title} sub={r.sub} onClick={r.go} />
       ))}
@@ -662,12 +650,14 @@ export default function App() {
   // Which exam and level: null until the first choice is made.
   const [choice, setChoice] = usePersistentState('exam_choice', null);
   const [picking, setPicking] = useState(false);
+  // How the exam is marked, shown once right after a new exam or level is chosen.
+  const [guideFirst, setGuideFirst] = useState(false);
 
   // Leaving a screen stops whatever was being read aloud, and starts the next one at the top.
   useEffect(() => {
     stopSpeech();
     window.scrollTo({ top: 0 });
-  }, [route, examOpen, picking]);
+  }, [route, examOpen, picking, guideFirst]);
 
   if (!signedIn) {
     return (
@@ -683,9 +673,11 @@ export default function App() {
         <ExamPicker
           current={choice}
           onPick={(picked) => {
+            const changed = !choice || choice.exam !== picked.exam || choice.level !== picked.level;
             setChoice(picked);
             setPicking(false);
-            go('prove');
+            if (changed) setGuideFirst(true);
+            else go('prove');
           }}
           onClose={choice ? () => setPicking(false) : undefined}
         />
@@ -696,6 +688,20 @@ export default function App() {
   const current = resolveChoice(choice);
   const legacy = Boolean(current.spec.legacy);
   const chip = <ExamChip label={choiceLabel(current)} onClick={() => setPicking(true)} />;
+
+  if (guideFirst) {
+    return (
+      <div className="im-app">
+        <ExamGuide
+          score={current.spec.score}
+          onStart={() => {
+            setGuideFirst(false);
+            go('prove');
+          }}
+        />
+      </div>
+    );
+  }
 
   const closeExam = () => {
     stopSpeech();
@@ -771,9 +777,16 @@ export default function App() {
     screen = home;
   } else if (route === 'prove') {
     screen = legacy ? (
-      <Prove onGo={go} chip={chip} />
+      <Prove onGo={go} chip={chip} score={current.spec.score} />
     ) : (
       <ExamProve spec={current.spec} level={current.level} chip={chip} onGo={go} />
+    );
+  } else if (route === 'esame-guida') {
+    // How the exam is marked, opened again from Prove.
+    screen = (
+      <div className="im-page flush">
+        <ExamGuide score={current.spec.score} onBack={() => up('prove')} />
+      </div>
     );
   } else if (paper) {
     screen = (

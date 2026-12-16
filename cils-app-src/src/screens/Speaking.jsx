@@ -6,6 +6,7 @@
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import {
+  chosenLevel,
   isSpeechSupported,
   recordAttempt,
   speakLine,
@@ -253,6 +254,7 @@ function SpeakingTask({ task, onClose }) {
       const values = Object.values(result.scores);
       const score = Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 2);
       recordAttempt({
+        level: chosenLevel(),
         section: 'orale',
         taskId: task.id,
         score,
@@ -267,7 +269,7 @@ function SpeakingTask({ task, onClose }) {
   // "Orale" stayed empty and the coach never stopped suggesting it.
   const rate = (rating) => {
     setSelfRating(rating);
-    recordAttempt({ section: 'orale', taskId: task.id, score: rating + 1, max: SELF_RATINGS.length });
+    recordAttempt({ level: chosenLevel(), section: 'orale', taskId: task.id, score: rating + 1, max: SELF_RATINGS.length });
   };
 
   const modelLabel = showModel ? 'Risposta modello mostrata' : 'Mostra risposta modello';

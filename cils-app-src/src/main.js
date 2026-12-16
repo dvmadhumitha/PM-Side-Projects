@@ -23,6 +23,7 @@ import './styles/grammatica.css';
 import './styles/vita.css';
 import './styles/progress.css';
 import './styles/parole.css';
+import './styles/guide.css';
 import { startDayClock } from './shell/daily.js';
 
 startDayClock();

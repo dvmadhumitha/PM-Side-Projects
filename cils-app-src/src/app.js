@@ -953,7 +953,26 @@ function Me({ ans: e, setAns: t, testData: testData }) {
     r = Te(e, testData),
     i = e.wSelf === `` ? null : Number(e.wSelf),
     a = e.sSelf === `` ? null : Number(e.sSelf),
-    o = [n.outOf12, r.outOf12, ...(i === null ? [] : [i]), ...(a === null ? [] : [a])].reduce((e, t) => e + t, 0),
+    run = e.simRun || null,
+    heard = Object.values(e.L1).concat(Object.values(e.L2)).some((v) => v != null && v !== ``),
+    read = Object.values(e.cloze).concat(Object.values(e.match)).some((v) => v != null && v !== ``);
+  // One run of the whole test, filed for Progressi: the marked papers at the first
+  // check (if anything was answered), the self-marked ones as they are set.
+  ((0, S.useEffect)(() => {
+    run || t((prev) => (prev.simRun ? prev : { ...prev, simRun: Date.now() }));
+  }, [run]),
+    (0, S.useEffect)(() => {
+      run &&
+        (heard && recordSimulation({ run, section: `ascolto`, score: n.outOf12, first: !0 }),
+        read && recordSimulation({ run, section: `lettura`, score: r.outOf12, first: !0 }));
+    }, [run]),
+    (0, S.useEffect)(() => {
+      run && recordSimulation({ run, section: `scrittura`, score: i });
+    }, [run, i]),
+    (0, S.useEffect)(() => {
+      run && recordSimulation({ run, section: `orale`, score: a });
+    }, [run, a]));
+  let o = [n.outOf12, r.outOf12, ...(i === null ? [] : [i]), ...(a === null ? [] : [a])].reduce((e, t) => e + t, 0),
     s = i !== null && a !== null,
     c = s && o >= 28 && n.outOf12 >= 7 && r.outOf12 >= 7 && i >= 7 && a >= 7,
     l = Math.min(n.outOf12, r.outOf12, i === null ? 99 : i, a === null ? 99 : a),
@@ -2357,6 +2376,35 @@ function At({ level: e = `A2`, section: t, taskId: n = null, score: r, max: i = 
   (c.attempts.push({ level: e, section: t, taskId: n, score: r, max: i, pass: a, tags: o, ts: Date.now() }),
     c.attempts.length > 500 && (c.attempts = c.attempts.slice(-500)),
     Ot(s));
+}
+// A full test's result for one paper (the exam simulation or a practice test, marked
+// on its results screen): one record per paper and run, replaced when a self-mark
+// changes and removed when it is cleared. A run lasts as long as its answers do
+// (they carry it as simRun). Progressi draws these as dark dots.
+function recordSimulation({ run, section, score, max = 12, first = !1 }) {
+  if (!run || !section) return;
+  let progress = Dt(),
+    profile = kt(progress),
+    id = `sim-${run}-${section}`;
+  // A marked paper keeps the mark of its first check: checking again after the
+  // answers were shown is not a new result.
+  if (first && profile.attempts.some((a) => a.taskId === id)) return;
+  profile.attempts = profile.attempts.filter((a) => a.taskId !== id);
+  if (score != null) {
+    profile.attempts.push({ level: `A2`, section, taskId: id, score, max, pass: score >= 7, tags: [`simulazione`], ts: run });
+    profile.attempts.length > 500 && (profile.attempts = profile.attempts.slice(-500));
+  }
+  Ot(progress);
+}
+// The level of the exam the learner chose (shell/App.jsx keeps it in exam_choice):
+// where practice that every exam shares (the AI examiner, Vita, Produzione) is filed.
+function chosenLevel() {
+  try {
+    let choice = JSON.parse(localStorage.getItem(`exam_choice`) || `null`);
+    return choice && [`A1`, `A2`, `B1`, `B2`].includes(choice.level) ? choice.level : `A2`;
+  } catch {
+    return `A2`;
+  }
 }
 function jt(e) {
   return e.max === 10 ? e.score : Math.round((e.score / e.max) * 10);
@@ -12471,7 +12519,7 @@ function eo({ scenario: e, onExit: t }) {
       if ((_(t), a(`done`), t?.scores)) {
         let n = Object.values(t.scores),
           r = Math.round((n.reduce((e, t) => e + t, 0) / n.length) * 2);
-        At({ section: `conversazione`, taskId: e.id, score: r });
+        At({ level: chosenLevel(), section: `conversazione`, taskId: e.id, score: r });
       }
     } catch (e) {
       (y(aiErrorText(e.message, `Valutazione non riuscita — riprova.`)), a(`error`));
@@ -14340,6 +14388,7 @@ export {
   de as getDialogueVoices,
   fe as hasItalianVoice,
   At as recordAttempt,
+  chosenLevel,
 };
 
 // Every top-level name, under its original short name (generated; see README).

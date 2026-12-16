@@ -1,15 +1,15 @@
 ﻿{
-  "name": "ascolto",
+  "name": "allora",
   "version": "2.0.0",
   "private": true,
-  "description": "ASCOLTO, the Italian exam simulator (CILS, CELI, PLIDA; A1 to B2): source of the web app in ../cils-app (which the Android and iOS apps in ../cils-mobile wrap).",
+  "description": "Allora, practice for the Italian exams CILS, CELI and PLIDA (A1 to B2): source of the web app in ../cils-app, which the Android and iOS apps in ../cils-mobile wrap.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src",
-    "test": "node test/answers.test.mjs && node test/levels.test.mjs && node test/grammar.test.mjs && node test/vita.test.mjs && node test/label-layout.test.mjs && node test/tempi.test.mjs && node test/talks.test.mjs && node test/examiner.test.mjs"
+    "test": "node test/answers.test.mjs && node test/levels.test.mjs && node test/grammar.test.mjs && node test/vita.test.mjs && node test/label-layout.test.mjs && node test/tempi.test.mjs && node test/talks.test.mjs && node test/examiner.test.mjs && node test/guide.test.mjs && node test/trend.test.mjs"
   },
   "dependencies": {
     "@tensorflow-models/coco-ssd": "^2.2.3",

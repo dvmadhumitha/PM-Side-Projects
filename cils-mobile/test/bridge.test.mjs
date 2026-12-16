@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const tmp = await mkdtemp(path.join(os.tmpdir(), 'ascolto-bridge-'));
+const tmp = await mkdtemp(path.join(os.tmpdir(), 'allora-bridge-'));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------- fake native side ---------- */

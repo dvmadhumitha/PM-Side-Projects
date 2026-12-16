@@ -1,6 +1,6 @@
 # Allora for Android and iOS
 
-The Android and iOS apps for Allora (first called ASCOLTO), the practice app for the Italian exams CILS, CELI and PLIDA, levels A1 to B2. Both apps run the same web app that is live at `/cils-app/`, inside a native shell built with [Capacitor](https://capacitorjs.com).
+The Android and iOS apps for Allora, the practice app for the Italian exams CILS, CELI and PLIDA, levels A1 to B2. Both apps run the same web app that is live at `/cils-app/`, inside a native shell built with [Capacitor](https://capacitorjs.com).
 
 ## One app, three places
 

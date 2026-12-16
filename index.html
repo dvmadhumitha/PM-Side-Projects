@@ -7,12 +7,21 @@
 <meta name="description" content="Side projects by Madhumitha D V, Senior Product Manager in Milan. Ordinary products taken apart as technical drawings, each answered with the same four questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=12">
 <style>
 /* hover motion for each sheet */
-.p1 .clk{font-family:var(--mono);font-size:14px;letter-spacing:.06em;fill:var(--signal)}
-.p1 .sh svg.d{inset:auto 14px 14px 14px;height:auto}
+/* sheet 01 · three real screens stood on a shelf. The middle one leads
+   and the outer two sit back on a shared baseline, so the group reads as
+   one object rather than three tiles. Each frame is the exact aspect of
+   the screenshot, so nothing is cropped. */
+.p1 .sh .vis.shelf{display:flex;align-items:flex-end;justify-content:center;
+  gap:3%;padding:16px 5% 5%;background:var(--navy-2)}
+.p1 .ph{margin:0;flex:0 1 27%;aspect-ratio:585/1266;border:1px solid var(--edge);
+  border-radius:11px;overflow:hidden;background:var(--navy)}
+.p1 .ph-c{flex-basis:31%;border-color:var(--chalk-3)}
+.p1 .ph img{position:static;inset:auto;width:100%;height:100%;
+  object-fit:cover;object-position:top}
 .p2 .cor{stroke-dasharray:420;stroke-dashoffset:420}.p2:hover .cor{stroke-dashoffset:0}
 .p2 .pin{opacity:0;transform:translateY(6px)}.p2:hover .pin{opacity:1;transform:none}
 .p2:hover .pin.k2{transition-delay:.15s}.p2:hover .pin.k3{transition-delay:.3s}
@@ -243,7 +252,6 @@
 <section class="hero sheet" id="top">
   <div class="in">
     <div>
-      <span class="k mono reveal">Side projects</span>
       <h1 class="reveal" style="--d:.05s">Ordinary things, <em>taken apart.</em></h1>
       <p class="sub reveal" style="--d:.1s">Everyday products pulled apart to see what they were solving for. A boarding pass, a lift panel, a banknote, a payment rail. Each one drawn, and each one answered with the same four questions.</p>
       <div class="acts reveal" style="--d:.15s">
@@ -319,22 +327,20 @@
 <section class="sec" id="work">
   <div class="in">
     <div class="head reveal">
-      <div><span class="no">The work</span><h2>Pick one, and it opens up.</h2></div>
-      <p>Hover a drawing and the thing moves. Open it to see what I noticed, what could not be had both ways, and what I decided.</p>
+      <div><span class="no">The work</span><h2>Twelve so far.</h2></div>
     </div>
 
     <div class="plates">
 
-      <!-- 01 ASCOLTO: the real thing, opened in a frame -->
+      <!-- 01 Allora: the real thing, opened in a frame -->
       <a class="plate p1 wide reveal" href="https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/" data-live="https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/" data-read="demo-examsim.html">
-        <div class="sh sheet"><div class="vis">
-          <img src="assets/exam-ascolto.jpg" onerror="this.onerror=null;this.src='exam-ascolto.jpg'" alt="The ASCOLTO simulator mid exam: four section tabs, the listening clock, the first question." loading="eager" style="opacity:.92">
-          <svg class="d" viewBox="0 0 400 300" aria-hidden="true" style="pointer-events:none">
-            <rect x="0" y="236" width="178" height="36" fill="var(--navy)"/><text class="tm" x="12" y="258">Ascolto</text><text class="clk" x="166" y="259" text-anchor="end" data-clock>19:56</text>
-          </svg>
-          </div><aside class="facts" aria-label="In short"><span class="fk">In short</span><dl><div><b>4</b><span>timed sections, in the exam’s own order</span></div><div><b>2×</b><span>the listening plays twice, as it does on the day</span></div><div><b>Oral</b><span>speech to text, so the app hears you answer</span></div></dl><p class="fl">Went strict. Sat the real one three weeks later.</p></aside><span class="act">Try it here →</span>
+        <div class="sh sheet"><div class="vis shelf">
+          <figure class="ph"><img src="assets/allora-splash.jpg" alt="Allora opening: the A… mark, the name, and «piano piano si va lontano»." loading="eager"></figure>
+          <figure class="ph ph-c"><img src="assets/allora-carte.jpg" alt="An Allora flashcard: «fare colazione» on a photo of breakfast, with Ascolta, La so and the arrows." loading="eager"></figure>
+          <figure class="ph"><img src="assets/allora-esame.jpg" alt="A PLIDA B1 listening task in Allora: the exam clock at 9:57, the audio, the questions, the first one answered." loading="eager"></figure>
+          </div><aside class="facts" aria-label="In short"><span class="fk">In short</span><dl><div><b>3</b><span>exams, CILS, CELI and PLIDA, from A1 to B2</span></div><div><b>2×</b><span>the listening plays twice, on the exam’s own clock</span></div><div><b>AI</b><span>an examiner you answer out loud, who marks you at the end</span></div></dl><p class="fl">Began as my CILS A2 rehearsal. Sat the real one three weeks later.</p></aside><span class="act">Try it here →</span>
         </div>
-        <div class="body"><div class="meta"><span>Language</span><em>Live</em></div><h3>ASCOLTO: language exam simulator</h3><p>Why is there nowhere to practise the exam you're about to sit?</p></div>
+        <div class="body"><div class="meta"><span>Language</span><em>Live</em></div><h3>Allora: Italian exam practice</h3><p>Why is there nowhere to practise the exam you're about to sit?</p></div>
       </a>
 
       <!-- 02 Route Stops -->
@@ -525,7 +531,7 @@
 <section class="sec sheet" id="method" style="padding-block:var(--pad)">
   <div class="in">
     <div class="head reveal" style="border-color:var(--edge)">
-      <div><span class="no">Legend</span><h2 style="color:var(--chalk)">Four questions. Every time.</h2></div>
+      <div><h2 style="color:var(--chalk)">Four questions. Every time.</h2></div>
       <p style="color:var(--chalk-2)">Banknote, lift panel or payment rail, same four questions. The third is the one I am most likely to skip, so I write it down.</p>
     </div>
     <div class="legend reveal" style="border-color:var(--edge)">
@@ -568,10 +574,10 @@
 </footer>
 
 <!-- the live product, in a frame -->
-<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="ASCOLTO, live" hidden>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Allora, live" hidden>
   <div class="dev">
-    <div class="bar"><span><b>ASCOLTO</b> · the live simulator, as shipped</span><span><a id="vread" href="demo-examsim.html">Read the case study →</a>&nbsp;&nbsp;&nbsp;<a id="vopen" href="#" target="_blank" rel="noopener">Open in a tab ↗</a>&nbsp;&nbsp;&nbsp;<button type="button" id="vclose">Close ×</button></span></div>
-    <iframe id="vframe" title="ASCOLTO, the live simulator" loading="lazy"></iframe>
+    <div class="bar"><span><b>Allora</b> · the live app, as shipped</span><span><a id="vread" href="demo-examsim.html">Read the case study →</a>&nbsp;&nbsp;&nbsp;<a id="vopen" href="#" target="_blank" rel="noopener">Open in a tab ↗</a>&nbsp;&nbsp;&nbsp;<button type="button" id="vclose">Close ×</button></span></div>
+    <iframe id="vframe" title="Allora, the live app" loading="lazy"></iframe>
   </div>
 </div>
 
@@ -591,15 +597,8 @@ if(/[?&]static=/.test(location.search)) document.documentElement.classList.add("
     var io3 = new IntersectionObserver(function(es){ es.forEach(function(e){ var i = secs.indexOf(e.target); if(i<0) return; if(e.isIntersecting){ links.forEach(function(l){ l.removeAttribute('aria-current'); }); links[i].setAttribute('aria-current','true'); } }); }, {rootMargin:'-40% 0px -55% 0px'});
     secs.forEach(function(s){ if(s) io3.observe(s); });
   }
-  /* sheet 01: the clock ticks while you hover */
-  var p1 = document.querySelector('.p1'), clk = document.querySelector('[data-clock]'), t = null, secsLeft = 19*60+56;
-  function tick(){ secsLeft = Math.max(0, secsLeft-1); var m = Math.floor(secsLeft/60), s = secsLeft%60; clk.textContent = (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
-  if(p1 && clk && !reduce){
-    p1.addEventListener('mouseenter', function(){ if(t) return; t = setInterval(tick, 1000); });
-    p1.addEventListener('mouseleave', function(){ clearInterval(t); t = null; });
-  }
   /* sheet 01 opens the live product in a frame instead of a page */
-  var viewer = document.getElementById('viewer'), frame = document.getElementById('vframe'), vopen = document.getElementById('vopen'), vclose = document.getElementById('vclose');
+  var p1 = document.querySelector('.p1'), viewer = document.getElementById('viewer'), frame = document.getElementById('vframe'), vopen = document.getElementById('vopen'), vclose = document.getElementById('vclose');
   function openViewer(url){ frame.src = url; vopen.href = url; viewer.hidden = false; viewer.classList.add('open'); document.body.style.overflow = 'hidden'; vclose.focus(); }
   function closeViewer(){ viewer.classList.remove('open'); viewer.hidden = true; frame.src = 'about:blank'; document.body.style.overflow = ''; }
   if(p1){ p1.addEventListener('click', function(e){ if(window.innerWidth < 700) return; e.preventDefault(); openViewer(p1.getAttribute('data-live')); }); }

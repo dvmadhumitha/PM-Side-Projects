@@ -54,7 +54,7 @@ function installSpeechSynthesis() {
       try {
         handler({ type: kind, utterance: utt, error });
       } catch (e) {
-        console.error('[ascolto] speech handler failed', e);
+        console.error('[allora] speech handler failed', e);
       }
     }
   }
@@ -67,7 +67,7 @@ function installSpeechSynthesis() {
       try {
         utt.onstart({ type: 'start', utterance: utt });
       } catch (e) {
-        console.error('[ascolto] speech handler failed', e);
+        console.error('[allora] speech handler failed', e);
       }
     }
     const options = {
@@ -138,7 +138,7 @@ function installSpeechSynthesis() {
     } catch (e) {
       // The engine can take a moment to start after launch.
       if (attempt < 5) setTimeout(() => loadVoices(attempt + 1), 1000);
-      else console.warn('[ascolto] no text-to-speech voices', e);
+      else console.warn('[allora] no text-to-speech voices', e);
     }
   }
 
@@ -200,7 +200,7 @@ function installSpeechRecognition() {
       try {
         fn.call(this, payload);
       } catch (e) {
-        console.error('[ascolto] recognition handler failed', e);
+        console.error('[allora] recognition handler failed', e);
       }
     }
 
@@ -393,16 +393,16 @@ if (native) {
   try {
     if (!('speechSynthesis' in window)) installSpeechSynthesis();
   } catch (e) {
-    console.error('[ascolto] speech synthesis bridge failed', e);
+    console.error('[allora] speech synthesis bridge failed', e);
   }
   try {
     installSpeechRecognition();
   } catch (e) {
-    console.error('[ascolto] speech recognition bridge failed', e);
+    console.error('[allora] speech recognition bridge failed', e);
   }
   try {
     if (platform === 'android') installBackButton();
   } catch (e) {
-    console.error('[ascolto] back button bridge failed', e);
+    console.error('[allora] back button bridge failed', e);
   }
 }

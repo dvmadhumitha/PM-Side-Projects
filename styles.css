@@ -118,6 +118,9 @@ b,strong{font-weight:600}
 .sec .head .no{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 .sec .head h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,3.4vw,50px);line-height:1;letter-spacing:-.03em;}
 .sec .head p{font-size:18px;line-height:29px;color:var(--ink-2);max-width:48ch}
+/* a head with no paragraph beside it takes the whole width, rather
+   than leaving the headline cramped in five of twelve columns */
+.sec .head:not(:has(p)){grid-template-columns:1fr}
 
 /* ── the sheets: nine plates ── */
 .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -170,7 +173,7 @@ b,strong{font-weight:600}
 .foot a{color:var(--chalk);text-decoration:none}
 .foot a:hover{color:var(--signal)}
 
-/* ── live product in a frame (ASCOLTO) ── */
+/* ── live product in a frame (Allora) ── */
 .viewer{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(24,33,44,.86);backdrop-filter:blur(6px)}
 .viewer.open{display:flex}
 .viewer .dev{width:min(1180px,100%);height:min(780px,92vh);background:var(--navy);border:1px solid var(--edge);display:flex;flex-direction:column;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
@@ -418,7 +421,7 @@ b,strong{font-weight:600}
 
 /* labels sit on a thin halo of the sheet colour, so lines pass behind the text, not through it */
 .sheet .d text,.sheet svg.fig text{paint-order:stroke fill;stroke:var(--navy);stroke-width:5px;stroke-linejoin:round;stroke-opacity:.92}
-.sheet .d .at+text,.sheet .d text.clk{stroke-opacity:0}
+.sheet .d .at+text{stroke-opacity:0}
 /* readouts: rows balance to the number of figures */
 .readout{grid-template-columns:repeat(4,minmax(0,1fr))}
 .readout:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}

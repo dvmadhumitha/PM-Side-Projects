@@ -1,8 +1,8 @@
 {
-  "name": "ascolto-mobile",
+  "name": "allora-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "Android and iOS apps for Allora (CILS, CELI and PLIDA exam practice; first called ASCOLTO). Wraps the web build in ../cils-app so web, Android and iOS ship the same app.",
+  "description": "Android and iOS apps for Allora, practice for the Italian exams CILS, CELI and PLIDA (A1 to B2). Wraps the web build in ../cils-app so web, Android and iOS ship the same app.",
   "type": "module",
   "scripts": {
     "web:prepare": "node scripts/prepare-web.mjs",

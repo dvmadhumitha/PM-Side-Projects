@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review · PM-Side-Projects</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1E8; --paper-2:#E9E4D6; --rule:#D4CDBB; --sand:#C7BCA3;
+  --muted:#A39C8E; --ink:#1B1A17; --ink-2:#4E4A42; --ink-3:#6E685C;
+  --vermilion:#C23B22; --vermilion-text:#AC341E;
+  --ochre:#9A6A14; --ochre-tint:#EEDFBC; --teal:#1F5E5A; --note-1:#F3E3A0;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --panel:420px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:22px;overflow:hidden}
+body{display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+
+/* ── the bar across the top ───────────────────────────────────── */
+/* It wraps to a second row rather than pushing its own controls off
+   the edge, and nothing below it assumes a fixed bar height. */
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3) var(--s4);
+  flex:none;padding:var(--s3) var(--s5);background:var(--ink);color:var(--paper)}
+.bar .wm{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.01em;
+  white-space:nowrap}
+.bar .wm em{font-style:normal;color:var(--sand)}
+.bar select{font-family:var(--mono);font-size:13px;background:var(--paper);
+  color:var(--ink);border:1px solid var(--ink);padding:6px 8px;
+  flex:0 1 280px;min-width:140px}
+.bar .sp{flex:1 0 0}
+.bar button{flex:none;background:transparent;border:1px solid rgba(244,241,232,.45);
+  color:var(--paper);padding:7px 12px;font-family:var(--mono);font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.bar button:hover{border-color:var(--paper)}
+.bar button.on{background:var(--vermilion);border-color:var(--vermilion)}
+.bar button.go{background:var(--paper);color:var(--ink);border-color:var(--paper);
+  font-weight:500}
+.bar .count{flex:none;font-family:var(--mono);font-size:12px;color:var(--sand);
+  letter-spacing:.08em;white-space:nowrap}
+.bar label{flex:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--sand);cursor:pointer;white-space:nowrap;
+  border-bottom:1px solid rgba(244,241,232,.4);padding-bottom:1px}
+.bar label:hover{color:var(--paper);border-color:var(--paper)}
+.bar input[type=file]{display:none}
+
+/* ── the two columns ──────────────────────────────────────────── */
+.wrap{display:flex;flex:1;min-height:0}
+.panel{width:var(--panel);flex:none;border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;background:var(--paper)}
+.stage{flex:1;position:relative;background:var(--paper-2);min-width:0}
+.stage iframe{width:100%;height:100%;border:0;background:var(--paper);display:block}
+.hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:var(--s7);text-align:center}
+.hint div{max-width:460px}
+.hint h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:38px;margin:0}
+.hint p{font-size:15px;line-height:22px;color:var(--ink-3);margin:var(--s4) 0 0}
+.hint .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--vermilion-text);margin-bottom:var(--s4);display:block}
+
+/* ── the mark list ────────────────────────────────────────────── */
+.phead{padding:var(--s4) var(--s5);border-bottom:1px solid var(--rule);flex:none}
+.phead .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-3);display:block}
+.phead .pg{font-family:var(--serif);font-weight:600;font-size:19px;line-height:25px;
+  margin-top:2px;word-break:break-all}
+.marks{flex:1;overflow-y:auto;padding:0 0 var(--s7)}
+.empty{padding:var(--s5);color:var(--ink-3);font-size:13px;line-height:19px}
+.empty b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink);margin-bottom:var(--s2)}
+.mark{padding:var(--s4) var(--s5);border-bottom:1px solid var(--rule);cursor:pointer}
+.mark:hover{background:var(--paper-2)}
+.mark.sel{background:var(--paper-2);box-shadow:inset 3px 0 0 var(--vermilion)}
+.mark .top{display:flex;align-items:baseline;gap:var(--s2)}
+.mark .n{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--paper);
+  background:var(--vermilion);min-width:20px;height:20px;display:inline-flex;
+  align-items:center;justify-content:center;flex:none}
+.mark.a-delete .n{background:var(--ink)}
+.mark.a-rewrite .n{background:var(--teal)}
+.mark .act{font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--vermilion-text)}
+.mark.a-delete .act{color:var(--ink)}
+.mark.a-rewrite .act{color:var(--teal)}
+.mark .sp{flex:1}
+.mark .x{font-family:var(--mono);font-size:13px;color:var(--muted);
+  background:none;border:0;padding:0 2px}
+.mark .x:hover{color:var(--vermilion-text)}
+.mark .note{font-family:var(--serif);font-size:17px;line-height:25px;margin:var(--s2) 0 0}
+.mark .ctx{font-family:var(--mono);font-size:12px;line-height:17px;color:var(--ink-3);
+  margin-top:var(--s2);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mark .sel-path{font-family:var(--mono);font-size:12px;color:var(--muted);
+  margin-top:var(--s1);word-break:break-all;line-height:16px}
+
+/* ── the compose card ─────────────────────────────────────────── */
+.compose{border-top:2px solid var(--vermilion);background:var(--paper-2);
+  padding:var(--s4) var(--s5);flex:none;display:none}
+.compose.on{display:block}
+.compose .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--vermilion-text);display:block}
+.compose .ctx{font-family:var(--mono);font-size:12px;line-height:17px;color:var(--ink-2);
+  margin:var(--s2) 0;max-height:52px;overflow:hidden}
+.compose .nav{display:flex;gap:var(--s2);margin-bottom:var(--s3)}
+.compose .nav button{background:var(--paper);border:1px solid var(--rule);
+  padding:3px 8px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.compose .nav button:hover{border-color:var(--ink-3)}
+.compose textarea{width:100%;min-height:76px;font-family:var(--serif);font-size:17px;
+  line-height:25px;padding:var(--s3);border:1px solid var(--rule);background:var(--paper);
+  color:var(--ink);resize:vertical}
+.compose textarea:focus{outline:2px solid var(--vermilion);outline-offset:-2px}
+.compose .row{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+.compose .row button{border:1px solid var(--ink);background:var(--paper);
+  padding:7px 11px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase}
+.compose .row button.p{background:var(--vermilion);border-color:var(--vermilion);
+  color:var(--paper)}
+.compose .row button.d{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.compose .row button.t{border-color:var(--teal);background:var(--teal);color:var(--paper)}
+.compose .row .sp{flex:1}
+.compose .row button.ghost{border-color:var(--rule);color:var(--ink-3)}
+
+/* ── the export sheet ─────────────────────────────────────────── */
+.sheet{position:fixed;inset:0;background:rgba(27,26,23,.55);display:none;
+  align-items:center;justify-content:center;padding:var(--s7);z-index:50}
+.sheet.on{display:flex}
+.sheet .card{background:var(--paper);width:min(880px,100%);max-height:88vh;
+  display:flex;flex-direction:column;border:1px solid var(--ink)}
+.sheet .hd{padding:var(--s5);border-bottom:1px solid var(--rule);display:flex;
+  align-items:baseline;gap:var(--s4)}
+.sheet h2{font-family:var(--serif);font-weight:600;font-size:25px;line-height:30px;margin:0}
+.sheet .hd p{margin:0;font-size:13px;line-height:19px;color:var(--ink-3);flex:1}
+.sheet textarea{flex:1;min-height:340px;margin:0;border:0;border-bottom:1px solid var(--rule);
+  padding:var(--s5);font-family:var(--mono);font-size:13px;line-height:19px;
+  background:var(--paper);color:var(--ink);resize:none}
+.sheet .ft{padding:var(--s4) var(--s5);display:flex;gap:var(--s2);align-items:center}
+.sheet .ft .sp{flex:1}
+.sheet .ft button{border:1px solid var(--ink);background:var(--paper);padding:8px 14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.sheet .ft button.p{background:var(--vermilion);border-color:var(--vermilion);color:var(--paper)}
+.sheet .ft .ok{font-family:var(--mono);font-size:12px;color:var(--teal);
+  letter-spacing:.08em;text-transform:uppercase;opacity:0;transition:opacity 200ms}
+.sheet .ft .ok.on{opacity:1}
+@media (max-width:1080px){
+  :root{--panel:340px}
+  .bar{gap:var(--s3);padding:0 var(--s4)}
+  .bar .wm{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="wm">Review<em> · PM-Side-Projects</em></span>
+  <select id="pick" aria-label="Which page">
+    <option value="">Choose a page…</option>
+  </select>
+  <label for="file">or open a file</label>
+  <input type="file" id="file" accept=".html,.htm">
+  <span class="sp"></span>
+  <span class="count" id="count">0 marks</span>
+  <button id="mode" class="on" title="Click things to mark them. Turn this off to use the page normally.">Mark mode</button>
+  <button id="clear">Clear</button>
+  <button id="export" class="go">Update →</button>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="phead">
+      <span class="k">Marked on this page</span>
+      <div class="pg" id="pgname">nothing open yet</div>
+    </div>
+    <div class="marks" id="list">
+      <div class="empty">
+        <b>How this works</b>
+        Pick a page above. Click anything on it — a line, a number, a whole
+        block — and say what you want changed. Mark as many as you like,
+        then press Update and paste the result into the chat. Your marks are
+        kept in this browser, so you can close the tab and come back.
+      </div>
+    </div>
+    <div class="compose" id="compose">
+      <span class="k" id="ck">Selected</span>
+      <div class="nav">
+        <button id="up" title="Select the block around this">↑ wider</button>
+        <button id="down" title="Select the first thing inside">↓ narrower</button>
+        <button id="cancel" class="ghost" style="margin-left:auto">esc</button>
+      </div>
+      <div class="ctx" id="cctx"></div>
+      <textarea id="note" placeholder="What should change here?"></textarea>
+      <div class="row">
+        <button class="p" id="addComment">Comment</button>
+        <button class="d" id="addDelete">Remove this</button>
+        <button class="t" id="addRewrite">Rewrite text</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <iframe id="frame" title="The page being reviewed"></iframe>
+    <div class="hint" id="hint"><div>
+      <span class="k">Nothing open</span>
+      <h2>Pick a page to mark up.</h2>
+      <p>Pages load from the live site, so what you mark is always what is
+      actually published — not an older copy sitting on your Desktop.</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="card">
+    <div class="hd">
+      <h2>Paste this into the chat</h2>
+      <p>Every mark, with enough detail for me to find the exact element and
+      make the change.</p>
+    </div>
+    <textarea id="out" readonly></textarea>
+    <div class="ft">
+      <button class="p" id="copy">Copy</button>
+      <button id="download">Download .md</button>
+      <span class="ok" id="copied">copied</span>
+      <span class="sp"></span>
+      <button id="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════════
+   A review layer for the site. It never edits a source file. It
+   records what you want changed, against an element it can find
+   again, and hands you a list to paste into the chat.
+
+   Pages load through srcdoc, which keeps the loaded page same-origin
+   with this one — that is what makes clicking inside it possible at
+   all. Hosted next to the site it can fetch any page by URL; opened
+   from a folder it falls back to the file picker.
+   ══════════════════════════════════════════════════════════════════ */
+
+var PAGES = [
+  ['index.html',               'Home — Ordinary things, taken apart'],
+  ['demo-payments.html',       'Payments — a PM’s map of payments'],
+  ['course-digital-euro.html', 'Payments — the digital euro course'],
+  ['guide-italy.html',         'Italy — one app at a time'],
+  ['teardowns.html',           'Product teardowns'],
+  ['ai-models.html',           'AI models, taken apart'],
+  ['traffic-trams.html',       'Why does a Milan tram wait at a red?'],
+  ['city-planning.html',       'A PM’s city plan'],
+  ['demo-currency.html',       'Rethinking the currency note'],
+  ['demo-boardingpass.html',   'Boarding pass design analysis'],
+  ['demo-elevator.html',       'Elevator call buttons, fixed'],
+  ['demo-vegroute.html',       'What’s on my way'],
+  ['cils-app/index.html',      'ASCOLTO — exam simulator'],
+];
+
+var $  = function(id){ return document.getElementById(id); };
+var frame = $('frame'), marks = [], page = '', sel = null, markMode = true, n = 0;
+
+/* ── the page list ──────────────────────────────────────────────── */
+(function(){
+  var s = $('pick');
+  PAGES.forEach(function(p){
+    var o = document.createElement('option');
+    o.value = p[0]; o.textContent = p[1];
+    s.appendChild(o);
+  });
+})();
+
+/* ── loading a page ─────────────────────────────────────────────── */
+function openUrl(url){
+  $('hint').style.display = 'flex';
+  $('hint').innerHTML = '<div><span class="k">Loading</span><h2>' + esc(url) + '</h2></div>';
+  fetch(url, {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error(r.status + ' ' + r.statusText);
+    return r.text();
+  }).then(function(html){
+    show(html, url);
+  }).catch(function(err){
+    $('hint').innerHTML =
+      '<div><span class="k">Could not load it</span>' +
+      '<h2>' + esc(url) + '</h2>' +
+      '<p>' + esc(err.message) + '</p>' +
+      '<p>If you opened this file straight from a folder, the browser will not ' +
+      'let it read the other pages. Either use <b>open a file</b> above, or put ' +
+      'this file in the repo and open it at the site’s own address.</p></div>';
+    $('hint').style.display = 'flex';
+  });
+}
+
+function show(html, label){
+  page = label;
+  $('pgname').textContent = label;
+  /* a <base> so the page's own CSS, fonts and images still resolve */
+  var base = label.indexOf('/') > -1 ? label.slice(0, label.lastIndexOf('/') + 1) : '';
+  if(/^https?:/.test(location.protocol) && !/^https?:/.test(base)){
+    base = new URL(base, location.href).href;
+  }
+  if(base) html = html.replace(/<head([^>]*)>/i, '<head$1><base href="' + base + '">');
+  frame.srcdoc = html;
+  $('hint').style.display = 'none';
+  marks = load(label);
+  n = marks.reduce(function(m,x){ return Math.max(m, x.n); }, 0);
+  frame.onload = function(){ inject(); paint(); draw(); };
+}
+
+$('pick').addEventListener('change', function(){
+  if(this.value) openUrl(this.value);
+});
+$('file').addEventListener('change', function(){
+  var f = this.files && this.files[0]; if(!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){ show(String(fr.result), f.name); };
+  fr.readAsText(f);
+});
+
+/* ── inside the loaded page ─────────────────────────────────────── */
+var OVERLAY = [
+'#__rvlayer{position:absolute;top:0;left:0;width:0;height:0;z-index:2147483646}',
+'.__rvbadge{position:absolute;min-width:22px;height:22px;display:flex;',
+'  align-items:center;justify-content:center;background:#C23B22;color:#F4F1E8;',
+'  font:500 12px/1 "IBM Plex Mono",monospace;pointer-events:auto;cursor:pointer;',
+'  transform:translate(-50%,-50%)}',
+'.__rvbadge.d{background:#1B1A17}.__rvbadge.t{background:#1F5E5A}',
+'.__rvhot{outline:2px solid rgba(194,59,34,.9)!important;outline-offset:1px!important;',
+'  cursor:crosshair!important}',
+'.__rvsel{outline:2px solid #C23B22!important;outline-offset:1px!important;',
+'  background:rgba(194,59,34,.07)!important}',
+'.__rvmk{outline:1.5px dashed rgba(194,59,34,.7)!important;outline-offset:1px!important}',
+'.__rvgone{display:none!important}'
+].join('\n');
+
+function doc(){ try { return frame.contentDocument; } catch(e){ return null; } }
+
+function inject(){
+  var d = doc(); if(!d || !d.body) return;
+  if(!d.getElementById('__rvstyle')){
+    var st = d.createElement('style'); st.id = '__rvstyle';
+    st.textContent = OVERLAY; (d.head || d.body).appendChild(st);
+  }
+  if(!d.getElementById('__rvlayer')){
+    var ly = d.createElement('div'); ly.id = '__rvlayer'; d.body.appendChild(ly);
+  }
+  d.addEventListener('mouseover', hover, true);
+  d.addEventListener('mouseout',  unhover, true);
+  d.addEventListener('click',     pick,   true);
+  d.defaultView.addEventListener('resize', draw);
+}
+
+function usable(el){
+  return el && el.nodeType === 1 && el.id !== '__rvlayer' &&
+         !(el.classList && el.classList.contains('__rvbadge')) &&
+         el.tagName !== 'HTML' && el.tagName !== 'BODY';
+}
+function hover(e){
+  if(!markMode || !usable(e.target)) return;
+  e.target.classList.add('__rvhot');
+}
+function unhover(e){
+  if(e.target && e.target.classList) e.target.classList.remove('__rvhot');
+}
+function pick(e){
+  if(!markMode) return;
+  if(e.target && e.target.classList && e.target.classList.contains('__rvbadge')) return;
+  if(!usable(e.target)) return;
+  e.preventDefault(); e.stopPropagation();
+  select(e.target);
+}
+
+function select(el){
+  var d = doc(); if(!d) return;
+  if(sel && sel.classList) sel.classList.remove('__rvsel');
+  sel = el;
+  el.classList.remove('__rvhot');
+  el.classList.add('__rvsel');
+  $('compose').classList.add('on');
+  $('ck').textContent = 'Selected · ' + describe(el);
+  $('cctx').textContent = snippet(el);
+  $('note').value = '';
+  $('note').focus();
+  var r = el.getBoundingClientRect();
+  if(r.top < 0 || r.bottom > d.defaultView.innerHeight){
+    el.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+}
+function deselect(){
+  if(sel && sel.classList) sel.classList.remove('__rvsel');
+  sel = null;
+  $('compose').classList.remove('on');
+}
+$('cancel').addEventListener('click', deselect);
+$('up').addEventListener('click', function(){
+  if(sel && sel.parentNode && usable(sel.parentNode)) select(sel.parentNode);
+});
+$('down').addEventListener('click', function(){
+  if(sel && sel.children && sel.children.length) select(sel.children[0]);
+});
+
+/* ── describing an element so it can be found again ─────────────── */
+function cls(el){
+  var c = el.className;
+  if(typeof c !== 'string') c = (c && c.baseVal) || '';   /* SVG */
+  return c.trim().split(/\s+/).filter(function(x){
+    return x && x.indexOf('__rv') !== 0;
+  });
+}
+function describe(el){
+  var s = el.tagName.toLowerCase();
+  if(el.id) s += '#' + el.id;
+  var c = cls(el); if(c.length) s += '.' + c.slice(0,2).join('.');
+  return s;
+}
+function pathOf(el){
+  var d = doc(), parts = [], guard = 0;
+  while(el && el.nodeType === 1 && el !== d.body && guard++ < 40){
+    var p = el.tagName.toLowerCase();
+    if(el.id){ parts.unshift(p + '#' + el.id); break; }
+    var c = cls(el); if(c.length) p += '.' + c.slice(0,2).join('.');
+    var par = el.parentNode;
+    if(par && par.children && par.children.length > 1){
+      p += ':nth-child(' + (Array.prototype.indexOf.call(par.children, el) + 1) + ')';
+    }
+    parts.unshift(p);
+    el = par;
+  }
+  return parts.join(' > ');
+}
+function snippet(el){
+  var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+  if(t) return t.length > 220 ? t.slice(0, 220) + '…' : t;
+  var h = (el.outerHTML || '').replace(/\s+/g, ' ').trim();
+  return h.length > 200 ? h.slice(0, 200) + '…' : h;
+}
+function onlyText(el){
+  return el.children.length === 0 && (el.textContent || '').trim().length > 0;
+}
+
+/* ── adding a mark ──────────────────────────────────────────────── */
+function add(action){
+  if(!sel) return;
+  var note = $('note').value.trim();
+  if(action === 'comment' && !note){ $('note').focus(); return; }
+  var m = {
+    n: ++n,
+    action: action,
+    note: note,
+    path: pathOf(sel),
+    desc: describe(sel),
+    text: snippet(sel),
+    tag: sel.tagName.toLowerCase()
+  };
+  if(action === 'rewrite'){
+    if(!onlyText(sel)){
+      m.note = (note ? note + ' — ' : '') +
+        '(this block holds other elements, so say which part of it to rewrite)';
+    } else {
+      m.from = (sel.textContent || '').trim();
+      m.to = note;
+      if(!note){ $('note').placeholder = 'Type the new wording, then press Rewrite';
+                 $('note').focus(); n--; return; }
+      sel.textContent = note;
+    }
+  }
+  if(action === 'delete'){
+    sel.classList.add('__rvgone');
+  }
+  marks.push(m);
+  save();
+  deselect();
+  paint(); draw();
+}
+$('addComment').addEventListener('click', function(){ add('comment'); });
+$('addDelete').addEventListener('click',  function(){ add('delete');  });
+$('addRewrite').addEventListener('click', function(){ add('rewrite'); });
+$('note').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)) add('comment');
+  if(e.key === 'Escape') deselect();
+});
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') deselect(); });
+
+function drop(i){
+  var m = marks[i];
+  var el = find(m);
+  if(el){
+    if(m.action === 'delete') el.classList.remove('__rvgone');
+    if(m.action === 'rewrite' && m.from !== undefined) el.textContent = m.from;
+  }
+  marks.splice(i, 1);
+  save(); paint(); draw();
+}
+function find(m){
+  var d = doc(); if(!d) return null;
+  try { return d.querySelector(m.path); } catch(e){ return null; }
+}
+
+/* ── the list, and the badges ───────────────────────────────────── */
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+var LABEL = {comment:'Comment', delete:'Remove', rewrite:'Rewrite'};
+function paint(){
+  var L = $('list');
+  $('count').textContent = marks.length + (marks.length === 1 ? ' mark' : ' marks');
+  if(!marks.length){
+    L.innerHTML = '<div class="empty"><b>Nothing marked yet</b>' +
+      'Click anything on the page and say what you want changed. ' +
+      'Mark mode is on — turn it off in the bar if you need to use the page ' +
+      'normally, to open a tab or switch a rail.</div>';
+    return;
+  }
+  L.innerHTML = '';
+  marks.forEach(function(m, i){
+    var d = document.createElement('div');
+    d.className = 'mark a-' + m.action;
+    d.innerHTML =
+      '<div class="top"><span class="n">' + m.n + '</span>' +
+      '<span class="act">' + LABEL[m.action] + '</span><span class="sp"></span>' +
+      '<button class="x" title="Undo this mark">✕</button></div>' +
+      (m.note ? '<p class="note">' + esc(m.note) + '</p>' : '') +
+      '<div class="ctx">' + esc(m.text) + '</div>' +
+      '<div class="sel-path">' + esc(m.path) + '</div>';
+    d.querySelector('.x').addEventListener('click', function(ev){
+      ev.stopPropagation(); drop(i);
+    });
+    d.addEventListener('click', function(){
+      var el = find(m); if(!el) return;
+      el.scrollIntoView({block:'center', behavior:'smooth'});
+      el.classList.add('__rvsel');
+      setTimeout(function(){ el.classList.remove('__rvsel'); }, 1200);
+    });
+    L.appendChild(d);
+  });
+}
+function draw(){
+  var d = doc(); if(!d) return;
+  var ly = d.getElementById('__rvlayer'); if(!ly) return;
+  ly.innerHTML = '';
+  marks.forEach(function(m){
+    var el = find(m); if(!el) return;
+    if(m.action !== 'delete') el.classList.add('__rvmk');
+    var r = el.getBoundingClientRect();
+    if(!r.width && !r.height) return;
+    var b = d.createElement('div');
+    b.className = '__rvbadge' + (m.action === 'delete' ? ' d' : m.action === 'rewrite' ? ' t' : '');
+    b.textContent = m.n;
+    b.title = LABEL[m.action] + (m.note ? ' · ' + m.note : '');
+    b.style.left = (r.left + d.documentElement.scrollLeft) + 'px';
+    b.style.top  = (r.top  + d.documentElement.scrollTop)  + 'px';
+    ly.appendChild(b);
+  });
+}
+
+/* ── mark mode, clearing, memory ────────────────────────────────── */
+$('mode').addEventListener('click', function(){
+  markMode = !markMode;
+  this.classList.toggle('on', markMode);
+  this.textContent = markMode ? 'Mark mode' : 'Browse mode';
+  if(!markMode) deselect();
+});
+$('clear').addEventListener('click', function(){
+  if(!marks.length) return;
+  if(!confirm('Drop all ' + marks.length + ' marks on this page?')) return;
+  marks.slice().reverse().forEach(function(m, i){ drop(marks.length - 1 - i); });
+  marks = []; n = 0; save(); paint(); draw();
+});
+function key(p){ return 'review:' + p; }
+function save(){
+  try { localStorage.setItem(key(page), JSON.stringify(marks)); } catch(e){}
+}
+function load(p){
+  try { return JSON.parse(localStorage.getItem(key(p)) || '[]'); } catch(e){ return []; }
+}
+
+/* ── the handover ───────────────────────────────────────────────── */
+function report(){
+  var when = new Date().toISOString().slice(0, 10);
+  var L = [];
+  L.push('# Review marks — ' + page);
+  L.push('');
+  L.push(marks.length + ' mark' + (marks.length === 1 ? '' : 's') + ' · ' + when);
+  L.push('');
+  L.push('Each one names the element by CSS path and quotes its current text,');
+  L.push('so it can be located exactly.');
+  L.push('');
+  marks.forEach(function(m){
+    L.push('---');
+    L.push('');
+    L.push('## ' + m.n + ' · ' + LABEL[m.action].toUpperCase());
+    L.push('');
+    L.push('- **Where:** `' + m.path + '`');
+    L.push('- **Now reads:** ' + JSON.stringify(m.text));
+    if(m.action === 'rewrite' && m.to !== undefined){
+      L.push('- **Change to:** ' + JSON.stringify(m.to));
+    } else if(m.note){
+      L.push('- **What I want:** ' + m.note);
+    }
+    if(m.action === 'delete') L.push('- **Action:** remove this element entirely');
+    L.push('');
+  });
+  return L.join('\n');
+}
+$('export').addEventListener('click', function(){
+  if(!page){ alert('Open a page first.'); return; }
+  if(!marks.length){ alert('Nothing marked yet.'); return; }
+  $('out').value = report();
+  $('sheet').classList.add('on');
+  $('out').focus(); $('out').select();
+});
+$('close').addEventListener('click', function(){ $('sheet').classList.remove('on'); });
+$('sheet').addEventListener('click', function(e){
+  if(e.target === this) this.classList.remove('on');
+});
+$('copy').addEventListener('click', function(){
+  var t = $('out'); t.select();
+  var done = function(){ $('copied').classList.add('on');
+    setTimeout(function(){ $('copied').classList.remove('on'); }, 1600); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done, function(){ document.execCommand('copy'); done(); });
+  } else { document.execCommand('copy'); done(); }
+});
+$('download').addEventListener('click', function(){
+  var blob = new Blob([$('out').value], {type:'text/markdown'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'review-' + page.replace(/[^\w.-]+/g, '-') + '.md';
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+</script>
+</body>
+</html>

@@ -756,7 +756,9 @@ html.static .orig .lens .pm-ask{filter:none!important;opacity:1!important}html.s
 
 .chap{padding-block:var(--pad) 0;scroll-margin-top:var(--top)}
 .chap-h{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 56px;align-items:end;padding-top:28px;border-top:1.5px solid var(--ink);margin-bottom:40px}
-.chap-h .no{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:14px}
+.ch-t{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px;row-gap:6px}
+.ch-t h2{margin:0}
+.chap-h .no{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:0}
 .chap-h h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,3.2vw,46px);line-height:1.04;letter-spacing:-.03em;max-width:17ch}
 .chap-h .ans{font-size:19px;line-height:30px;color:var(--ink-2);max-width:44ch}
 #c1 .chap-h{margin-bottom:0}
@@ -905,7 +907,7 @@ html.static .plens blockquote,html.static .plens li{filter:none!important;opacit
   <div class="in">
     <div class="ph-grid">
       <div class="ph-txt">
-        <div class="crumb reveal"><a href="index.html#work">← All work</a><span>Payments · Teardown</span></div>
+        <div class="crumb reveal"><a href="index.html#work">← All work</a></div>
         <h1 class="reveal" style="--d:.05s">A product manager’s map of payments</h1>
         <p class="q reveal" style="--d:.1s">Strip away the brands and there are only five ways money actually moves.</p>
         <p class="s reveal" style="--d:.15s">Which one reaches you is decided almost entirely by where you happen to be standing.</p>
@@ -1373,7 +1375,7 @@ html.static .plens blockquote,html.static .plens li{filter:none!important;opacit
 </div></div>
 </div></section>
 <section class="chap" id="c5"><div class="in">
-<header class="chap-h reveal"><div class="ch-t"><span class="no">05 · Compliance &amp; risk</span><h2>The rules on top, and what they make you build</h2></div><p class="ans">Both big markets have arrived at the same place: instant money, a name check before you send, consented data sharing, near zero fees. Europe legislated toward it. India built it first and wrote the rules afterwards. The destination converges; the route decides what you can ship, and how long you have.</p><aside class="plens" aria-label="Through a PM’s lens"><div class="pl-q"><span class="kick">Through a PM’s lens</span><blockquote>“Verification of payee has been law since October. Our name match is rejecting valid payees.”</blockquote><cite>Compliance, with a date</cite></div><div class="pl-m"><span class="mlab">Three moves</span><ol><li><b>Turn the rule into a screen</b><span>The law says show the real name. The near match threshold is yours.</span></li><li><b>Price the exemption</b><span>Basis points of fraud prevented against points of checkout abandoned.</span></li><li><b>Work backwards from the date</b><span>India’s UPI pricing changes on 15 Oct 2026. It will not move for anyone’s sprint.</span></li></ol><div class="pl-f"><p class="risk"><b>If this goes wrong</b>Miss a payments deadline and you are not late, you are unlicensed.</p><p class="watch"><span>Watch</span>Auth rate under two factor · Fraud in basis points</p></div></div></aside></header>
+<header class="chap-h reveal"><div class="ch-t"><span class="no">05 · Compliance &amp; risk</span><h2>The rules on top, and what they make you build</h2></div><p class="ans">Both big markets have arrived at the same place: instant money, a name check before you send, consented data sharing, near zero fees. Europe legislated toward it. India built it first and wrote the rules afterwards. The destination converges; the route decides what you can ship, and how long you have.</p><aside class="plens" aria-label="Through a PM’s lens"><div class="pl-q"><span class="kick">Through a PM’s lens</span><blockquote>“Verification of payee has been law since October. Our name match is rejecting valid payees.”</blockquote><cite>Compliance, with a date</cite></div><div class="pl-m"><ol><li><b>Turn the rule into a screen</b><span>The law says show the real name. The near match threshold is yours.</span></li><li><b>Price the exemption</b><span>Basis points of fraud prevented against points of checkout abandoned.</span></li><li><b>Work backwards from the date</b><span>India’s UPI pricing changes on 15 Oct 2026. It will not move for anyone’s sprint.</span></li></ol><div class="pl-f"><p class="risk"><b>If this goes wrong</b>Miss a payments deadline and you are not late, you are unlicensed.</p><p class="watch"><span>Watch</span>Auth rate under two factor · Fraud in basis points</p></div></div></aside></header>
 <div class="orig"><div class="section" id="s05">
   <div class="evid">
       <div class="evid-tabs" role="tablist" aria-label="Evidence"><button type="button" role="tab" aria-selected="true" data-p="0">One checkout, three markets</button><button type="button" role="tab" aria-selected="false" data-p="1">What lands next</button></div>

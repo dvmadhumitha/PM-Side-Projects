@@ -57,8 +57,17 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .wrap{display:flex;flex:1;min-height:0}
 .panel{width:var(--panel);flex:none;border-right:1px solid var(--rule);
   display:flex;flex-direction:column;background:var(--paper)}
-.stage{flex:1;position:relative;background:var(--paper-2);min-width:0}
-.stage iframe{width:100%;height:100%;border:0;background:var(--paper);display:block}
+.wrap.hide .panel{display:none}
+
+/* The page is rendered at a real desktop width and scaled down to fit,
+   so what you are marking up is the layout as it actually is — not a
+   squeezed tablet version of it. Clicks map through the scale. */
+.stage{flex:1;position:relative;background:var(--paper-2);min-width:0;overflow:hidden}
+.vp{position:absolute;top:0;left:0;transform-origin:0 0}
+.vp iframe{border:0;background:var(--paper);display:block}
+.zoom{position:absolute;right:var(--s3);bottom:var(--s3);z-index:5;
+  background:var(--ink);color:var(--sand);font-family:var(--mono);font-size:12px;
+  letter-spacing:.08em;padding:4px 8px;pointer-events:none}
 .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   padding:var(--s7);text-align:center}
 .hint div{max-width:460px}
@@ -117,6 +126,28 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
   line-height:25px;padding:var(--s3);border:1px solid var(--rule);background:var(--paper);
   color:var(--ink);resize:vertical}
 .compose textarea:focus{outline:2px solid var(--vermilion);outline-offset:-2px}
+
+/* references — paste a screenshot straight into the note, or pick a file.
+   Any link you type in the note is pulled out on its own. */
+.att{margin-top:var(--s2);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.att label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);
+  background:var(--paper);padding:4px 8px;cursor:pointer;white-space:nowrap}
+.att label:hover{border-color:var(--ink-3)}
+.att input[type=file]{display:none}
+.att .h{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--muted);flex:1}
+.thumbs{display:flex;flex-wrap:wrap;gap:var(--s2);width:100%}
+.thumbs figure{position:relative;margin:0;border:1px solid var(--rule);background:var(--paper)}
+.thumbs img{display:block;width:72px;height:54px;object-fit:cover}
+.thumbs button{position:absolute;top:-7px;right:-7px;width:18px;height:18px;
+  border:0;background:var(--ink);color:var(--paper);font-family:var(--mono);
+  font-size:12px;line-height:18px;padding:0;text-align:center}
+.mark .thumbs{margin-top:var(--s2)}
+.mark .thumbs img{width:56px;height:42px}
+.mark .refs{font-family:var(--mono);font-size:12px;line-height:17px;
+  color:var(--teal);margin-top:var(--s2);word-break:break-all}
+.warn{margin:var(--s3) 0 0;font-family:var(--mono);font-size:12px;line-height:17px;
+  color:var(--vermilion-text);border-left:2px solid var(--vermilion);padding-left:var(--s3)}
 .compose .row{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
 .compose .row button{border:1px solid var(--ink);background:var(--paper);
   padding:7px 11px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;
@@ -166,7 +197,16 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
   <label for="file">or open a file</label>
   <input type="file" id="file" accept=".html,.htm">
   <span class="sp"></span>
+  <select id="vw" aria-label="Page width" title="The width the page is rendered at, then scaled to fit">
+    <option value="1440">1440 · desktop</option>
+    <option value="1280">1280 · laptop</option>
+    <option value="1024">1024 · small laptop</option>
+    <option value="768">768 · tablet</option>
+    <option value="390">390 · phone</option>
+    <option value="fit">fit the space</option>
+  </select>
   <span class="count" id="count">0 marks</span>
+  <button id="panel" title="Hide the panel and use the whole window for the page">◧ Panel</button>
   <button id="mode" class="on" title="Click things to mark them. Turn this off to use the page normally.">Mark mode</button>
   <button id="clear">Clear</button>
   <button id="export" class="go">Update →</button>
@@ -195,7 +235,13 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
         <button id="cancel" class="ghost" style="margin-left:auto">esc</button>
       </div>
       <div class="ctx" id="cctx"></div>
-      <textarea id="note" placeholder="What should change here?"></textarea>
+      <textarea id="note" placeholder="What should change here? Paste a link and it gets picked out on its own."></textarea>
+      <div class="att">
+        <label for="attfile">+ image</label>
+        <input type="file" id="attfile" accept="image/*" multiple>
+        <span class="h">or paste a screenshot straight into the box above</span>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
       <div class="row">
         <button class="p" id="addComment">Comment</button>
         <button class="d" id="addDelete">Remove this</button>
@@ -204,8 +250,9 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
     </div>
   </div>
 
-  <div class="stage">
-    <iframe id="frame" title="The page being reviewed"></iframe>
+  <div class="stage" id="stage">
+    <div class="vp" id="vp"><iframe id="frame" title="The page being reviewed"></iframe></div>
+    <div class="zoom" id="zoom" hidden>100%</div>
     <div class="hint" id="hint"><div>
       <span class="k">Nothing open</span>
       <h2>Pick a page to mark up.</h2>
@@ -226,6 +273,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
     <div class="ft">
       <button class="p" id="copy">Copy</button>
       <button id="download">Download .md</button>
+      <button id="dlimg" hidden>Download images</button>
       <span class="ok" id="copied">copied</span>
       <span class="sp"></span>
       <button id="close">Close</button>
@@ -265,6 +313,35 @@ var PAGES = [
 
 var $  = function(id){ return document.getElementById(id); };
 var frame = $('frame'), marks = [], page = '', sel = null, markMode = true, n = 0;
+var pending = [];            /* images attached to the mark being written */
+var tight = false;           /* the browser refused to keep the images */
+
+/* ── the page gets a real width, then is scaled to fit ──────────────
+   Squeezing the site into whatever is left beside the panel shows you
+   the tablet layout, which is no use for judging the desktop one. */
+var vpWidth = 1440;
+function sizeVp(){
+  var st = $('stage'); if(!st) return;
+  var w = st.clientWidth, h = st.clientHeight;
+  var target = (vpWidth === 'fit') ? w : vpWidth;
+  var scale = Math.min(1, w / target);
+  frame.style.width  = target + 'px';
+  frame.style.height = Math.round(h / scale) + 'px';
+  $('vp').style.transform = 'scale(' + scale + ')';
+  $('zoom').textContent = Math.round(scale * 100) + '%  ·  ' + target + 'px';
+  $('zoom').hidden = !page;
+}
+window.addEventListener('resize', sizeVp);
+$('vw').addEventListener('change', function(){
+  vpWidth = this.value === 'fit' ? 'fit' : parseInt(this.value, 10);
+  sizeVp(); setTimeout(draw, 260);
+});
+$('panel').addEventListener('click', function(){
+  var w = document.querySelector('.wrap');
+  w.classList.toggle('hide');
+  this.classList.toggle('on', w.classList.contains('hide'));
+  sizeVp(); setTimeout(draw, 60);
+});
 
 /* ── the page list ──────────────────────────────────────────────── */
 (function(){
@@ -310,7 +387,8 @@ function show(html, label){
   $('hint').style.display = 'none';
   marks = load(label);
   n = marks.reduce(function(m,x){ return Math.max(m, x.n); }, 0);
-  frame.onload = function(){ inject(); paint(); draw(); };
+  sizeVp();
+  frame.onload = function(){ inject(); paint(); draw(); sizeVp(); };
 }
 
 $('pick').addEventListener('change', function(){
@@ -386,6 +464,7 @@ function select(el){
   $('ck').textContent = 'Selected · ' + describe(el);
   $('cctx').textContent = snippet(el);
   $('note').value = '';
+  pending = []; drawThumbs();
   $('note').focus();
   var r = el.getBoundingClientRect();
   if(r.top < 0 || r.bottom > d.defaultView.innerHeight){
@@ -395,8 +474,64 @@ function select(el){
 function deselect(){
   if(sel && sel.classList) sel.classList.remove('__rvsel');
   sel = null;
+  pending = []; drawThumbs();
   $('compose').classList.remove('on');
 }
+
+/* ── references ─────────────────────────────────────────────────── */
+function grabLinks(t){
+  return (String(t).match(/https?:\/\/[^\s<>"')\]]+/g) || []);
+}
+function addImage(file){
+  if(!file || file.type.indexOf('image/') !== 0) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 1600, w = img.width, h = img.height;
+      if(w > max){ h = Math.round(h * max / w); w = max; }
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      pending.push({
+        name: file.name || ('pasted-' + (pending.length + 1) + '.jpg'),
+        url: c.toDataURL('image/jpeg', 0.9)
+      });
+      drawThumbs();
+    };
+    img.onerror = function(){ pending.push({name: file.name || 'image', url: fr.result});
+                              drawThumbs(); };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function drawThumbs(){
+  var box = $('thumbs'); if(!box) return;
+  box.innerHTML = '';
+  pending.forEach(function(a, i){
+    var f = document.createElement('figure');
+    f.innerHTML = '<img alt="' + esc(a.name) + '" src="' + a.url + '">' +
+                  '<button title="Drop this image">×</button>';
+    f.querySelector('button').addEventListener('click', function(){
+      pending.splice(i, 1); drawThumbs();
+    });
+    box.appendChild(f);
+  });
+}
+$('attfile').addEventListener('change', function(){
+  Array.prototype.forEach.call(this.files || [], addImage);
+  this.value = '';
+});
+$('note').addEventListener('paste', function(e){
+  var items = (e.clipboardData && e.clipboardData.items) || [];
+  var got = false;
+  for(var i = 0; i < items.length; i++){
+    if(items[i].type && items[i].type.indexOf('image/') === 0){
+      addImage(items[i].getAsFile()); got = true;
+    }
+  }
+  if(got) e.preventDefault();
+});
 $('cancel').addEventListener('click', deselect);
 $('up').addEventListener('click', function(){
   if(sel && sel.parentNode && usable(sel.parentNode)) select(sel.parentNode);
@@ -448,7 +583,7 @@ function onlyText(el){
 function add(action){
   if(!sel) return;
   var note = $('note').value.trim();
-  if(action === 'comment' && !note){ $('note').focus(); return; }
+  if(action === 'comment' && !note && !pending.length){ $('note').focus(); return; }
   var m = {
     n: ++n,
     action: action,
@@ -456,7 +591,9 @@ function add(action){
     path: pathOf(sel),
     desc: describe(sel),
     text: snippet(sel),
-    tag: sel.tagName.toLowerCase()
+    tag: sel.tagName.toLowerCase(),
+    refs: grabLinks(note),
+    att: pending.slice()
   };
   if(action === 'rewrite'){
     if(!onlyText(sel)){
@@ -514,12 +651,20 @@ function paint(){
   $('count').textContent = marks.length + (marks.length === 1 ? ' mark' : ' marks');
   if(!marks.length){
     L.innerHTML = '<div class="empty"><b>Nothing marked yet</b>' +
-      'Click anything on the page and say what you want changed. ' +
-      'Mark mode is on — turn it off in the bar if you need to use the page ' +
-      'normally, to open a tab or switch a rail.</div>';
+      'Click anything on the page and say what you want changed. You can paste ' +
+      'a screenshot or a link into a comment. Mark mode is on — turn it off in ' +
+      'the bar if you need to use the page normally, to open a tab or switch a rail.</div>';
     return;
   }
   L.innerHTML = '';
+  if(tight){
+    var w = document.createElement('p');
+    w.className = 'warn';
+    w.textContent = 'The browser would not keep the images between visits. ' +
+      'The marks are safe — press Update and download the images before you ' +
+      'close this tab.';
+    L.appendChild(w);
+  }
   marks.forEach(function(m, i){
     var d = document.createElement('div');
     d.className = 'mark a-' + m.action;
@@ -528,6 +673,14 @@ function paint(){
       '<span class="act">' + LABEL[m.action] + '</span><span class="sp"></span>' +
       '<button class="x" title="Undo this mark">✕</button></div>' +
       (m.note ? '<p class="note">' + esc(m.note) + '</p>' : '') +
+      ((m.att && m.att.length)
+        ? '<div class="thumbs">' + m.att.map(function(a){
+            return a.url ? '<figure><img alt="" src="' + a.url + '"></figure>'
+                         : '<figure style="padding:6px"><span class="refs">' +
+                           esc(a.name) + '</span></figure>'; }).join('') + '</div>'
+        : '') +
+      ((m.refs && m.refs.length)
+        ? '<div class="refs">' + m.refs.map(esc).join('<br>') + '</div>' : '') +
       '<div class="ctx">' + esc(m.text) + '</div>' +
       '<div class="sel-path">' + esc(m.path) + '</div>';
     d.querySelector('.x').addEventListener('click', function(ev){
@@ -576,7 +729,18 @@ $('clear').addEventListener('click', function(){
 });
 function key(p){ return 'review:' + p; }
 function save(){
-  try { localStorage.setItem(key(page), JSON.stringify(marks)); } catch(e){}
+  try { localStorage.setItem(key(page), JSON.stringify(marks)); tight = false; return; }
+  catch(e){}
+  /* images blew the browser's storage. Keep the marks, keep the pictures
+     in memory for this tab, and say so rather than losing either. */
+  try {
+    localStorage.setItem(key(page), JSON.stringify(marks.map(function(m){
+      var c = {}; for(var k in m) c[k] = m[k];
+      if(c.att) c.att = c.att.map(function(a){ return {name: a.name, url: ''}; });
+      return c;
+    })));
+  } catch(e2){}
+  tight = true;
 }
 function load(p){
   try { return JSON.parse(localStorage.getItem(key(p)) || '[]'); } catch(e){ return []; }
@@ -606,6 +770,13 @@ function report(){
       L.push('- **What I want:** ' + m.note);
     }
     if(m.action === 'delete') L.push('- **Action:** remove this element entirely');
+    if(m.refs && m.refs.length){
+      L.push('- **Links:** ' + m.refs.join(' · '));
+    }
+    if(m.att && m.att.length){
+      L.push('- **Images:** ' + m.att.map(function(a){ return a.name; }).join(' · ') +
+             '  ← press “Download images”, then drag them into the chat with this text');
+    }
     L.push('');
   });
   return L.join('\n');
@@ -614,6 +785,21 @@ $('export').addEventListener('click', function(){
   if(!page){ alert('Open a page first.'); return; }
   if(!marks.length){ alert('Nothing marked yet.'); return; }
   $('out').value = report();
+  var imgs = marks.reduce(function(a, m){
+    return a.concat((m.att || []).filter(function(x){ return x.url; }));
+  }, []);
+  $('dlimg').hidden = !imgs.length;
+  $('dlimg').textContent = 'Download images (' + imgs.length + ')';
+  $('dlimg').onclick = function(){
+    imgs.forEach(function(a, i){
+      setTimeout(function(){
+        var link = document.createElement('a');
+        link.href = a.url;
+        link.download = a.name.replace(/[^\w.-]+/g, '-');
+        link.click();
+      }, i * 350);
+    });
+  };
   $('sheet').classList.add('on');
   $('out').focus(); $('out').select();
 });

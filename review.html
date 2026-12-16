@@ -45,6 +45,16 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .bar button.on{background:var(--vermilion);border-color:var(--vermilion)}
 .bar button.go{background:var(--paper);color:var(--ink);border-color:var(--paper);
   font-weight:500}
+/* this one sits with the page controls, not the review ones, because it
+   acts on the page you picked */
+.bar button.get{border-color:var(--sand);color:var(--sand)}
+.bar button.get:hover{border-color:var(--paper);color:var(--paper)}
+.bar button.get[disabled]{opacity:.4;cursor:default}
+.bar .saved{flex:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal);opacity:0;transition:opacity 220ms;
+  white-space:nowrap;pointer-events:none}
+.bar .saved.on{opacity:1}
+.bar .saved.warn{color:var(--sand)}
 .bar .count{flex:none;font-family:var(--mono);font-size:12px;color:var(--sand);
   letter-spacing:.08em;white-space:nowrap}
 .bar label{flex:none;font-family:var(--mono);font-size:12px;letter-spacing:.08em;
@@ -196,6 +206,8 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
   </select>
   <label for="file">or open a file</label>
   <input type="file" id="file" accept=".html,.htm">
+  <button id="src" class="get" title="Downloads the open page exactly as the server sent it. This is the file to send Claude.">⤓ Save the file</button>
+  <span class="saved" id="saved">saved to Downloads</span>
   <span class="sp"></span>
   <select id="vw" aria-label="Page width" title="The width the page is rendered at, then scaled to fit">
     <option value="1440">1440 · desktop</option>
@@ -315,6 +327,8 @@ var $  = function(id){ return document.getElementById(id); };
 var frame = $('frame'), marks = [], page = '', sel = null, markMode = true, n = 0;
 var pending = [];            /* images attached to the mark being written */
 var tight = false;           /* the browser refused to keep the images */
+var rawSource = '';          /* the open page, exactly as the server sent it */
+var fromLive = false;        /* true when it came off the site, not a folder */
 
 /* ── the page gets a real width, then is scaled to fit ──────────────
    Squeezing the site into whatever is left beside the panel shows you
@@ -336,6 +350,29 @@ $('vw').addEventListener('change', function(){
   vpWidth = this.value === 'fit' ? 'fit' : parseInt(this.value, 10);
   sizeVp(); setTimeout(draw, 260);
 });
+/* Saving the live source. The folder on your Desktop has drifted from
+   what is published, so the file to edit is the one the site is actually
+   serving — this hands it over in one click instead of a trip to GitHub. */
+$('src').addEventListener('click', function(){
+  if(!rawSource){ flash('open a page first', true); return; }
+  var name = (page.split('/').pop() || 'page.html').replace(/[^\w.-]+/g, '-');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rawSource], {type:'text/html'}));
+  a.download = name;
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  /* a download is silent, so say it happened */
+  flash(fromLive ? 'saved to Downloads → ' + name
+                 : 'that was your local copy, not the live one', !fromLive);
+});
+function flash(msg, warn){
+  var s = $('saved');
+  s.textContent = msg;
+  s.classList.toggle('warn', !!warn);
+  s.classList.add('on');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(function(){ s.classList.remove('on'); }, 4200);
+}
 $('panel').addEventListener('click', function(){
   var w = document.querySelector('.wrap');
   w.classList.toggle('hide');
@@ -361,6 +398,7 @@ function openUrl(url){
     if(!r.ok) throw new Error(r.status + ' ' + r.statusText);
     return r.text();
   }).then(function(html){
+    fromLive = true;
     show(html, url);
   }).catch(function(err){
     $('hint').innerHTML =
@@ -376,6 +414,9 @@ function openUrl(url){
 
 function show(html, label){
   page = label;
+  rawSource = html;            /* kept before the <base> goes in, so what
+                                  you can download is byte-for-byte what
+                                  the server sent */
   $('pgname').textContent = label;
   /* a <base> so the page's own CSS, fonts and images still resolve */
   var base = label.indexOf('/') > -1 ? label.slice(0, label.lastIndexOf('/') + 1) : '';
@@ -397,7 +438,7 @@ $('pick').addEventListener('change', function(){
 $('file').addEventListener('change', function(){
   var f = this.files && this.files[0]; if(!f) return;
   var fr = new FileReader();
-  fr.onload = function(){ show(String(fr.result), f.name); };
+  fr.onload = function(){ fromLive = false; show(String(fr.result), f.name); };
   fr.readAsText(f);
 });
 
@@ -653,7 +694,11 @@ function paint(){
     L.innerHTML = '<div class="empty"><b>Nothing marked yet</b>' +
       'Click anything on the page and say what you want changed. You can paste ' +
       'a screenshot or a link into a comment. Mark mode is on — turn it off in ' +
-      'the bar if you need to use the page normally, to open a tab or switch a rail.</div>';
+      'the bar if you need to use the page normally, to open a tab or switch a rail.' +
+      '<br><br><b>When you want the changes made</b>' +
+      'Press <b style="display:inline">Update →</b> for the list to paste into the chat, and ' +
+      '<b style="display:inline">⤓ Save the file</b> for the page itself. Claude needs both: ' +
+      'the list says what to change, the file is the thing being changed.</div>';
     return;
   }
   L.innerHTML = '';

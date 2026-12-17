@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Allora · Italian Exam Practice · Madhumitha D V</title>
-<meta name="description" content="Why is there nowhere to practise the exam you're about to sit? Allora, practice for the Italian exams CILS, CELI and PLIDA from A1 to B2, on the web, Android and iPhone. It began as a CILS A2 simulator: four timed sections in the exam's order, listening that plays twice, an oral that transcribes you. By Madhumitha D V.">
+<meta name="description" content="Why is there nowhere to practise the exam you're about to sit? Allora is practice for three Italian language exams, CILS, CELI and PLIDA, from A1 to B2, on the web, Android and iPhone, with each exam's own papers and pass marks. By Madhumitha D V.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=12">
 <style>
 .phead .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -15,74 +15,85 @@
 .phead .btn:hover{background:var(--navy);color:var(--chalk);border-color:var(--navy)}
 .phead .btn.fill{background:var(--signal);border-color:var(--signal);color:var(--navy)}
 .phead .btn.fill:hover{background:var(--navy);border-color:var(--navy);color:var(--chalk)}
-/* the exam-day drawing */
-.ex .blk{fill:rgba(231,236,240,.06);stroke:var(--chalk);stroke-width:1.25;transition:fill .4s}
-.ex .blk.on{fill:rgba(231,236,240,.14)}
-.ex .blk.done{fill:rgba(231,236,240,.02);stroke:var(--chalk-3)}
-.ex .fill{fill:var(--signal);opacity:.85}
-.ex .clock{font-family:var(--display);font-weight:600;font-size:64px;fill:var(--chalk);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.ex .clock.hot{fill:var(--signal)}
-.ex .lbl{font-family:var(--display);font-weight:600;font-size:15px;fill:var(--chalk)}
-.ex .lbl.dim{fill:var(--chalk-3)}
-.ex .play{cursor:pointer}
-.ex .play rect{fill:rgba(231,236,240,.08);stroke:var(--chalk);stroke-width:1.25;transition:fill .25s}
-.ex .play:hover rect{fill:rgba(231,236,240,.18)}
-.ex .play.off{cursor:default;opacity:.35}
-.ex .ans{fill:rgba(231,236,240,.10);stroke:var(--chalk-3);stroke-width:1}
-.ex .ans.hid{fill:url(#hatchx);stroke:var(--chalk-3)}
-.ex .tr{font-family:var(--text);font-size:11px;fill:var(--chalk-2)}
-.ex .mask{fill:var(--navy-2);stroke:var(--chalk-3);stroke-width:1;stroke-dasharray:3 3}
-.ex .flag{fill:var(--signal)}
-.ex .note{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--signal);text-transform:uppercase}
-.bench .ctl-row+.ctl-row{margin-top:-6px}
 .bench .ctl-row .lead{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-3);margin-right:4px}
-/* ═══ originals: ported from ../demo-examsim.html, scoped under .orig ═══ */
+
+/* Fig. 1 · how each exam is marked: a bar per paper, as long as its points,
+   filled up to the pass mark, with a notch where the line to clear sits */
+.mk{display:flex;flex-direction:column;gap:16px}
+.mk-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--edge)}
+.mk-head b{font-family:var(--display);font-weight:600;font-size:19px;line-height:24px;color:var(--chalk)}
+.mk-head span,.mk-rule{font-family:var(--mono);font-size:11px;line-height:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-3)}
+.mk-rows{list-style:none;display:flex;flex-direction:column;gap:14px}
+.mk-row{display:grid;grid-template-columns:168px minmax(0,1fr) 72px;gap:16px;align-items:center}
+.mk-name{font-family:var(--display);font-weight:600;font-size:15px;line-height:20px;color:var(--chalk)}
+.mk-name small{display:block;margin-top:2px;font-family:var(--mono);font-weight:400;font-size:10px;line-height:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-3)}
+.mk-track{position:relative;height:30px}
+.mk-row.segs .mk-track{height:48px}
+.mk-bar{position:absolute;left:0;top:0;height:30px;width:calc(var(--w) * 100%);border:1px solid var(--chalk);background:rgba(231,236,240,.06)}
+.mk-need{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p) * 100%);background:var(--signal);opacity:.85;transform-origin:0 50%}
+/* CELI's written papers: one bar in parts, each part's points under it */
+.mk-bar s{position:absolute;top:0;bottom:0;left:calc(var(--a) * 100%);border-left:1px solid var(--chalk);text-decoration:none}
+.mk-bar i+s{border-left:0}
+.mk-bar s u{position:absolute;top:calc(100% + 4px);left:5px;text-decoration:none;font-family:var(--mono);font-size:10px;line-height:12px;letter-spacing:.06em;color:var(--chalk-3);white-space:nowrap}
+.mk-notch{position:absolute;top:-6px;bottom:-6px;left:calc(var(--p) * 100%);margin-left:-1px;border-left:2px solid var(--chalk)}
+.mk-num{text-align:right;font-family:var(--display);font-weight:600;font-size:19px;line-height:22px;color:var(--chalk);font-variant-numeric:tabular-nums}
+.mk-num small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;line-height:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-3)}
+.mk-rule{color:var(--signal);padding-top:12px;border-top:1px solid var(--edge)}
+.mk.pre:not(.go) .mk-need{transform:scaleX(0)}
+.mk.pre:not(.go) .mk-notch{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .mk.go .mk-need{animation:mk-grow .7s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+  .mk.go .mk-notch{animation:mk-fade .4s ease both;animation-delay:calc(var(--i) * 70ms + .45s)}
+}
+@keyframes mk-grow{from{transform:scaleX(0)}}
+@keyframes mk-fade{from{opacity:0}}
+.lab .src{font-size:13px;line-height:20px;color:var(--chalk-3)}
+.lab .src a{color:var(--chalk-2)}
+@media (max-width:600px){
+  .mk-row{grid-template-columns:104px minmax(0,1fr) 52px;gap:10px}
+  .mk-name{font-size:13px;line-height:18px}
+  .mk-num{font-size:17px}
+}
+
+/* ═══ the app today: seven screens, the way in, the decisions (scoped under .orig) ═══ */
 .orig h3.oh{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.orig .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.orig .o-stat{background:var(--paper);border:1px solid var(--line);padding:11px 17px}
-.orig .o-stat b{font-family:var(--serif);font-size:1.2rem;font-weight:600;display:block;line-height:1.15}
-.orig .o-stat span{font-size:.75rem;color:var(--muted)}
-.orig .walk{margin-top:30px;min-width:0}
-.orig .o-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:thin}
-.orig .tab{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);
-  padding:10px 15px;cursor:pointer;font:inherit;text-align:left;transition:.15s;white-space:nowrap;flex-shrink:0;color:var(--ink)}
-.orig .tab:hover{border-color:var(--rule)}
-.orig .tab b{width:21px;height:21px;background:var(--bg-alt);border:1px solid var(--line);
-  display:grid;place-items:center;font-size:.7rem;font-weight:600;color:var(--muted);flex-shrink:0}
-.orig .tab span{display:flex;flex-direction:column;line-height:1.25;font-size:.72rem;color:var(--muted)}
-.orig .tab i{font-style:normal;font-size:.88rem;font-weight:600}
-.orig .tab.on{border-color:var(--brand);background:var(--brand-soft)}
-.orig .tab.on b{background:var(--brand);border-color:var(--brand);color:var(--paper)}
-.orig .tab.on i{color:var(--brand)}
-.orig .o-stage{background:var(--paper);border:1px solid var(--line);overflow:hidden}
-.orig .o-shot{display:none;margin:0}
-.orig .o-shot.on{display:block}
-.orig .o-shot img{display:block;width:100%;height:auto;cursor:zoom-in;border-bottom:1px solid var(--line)}
-.orig .o-shot figcaption{padding:18px 22px;font-size:.94rem;color:var(--ink-soft)}
-.orig .o-shot figcaption b{color:var(--ink)}
-.orig .hintline{font-size:.78rem;color:var(--muted);margin-top:9px;text-align:right}
-.orig .lb{position:fixed;inset:0;background:rgba(24,33,44,.92);z-index:99;display:none;align-items:flex-start;
-  justify-content:center;overflow:auto;padding:28px;cursor:zoom-out}
+.orig .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;margin-top:22px}
+.orig .scr{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.orig .scr button{all:unset;display:block;cursor:zoom-in;aspect-ratio:585/1266;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper-2);transition:transform .35s var(--e),box-shadow .35s var(--e)}
+.orig .scr button:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(24,33,44,.45)}
+.orig .scr button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.orig .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.orig .scr figcaption{font-size:15px;line-height:22px;color:var(--ink-soft)}
+.orig .scr figcaption b{display:block;color:var(--ink);margin-bottom:2px}
+.orig .src{margin-top:16px;font-size:13px;line-height:20px;color:var(--ink-3)}
+.orig .lb{position:fixed;inset:0;background:rgba(24,33,44,.92);z-index:99;display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
 .orig .lb.on{display:flex}
-.orig .lb img{max-width:1360px;width:100%;height:auto}
-.orig .cta{background:var(--ink);color:var(--paper);padding:26px 28px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;flex-wrap:wrap}
+.orig .lb img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 56px);border-radius:14px}
+.orig .cta{background:var(--ink);color:var(--paper);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .orig .cta h3{font-size:1.18rem;color:var(--paper);margin-bottom:4px}
-.orig .cta p{font-size:.89rem;color:var(--muted);max-width:480px}
-.orig .cta a{background:var(--brand);color:var(--paper);font-weight:600;font-size:.92rem;padding:12px 20px;white-space:nowrap;text-decoration:none}
+.orig .cta p{font-size:.89rem;color:var(--muted);max-width:560px}
+.orig .cta .go{display:flex;gap:10px;flex-wrap:wrap}
+.orig .cta a{background:var(--brand);color:var(--paper);font-weight:600;font-size:.92rem;padding:12px 20px;white-space:nowrap;text-decoration:none;border:1px solid var(--brand)}
+.orig .cta a.alt{background:transparent;border-color:var(--muted)}
+.orig .cta a:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .orig .learn{background:var(--paper);border-top:1px solid var(--line)}
 .orig .lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .orig .lcard{border:1px solid var(--line);padding:18px 19px;min-width:0}
 .orig .lcard h3{font-size:1rem;margin-bottom:7px}
 .orig .lcard p{font-size:.88rem;color:var(--ink-soft)}
-@media(max-width:760px){
+@media (max-width:1180px){
+  .orig .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .orig .scr{flex:0 0 200px;scroll-snap-align:start}
+}
+@media (max-width:760px){
   .orig .lgrid{grid-template-columns:1fr}
   .orig .cta{flex-direction:column;align-items:flex-start}
 }
+@media (max-width:600px){.orig .scr{flex-basis:58%}}
 </style>
 </head>
 <body>
-<a class="skip" href="#lab">Skip to the drawing</a>
+<a class="skip" href="#lab">Skip to the figure</a>
 
 <header class="top">
   <a class="mark" href="index.html"><i>M</i>Madhumitha D V</a>
@@ -101,158 +112,118 @@
     <div class="crumb reveal"><a href="index.html#work">← All work</a><span class="no">Language · Shipped &amp; live</span></div>
     <h1 class="reveal" style="--d:.05s">Allora: Italian Exam Practice</h1>
     <p class="q reveal" style="--d:.1s">Why is there nowhere to practise the exam you're about to sit?</p>
-    <p class="s reveal" style="--d:.15s">An app for the Italian exams CILS, CELI and PLIDA, from A1 to B2, on the web, Android and iPhone. It began with the CILS A2: four timed sections in the exam's own order, listening read aloud, speech to text for the oral. I used it before sitting the real one. Below, the exam day as a drawing: pick a section, start the clock, and feel what the app does when the time runs out.</p>
+    <p class="s reveal" style="--d:.15s">Allora is practice for three Italian language exams, CILS, CELI and PLIDA, from A1 to B2, on the web, Android and iPhone. It began as the CILS A2 rehearsal I built before sitting the real one. Every exam is marked its own way, so each keeps its own papers, points and pass marks.</p>
     <div class="acts reveal" style="--d:.2s">
-      <a class="btn fill" href="https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/">Sit the whole thing <i>↗</i></a>
-      <a class="btn" href="#lab">Try a section here <i>↓</i></a>
+      <a class="btn fill" href="https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/">Open Allora <i>↗</i></a>
+      <a class="btn" href="#lab">How each exam is marked <i>↓</i></a>
     </div>
     <dl class="four reveal" style="--d:.25s">
-      <div><dt>Stopped at</dt><dd>Everything online teaches you Italian. Nothing recreates the clock.</dd></div>
-      <div><dt>Noticed</dt><dd>Practice is not rehearsal.</dd></div>
-      <div><dt>Tradeoff</dt><dd>Faithful and people bounce off it. Forgiving and they learn less.</dd></div>
-      <div class="dec"><dt>Decided</dt><dd>Went strict. Sat the real one three weeks later.</dd></div>
+      <div><dt>Stopped at</dt><dd>Everything online teaches you Italian. Nothing rehearses the exam you have booked.</dd></div>
+      <div><dt>Noticed</dt><dd>Three exams, four levels, and no two marked the same way.</dd></div>
+      <div><dt>Tradeoff</dt><dd>A bank of exercises per exam is faithful and slow to fill. One per level ships now.</dd></div>
+      <div class="dec"><dt>Decided</dt><dd>One bank per level. Each exam keeps its own papers, points and pass marks.</dd></div>
     </dl>
   </div>
 </header>
 
-<!-- ═══ THE SHEET: sit a section ═══ -->
-<section class="lab" id="lab" aria-label="Sit a section">
+<!-- ═══ THE SHEET: how each exam is marked ═══ -->
+<section class="lab" id="lab" aria-label="How each exam is marked">
   <div class="in"><div class="frame sheet reveal">
     <div class="bench">
-      <span class="cap"><b>Fig. 1</b> · Exam day, in the exam's order · ninety minutes, then the oral</span>
+      <span class="cap"><b>Fig. 1</b> · How each exam is marked · the points per paper, and the line to clear</span>
       <div class="ctl-row">
-        <span class="lead">Section</span>
-        <div class="seg" id="secpick" role="group" aria-label="Section">
-          <button type="button" data-sec="0" aria-pressed="true">Ascolto · 20</button>
-          <button type="button" data-sec="1" aria-pressed="false">Lettura · 30</button>
-          <button type="button" data-sec="2" aria-pressed="false">Scritta · 40</button>
-          <button type="button" data-sec="3" aria-pressed="false">Orale</button>
+        <span class="lead">Exam</span>
+        <div class="seg" id="exampick" role="group" aria-label="Exam">
+          <button type="button" data-exam="cils" aria-pressed="true">CILS</button>
+          <button type="button" data-exam="celi" aria-pressed="false">CELI</button>
+          <button type="button" data-exam="plida" aria-pressed="false">PLIDA</button>
         </div>
-        <span class="lead">Door</span>
-        <div class="seg" id="modepick" role="group" aria-label="Mode">
-          <button type="button" data-mode="exam" aria-pressed="true">Exam · consigliato</button>
-          <button type="button" data-mode="practice" aria-pressed="false">Practice</button>
+        <span class="lead">Level</span>
+        <div class="seg" id="levelpick" role="group" aria-label="Level">
+          <button type="button" data-level="A1" aria-pressed="false">A1</button>
+          <button type="button" data-level="A2" aria-pressed="true">A2</button>
+          <button type="button" data-level="B1" aria-pressed="false">B1</button>
+          <button type="button" data-level="B2" aria-pressed="false">B2</button>
         </div>
-      </div>
-      <div class="ctl-row">
-        <span class="lead">Clock</span>
-        <div class="seg" role="group" aria-label="Clock">
-          <button type="button" id="start">Start</button>
-          <button type="button" id="pause" disabled>Pause</button>
-          <button type="button" id="reset">Reset</button>
-        </div>
-        <button type="button" class="tog" id="trtog" aria-pressed="false" disabled><i></i>Show transcript</button>
       </div>
 
-      <svg class="d ex go" id="ex" viewBox="0 0 774 420" role="img" aria-label="The CILS A2 exam day drawn as four blocks in order, Ascolto twenty minutes, Lettura thirty, Scritta forty, then the oral. A clock counts down the chosen section. In exam mode the clock cannot be paused, listening plays twice and the transcript stays hidden, and the app moves on when the time is up.">
-        <defs><pattern id="hatchx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#7F8C99" stroke-width=".8"/></pattern></defs>
-        <!-- the day -->
-        <text class="tm" x="40" y="34">The day · 0 → 90 min, then the oral</text>
-        <line class="dim" x1="40" y1="46" x2="720" y2="46"/>
-        <g id="blocks">
-          <g data-i="0"><rect class="blk on" x="40" y="56" width="140" height="64"/><rect class="fill" id="f0" x="40" y="56" width="0" height="64"/><text class="lbl" x="52" y="82">Ascolto</text><text class="tm" x="52" y="100">20 min · listening</text></g>
-          <g data-i="1"><rect class="blk" x="186" y="56" width="210" height="64"/><rect class="fill" id="f1" x="186" y="56" width="0" height="64"/><text class="lbl" x="198" y="82">Lettura</text><text class="tm" x="198" y="100">30 min · reading</text></g>
-          <g data-i="2"><rect class="blk" x="402" y="56" width="280" height="64"/><rect class="fill" id="f2" x="402" y="56" width="0" height="64"/><text class="lbl" x="414" y="82">Scritta</text><text class="tm" x="414" y="100">40 min · writing</text></g>
-          <g data-i="3"><rect class="blk" x="688" y="56" width="32" height="64"/><rect class="fill" id="f3" x="688" y="56" width="0" height="64"/><text class="lbl" x="694" y="82" style="font-size:11px">Or.</text></g>
-        </g>
-        <g id="moveon" style="opacity:0;transition:opacity .4s"><path class="a" d="M180 88 L 186 88"/><text class="note" x="40" y="140">Time up · the app moves on without asking</text></g>
-        <!-- the clock -->
-        <text class="tm" x="40" y="176">Clock · the section you picked</text>
-        <text class="clock" id="clock" x="40" y="250">20:00</text>
-        <text class="tm" id="clockst" x="44" y="276">Stopped · exam door · no pause</text>
-        <!-- the listening panel -->
-        <g id="listen">
-          <text class="tm" x="420" y="186">Ascolto · each text is spoken aloud</text>
-          <g class="play" id="play1" tabindex="0" role="button" aria-label="Play one"><rect x="420" y="200" width="56" height="40"/><path class="s" d="M441 211 L 457 220 L 441 229 Z"/><text class="tm" x="420" y="256">Play 1</text></g>
-          <g class="play" id="play2" tabindex="0" role="button" aria-label="Play two"><rect x="488" y="200" width="56" height="40"/><path class="s" d="M509 211 L 525 220 L 509 229 Z"/><text class="tm" x="488" y="256">Play 2</text></g>
-          <g class="play off" id="play3" aria-hidden="true"><rect x="556" y="200" width="56" height="40"/><path class="s" d="M577 211 L 593 220 L 577 229 Z"/><text class="tm" x="556" y="256">No third</text></g>
-          <text class="tm" x="420" y="296">Transcript</text>
-          <rect class="mask" id="trmask" x="420" y="306" width="300" height="54"/>
-          <text class="tr" id="trtext" x="432" y="328" style="opacity:0">La macchina della signora è ancora rotta. Dove si svolge il dialogo?</text>
-          <text class="tm" id="trnote" x="432" y="346">Hidden · listening, not reading</text>
-          <text class="note" id="plays" x="630" y="256">2 of 2 left</text>
-        </g>
-        <!-- the answers, hidden in exam mode -->
-        <text class="tm" x="40" y="320">Answers</text>
-        <g id="answers">
-          <rect class="ans hid" x="40" y="330" width="100" height="28"/><rect class="ans hid" x="148" y="330" width="100" height="28"/><rect class="ans hid" x="256" y="330" width="100" height="28"/>
-          <text class="tm" id="ansnote" x="40" y="382">Shown only after the section ends</text>
-        </g>
-        <line class="lt" x1="40" y1="404" x2="720" y2="404"/>
-        <text class="tm" x="40" y="416">Exam door: no pause · two plays · no transcript · answers after. Practice door: all four relaxed.</text>
-      </svg>
-
-      <div class="readout" aria-label="What shipped">
-        <div><b>462</b><small>flashcards</small></div>
-        <div><b>209</b><small>phrases</small></div>
-        <div><b>21</b><small>exercise sets</small></div>
-        <div><b>9</b><small>dialogues</small></div>
-        <div><b>4</b><small>timed sections</small></div>
-        <div><b class="hot">0</b><small>data leaving your browser</small></div>
+      <div class="mk" id="mk" role="figure" aria-label="How the chosen exam is marked: one bar per paper, as long as its points, filled up to the pass mark.">
+        <p class="mk-head"><b id="mktitle">CILS A2 Integrazione</b><span id="mkline">4 papers · 48 points</span></p>
+        <ol class="mk-rows" id="mkrows" aria-live="polite">
+          <li class="mk-row" style="--i:0"><span class="mk-name">Ascolto<small>Listening</small></span><span class="mk-track"><span class="mk-bar" style="--w:1;--p:.5833"><i class="mk-need"></i><b class="mk-notch"></b></span></span><span class="mk-num">7<small>of 12</small></span></li>
+          <li class="mk-row" style="--i:1"><span class="mk-name">Lettura<small>Reading</small></span><span class="mk-track"><span class="mk-bar" style="--w:1;--p:.5833"><i class="mk-need"></i><b class="mk-notch"></b></span></span><span class="mk-num">7<small>of 12</small></span></li>
+          <li class="mk-row" style="--i:2"><span class="mk-name">Scrittura<small>Writing</small></span><span class="mk-track"><span class="mk-bar" style="--w:1;--p:.5833"><i class="mk-need"></i><b class="mk-notch"></b></span></span><span class="mk-num">7<small>of 12</small></span></li>
+          <li class="mk-row" style="--i:3"><span class="mk-name">Orale<small>Speaking</small></span><span class="mk-track"><span class="mk-bar" style="--w:1;--p:.5833"><i class="mk-need"></i><b class="mk-notch"></b></span></span><span class="mk-num">7<small>of 12</small></span></li>
+        </ol>
+        <p class="mk-rule" id="mkrule">At least 7 of 12 in every paper</p>
       </div>
+
+      <div class="readout" aria-label="What is in it">
+        <div><b>3</b><small>exams</small></div>
+        <div><b>4</b><small>levels, A1 to B2</small></div>
+        <div><b>537</b><small>flashcards</small></div>
+        <div><b>211</b><small>phrases</small></div>
+        <div><b>30</b><small>AI examiner situations</small></div>
+        <div><b>7</b><small>spoken scenes of Milan</small></div>
+      </div>
+      <p class="src">Marks as published by the Università per Stranieri di Siena (<a href="https://cils.unistrasi.it/">CILS</a>), the Università per Stranieri di Perugia (<a href="https://www.cvcl.it/">CELI</a>) and the Società Dante Alighieri (<a href="https://plida.it/">PLIDA</a>).</p>
     </div>
     <aside class="notes">
-      <span class="n">How to read this</span>
-      <h2>The countdown is the product.</h2>
-      <p>Ascolto runs twenty minutes, Lettura thirty, Scritta forty, then the oral. When a timer ends the app moves on without asking. Being cut off mid answer is the thing you want to have already felt once.</p>
-      <p>Listening is spoken by the browser rather than prerecorded, so texts can be exam length. Replay is capped at two and the transcript stays hidden. Those two constraints make it a listening test rather than a reading test.</p>
-      <p>Practice mode exists for the days you need it. It is deliberately not the default, and the first screen marks the exam door <em>consigliato</em>.</p>
-      <p class="dec"><b>Decided</b>No pause button. Two plays. Models after, never before.</p>
+      <span class="n">The marks</span>
+      <h2>Every exam is marked its own way.</h2>
+      <p>CILS wants every paper passed: 7 of 12 in each at A1 and A2, 11 of 20 at B1 and B2. CELI adds the written papers into one total and marks the oral apart. PLIDA wants 18 of 30 in each of its four abilities.</p>
+      <p>So the exercises are written once per level, and each exam lays its own papers, names and pass marks over them. Every text and question is original; past papers set only the format and the difficulty.</p>
+      <p>The marks are the first thing Allora shows after an exam is chosen, and Progressi draws each paper against its own line.</p>
+      <p class="dec"><b>Decided</b>Show how the exam is marked before the first exercise, not after the last.</p>
     </aside>
   </div></div>
 </section>
 
-<!-- ═══ from the original sheet ═══ -->
-<section class="originals" id="originals"><div class="in">
-  <div class="lead reveal"><div><span class="no">The working figures</span><h2>The walkthrough, as first published</h2></div><p>Real screens from the app built while preparing for the CILS A2 Integrazione, Modulo Integrazione, then the three choices behind it.</p></div>
+<!-- ═══ the app today ═══ -->
+<section class="originals" id="screens"><div class="in">
+  <div class="lead reveal"><div><span class="no">The app today</span><h2>Seven screens, from the choice of exam to the last three weeks.</h2></div><p>Three rules hold on every screen, set at the first design reviews: nothing to scroll on a phone, few elements, no explanations.</p></div>
   <div class="orig">
 
-    <div class="orig-block"><span class="k">Fig. 1</span><h3>Practice is not rehearsal</h3><p>Every language app teaches you Italian. Almost none rehearse the <em>exam</em>the fixed order, the countdown, the audio that plays twice and never again. I was passing every practice test and panicking in the mocks, so I built the thing that was missing. These are real screens from it.</p>
-      <div class="stats">
-        <div class="o-stat"><b>462</b><span>flashcards</span></div>
-        <div class="o-stat"><b>209</b><span>phrases</span></div>
-        <div class="o-stat"><b>21</b><span>exercise sets</span></div>
-        <div class="o-stat"><b>9</b><span>dialogues</span></div>
-        <div class="o-stat"><b>4</b><span>timed sections</span></div>
-        <div class="o-stat"><b>0</b><span>data leaving your browser</span></div>
+    <div class="orig-block reveal"><span class="k">Fig. 2</span><p>In the order a learner meets them.</p>
+      <div class="strip" id="strip">
+        <figure class="scr"><button type="button" aria-label="Tre esami, full size"><img src="assets/allora-scelta.jpg" width="585" height="1266" alt="Allora's first screen: Tre esami, lo stesso valore, over a map of Italy with CILS at Siena, CELI at Perugia and PLIDA at the Società Dante Alighieri; A2 for the long-term permit, B1 for citizenship." loading="lazy"></button><figcaption><b>Tre esami</b>CILS from Siena, CELI from Perugia, PLIDA from the Dante Alighieri. A2 is the level for the long-term permit, B1 for citizenship.</figcaption></figure>
+        <figure class="scr"><button type="button" aria-label="Com’è l’esame, full size"><img src="assets/allora-guida.jpg" width="585" height="1266" alt="Com’è l’esame for CELI 2, B1: the written paper, 72 of 120 to pass, made of reading, writing and listening; the oral, 22 of 40." loading="lazy"></button><figcaption><b>Com’è l’esame</b>Straight after the choice: the papers, their points, the line to clear. CELI 2: 72 of 120 written, 22 of 40 oral.</figcaption></figure>
+        <figure class="scr"><button type="button" aria-label="Ascoltare, full size"><img src="assets/allora-esame.jpg" width="585" height="1266" alt="A PLIDA B1 listening task: the exam clock at 9:57, the audio player, the questions, the first one answered." loading="lazy"></button><figcaption><b>Ascoltare</b>A PLIDA B1 listening task: the questions before the audio, two listens, the exam’s own clock if wanted.</figcaption></figure>
+        <figure class="scr"><button type="button" aria-label="Esaminatore AI, full size"><img src="assets/allora-esaminatore.jpg" width="585" height="1266" alt="Esaminatore AI: eight photo tiles of situations, from Parlare di te to Casa." loading="lazy"></button><figcaption><b>Esaminatore AI</b>Thirty situations in eight groups, twelve of them seen in sample exams. It asks, listens and marks.</figcaption></figure>
+        <figure class="scr"><button type="button" aria-label="Vita a Milano, full size"><img src="assets/allora-vita.jpg" width="585" height="1266" alt="Vita a Milano, Al bar: a drawn barista greets the learner, «Buongiorno! Mi dica pure, cosa Le preparo?», with Pausa and Ora parla tu." loading="lazy"></button><figcaption><b>Vita a Milano</b>Seven drawn scenes of a first month in Milan, voiced. The AI joins only when a reply is unexpected.</figcaption></figure>
+        <figure class="scr"><button type="button" aria-label="Carte, full size"><img src="assets/allora-carte.jpg" width="585" height="1266" alt="A flashcard, «fare colazione», on a photo of breakfast, with Ascolta, La so and the arrows." loading="lazy"></button><figcaption><b>Carte</b>537 flashcards in 27 decks, 336 of them on a real photo. Tap to turn; La so moves on.</figcaption></figure>
+        <figure class="scr"><button type="button" aria-label="Progressi, full size"><img src="assets/allora-progressi.jpg" width="585" height="1266" alt="Progressi: a week of espresso cups, then each CILS A2 paper's last three weeks against its pass mark of 7 of 12, with full tests as dark dots." loading="lazy"></button><figcaption><b>Progressi</b>Ten minutes a day as espresso cups. Each paper’s last three weeks, against its own pass mark.</figcaption></figure>
       </div>
-      <div class="walk">
-        <div class="o-tabs" id="tabs"><button type="button" class="tab on" data-i="0"><b>1</b><span><i>Two doors</i>Exam day simulation vs practice mode</span></button><button type="button" class="tab" data-i="1"><b>2</b><span><i>Ascolto</i>20 minutes · listening</span></button><button type="button" class="tab" data-i="2"><b>3</b><span><i>Lettura</i>30 minutes · reading</span></button><button type="button" class="tab" data-i="3"><b>4</b><span><i>Produzione scritta</i>40 minutes · writing</span></button><button type="button" class="tab" data-i="4"><b>5</b><span><i>Produzione orale</i>Speaking · recorded and transcribed</span></button></div>
-        <div class="o-stage" id="stage">
-          <figure class="o-shot on" data-i="0"><img src="assets/exam-doors.jpg" onerror="this.onerror=null;this.src='exam-doors.jpg'" width="1360" height="692" alt="Two doors · Exam day simulation vs practice mode" loading="eager"><figcaption>The first screen makes you choose your own difficulty. <b>Exam day simulation</b> is marked <i>consigliato</i> because it is the one that does the job practice cannot: sequential sections, countdown timers, audio twice, no peeking. Practice mode exists for the days you need it, but it is deliberately not the default.</figcaption></figure>
-          <figure class="o-shot" data-i="1"><img src="assets/exam-ascolto.jpg" onerror="this.onerror=null;this.src='exam-ascolto.jpg'" width="1360" height="913" alt="Ascolto · 20 minutes · listening" loading="lazy"><figcaption>The clock sits top right and never pauses. The section rail shows where you are and quietly shows where you can no longer go. <b>You hear each text twice and the transcript stays hidden</b>the two constraints that make it a listening test rather than a reading test.</figcaption></figure>
-          <figure class="o-shot" data-i="2"><img src="assets/exam-lettura.jpg" onerror="this.onerror=null;this.src='exam-lettura.jpg'" width="1360" height="913" alt="Lettura · 30 minutes · reading" loading="lazy"><figcaption>A cloze with more words than gaps: nine options for six blanks, three of them deliberate distractors. Under a countdown, reading comprehension becomes a selection problem, which is exactly what the real paper is testing and what an untimed exercise hides.</figcaption></figure>
-          <figure class="o-shot" data-i="3"><img src="assets/exam-scritta.jpg" onerror="this.onerror=null;this.src='exam-scritta.jpg'" width="1360" height="913" alt="Produzione scritta · 40 minutes · writing" loading="lazy"><figcaption>Describe an image in 40 to 60 words, then reply to two real messages in 15 to 30 each. The word counter runs live, because the word count <b>is</b> the constraint, finding out you wrote 90 words only after submitting teaches you nothing in time to use it.</figcaption></figure>
-          <figure class="o-shot" data-i="4"><img src="assets/exam-orale.jpg" onerror="this.onerror=null;this.src='exam-orale.jpg'" width="1360" height="913" alt="Produzione orale · Speaking · recorded and transcribed" loading="lazy"><figcaption>Role play prompts you answer out loud. The app records you and <b>transcribes what you actually said</b>, not what you meant to say, and shows model answers only afterwards. It is uncomfortable in precisely the way that helps.</figcaption></figure>
-        </div>
-        <div class="hintline">Click any screen to view it full size</div>
-      </div>
+      <p class="src">A2 for the EU long-term permit: <a href="https://prefettura.interno.gov.it/sites/default/files/75/2024-08/decreto-4.6.2010-modalita-di-svolgimento.pdf">Ministry of the Interior decree of 4 June 2010</a>. B1 for citizenship by marriage or residence: <a href="https://consvancouver.esteri.it/en/?p=913">Law 132 of 1 December 2018</a>.</p>
     </div>
 
-    <div class="orig-block"><span class="k">Fig. 2</span>
+    <div class="orig-block reveal"><span class="k">Fig. 3</span>
       <div class="cta">
         <div>
-          <h3 class="oh">Sit the whole thing</h3>
-          <p>Ninety minutes, four sections, in the exam's own order. Listening is spoken aloud, the oral section transcribes you, and everything stays in your browser. Chrome or Edge, microphone on.</p>
+          <h3 class="oh">Open Allora</h3>
+          <p>On the web; on Android as an APK, a new one with every update; on iPhone from Safari, added to the home screen. Progress stays on the phone.</p>
         </div>
-        <a href="https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/" target="_blank" rel="noopener">Start the exam &rarr;</a>
+        <div class="go">
+          <a href="https://dvmadhumitha.github.io/PM-Side-Projects/cils-app/" target="_blank" rel="noopener">Open the app &rarr;</a>
+          <a class="alt" href="https://github.com/dvmadhumitha/PM-Side-Projects/releases/latest/download/Allora.apk">Android APK &darr;</a>
+        </div>
       </div>
     </div>
 
-    <div class="orig-block"><span class="k">Fig. 3</span><h3>What I actually decided</h3><p>Three choices did most of the work, and two of them were about taking things away.</p>
+    <div class="orig-block reveal"><span class="k">Fig. 4</span><h3>What I decided</h3><p>Three choices shaped it, and each had a cost.</p>
       <div class="learn">
         <div class="lgrid">
           <div class="lcard">
-            <h3 class="oh">The countdown is the product</h3>
-            <p>Not a feature bolted onto a quiz. Sections run 20, 30 and 40 minutes in the exam's own order, and when a timer ends the app moves on without asking. Being cut off mid answer is the thing you want to have already felt once.</p>
+            <h3 class="oh">One bank per level</h3>
+            <p>Twelve exams and levels share four banks of exercises: 22 at A1, 23 at A2, 13 each at B1 and B2. Each exam lays its own papers and marks over its level’s bank. The cost: formats only one exam uses are still to write.</p>
           </div>
           <div class="lcard">
-            <h3 class="oh">Two plays, then silence</h3>
-            <p>Listening is spoken by the browser rather than prerecorded, so texts can be exam length and I can add more without a studio. Replay is capped at two and the transcript is hidden. Removing the feature was the feature.</p>
+            <h3 class="oh">A web app on the iPhone</h3>
+            <p>A native iPhone app needs Apple’s developer programme at 99 USD a year, and free installs lapse after 7 days. The home-screen web app costs nothing and updates with every merge; Android gets an APK from the same code.</p>
           </div>
           <div class="lcard">
-            <h3 class="oh">Speak, don't type</h3>
-            <p>The oral section records and transcribes you, so you review your real sentences instead of the ones you intended. Models appear only after you finish, otherwise you copy instead of composing.</p>
+            <h3 class="oh">AI where it earns its call</h3>
+            <p>The examiner, the corrections and the translations go through a small server that holds the key: 20 AI calls a person a day, texts passed on and not kept, about $0.0004 a call. Vita a Milano asks only when a reply is unexpected.</p>
           </div>
         </div>
       </div>
@@ -264,12 +235,12 @@
 
 <section class="decided">
   <div class="in"><div class="box sheet reveal">
-    <div><span class="k">Decided</span><h2>Three choices did most of the work, and two of them were about taking things away.</h2></div>
+    <div><span class="k">Decided</span><h2>The exam sets the rules. The app keeps each one.</h2></div>
     <ol>
       <li><b>Stop</b><span>Passing every practice test and panicking in the mocks.<i>What made me stop.</i></span></li>
-      <li><b>Notice</b><span>Nothing online recreated the fixed order, the clock, or the audio that plays twice and never again.<i>Where the obvious answer stopped working.</i></span></li>
-      <li><b>Tradeoff</b><span>Faithful and people bounce off it. Forgiving and they learn less.<i>What could not be had both ways.</i></span></li>
-      <li><b>Decide</b><span>Went strict: no pause, two plays, models only after. Sat the real one three weeks later.<i>What it cost: the practice mode nobody is nudged towards.</i></span></li>
+      <li><b>Notice</b><span>Three exams and four levels, and no two marked the same way. Practice that ignores the marking is not rehearsal.<i>Where the obvious answer stopped working.</i></span></li>
+      <li><b>Tradeoff</b><span>A bank per exam is faithful and slow to fill. A bank per level ships now and blurs the formats.<i>What could not be had both ways.</i></span></li>
+      <li><b>Decide</b><span>One bank per level, each exam’s own papers and marks, shown before the first exercise.<i>What it cost: formats only one exam uses wait for their own banks.</i></span></li>
     </ol>
   </div></div>
 </section>
@@ -291,100 +262,80 @@
 <script>
 if(/[?&]static=/.test(location.search)) document.documentElement.classList.add("static");
 (function(){
-  var reduce = window.matchMedia('(prefers reduced motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = reduce || document.documentElement.classList.contains('static');
+  function T(n,p){ if(window.PA&&window.PA.track) window.PA.track(n,p||{}); }
+  function whenSeen(el, fn){
+    if(!('IntersectionObserver' in window)){ fn(); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; fn(); io.unobserve(e.target); }); }, {threshold:.3});
+    io.observe(el);
+  }
+
   var els = [].slice.call(document.querySelectorAll('.reveal'));
   if(!('IntersectionObserver' in window) || reduce){ els.forEach(function(e){ e.classList.add('is-in'); }); }
   else { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:0.05}); els.forEach(function(e){ io.observe(e); }); }
 
-  /* ── sit a section ── */
-  var secs = [
-    {name:'Ascolto', mins:20, w:140, x:40},
-    {name:'Lettura', mins:30, w:210, x:186},
-    {name:'Scritta', mins:40, w:280, x:402},
-    {name:'Orale',   mins:10, w:32,  x:688}
-  ];
-  var cur = 0, mode = 'exam', left = secs[0].mins*60, total = left, timer = null, plays = 2, trShown = false;
-  var clock = document.getElementById('clock'), clockst = document.getElementById('clockst');
-  var start = document.getElementById('start'), pause = document.getElementById('pause'), reset = document.getElementById('reset');
-  var trtog = document.getElementById('trtog'), trmask = document.getElementById('trmask'), trtext = document.getElementById('trtext'), trnote = document.getElementById('trnote');
-  var playsEl = document.getElementById('plays'), play1 = document.getElementById('play1'), play2 = document.getElementById('play2');
-  var moveon = document.getElementById('moveon'), answers = document.getElementById('answers'), ansnote = document.getElementById('ansnote');
-  var blocks = [].slice.call(document.querySelectorAll('#blocks > g'));
-  function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
-  function paint(){
-    clock.textContent = fmt(left);
-    clock.classList.toggle('hot', left <= 60 && left > 0);
-    var done = total - left;
-    blocks.forEach(function(b,i){
-      var r = b.querySelector('.blk'), f = document.getElementById('f'+i);
-      r.classList.toggle('on', i===cur); r.classList.toggle('done', i<cur);
-      f.setAttribute('width', i<cur ? secs[i].w : (i===cur ? Math.round(secs[i].w * done/total) : 0));
+  /* ── Fig. 1: how each exam is marked (the app's own catalogue, as published) ── */
+  var MARKS = {"cils":{"name":"CILS","levels":{"A1":{"t":"CILS A1","n":60,"p":[["Ascolto","Listening",12,7],["Lettura","Reading",12,7],["Analisi delle strutture","Language structures",12,7],["Scrittura","Writing",12,7],["Orale","Speaking",12,7]]},"A2":{"t":"CILS A2 Integrazione","n":48,"p":[["Ascolto","Listening",12,7],["Lettura","Reading",12,7],["Scrittura","Writing",12,7],["Orale","Speaking",12,7]]},"B1":{"t":"CILS UNO-B1","n":100,"p":[["Ascolto","Listening",20,11],["Lettura","Reading",20,11],["Analisi delle strutture","Language structures",20,11],["Scrittura","Writing",20,11],["Orale","Speaking",20,11]]},"B2":{"t":"CILS DUE-B2","n":100,"p":[["Ascolto","Listening",20,11],["Lettura","Reading",20,11],["Analisi delle strutture","Language structures",20,11],["Scrittura","Writing",20,11],["Orale","Speaking",20,11]]}}},"celi":{"name":"CELI","levels":{"A1":{"t":"CELI Impatto · A1","n":32,"p":[["Scritto","Written",16,8,[["Lettura","",8],["Scrittura","",8]]],["Orale","Oral",16,8,[["Ascolto e parlato","",16]]]]},"A2":{"t":"CELI 1 · A2","n":130,"p":[["Scritto","Written",90,54,[["Lettura","",30],["Scrittura","",20],["Ascolto","",40]]],["Orale","Oral",40,25]]},"B1":{"t":"CELI 2 · B1","n":160,"p":[["Scritto","Written",120,72,[["Lettura","",40],["Scrittura","",40],["Ascolto","",40]]],["Orale","Oral",40,22]]},"B2":{"t":"CELI 3 · B2","n":200,"p":[["Scritto","Written",140,84,[["Lettura","",40],["Scrittura","",40],["Competenza linguistica","",20],["Ascolto","",40]]],["Orale","Oral",60,33]]}}},"plida":{"name":"PLIDA","levels":{"A1":{"t":"PLIDA A1","n":120,"p":[["Ascoltare","Listening",30,18],["Leggere","Reading",30,18],["Scrivere","Writing",30,18],["Parlare","Speaking",30,18]]},"A2":{"t":"PLIDA A2","n":120,"p":[["Ascoltare","Listening",30,18],["Leggere","Reading",30,18],["Scrivere","Writing",30,18],["Parlare","Speaking",30,18]]},"B1":{"t":"PLIDA B1","n":120,"p":[["Ascoltare","Listening",30,18],["Leggere","Reading",30,18],["Scrivere","Writing",30,18],["Parlare","Speaking",30,18]]},"B2":{"t":"PLIDA B2","n":120,"p":[["Ascoltare","Listening",30,18],["Leggere","Reading",30,18],["Scrivere","Writing",30,18],["Parlare","Speaking",30,18]]}}}};
+  var PART_EN = {'Lettura':'reading','Scrittura':'writing','Ascolto':'listening','Competenza linguistica':'language use','Ascolto e parlato':'listening and speaking'};
+  var mk = document.getElementById('mk'), rows = document.getElementById('mkrows');
+  var mktitle = document.getElementById('mktitle'), mkline = document.getElementById('mkline'), mkrule = document.getElementById('mkrule');
+  var exam = 'cils', level = 'A2', played = false;
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function draw(){
+    var s = MARKS[exam].levels[level], parts = s.p;
+    var halves = parts.length === 2 && parts[0][0] === 'Scritto';
+    var widest = Math.max.apply(null, parts.map(function(p){ return p[2]; }));
+    mktitle.textContent = s.t;
+    mkline.textContent = (halves ? 'Written and oral' : parts.length + ' papers') + ' · ' + s.n + ' points';
+    mkrule.textContent = halves
+      ? 'At least ' + parts[0][3] + ' of ' + parts[0][2] + ' written and ' + parts[1][3] + ' of ' + parts[1][2] + ' oral, each on its own'
+      : 'At least ' + parts[0][3] + ' of ' + parts[0][2] + ' in every paper';
+    rows.textContent = '';
+    parts.forEach(function(p, i){
+      var of = p[4] || null;
+      var li = el('li', of && of.length > 1 ? 'mk-row segs' : 'mk-row'); li.style.setProperty('--i', i);
+      var name = el('span', 'mk-name', p[0]);
+      name.appendChild(el('small', null, of && of.length > 1 ? cap(of.map(function(o){ return PART_EN[o[0]] || o[0]; }).join(', ')) : (of ? cap(PART_EN[of[0][0]] || p[1]) : p[1])));
+      var track = el('span', 'mk-track'), bar = el('span', 'mk-bar');
+      bar.style.setProperty('--w', (p[2] / widest).toFixed(4));
+      bar.style.setProperty('--p', (p[3] / p[2]).toFixed(4));
+      bar.appendChild(el('i', 'mk-need'));
+      if(of && of.length > 1){
+        var at = 0;
+        of.forEach(function(o){ var seg = el('s'); seg.appendChild(el('u', null, String(o[2]))); seg.style.setProperty('--a', (at / p[2]).toFixed(4)); at += o[2]; bar.appendChild(seg); });
+      }
+      bar.appendChild(el('b', 'mk-notch'));
+      track.appendChild(bar);
+      var num = el('span', 'mk-num', String(p[3])); num.appendChild(el('small', null, 'of ' + p[2]));
+      li.appendChild(name); li.appendChild(track); li.appendChild(num);
+      rows.appendChild(li);
     });
-    var state = timer ? 'Running' : (left===0 ? 'Time up' : (left===total ? 'Stopped' : 'Paused'));
-    clockst.textContent = state + ' · ' + (mode==='exam' ? 'exam door · no pause' : 'practice door · pause allowed');
-    pause.disabled = !timer || mode==='exam';
-    start.disabled = !!timer || left===0;
-    document.getElementById('listen').style.opacity = cur===0 ? 1 : .3;
-    playsEl.textContent = plays + ' of 2 left';
-    play1.classList.toggle('off', plays<2); play2.classList.toggle('off', plays<1);
-    trtog.disabled = mode==='exam';
-    var show = mode==='practice' && trShown;
-    trtext.style.opacity = show ? 1 : 0; trmask.style.opacity = show ? 0 : 1;
-    trnote.textContent = show ? 'Shown · practice door only' : 'Hidden · listening, not reading';
-    var reveal = (mode==='practice') || left===0;
-    [].slice.call(answers.querySelectorAll('.ans')).forEach(function(a){ a.classList.toggle('hid', !reveal); });
-    ansnote.textContent = reveal ? (left===0 ? 'Section over · answers shown' : 'Practice door · answers visible') : 'Shown only after the section ends';
+    if(played && !still){ mk.classList.remove('go'); void mk.offsetWidth; mk.classList.add('go'); }
   }
-  function tick(){
-    left = Math.max(0, left-1); paint();
-    if(left===0){
-      clearInterval(timer); timer = null;
-      moveon.style.opacity = 1;
-      if(mode==='exam' && cur<3){ setTimeout(function(){ pick(cur+1); moveon.style.opacity = 0; run(); }, 1600); }
-      paint();
-    }
+  function pick(group, attr, value){
+    [].slice.call(document.querySelectorAll('#' + group + ' button')).forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)); });
   }
-  function run(){ if(timer || left===0) return; timer = setInterval(tick, 1000); paint(); }
-  function hold(){ if(mode==='exam') return; clearInterval(timer); timer = null; paint(); }
-  function pick(i){
-    clearInterval(timer); timer = null; cur = i; left = total = secs[i].mins*60; plays = 2; trShown = false; moveon.style.opacity = 0;
-    [].slice.call(document.querySelectorAll('#secpick button')).forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sec')==String(i)); });
-    paint();
+  document.getElementById('exampick').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; exam = b.getAttribute('data-exam'); pick('exampick', 'data-exam', exam); draw(); T('examsim_marks', {exam:exam, level:level}); });
+  document.getElementById('levelpick').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; level = b.getAttribute('data-level'); pick('levelpick', 'data-level', level); draw(); T('examsim_marks', {exam:exam, level:level}); });
+  draw();
+  if(!still){
+    mk.classList.add('pre');
+    whenSeen(mk, function(){ played = true; mk.classList.add('go'); setTimeout(function(){ mk.classList.remove('pre'); }, 1600); });
   }
-  document.getElementById('secpick').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) pick(parseInt(b.getAttribute('data-sec'),10)); });
-  document.getElementById('modepick').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; mode = b.getAttribute('data-mode'); [].slice.call(document.querySelectorAll('#modepick button')).forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); if(mode==='exam'){ trShown = false; trtog.setAttribute('aria-pressed','false'); } paint(); });
-  start.addEventListener('click', run);
-  pause.addEventListener('click', hold);
-  reset.addEventListener('click', function(){ pick(cur); });
-  trtog.addEventListener('click', function(){ trShown = !trShown; trtog.setAttribute('aria-pressed', String(trShown)); paint(); });
-  function usePlay(){ if(plays>0){ plays--; paint(); } }
-  [play1, play2].forEach(function(p){ p.addEventListener('click', usePlay); p.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); usePlay(); } }); });
-  paint();
-})();
-</script>
-<script>
-/* originals: the walkthrough tabs and the full-size viewer, ported from ../demo-examsim.html */
-(function(){
-  var tabs=document.getElementById('tabs'), stage=document.getElementById('stage');
-  var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
-  if(!tabs||!stage||!lb) return;
-  function T(n,p){ if(window.PA&&window.PA.track) window.PA.track(n,p||{}); }
-  tabs.addEventListener('click',function(e){
-    var b=e.target.closest('.tab'); if(!b) return;
-    var i=b.dataset.i;
-    tabs.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x.dataset.i===i); });
-    stage.querySelectorAll('.o-shot').forEach(function(x){ x.classList.toggle('on', x.dataset.i===i); });
-    T('examsim_screen',{label:b.querySelector('i').textContent});
+
+  /* ── Fig. 2: any screen opens full size ── */
+  var strip = document.getElementById('strip'), lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  function shut(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+  strip.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    var img = b.querySelector('img');
+    lbimg.src = img.src; lbimg.alt = img.alt; lb.classList.add('on'); document.body.style.overflow = 'hidden';
+    T('examsim_zoom', {label: b.parentNode.querySelector('figcaption b').textContent});
   });
-  stage.addEventListener('click',function(e){
-    if(e.target.tagName!=='IMG') return;
-    lbimg.src=e.target.src; lbimg.alt=e.target.alt; lb.classList.add('on');
-    document.body.style.overflow='hidden'; T('examsim_zoom',{label:e.target.alt});
-  });
-  lb.addEventListener('click',function(){ lb.classList.remove('on'); document.body.style.overflow=''; });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&lb.classList.contains('on')){ lb.classList.remove('on'); document.body.style.overflow=''; }
-  });
+  lb.addEventListener('click', shut);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('on')) shut(); });
 })();
 </script>
 </body>

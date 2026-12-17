@@ -28,6 +28,11 @@
 .p1 .ph img{position:static;inset:auto;width:100%;height:100%;
   object-fit:cover;object-position:top}
 @media (prefers-reduced-motion:reduce){.p1 .ph{transition:none}}
+/* The work's heading: the punchline lands a beat after the line, once. */
+#work .head .quip{display:inline-block;color:var(--signal)}
+#work .head.reveal .quip{opacity:0;transform:translateY(.3em);transition:opacity .6s var(--ease) .55s,transform .6s var(--ease) .55s}
+#work .head.is-in .quip,html.static #work .head .quip{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#work .head .quip{transition:none}}
 .p2 .cor{stroke-dasharray:420;stroke-dashoffset:420}.p2:hover .cor{stroke-dashoffset:0}
 .p2 .pin{opacity:0;transform:translateY(6px)}.p2:hover .pin{opacity:1;transform:none}
 .p2:hover .pin.k2{transition-delay:.15s}.p2:hover .pin.k3{transition-delay:.3s}
@@ -333,7 +338,7 @@
 <section class="sec" id="work">
   <div class="in">
     <div class="head reveal">
-      <div><span class="no">The work</span><h2>Twelve so far.</h2></div>
+      <div><span class="no">The work</span><h2>Sky’s the limit. <span class="quip">The backlog agrees.</span></h2></div>
     </div>
 
     <div class="plates">

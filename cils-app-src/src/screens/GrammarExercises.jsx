@@ -1,6 +1,7 @@
 /*
  * Grammatica · Esercizi: pick a topic, then work through its sets of exercises
- * (choose the answer, fill the gaps, rewrite, put in order, match, find the error).
+ * (choose the answer, fill the gaps, rewrite, match, find the error). Putting
+ * words in order is Costruisci's, under Parole.
  * Choosing an answer goes one question at a time: right or wrong shows at once,
  * then Avanti, and the score at the end. The other kinds are checked as a whole
  * set. Answers are kept between visits under the same keys (ge_<set id>_a), and
@@ -28,11 +29,7 @@ const PHOTO = `${import.meta.env.BASE_URL}img/scenes/classe.webp`;
 // Options this short sit side by side, as in the design; longer ones get a row each.
 const SHORT_OPTION = 12;
 
-
-// The loose comparison the app has always used: capitals and . , ! ? do not count.
-const plain = (text) => text.toLowerCase().replace(/[.,!?]/g, '');
-
-// The app's own quick shuffle (word order, endings to match).
+// The app's own quick shuffle (endings to match).
 const shuffled = (list) => [...list].sort(() => Math.random() - 0.5);
 
 /* ---------- small building blocks ---------- */
@@ -423,110 +420,6 @@ function TransformExercise({ set, frame }) {
   );
 }
 
-// "order": build the sentence by tapping its words.
-const freshWordRows = (set) => set.items.map((item) => ({ pool: shuffled(item.words), chosen: [] }));
-
-function OrderExercise({ set, frame }) {
-  const total = set.items.length;
-  const [rows, setRows] = usePersistentState(`ge_${set.id}_a`, () => freshWordRows(set));
-  const [checked, setChecked] = useState(false);
-
-  const isRight = (i) => rows[i].chosen.join(' ').toLowerCase() === plain(set.items[i].a);
-  const score = set.items.filter((_, i) => isRight(i)).length;
-
-  // Move one word between the pool and the sentence being built.
-  const move = (rowIndex, from, to, wordIndex) => {
-    if (checked) return;
-    setRows((current) =>
-      current.map((row, i) => {
-        if (i !== rowIndex) return row;
-        const source = [...row[from]];
-        const [word] = source.splice(wordIndex, 1);
-        return { ...row, [from]: source, [to]: [...row[to], word] };
-      }),
-    );
-  };
-
-  return (
-    <ExerciseFrame
-      set={set}
-      frame={frame}
-      answered={rows.filter((row) => row.chosen.length > 0).length}
-      total={total}
-      complete={!rows.some((row) => row.chosen.length === 0)}
-      checked={checked}
-      score={score}
-      onCheck={() => setChecked(true)}
-      onRetry={() => {
-        setRows(freshWordRows(set));
-        setChecked(false);
-      }}
-    >
-      {set.items.map((item, i) => {
-        const row = rows[i];
-        const right = checked && isRight(i);
-        return (
-          <fieldset key={i} className="im-question im-gr-question">
-            <legend>
-              <span className="im-overline">
-                Frase {i + 1} di {total}
-              </span>
-            </legend>
-            <div className="im-gr-built">
-              {row.chosen.length === 0 ? (
-                <span className="im-gr-placeholder">
-                  Tocca le parole qui sotto per costruire la frase.
-                </span>
-              ) : (
-                row.chosen.map((word, wi) => (
-                  <button
-                    key={wi}
-                    type="button"
-                    className="im-gr-word placed"
-                    disabled={checked}
-                    aria-label={`Togli: ${word}`}
-                    onClick={() => move(i, 'chosen', 'pool', wi)}
-                  >
-                    {word}
-                  </button>
-                ))
-              )}
-            </div>
-            {row.pool.length > 0 && (
-              <div className="im-gr-words">
-                {row.pool.map((word, wi) => (
-                  <button
-                    key={wi}
-                    type="button"
-                    className="im-gr-word"
-                    disabled={checked}
-                    onClick={() => move(i, 'pool', 'chosen', wi)}
-                  >
-                    {word}
-                  </button>
-                ))}
-              </div>
-            )}
-            {checked && (
-              <Feedback ok={right}>
-                {right ? (
-                  'Corretto!'
-                ) : (
-                  <>
-                    Risposta giusta: <b>{item.a}</b>
-                  </>
-                )}
-                {!right && <span className="im-gr-fb-more">{item.hint}</span>}
-              </Feedback>
-            )}
-            {checked && <Explanation>{item.explain}</Explanation>}
-          </fieldset>
-        );
-      })}
-    </ExerciseFrame>
-  );
-}
-
 // "match": give every beginning its ending. One beginning is open at a time; the list below shows them all.
 function MatchExercise({ set, frame }) {
   const total = set.pairs.length;
@@ -641,7 +534,6 @@ const EXERCISE = {
   error: ChoiceExercise,
   cloze: ClozeExercise,
   transform: TransformExercise,
-  order: OrderExercise,
   match: MatchExercise,
 };
 

@@ -98,12 +98,11 @@ export const GRAMMAR_SEGMENTS = [
     cards: [
       {
         id: 'domande',
-        title: 'Domande e ordine',
+        title: 'Domande e frasi',
         sample: 'chi? · dove? · quando?',
         photo: 'presentarsi',
         rows: [
           { title: 'Parole interrogative', sets: ['inter-1'], rule: 'domande' },
-          { title: 'L’ordine delle parole', sets: ['order-1'] },
           { title: 'Abbina le frasi', sets: ['match-1'] },
           { title: 'Domande e risposte', sets: ['match-2'] },
           { title: 'Trova l’errore', sets: ['error-1'] },

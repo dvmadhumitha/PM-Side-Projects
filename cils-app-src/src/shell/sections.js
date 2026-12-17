@@ -87,6 +87,14 @@ export const PAROLE = [
     group: 'impara',
   },
   {
+    id: 'costruisci',
+    title: 'Costruisci',
+    en: 'Build sentences',
+    photo: img('scenes/dialogo-amici-piano.webp'),
+    blurb: 'Dalle parole alle frasi, al tuo livello.',
+    group: 'impara',
+  },
+  {
     id: 'visivo',
     title: 'Visivo',
     en: 'Picture dictionary',

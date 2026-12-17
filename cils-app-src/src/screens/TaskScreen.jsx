@@ -10,13 +10,14 @@
  * `timer` ({ seconds, what, resetKey, done }) adds the optional clock (shell/timer.jsx).
  * Checking the exercise stops it: `done` here, or useTimerDone(checked) from inside.
  * `strip={false}` keeps the title without the photo, for exercises that need the room.
+ * `titleEn` is the title's English when it is known, so EN needs no translation.
  */
 import { useEffect, useRef, useState } from 'react';
 import { En, EnToggle } from '../shell/english.jsx';
 import { IconBack } from '../shell/icons.jsx';
 import { TimerChip, TimerDoneProvider, TimerStrip, useExerciseTimer } from '../shell/timer.jsx';
 
-export default function TaskScreen({ photo, title, context, onClose, closeLabel, aside, footer, timer, strip = true, children }) {
+export default function TaskScreen({ photo, title, titleEn, context, onClose, closeLabel, aside, footer, timer, strip = true, children }) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const scrollRef = useRef(null);
@@ -72,7 +73,7 @@ export default function TaskScreen({ photo, title, context, onClose, closeLabel,
           ) : (
             <h1 className="im-task-h1">{title}</h1>
           )}
-          <En it={title} className="im-task-en" />
+          <En it={title} en={titleEn} className="im-task-en" />
           {context && <p className="im-task-context">{context}</p>}
           <div className="im-task-sheet">
             {timer && <TimerStrip timer={clock} />}

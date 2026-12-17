@@ -47,6 +47,7 @@ import { grammarCard } from '../data/grammar-map.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
 import ExamGuide, { ExamRow } from '../exams/ExamGuide.jsx';
 import { useDone } from '../exams/progress.js';
+import Costruisci from '../screens/Costruisci.jsx';
 import Flashcards from '../screens/Flashcards.jsx';
 import { GrammarCard, GrammarHome } from '../screens/Grammar.jsx';
 import LevelPractice from '../screens/LevelPractice.jsx';
@@ -588,6 +589,7 @@ function Prove({ onGo, chip, score }) {
 // screen, and the back arrow brings you back to this list.
 const PAROLE_LINE = {
   carte: 'Le parole a mazzi, poi il quiz',
+  costruisci: 'Dalle parole alle frasi',
   visivo: 'Tocca le cose nelle foto',
   frasi: 'Frasi pronte, da ascoltare',
   ref: 'Numeri, prezzi, ore e date',
@@ -889,6 +891,7 @@ export default function App() {
           <Flashcards onBack={back} />
         </div>
       ),
+      costruisci: () => <Costruisci onBack={back} />,
       visivo: () => <VisivoHome onOpen={(id) => go(`visivo-${id}`)} onBack={back} />,
       scopri: () => <Scopri onBack={back} />,
       frasi: () => <Phrases onOpen={(id) => go(`frasi-${id}`)} onBack={back} />,

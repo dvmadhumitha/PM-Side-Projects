@@ -57,14 +57,28 @@
 
 /* ═══ the app today: seven screens, the way in, the decisions (scoped under .orig) ═══ */
 .orig h3.oh{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.orig .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;margin-top:22px}
-.orig .scr{margin:0;min-width:0;display:flex;flex-direction:column;gap:12px}
-.orig .scr button{all:unset;display:block;cursor:zoom-in;aspect-ratio:585/1266;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--paper-2);transition:transform .35s var(--e),box-shadow .35s var(--e)}
-.orig .scr button:hover{transform:translateY(-3px);box-shadow:0 18px 30px -20px rgba(24,33,44,.45)}
-.orig .scr button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.orig .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.orig .scr figcaption{font-size:15px;line-height:22px;color:var(--ink-soft)}
-.orig .scr figcaption b{display:block;color:var(--ink);margin-bottom:2px}
+/* Fig. 2: the screens on Allora's own green, as on the homepage tile: the current
+   one large in front, its neighbours tilted behind it; the seven names beside it */
+.orig .tour{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;margin-top:22px;align-items:stretch}
+.orig .tour-stage{position:relative;min-height:540px;overflow:hidden;background:radial-gradient(90% 95% at 50% 105%,#2b7a5d 0%,#1e6b4f 42%,#13241b 100%)}
+.orig .tp{all:unset;position:absolute;left:50%;top:6%;height:88%;aspect-ratio:585/1266;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.28);
+  background:#13241b;box-shadow:0 30px 50px -18px rgba(0,0,0,.65);opacity:0;transform:translateX(-50%) translateY(6%) scale(.82);
+  transition:transform .7s var(--e),opacity .5s var(--e),filter .7s var(--e)}
+.orig .tp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.orig .tp.at-0{opacity:1;z-index:3;transform:translateX(-50%);cursor:zoom-in}
+.orig .tp.at-l{opacity:1;z-index:2;transform:translateX(-118%) translateY(9%) rotate(-9deg) scale(.82);filter:brightness(.85);cursor:pointer}
+.orig .tp.at-r{opacity:1;z-index:2;transform:translateX(18%) translateY(9%) rotate(9deg) scale(.82);filter:brightness(.85);cursor:pointer}
+.orig .tour-stage.tucked .tp.at-l,.orig .tour-stage.tucked .tp.at-r{transform:translateX(-50%) translateY(6%) scale(.82)}
+.orig .tp.at-0:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.orig .tour-list{list-style:none;display:flex;flex-direction:column;justify-content:center;gap:2px;margin:0;padding:0}
+.orig .tour-list button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:10px 16px;border-left:3px solid transparent;transition:background .25s}
+.orig .tour-list button b{display:block;font-size:16px;line-height:22px;color:var(--ink)}
+.orig .tour-list button span{display:block;font-size:14px;line-height:21px;color:var(--ink-3)}
+.orig .tour-list button:hover{background:rgba(24,33,44,.04)}
+.orig .tour-list button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.orig .tour-list button[aria-current="true"]{border-left-color:var(--teal);background:var(--paper-2)}
+.orig .tour-list button[aria-current="true"] b{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.orig .tp{transition:none}}
 .orig .src{margin-top:16px;font-size:13px;line-height:20px;color:var(--ink-3)}
 .orig .lb{position:fixed;inset:0;background:rgba(24,33,44,.92);z-index:99;display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
 .orig .lb.on{display:flex}
@@ -81,15 +95,14 @@
 .orig .lcard{border:1px solid var(--line);padding:18px 19px;min-width:0}
 .orig .lcard h3{font-size:1rem;margin-bottom:7px}
 .orig .lcard p{font-size:.88rem;color:var(--ink-soft)}
-@media (max-width:1180px){
-  .orig .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-  .orig .scr{flex:0 0 200px;scroll-snap-align:start}
+@media (max-width:860px){
+  .orig .tour{grid-template-columns:1fr;gap:16px}
+  .orig .tour-stage{min-height:440px}
 }
 @media (max-width:760px){
   .orig .lgrid{grid-template-columns:1fr}
   .orig .cta{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:600px){.orig .scr{flex-basis:58%}}
 </style>
 </head>
 <body>
@@ -185,14 +198,25 @@
   <div class="orig">
 
     <div class="orig-block reveal"><span class="k">Fig. 2</span><p>In the order a learner meets them.</p>
-      <div class="strip" id="strip">
-        <figure class="scr"><button type="button" aria-label="Tre esami, full size"><img src="assets/allora-scelta.jpg" width="585" height="1266" alt="Allora's first screen: Tre esami, lo stesso valore, over a map of Italy with CILS at Siena, CELI at Perugia and PLIDA at the Società Dante Alighieri; A2 for the long-term permit, B1 for citizenship." loading="lazy"></button><figcaption><b>Tre esami</b>CILS from Siena, CELI from Perugia, PLIDA from the Dante Alighieri. A2 is the level for the long-term permit, B1 for citizenship.</figcaption></figure>
-        <figure class="scr"><button type="button" aria-label="Com’è l’esame, full size"><img src="assets/allora-guida.jpg" width="585" height="1266" alt="Com’è l’esame for CELI 2, B1: the written paper, 72 of 120 to pass, made of reading, writing and listening; the oral, 22 of 40." loading="lazy"></button><figcaption><b>Com’è l’esame</b>Straight after the choice: the papers, their points, the line to clear. CELI 2: 72 of 120 written, 22 of 40 oral.</figcaption></figure>
-        <figure class="scr"><button type="button" aria-label="Ascoltare, full size"><img src="assets/allora-esame.jpg" width="585" height="1266" alt="A PLIDA B1 listening task: the exam clock at 9:57, the audio player, the questions, the first one answered." loading="lazy"></button><figcaption><b>Ascoltare</b>A PLIDA B1 listening task: the questions before the audio, two listens, the exam’s own clock if wanted.</figcaption></figure>
-        <figure class="scr"><button type="button" aria-label="Esaminatore AI, full size"><img src="assets/allora-esaminatore.jpg" width="585" height="1266" alt="Esaminatore AI: eight photo tiles of situations, from Parlare di te to Casa." loading="lazy"></button><figcaption><b>Esaminatore AI</b>Thirty situations in eight groups, twelve of them seen in sample exams. It asks, listens and marks.</figcaption></figure>
-        <figure class="scr"><button type="button" aria-label="Vita a Milano, full size"><img src="assets/allora-vita.jpg" width="585" height="1266" alt="Vita a Milano, Al bar: a drawn barista greets the learner, «Buongiorno! Mi dica pure, cosa Le preparo?», with Pausa and Ora parla tu." loading="lazy"></button><figcaption><b>Vita a Milano</b>Seven drawn scenes of a first month in Milan, voiced. The AI joins only when a reply is unexpected.</figcaption></figure>
-        <figure class="scr"><button type="button" aria-label="Carte, full size"><img src="assets/allora-carte.jpg" width="585" height="1266" alt="A flashcard, «fare colazione», on a photo of breakfast, with Ascolta, La so and the arrows." loading="lazy"></button><figcaption><b>Carte</b>537 flashcards in 27 decks, 336 of them on a real photo. Tap to turn; La so moves on.</figcaption></figure>
-        <figure class="scr"><button type="button" aria-label="Progressi, full size"><img src="assets/allora-progressi.jpg" width="585" height="1266" alt="Progressi: a week of espresso cups, then each CILS A2 paper's last three weeks against its pass mark of 7 of 12, with full tests as dark dots." loading="lazy"></button><figcaption><b>Progressi</b>Ten minutes a day as espresso cups. Each paper’s last three weeks, against its own pass mark.</figcaption></figure>
+      <div class="tour" id="tour">
+      <div class="tour-stage" id="stage">
+        <button type="button" class="tp" data-i="0" aria-label="Tre esami, full size" tabindex="-1"><img src="assets/allora-scelta.jpg" width="585" height="1266" alt="Allora's first screen: Tre esami, lo stesso valore, over a map of Italy with CILS at Siena, CELI at Perugia and PLIDA at the Società Dante Alighieri; A2 for the long-term permit, B1 for citizenship." loading="lazy"></button>
+        <button type="button" class="tp" data-i="1" aria-label="Com’è l’esame, full size" tabindex="-1"><img src="assets/allora-guida.jpg" width="585" height="1266" alt="Com’è l’esame for CELI 2, B1: the written paper, 72 of 120 to pass, made of reading, writing and listening; the oral, 22 of 40." loading="lazy"></button>
+        <button type="button" class="tp" data-i="2" aria-label="Ascoltare, full size" tabindex="-1"><img src="assets/allora-esame.jpg" width="585" height="1266" alt="A PLIDA B1 listening task: the exam clock at 9:57, the audio player, the questions, the first one answered." loading="lazy"></button>
+        <button type="button" class="tp" data-i="3" aria-label="Esaminatore AI, full size" tabindex="-1"><img src="assets/allora-esaminatore.jpg" width="585" height="1266" alt="Esaminatore AI: eight photo tiles of situations, from Parlare di te to Casa." loading="lazy"></button>
+        <button type="button" class="tp at-l" data-i="4" aria-label="Vita a Milano, full size" tabindex="-1"><img src="assets/allora-vita.jpg" width="585" height="1266" alt="Vita a Milano, Al bar: a drawn barista greets the learner, «Buongiorno! Mi dica pure, cosa Le preparo?», with Pausa and Ora parla tu." loading="eager"></button>
+        <button type="button" class="tp at-0" data-i="5" aria-label="Carte, full size"><img src="assets/allora-carte.jpg" width="585" height="1266" alt="A flashcard, «fare colazione», on a photo of breakfast, with Ascolta, La so and the arrows." loading="eager"></button>
+        <button type="button" class="tp at-r" data-i="6" aria-label="Progressi, full size" tabindex="-1"><img src="assets/allora-progressi.jpg" width="585" height="1266" alt="Progressi: a week of espresso cups, then each CILS A2 paper's last three weeks against its pass mark of 7 of 12, with full tests as dark dots." loading="eager"></button>
+      </div>
+      <ol class="tour-list" id="tourlist" aria-label="Screens">
+        <li><button type="button" data-i="0"><b>Tre esami</b><span>CILS from Siena, CELI from Perugia, PLIDA from the Dante Alighieri. A2 is the level for the long-term permit, B1 for citizenship.</span></button></li>
+        <li><button type="button" data-i="1"><b>Com’è l’esame</b><span>Straight after the choice: the papers, their points, the line to clear. CELI 2: 72 of 120 written, 22 of 40 oral.</span></button></li>
+        <li><button type="button" data-i="2"><b>Ascoltare</b><span>A PLIDA B1 listening task: the questions before the audio, two listens, the exam’s own clock if wanted.</span></button></li>
+        <li><button type="button" data-i="3"><b>Esaminatore AI</b><span>Thirty situations in eight groups, twelve of them seen in sample exams. It asks, listens and marks.</span></button></li>
+        <li><button type="button" data-i="4"><b>Vita a Milano</b><span>Seven drawn scenes of a first month in Milan, voiced. The AI joins only when a reply is unexpected.</span></button></li>
+        <li><button type="button" data-i="5" aria-current="true"><b>Carte</b><span>537 flashcards in 27 decks, 336 of them on a real photo. Tap to turn; La so moves on.</span></button></li>
+        <li><button type="button" data-i="6"><b>Progressi</b><span>Ten minutes a day as espresso cups. Each paper’s last three weeks, against its own pass mark.</span></button></li>
+      </ol>
       </div>
       <p class="src">A2 for the EU long-term permit: <a href="https://prefettura.interno.gov.it/sites/default/files/75/2024-08/decreto-4.6.2010-modalita-di-svolgimento.pdf">Ministry of the Interior decree of 4 June 2010</a>. B1 for citizenship by marriage or residence: <a href="https://consvancouver.esteri.it/en/?p=913">Law 132 of 1 December 2018</a>.</p>
     </div>
@@ -325,17 +349,40 @@ if(/[?&]static=/.test(location.search)) document.documentElement.classList.add("
     whenSeen(mk, function(){ played = true; mk.classList.add('go'); setTimeout(function(){ mk.classList.remove('pre'); }, 1600); });
   }
 
-  /* ── Fig. 2: any screen opens full size ── */
-  var strip = document.getElementById('strip'), lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  /* ── Fig. 2: one screen in front, its neighbours behind; the front one opens full size ── */
+  var stage = document.getElementById('stage'), list = document.getElementById('tourlist');
+  var tps = [].slice.call(stage.querySelectorAll('.tp')), names = [].slice.call(list.querySelectorAll('button'));
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), cur = 0, n = tps.length;
+  function show(i){
+    cur = (i + n) % n;
+    tps.forEach(function(t, k){
+      var at = k === cur ? 'at-0' : (k === (cur + n - 1) % n ? 'at-l' : (k === (cur + 1) % n ? 'at-r' : ''));
+      t.className = 'tp' + (at ? ' ' + at : '');
+      t.tabIndex = k === cur ? 0 : -1;
+    });
+    names.forEach(function(b, k){ if(k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
   function shut(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
-  strip.addEventListener('click', function(e){
+  list.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
-    var img = b.querySelector('img');
+    show(parseInt(b.getAttribute('data-i'), 10));
+    T('examsim_screen', {label: b.querySelector('b').textContent});
+  });
+  stage.addEventListener('click', function(e){
+    var t = e.target.closest('.tp'); if(!t) return;
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    if(i !== cur){ show(i); T('examsim_screen', {label: names[i].querySelector('b').textContent}); return; }
+    var img = t.querySelector('img');
     lbimg.src = img.src; lbimg.alt = img.alt; lb.classList.add('on'); document.body.style.overflow = 'hidden';
-    T('examsim_zoom', {label: b.parentNode.querySelector('figcaption b').textContent});
+    T('examsim_zoom', {label: names[i].querySelector('b').textContent});
   });
   lb.addEventListener('click', shut);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('on')) shut(); });
+  show(5);
+  if(!still){
+    stage.classList.add('tucked');
+    whenSeen(stage, function(){ setTimeout(function(){ stage.classList.remove('tucked'); }, 250); });
+  }
 })();
 </script>
 </body>

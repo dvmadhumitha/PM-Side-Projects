@@ -28,6 +28,11 @@
 .p1 .ph img{position:static;inset:auto;width:100%;height:100%;
   object-fit:cover;object-position:top}
 @media (prefers-reduced-motion:reduce){.p1 .ph{transition:none}}
+/* The work's heading: the punchline lands a beat after the line, once. */
+#work .head .quip{display:inline-block;color:var(--signal)}
+#work .head.reveal .quip{opacity:0;transform:translateY(.3em);transition:opacity .6s var(--ease) .55s,transform .6s var(--ease) .55s}
+#work .head.is-in .quip,html.static #work .head .quip{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#work .head .quip{transition:none}}
 .p2 .cor{stroke-dasharray:420;stroke-dashoffset:420}.p2:hover .cor{stroke-dashoffset:0}
 .p2 .pin{opacity:0;transform:translateY(6px)}.p2:hover .pin{opacity:1;transform:none}
 .p2:hover .pin.k2{transition-delay:.15s}.p2:hover .pin.k3{transition-delay:.3s}
@@ -237,6 +242,114 @@
 .p12:hover .scB,.p12:focus-visible .scB,.p12:hover .v1,.p12:focus-visible .v1{opacity:1}
 @media (max-width:600px){.plate.p12 .sh .vis{min-height:0;aspect-ratio:16/9}.plate.p12 .sh .facts{flex:none}}
 @media (prefers-reduced-motion:reduce){.p12 .tr,.p12 .bar,.p12 .vw,.p12 .scA,.p12 .scB{transition:none}}
+
+/* ══ the hero, as a take ══════════════════════════════════════════
+   Lights strike, the clapper lifts open, holds and snaps, it calls
+   action, then the whole set drops to the back and four takes come
+   forward. Scoped to .film throughout: .call, .skip and .head all
+   already mean something else on this page. */
+.film{position:relative;overflow:hidden;isolation:isolate;
+  min-height:calc(100vh - var(--top));display:flex;align-items:center}
+.film .in{position:relative;z-index:3;width:100%}
+
+.film .f-rig{display:none;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  transition:opacity 1s var(--ease)}
+.film.playing .f-rig{display:block}
+.film.go .f-rig{opacity:1}
+.film.out .f-rig{opacity:0}
+.film .f-rig svg{width:100%;height:100%;display:block}
+.film.go .f-beam{animation:f-strike 1s ease-out forwards}
+@keyframes f-strike{0%{opacity:0}12%{opacity:.9}18%{opacity:.25}26%{opacity:1}34%{opacity:.5}100%{opacity:1}}
+
+.film .f-back{display:none;position:absolute;inset:0;z-index:2;align-items:center;
+  justify-content:center;transform-origin:14% 20%;
+  transition:transform 1.2s cubic-bezier(.62,0,.22,1),opacity 1.2s cubic-bezier(.62,0,.22,1),
+             filter 1.2s cubic-bezier(.62,0,.22,1)}
+.film.playing .f-back{display:flex}
+.film .f-back.pulled{transform:scale(.26) translate(-10%,-18%);opacity:.24;filter:blur(.7px)}
+.film .f-slate{width:500px;position:relative}
+.film .f-bd{border:1.5px solid var(--chalk);background:var(--navy-2);padding:24px 26px 21px}
+.film .f-stick{position:absolute;top:-26px;left:-1.5px;right:-1.5px;height:28px;
+  background:repeating-linear-gradient(115deg,var(--chalk) 0 21px,var(--navy) 21px 42px);
+  transform-origin:left bottom;transform:rotate(0)}
+.film.go .f-stick{animation:f-take 1.5s var(--ease) .55s forwards}
+@keyframes f-take{0%{transform:rotate(0)}22%{transform:rotate(-30deg)}55%{transform:rotate(-30deg)}
+  76%{transform:rotate(1.5deg)}88%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.film .f-slate dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;
+  font-family:var(--mono);font-size:14px;letter-spacing:.06em}
+.film .f-slate dt{color:var(--chalk-3);text-transform:uppercase}
+.film .f-slate dd{margin:0;color:var(--chalk)}
+.film .f-call{position:absolute;left:0;right:0;top:calc(100% + 22px);text-align:center;
+  font-family:var(--mono);font-size:15px;letter-spacing:.46em;text-transform:uppercase;
+  color:var(--signal);opacity:0;transform:translateY(6px)}
+.film.go .f-call{animation:f-callin .4s var(--ease) 1.95s forwards}
+@keyframes f-callin{to{opacity:1;transform:none}}
+
+.film .f-flash{position:absolute;inset:0;background:var(--chalk);opacity:0;pointer-events:none;z-index:4}
+.film.go .f-flash{animation:f-fl .36s ease-out 1.72s}
+@keyframes f-fl{0%{opacity:0}22%{opacity:.4}100%{opacity:0}}
+
+.film .f-rec{display:none;position:absolute;top:26px;left:48px;display:flex;align-items:center;gap:9px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--chalk-3);
+  opacity:0;transition:opacity .4s;z-index:4}
+.film.playing .f-rec{display:flex}
+.film.go .f-rec{opacity:1}
+.film.out .f-rec{opacity:0}
+.film .f-rec s{width:8px;height:8px;border-radius:50%;background:#C8503C;text-decoration:none;display:block}
+.film.go .f-rec s{animation:f-blink 1.5s steps(1,end) infinite}
+@keyframes f-blink{0%,58%{opacity:1}59%,100%{opacity:.15}}
+
+.film .f-front{transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.film.playing .f-front{opacity:0;transform:translateY(20px);pointer-events:none}
+.film.playing .f-front.on{opacity:1;transform:none;pointer-events:auto}
+
+/* four equal frames; a ragged row of different sizes is what looked wrong */
+.film .f-work{list-style:none;margin:34px 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.film .f-work li{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.film.playing .f-work li{opacity:0;transform:translateY(16px)}
+.film.playing .f-front.on .f-work li{opacity:1;transform:none}
+.film .f-work a{display:block;text-decoration:none;color:inherit}
+.film .f-shot{position:relative;aspect-ratio:16/11;overflow:hidden;border:1px solid var(--edge);
+  background:var(--navy-2);transition:border-color .35s,transform .45s var(--ease)}
+.film .f-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;
+  filter:saturate(.92) brightness(.93);transition:filter .45s var(--ease),transform .9s var(--ease)}
+.film .f-work a:hover .f-shot{border-color:var(--signal-2);transform:translateY(-3px)}
+.film .f-work a:hover .f-shot img{filter:none;transform:scale(1.03)}
+/* a title reserves two lines and a caption two, so every card's text
+   sits on the same baseline as its neighbours */
+.film .f-work h2{margin:14px 0 0;font-size:17px;line-height:23px;font-weight:600;
+  letter-spacing:-.01em;min-height:46px}
+.film .f-work p{margin:6px 0 0;font-size:14px;line-height:21px;color:var(--chalk-3);min-height:42px}
+/* Allora leads by position and one hairline, not by size */
+.film .f-work li:first-child .f-shot{border-color:rgba(61,135,153,.55)}
+
+.film .acts{margin-top:34px}
+.film .f-skip{display:none;position:absolute;right:28px;bottom:24px;z-index:5;font-family:var(--mono);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--chalk-3);
+  background:none;border:0;cursor:pointer;opacity:.75}
+.film .f-skip:hover{color:var(--chalk)}
+.film.playing .f-skip{display:block}
+.film.out .f-skip{display:none}
+
+@media (max-width:1060px){ .film .f-work{grid-template-columns:1fr 1fr} }
+@media (max-width:620px){
+  .film .f-work{grid-template-columns:1fr}
+  .film .f-slate{width:min(92vw,500px)}
+  .film .f-back.pulled{transform:scale(.3) translate(0,-30%)}
+}
+/* if the script never runs, or motion is off, the hero is simply there */
+html.static .film .f-back,html.static .film .f-rig{display:none}
+html.static .film .f-front{opacity:1;transform:none;pointer-events:auto}
+html.static .film .f-work li{opacity:1;transform:none}
+html.static .film .f-skip{display:none}
+@media (prefers-reduced-motion:reduce){
+  .film .f-back,.film .f-rig{display:none}
+  .film .f-front{opacity:1;transform:none;pointer-events:auto}
+  .film .f-work li{opacity:1;transform:none}
+  .film .f-skip{display:none}
+  .film *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -255,85 +368,100 @@
 <main>
 
 <!-- ═══ HERO: sheet 00 ═══ -->
-<section class="hero sheet" id="top">
+<section class="hero sheet film" id="top">
+  <div class="f-rec"><s></s> REC &middot; TAKE 01</div>
+
+  <!-- the rig: two lamps, barn doors open, beams striking the floor -->
+  <div class="f-rig" aria-hidden="true">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="fBeamL" x1="0" y1="0" x2=".35" y2="1">
+          <stop offset="0" stop-color="#E7ECF0" stop-opacity=".16"/>
+          <stop offset=".55" stop-color="#E7ECF0" stop-opacity=".05"/>
+          <stop offset="1" stop-color="#E7ECF0" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fBeamR" x1="1" y1="0" x2=".65" y2="1">
+          <stop offset="0" stop-color="#3D8799" stop-opacity=".2"/>
+          <stop offset=".55" stop-color="#3D8799" stop-opacity=".06"/>
+          <stop offset="1" stop-color="#3D8799" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="fPoolL" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#E7ECF0" stop-opacity=".10"/>
+          <stop offset="1" stop-color="#E7ECF0" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="fPoolR" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#3D8799" stop-opacity=".13"/>
+          <stop offset="1" stop-color="#3D8799" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="f-beam" style="animation-delay:.05s">
+        <polygon points="152,96 196,96 700,700 240,700" fill="url(#fBeamL)"/>
+        <ellipse cx="470" cy="672" rx="300" ry="54" fill="url(#fPoolL)"/>
+      </g>
+      <g stroke="#7F8C99" fill="none" stroke-width="1.4">
+        <rect x="140" y="52" width="68" height="44" rx="3" fill="#1E2935"/>
+        <path d="M140 52 L124 34 M208 52 L224 34 M140 96 L124 112 M208 96 L224 112"/>
+        <line x1="174" y1="52" x2="174" y2="22"/><path d="M156 22 H192"/>
+      </g>
+      <circle cx="174" cy="96" r="5" fill="#E7ECF0" opacity=".55"/>
+      <g class="f-beam" style="animation-delay:.22s">
+        <polygon points="1004,112 1048,112 960,700 520,700" fill="url(#fBeamR)"/>
+        <ellipse cx="760" cy="676" rx="280" ry="50" fill="url(#fPoolR)"/>
+      </g>
+      <g stroke="#7F8C99" fill="none" stroke-width="1.4">
+        <rect x="992" y="68" width="68" height="44" rx="3" fill="#1E2935"/>
+        <path d="M992 68 L976 50 M1060 68 L1076 50 M992 112 L976 130 M1060 112 L1076 130"/>
+        <line x1="1026" y1="68" x2="1026" y2="38"/><path d="M1008 38 H1044"/>
+      </g>
+      <circle cx="1026" cy="112" r="5" fill="#3D8799" opacity=".7"/>
+    </svg>
+  </div>
+
+  <div class="f-back" id="fBack">
+    <div class="f-slate">
+      <div class="f-stick"></div>
+      <div class="f-bd"><dl>
+        <dt>Hats</dt><dd>Product Manager</dd>
+        <dt>Scene</dt><dd>My side projects</dd>
+        <dt>Dir</dt><dd>Madhumitha D V</dd>
+      </dl></div>
+      <div class="f-call">Action</div>
+    </div>
+  </div>
+
   <div class="in">
-    <div>
-      <h1 class="reveal" style="--d:.05s">Ordinary things, <em>taken apart.</em></h1>
-      <p class="sub reveal" style="--d:.1s">Everyday products pulled apart to see what they were solving for. A boarding pass, a lift panel, a banknote, a payment rail. Each one drawn, and each one answered with the same four questions.</p>
-      <div class="acts reveal" style="--d:.15s">
-        <a class="btn fill" href="#work">See the work <i>↓</i></a>
+    <div class="f-front" id="fFront">
+      <h1>Lights. Camera. <em>A PM&rsquo;s cut.</em></h1>
+      <ul class="f-work">
+        <li><a href="cils-app/">
+          <div class="f-shot"><img src="assets/snap-allora.jpg" alt="Allora, the Italian exam app, on its Oggi screen." loading="eager"></div>
+          <h2>Allora</h2><p>A timed Italian exam to sit before the real one.</p></a></li>
+        <li><a href="demo-payments.html">
+          <div class="f-shot"><img src="assets/snap-payments.jpg" alt="The payments teardown, opening on a slowly turning globe." loading="eager"></div>
+          <h2>A map of payments</h2><p>Five ways money moves. Who takes a cut?</p></a></li>
+        <li><a href="city-planning.html">
+          <div class="f-shot"><img src="assets/snap-city.jpg" alt="The city plan case study, showing residential clusters on a grid." loading="eager"></div>
+          <h2>A PM&rsquo;s city plan</h2><p>An empty site, ten lakh people. What first?</p></a></li>
+        <li><a href="demo-boardingpass.html">
+          <div class="f-shot"><img src="assets/snap-boardingpass.jpg" alt="The boarding pass drawn as a technical figure." loading="eager"></div>
+          <h2>Rethinking the boarding pass</h2><p>One document, three readers. Written for whom?</p></a></li>
+      </ul>
+      <div class="acts">
+        <a class="btn fill" href="#work">See every take <i>&darr;</i></a>
         <a class="btn" href="#method">How I work</a>
       </div>
     </div>
-    <div class="draw reveal" style="--d:.2s">
-      <!-- the boarding pass, exploded into its three readers -->
-      <svg class="d go" id="herod" viewBox="0 0 760 560" role="img" aria-label="A boarding pass drawn as a technical drawing and exploded into three layers: an identity strip for security, a large block for the passenger, and a code column for the gate agent, with dimension lines and labels.">
-        <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#E7ECF0" stroke-width=".8" opacity=".5"/></pattern></defs>
-        <!-- base pass outline -->
-        <g>
-          <path class="l2 dr" d="M80 300 H560 V440 H80 Z"/>
-          <line class="lt dash" x1="430" y1="300" x2="430" y2="440"/>
-          <text class="tm" x="80" y="290">00 · Today's pass · as printed</text>
-          <g class="fade d2">
-            <text class="t" x="96" y="326">Passenger</text><text class="tb2" x="96" y="342" style="font-size:12px">MADHUMITHA / D V</text>
-            <text class="th" x="96" y="394" style="font-size:34px">BLR → DEL</text>
-            <text class="tm" x="96" y="424">6E 2134 · 24 Sep · PNR KJ7P2Q</text>
-            <text class="t" x="330" y="326">Gate</text><text class="tb2" x="330" y="344" style="font-size:13px">22</text>
-            <text class="t" x="376" y="326">Boarding</text><text class="tb2" x="376" y="344" style="font-size:13px">07:40</text>
-            <text class="t" x="330" y="366">Seat</text><text class="tb2" x="330" y="384" style="font-size:13px">12A</text>
-            <text class="t" x="376" y="366">Seq</text><text class="tb2" x="376" y="384" style="font-size:13px">087</text>
-            <text class="t" x="446" y="326">Stub</text><text class="tb2" x="446" y="356" style="font-size:14px">BLR → DEL</text><text class="tm" x="446" y="376">12A · 087 · C</text>
-            <g class="s"><rect x="436" y="400" width="2" height="22"/><rect x="441" y="400" width="1" height="22"/><rect x="444" y="400" width="3" height="22"/><rect x="449" y="400" width="1" height="22"/><rect x="452" y="400" width="2" height="22"/><rect x="456" y="400" width="3" height="22"/><rect x="461" y="400" width="1" height="22"/><rect x="464" y="400" width="2" height="22"/><rect x="468" y="400" width="3" height="22"/><rect x="473" y="400" width="1" height="22"/><rect x="476" y="400" width="2" height="22"/><rect x="480" y="400" width="4" height="22"/><rect x="486" y="400" width="1" height="22"/><rect x="489" y="400" width="2" height="22"/><rect x="493" y="400" width="3" height="22"/><rect x="498" y="400" width="1" height="22"/><rect x="501" y="400" width="2" height="22"/><rect x="505" y="400" width="4" height="22"/><rect x="511" y="400" width="1" height="22"/><rect x="514" y="400" width="3" height="22"/><rect x="519" y="400" width="2" height="22"/><rect x="523" y="400" width="1" height="22"/><rect x="526" y="400" width="4" height="22"/><rect x="532" y="400" width="2" height="22"/><rect x="536" y="400" width="3" height="22"/></g>
-          </g>
-          <!-- dimension: width -->
-          <g class="fade d3">
-            <line class="dim" x1="80" y1="470" x2="560" y2="470"/><line class="dim" x1="80" y1="464" x2="80" y2="476"/><line class="dim" x1="560" y1="464" x2="560" y2="476"/>
-            <text class="tm" x="320" y="490" text-anchor="middle">203 mm · one artefact, three readers</text>
-            <line class="dim" x1="590" y1="300" x2="590" y2="440"/><line class="dim" x1="584" y1="300" x2="596" y2="300"/><line class="dim" x1="584" y1="440" x2="596" y2="440"/>
-            <text class="tm" x="604" y="374">79 mm</text>
-          </g>
-        </g>
-        <!-- exploded layers, lifted up and right -->
-        <g class="fade d2">
-          <!-- layer 3: gate code -->
-          <path class="l dr d3" d="M560 190 H690 V260 H560 Z"/>
-          <text class="tm" x="560" y="182">03 · For the gate</text>
-          <text class="tb2" x="572" y="218" style="font-size:13px">C · 087</text>
-          <g class="s3"><rect x="572" y="230" width="2" height="18"/><rect x="577" y="230" width="1" height="18"/><rect x="580" y="230" width="3" height="18"/><rect x="585" y="230" width="1" height="18"/><rect x="588" y="230" width="2" height="18"/><rect x="592" y="230" width="3" height="18"/><rect x="597" y="230" width="1" height="18"/><rect x="600" y="230" width="2" height="18"/><rect x="604" y="230" width="3" height="18"/><rect x="609" y="230" width="1" height="18"/><rect x="612" y="230" width="2" height="18"/><rect x="616" y="230" width="4" height="18"/><rect x="622" y="230" width="1" height="18"/><rect x="625" y="230" width="2" height="18"/><rect x="629" y="230" width="3" height="18"/><rect x="634" y="230" width="1" height="18"/><rect x="637" y="230" width="2" height="18"/><rect x="641" y="230" width="4" height="18"/><rect x="647" y="230" width="1" height="18"/><rect x="650" y="230" width="3" height="18"/><rect x="655" y="230" width="2" height="18"/><rect x="659" y="230" width="1" height="18"/><rect x="662" y="230" width="4" height="18"/><rect x="668" y="230" width="2" height="18"/><rect x="672" y="230" width="3" height="18"/></g>
-          <!-- layer 2: passenger block -->
-          <path class="a dr d2" d="M300 120 H560 V230 H300 Z"/>
-          <text class="ta" x="300" y="112">02 · For the passenger · read on the move</text>
-          <text class="th" x="314" y="168" style="font-size:30px">BLR → DEL</text>
-          <text class="tm" x="314" y="186">Gate</text><text class="tb2" x="314" y="212" style="font-size:22px">22</text>
-          <text class="tm" x="370" y="186">Boarding</text><text class="tb2" x="370" y="212" style="font-size:22px">07:40</text>
-          <text class="tm" x="460" y="186">Seat</text><text class="tb2" x="460" y="212" style="font-size:22px">12A</text>
-          <!-- layer 1: identity strip -->
-          <path class="l dr d1" d="M80 50 H420 V96 H80 Z"/>
-          <text class="tm" x="80" y="42">01 · For security · one glance</text>
-          <text class="tb2" x="94" y="78" style="font-size:13px">MADHUMITHA / D V</text><text class="tb2" x="280" y="78" style="font-size:13px">6E 2134</text><text class="tb2" x="360" y="78" style="font-size:13px">24 SEP</text>
-          <!-- projection lines from layers to base -->
-          <line class="lt dash" x1="80" y1="96" x2="80" y2="300"/><line class="lt dash" x1="420" y1="96" x2="420" y2="300"/>
-          <line class="lt dash" x1="300" y1="230" x2="300" y2="300"/><line class="lt dash" x1="560" y1="230" x2="560" y2="300"/>
-          <line class="lt dash" x1="560" y1="260" x2="560" y2="300"/><line class="lt dash" x1="690" y1="260" x2="690" y2="440"/><line class="lt dash" x1="560" y1="440" x2="690" y2="440"/>
-        </g>
-        <g class="fade d4">
-          <circle class="af" cx="314" cy="212" r="3.5"/><path class="a" d="M314 212 L 250 212 L 250 236"/>
-          <text class="ta" x="80" y="232">The two most read fields</text><text class="ta" x="80" y="248">are the most likely to change.</text>
-        </g>
-      </svg>
-    </div>
   </div>
-  <div class="tb" aria-label="Title block">
-    <div>Drawn by<b>Madhumitha D V</b></div><div>Role<b>Senior Product Manager</b></div>
-    <div>Where<b>Milan · consumer fintech</b></div><div>Built<b>Off the clock</b></div>
-  </div>
+
+  <div class="f-flash"></div>
+  <button class="f-skip" id="fSkip" type="button">Skip &darr;</button>
 </section>
 
 <!-- ═══ THE SHEETS ═══ -->
 <section class="sec" id="work">
   <div class="in">
     <div class="head reveal">
-      <div><span class="no">The work</span><h2>Twelve so far.</h2></div>
+      <div><span class="no">The work</span><h2>Sky’s the limit. <span class="quip">The backlog agrees.</span></h2></div>
     </div>
 
     <div class="plates">
@@ -596,6 +724,37 @@ if(/[?&]static=/.test(location.search)) document.documentElement.classList.add("
   var els = [].slice.call(document.querySelectorAll('.reveal'));
   if(!('IntersectionObserver' in window) || reduce){ els.forEach(function(e){ e.classList.add('is-in'); }); }
   else { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:0.05}); els.forEach(function(e){ io.observe(e); }); }
+
+  /* ---- the hero plays its take, once a session ---- */
+  (function(){
+    var stage = document.getElementById('top');
+    if(!stage || !stage.classList.contains('film')) return;
+    var back  = document.getElementById('fBack'),
+        front = document.getElementById('fFront'),
+        items = stage.querySelectorAll('.f-work li'),
+        T = [];
+    function settle(){
+      T.forEach(clearTimeout); T = [];
+      if(back) back.classList.add('pulled');
+      front.classList.add('on');
+      stage.classList.add('out');
+    }
+    var seen = false;
+    try { seen = sessionStorage.getItem('sawTake') === '1'; } catch(e){}
+    if(reduce || seen || document.documentElement.classList.contains('static')){
+      settle(); return;
+    }
+    try { sessionStorage.setItem('sawTake','1'); } catch(e){}
+    items.forEach(function(it,i){ it.style.transitionDelay = (0.09 * i) + 's'; });
+    stage.classList.add('playing');
+    void stage.offsetWidth;
+    stage.classList.add('go');
+    T.push(setTimeout(function(){ back.classList.add('pulled'); stage.classList.add('out'); }, 2750));
+    T.push(setTimeout(function(){ front.classList.add('on'); }, 3300));
+    var skip = document.getElementById('fSkip');
+    if(skip) skip.addEventListener('click', settle);
+  })();
+
   /* current nav */
   var links = [].slice.call(document.querySelectorAll('.top nav a[href^="#"]'));
   var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });

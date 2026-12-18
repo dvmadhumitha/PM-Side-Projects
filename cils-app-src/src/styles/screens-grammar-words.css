@@ -384,7 +384,7 @@
   color: var(--ink-2);
 }
 
-/* put in order: the sentence being built, and the words still to place */
+/* Costruisci (screens/Costruisci.jsx): the sentence being built, and the tiles still to place */
 .im-gr-built {
   min-height: 64px;
   padding: 8px;
@@ -395,13 +395,6 @@
   border: 1.5px dashed var(--muted);
   border-radius: 22px;
   background: #fff;
-}
-
-.im-gr-placeholder {
-  padding: 0 8px;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--muted);
 }
 
 .im-gr-words {

@@ -34,6 +34,10 @@ Only state a number of tasks, a duration, a word count or a pass mark in the cat
 
 The choice is saved as `exam_choice`; finished exercises as `lv_done`. CILS A2 is marked `legacy: true` and keeps the original Oggi, Prove and Progressi screens and their storage.
 
+## Costruisci
+
+`src/data/costruisci.json` is Parole's sentence builder: for each level, six situations of four sentences, each built in three steps (a phrase of tapped words with one trap, a sentence with that phrase as one tile, a new sentence to type). `src/exams/costruisci.js` checks the answers on the phone; `npm test` checks that every phrase and sentence is spelt by its tiles, that the trap never makes a right answer, and that every listed alternative uses the same tiles. Write `arrivato/a` where the ending follows the learner, `{nome}` for their first name, and ’ for apostrophes. A situation's last score is saved in `lv_done` as `cos-<id>`.
+
 ## Writing a screen in the Immersione design
 
 New and rewritten screens live in `src/screens/`, one file each. `ListeningPractice.jsx` is the reference.

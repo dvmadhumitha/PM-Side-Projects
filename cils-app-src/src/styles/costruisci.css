@@ -1,0 +1,214 @@
+/* ---------- Parole · Costruisci (screens/Costruisci.jsx) ---------- */
+
+/* the level's six situations: three rows of photo tiles that fill the screen */
+.im-app .pt-tiles.cb-tiles .im-tile {
+  position: relative;
+  height: clamp(116px, calc((100dvh - 250px) / 3), 196px);
+}
+
+.im-app .pt-tiles.cb-tiles .im-tile-text {
+  padding-bottom: 20px;
+}
+
+.im-app .pt-tiles.cb-tiles .im-tile-text b {
+  font-size: 17px;
+}
+
+/* the last score, as a thin line along the tile's foot */
+.im-app .cb-prog {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.im-app .cb-prog i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #fff;
+}
+
+/* one step: the English, the sentence being built, the tiles still to place */
+.im-app .cb-one,
+.im-app .cb-end {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.im-app .cb-one .tr-en {
+  padding: 20px 18px;
+  font-size: 23px;
+}
+
+.im-app .cb-one .tr-en.long {
+  padding: 16px;
+  font-size: 19px;
+}
+
+.im-app .cb-line {
+  min-height: 64px;
+}
+
+/* once checked, the sentence and its tiles draw smaller, to give the correction room */
+.im-app .cb-one.checked .tr-en {
+  padding: 14px 16px;
+  font-size: 19px;
+}
+
+.im-app .cb-one.checked .cb-line {
+  min-height: 52px;
+  gap: 6px;
+}
+
+.im-app .cb-one.checked .im-gr-word {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 15.5px;
+}
+
+/* short phones: a smaller English line */
+@media (max-height: 760px) {
+  .im-app .cb-one .tr-en {
+    padding: 16px;
+    font-size: 20px;
+  }
+
+  .im-app .cb-one .tr-en.long {
+    padding: 14px;
+    font-size: 18px;
+  }
+}
+
+.im-app .cb-line.ok,
+.im-app .cb-line.no {
+  border-style: solid;
+}
+
+.im-app .cb-line.ok {
+  border-color: #b9d8c7;
+  background: var(--green-ll);
+}
+
+.im-app .cb-line.no {
+  border-color: #e4c9bd;
+}
+
+.im-app .cb-line .cb-ico {
+  margin-left: auto;
+  padding: 0 4px;
+}
+
+.im-app .cb-pool {
+  justify-content: center;
+}
+
+/* the phrase already built, back as one tile */
+.im-app .im-gr-word.cb-brick {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.im-app .cb-ico {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+}
+
+.im-app .ok > .cb-ico,
+.im-app .ok .tr-mine .cb-ico {
+  color: var(--green);
+}
+
+.im-app .no > .cb-ico,
+.im-app .no .tr-mine .cb-ico {
+  color: var(--terra-ink, #b5532f);
+}
+
+/* a typed sentence, and what the check found */
+.im-app .cb-box {
+  height: 88px;
+  margin-top: 0;
+}
+
+.im-app .cb-res {
+  padding: 14px 16px;
+  border: 1.5px solid #e4c9bd;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.im-app .cb-res.ok {
+  border-color: #b9d8c7;
+}
+
+.im-app .cb-res .tr-mine {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 19px;
+}
+
+.im-app .cb-res .tr-mine .cb-ico {
+  margin-top: 4px;
+}
+
+.im-app .cb-text {
+  flex: 1;
+}
+
+.im-app .cb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 600 18px/1.4 var(--font-display);
+  color: var(--green);
+}
+
+.im-app .cb-right span {
+  flex: 1;
+}
+
+.im-app .cb-why {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #efeadf;
+  font: 500 14.5px/1.45 var(--font-ui);
+  color: var(--ink-2, #33443a);
+}
+
+.im-app .cb-end .ai-quota,
+.im-app .cb-one .ai-quota {
+  margin: -4px 2px 0;
+}
+
+/* the level sheet: the level, then its six situations */
+.im-app .cb-levelrow b {
+  flex: none;
+  width: 38px;
+  font-size: 17px;
+}
+
+.im-app .cb-levelrow small {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.im-app .cb-levelrow .im-fc-deck-mark {
+  flex: none;
+}

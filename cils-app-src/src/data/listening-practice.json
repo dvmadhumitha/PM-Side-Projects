@@ -769,5 +769,128 @@
         "a": 1
       }
     ]
+  },
+  {
+    "id": "l-esame",
+    "type": "messaggio",
+    "emoji": "📝",
+    "title": "Conferma dell'esame",
+    "context": "Senti un messaggio in segreteria dal centro d'esame.",
+    "lines": [
+      {
+        "s": "V",
+        "it": "Buongiorno, sono Laura del Centro linguistico Ponte. La chiamo per la sua iscrizione all'esame CILS A2. Abbiamo ricevuto il modulo e il pagamento: l'iscrizione è confermata. L'esame è giovedì 12 giugno alle nove, nell'aula tre. Si ricordi di portare il passaporto. Arrivederci."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Perché chiama Laura?",
+        "opts": [
+          "Per confermare l'iscrizione",
+          "Per chiedere il pagamento",
+          "Per spostare l'esame"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Che cosa deve portare la studentessa?",
+        "opts": [
+          "Una foto",
+          "Il passaporto",
+          "Il modulo"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "l-dentista",
+    "type": "dialogo",
+    "emoji": "🦷",
+    "title": "Telefonata al dentista",
+    "context": "Una ragazza telefona allo studio dentistico.",
+    "lines": [
+      {
+        "s": "A",
+        "it": "Studio dentistico Sorriso, buongiorno."
+      },
+      {
+        "s": "B",
+        "it": "Buongiorno, ho un forte mal di denti da due giorni. Posso venire oggi?"
+      },
+      {
+        "s": "A",
+        "it": "Oggi abbiamo un posto libero alle cinque e mezza. Le va bene?"
+      },
+      {
+        "s": "B",
+        "it": "Sì, perfetto. Grazie, a più tardi."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Che problema ha la ragazza?",
+        "opts": [
+          "Mal di testa",
+          "Mal di denti",
+          "Mal di gola"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A che ora è l'appuntamento?",
+        "opts": [
+          "Alle 17:30",
+          "Alle 15:00",
+          "Alle 7:30"
+        ],
+        "a": 0
+      }
+    ]
+  },
+  {
+    "id": "l-idraulico",
+    "type": "dialogo",
+    "emoji": "🔧",
+    "title": "L'idraulico al telefono",
+    "context": "Una donna chiama l'idraulico per un problema in casa.",
+    "lines": [
+      {
+        "s": "A",
+        "it": "Pronto, idraulico Ferri."
+      },
+      {
+        "s": "B",
+        "it": "Buongiorno. Il tubo del termosifone in cucina perde acqua. Può venire?"
+      },
+      {
+        "s": "A",
+        "it": "Chiuda la valvola sotto il termosifone. Arrivo tra un'ora."
+      },
+      {
+        "s": "B",
+        "it": "La valvola è già chiusa. Grazie, la aspetto."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Dove perde il tubo?",
+        "opts": [
+          "In bagno",
+          "In cucina",
+          "In camera"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Quando arriva l'idraulico?",
+        "opts": [
+          "Domani",
+          "Tra un'ora",
+          "Stasera alle otto"
+        ],
+        "a": 1
+      }
+    ]
   }
 ]

@@ -605,5 +605,68 @@
       "perché"
     ],
     "model": "Un posto che mi piacerebbe visitare è la Sicilia. Vorrei andarci la prossima estate con mio marito. Mi piacerebbe vedere il mare, visitare i mercati e mangiare il pesce fresco e i dolci siciliani. Ho visto tante foto e mi sembra bellissima. Un giorno andrò anche in Giappone, ma è un viaggio troppo caro per ora. Per questo comincio dalla Sicilia!"
+  },
+  {
+    "id": "w30",
+    "level": 1,
+    "type": "email",
+    "topic": "Lavoro & studio",
+    "title": "Signing up for the A2 exam",
+    "prompt": "Write a short email to a language centre (il centro linguistico) to sign up for the CILS A2 exam. Say who you are and why you need the exam, and ask how to pay the fee (la quota).",
+    "hint": "Use: Gentile segreteria, Vorrei iscrivermi…, Mi serve per…, Come posso pagare…?",
+    "wordTarget": [
+      35,
+      60
+    ],
+    "model": "Gentile segreteria,\n\nmi chiamo Priya Rao e vorrei iscrivermi all'esame CILS di livello A2. Mi serve per il permesso di soggiorno.\n\nCome posso pagare la quota d'iscrizione? Devo mandare anche una copia del passaporto?\n\nGrazie mille.\nCordiali saluti,\nPriya Rao",
+    "keyPhrases": [
+      "Vorrei iscrivermi a…",
+      "Mi serve per…",
+      "Come posso pagare…?",
+      "Devo mandare…?",
+      "Cordiali saluti"
+    ]
+  },
+  {
+    "id": "w31",
+    "level": 2,
+    "type": "message",
+    "topic": "Salute",
+    "title": "After the dentist",
+    "prompt": "Yesterday you had a bad toothache and went to the dentist: you had a cavity and now you have a filling. Write a message to a friend: say what happened and how you feel now.",
+    "hint": "Use: Ieri sono andata/o…, Avevo…, Per fortuna…, Adesso…",
+    "wordTarget": [
+      40,
+      70
+    ],
+    "model": "Ciao Sara! Ieri avevo un mal di denti fortissimo e sono andata dal dentista. Avevo una carie, ma per fortuna è bastata un'otturazione. La dentista mi ha fatto l'anestesia e non ho sentito niente. Adesso sto benissimo e posso di nuovo bere acqua fredda! Ci vediamo sabato? Un abbraccio, Priya",
+    "keyPhrases": [
+      "Ieri sono andato/a dal dentista",
+      "Avevo mal di denti",
+      "una carie / un'otturazione",
+      "Per fortuna…",
+      "Adesso sto meglio"
+    ]
+  },
+  {
+    "id": "w32",
+    "level": 3,
+    "type": "email",
+    "topic": "Casa & servizi",
+    "title": "The heating pipe is fixed: write to the landlady",
+    "prompt": "The heating pipe in your flat leaked and a plumber repaired it. Write an email to your landlady, Signora Colombo: explain what happened and what the plumber did, and ask her to pay the plumber's bill (la fattura).",
+    "hint": "Use: Le scrivo per informarla…, Ho chiuso subito…, L'idraulico ha cambiato…, Potrebbe rimborsarmi…?",
+    "wordTarget": [
+      90,
+      130
+    ],
+    "model": "Gentile Signora Colombo,\n\nLe scrivo per informarla di un guasto nell'appartamento. Lunedì sera il tubo sotto il termosifone del soggiorno ha cominciato a perdere acqua. Ho chiuso subito la valvola e ho chiamato un idraulico, perché non volevo che l'acqua arrivasse al vicino del piano di sotto.\n\nL'idraulico è venuto il giorno dopo e ha cambiato il raccordo e la guarnizione, che erano molto vecchi. Adesso il tubo non perde più e il riscaldamento funziona bene.\n\nLe allego la fattura dell'idraulico. Potrebbe rimborsarmi la spesa?\n\nLa ringrazio e resto a disposizione.\nCordiali saluti,\nPriya Rao",
+    "keyPhrases": [
+      "Le scrivo per informarla di…",
+      "Ho chiuso subito…",
+      "ha cominciato a perdere acqua",
+      "Le allego…",
+      "Potrebbe rimborsarmi…?"
+    ]
   }
 ]

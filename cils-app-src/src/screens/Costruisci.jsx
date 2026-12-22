@@ -1,422 +1,506 @@
 /*
- * Parole · Costruisci: from words to sentences, at the learner's level.
+ * Costruisci (Parole tab): words, then phrases, then whole sentences.
  *
- *   Costruisci   the level's six situations as photo tiles; the chip beside the
- *                title changes the level (it starts at the exam's own)
- *   Unit         a layer over them: four sentences, each in three steps, one
- *                step at a time
- *                  1 the words into a phrase, tapped (one tile is a trap)
- *                  2 the phrase comes back as one green tile, inside a sentence
- *                  3 a new sentence, typed: checked on the phone and, when the
- *                    phone finds no match and the AI examiner is online, by it
- *                then the score and only the sentences to look at again.
+ *   CostruisciHub     the three stages as photo cards, under the exam and level
+ *                     chosen at the start (shown, not changed here)
+ *   CostruisciDrill   one stage: a round of items, right and wrong shown at
+ *                     once, the reason only when wrong, the score at the end
+ *                     with only the items to look at again
  *
- * Right and wrong show at once; the reason only when wrong; a right sentence
- * is read aloud. The words: data/costruisci.json (A1 to B2, the same for CILS,
- * CELI and PLIDA). The checking: exams/costruisci.js. Each situation's last
- * score is kept with the level banks' records (exams/progress.js).
+ * The content and the checks are in exams/costruisci.js.
  */
-import { Fragment, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { speakLine, stopSpeech } from '../app.js';
 import {
-  AiQuotaNote,
-  Ai as aiEnabled,
-  chosenLevel,
-  Mi as checkTranslation,
-  isSpeechSupported,
-  speakLine,
-  stopSpeech,
-} from '../app.js';
-import data from '../data/costruisci.json';
-import { STEPS, checkAnswer, shown, shuffled, tilesFor } from '../exams/costruisci.js';
+  SITUATIONS,
+  STAGES,
+  STAGE_BY_ID,
+  checkTyped,
+  doneId,
+  isRightOrder,
+  phraseTiles,
+  roundFor,
+  sampleFor,
+  sentenceParts,
+  sentenceTiles,
+  stagePhoto,
+  wordChoices,
+} from '../exams/costruisci.js';
 import { markDone, useDone } from '../exams/progress.js';
-import { ScoreLine } from '../shell/celebrate.jsx';
-import { useEnglish } from '../shell/english.jsx';
-import { firstName } from '../shell/greetings.js';
-import { IconCheck, IconChevron, IconClose, IconSpeaker } from '../shell/icons.jsx';
+import { En } from '../shell/english.jsx';
+import { IconCheck, IconClose, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop from '../shell/ToolTop.jsx';
-import Sheet from './Sheet.jsx';
-import TaskScreen from './TaskScreen.jsx';
 
-const scene = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
-const LEVELS = data.levels.map((l) => l.level);
-const UNITS_OF = Object.fromEntries(data.levels.map((l) => [l.level, l.units]));
-const LEVEL_KEY = 'allora_costruisci_level';
-// An AI mark from 6 of 10 counts, as in Traduci.
-const GOOD = 6;
-
-// The level to open on: the one chosen here, until the exam's own level changes.
-function startLevel() {
-  const exam = chosenLevel();
-  try {
-    const saved = JSON.parse(localStorage.getItem(LEVEL_KEY) || 'null');
-    if (saved && saved.exam === exam && LEVELS.includes(saved.level)) return saved.level;
-  } catch {
-    /* nothing saved: the exam's level */
-  }
-  return exam;
-}
-
-// The learner's own ending (arrivato or arrivata), as Frasi and Vita keep it.
-function ending() {
-  try {
-    return JSON.parse(localStorage.getItem('vita_who')) === 'm' ? 'm' : 'f';
-  } catch {
-    return 'f';
-  }
-}
-
-function say(text) {
-  if (!isSpeechSupported()) return;
+const photo = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
+const say = (text) => {
   stopSpeech();
   speakLine(text);
-}
+};
 
-function SayButton({ text }) {
-  if (!isSpeechSupported()) return null;
-  return (
-    <button type="button" className="tr-say" aria-label="Ascolta" onClick={() => say(text)}>
-      <IconSpeaker size={18} />
-    </button>
-  );
-}
+/* ---------- the hub ---------- */
 
-// A sentence with its changes in place: the words to take away struck out, the right ones after.
-function Changes({ ops }) {
-  return ops.map((op, k) => (
-    <Fragment key={k}>
-      {k > 0 && ' '}
-      {'keep' in op ? (
-        op.keep
-      ) : (
-        <>
-          {op.cut && <s>{op.cut}</s>}
-          {op.cut && op.put && ' '}
-          {op.put && <ins>{op.put}</ins>}
-        </>
-      )}
-    </Fragment>
-  ));
-}
-
-// The AI examiner's corrections, set in the learner's own sentence.
-function fromCorrections(text, corrections) {
-  const ops = [];
-  let rest = text;
-  for (const fix of corrections || []) {
-    const said = (fix.said || '').trim();
-    const at = said ? rest.toLowerCase().indexOf(said.toLowerCase()) : -1;
-    if (at === -1) continue;
-    if (rest.slice(0, at).trim()) ops.push({ keep: rest.slice(0, at).trim() });
-    ops.push({ cut: rest.slice(at, at + said.length), put: fix.better });
-    rest = rest.slice(at + said.length);
-  }
-  if (rest.trim()) ops.push({ keep: rest.trim() });
-  return ops;
-}
-
-/* ---------- one situation: four sentences, three steps each ---------- */
-
-function Unit({ unit, onClose }) {
-  const options = useMemo(() => ({ who: ending(), name: firstName() || 'Priya' }), []);
-  const steps = useMemo(() => unit.ladders.flatMap((ladder) => STEPS.map((kind) => ({ ladder, kind }))), [unit]);
-  const [index, setIndex] = useState(0);
-  const [results, setResults] = useState([]);
-  const [outcome, setOutcome] = useState(null);
-  const [chosen, setChosen] = useState([]);
-  const [text, setText] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [finished, setFinished] = useState(false);
-  const [order, setOrder] = useState(() => shuffledFor(steps[0]));
-
-  function shuffledFor(item) {
-    return item.kind === 'own' ? [] : shuffled(tilesFor(item.ladder, item.kind, options));
-  }
-
-  const item = steps[index];
-  const step = item.ladder[item.kind];
-  const right = shown(step.it, options);
-  const tiles = item.kind === 'own' ? [] : order;
-  const tileById = Object.fromEntries(tiles.map((t) => [t.id, t]));
-  const need = tiles.filter((t) => !t.trap).length;
-  const total = steps.length;
-  const good = results.filter(Boolean).length;
-
-  const finish = (ok, extra = {}) => {
-    setOutcome({ ok, ...extra });
-    if (ok) say(extra.against || right);
-  };
-
-  const checkTiles = () => {
-    const built = chosen.map((id) => tileById[id].text).join(' ');
-    finish(checkAnswer(built, step, { name: options.name, exact: true }).ok);
-  };
-
-  const checkTyped = async () => {
-    const mine = text.trim();
-    if (!mine || busy) return;
-    const local = checkAnswer(mine, step, options);
-    if (local.ok) {
-      finish(true, { diff: local.accents ? local.diff : null, against: shown(local.against, options) });
-      return;
-    }
-    // Right in other words? The AI examiner decides, when it is there.
-    if (aiEnabled() && !(typeof navigator !== 'undefined' && navigator.onLine === false)) {
-      setBusy(true);
-      const answer = await checkTranslation(shown(step.en, options), mine, right, step.why);
-      setBusy(false);
-      if (answer && !answer.error && answer.score >= GOOD) {
-        finish(true, { diff: answer.corrections && answer.corrections.length ? fromCorrections(mine, answer.corrections) : null });
-        return;
-      }
-    }
-    finish(false, { diff: local.diff, against: shown(local.against, options) });
-  };
-
-  const next = () => {
-    stopSpeech();
-    const all = [...results, Boolean(outcome && outcome.ok)];
-    setResults(all);
-    if (index + 1 >= total) {
-      markDone(`cos-${unit.id}`, all.filter(Boolean).length, total);
-      setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
-    setOrder(shuffledFor(steps[index + 1]));
-    setOutcome(null);
-    setChosen([]);
-    setText('');
-  };
-
-  const again = () => {
-    stopSpeech();
-    setIndex(0);
-    setResults([]);
-    setOutcome(null);
-    setChosen([]);
-    setText('');
-    setFinished(false);
-    setOrder(shuffledFor(steps[0]));
-  };
-
-  const footer = finished ? (
-    <>
-      <button type="button" className="im-btn secondary" onClick={again}>
-        Riprova
-      </button>
-      <button type="button" className="im-btn primary" onClick={() => window.history.back()}>
-        Fine
-      </button>
-    </>
-  ) : outcome ? (
-    <button type="button" className="im-btn primary" onClick={next}>
-      {index + 1 < total ? 'Avanti' : 'Vedi il risultato'}
-    </button>
-  ) : item.kind === 'own' ? (
-    <button type="button" className="im-btn primary" disabled={!text.trim() || busy} onClick={checkTyped}>
-      {busy ? 'Controllo…' : 'Controlla'}
-    </button>
-  ) : (
-    <button type="button" className="im-btn primary" disabled={chosen.length < need} onClick={checkTiles}>
-      Controlla
-    </button>
-  );
-
-  const review = steps
-    .map((s, k) => ({ ...s, ok: results[k] }))
-    .filter((s) => s.ok === false)
-    .map((s) => ({ en: shown(s.ladder[s.kind].en, options), it: shown(s.ladder[s.kind].it, options) }));
-  const prompt = shown(step.en, options);
-
-  return (
-    <TaskScreen photo={scene(unit.photo)} title={unit.title} titleEn={unit.en} onClose={onClose} closeLabel="Torna a Costruisci" footer={footer}>
-      <div className="im-gr-progress" role="progressbar" aria-label="Passi fatti" aria-valuemin={0} aria-valuemax={total} aria-valuenow={finished ? total : index + (outcome ? 1 : 0)}>
-        <div style={{ width: `${((finished ? total : index + (outcome ? 1 : 0)) / total) * 100}%` }} />
-      </div>
-
-      {finished ? (
-        <div className="cb-end">
-          <ScoreLine score={good} total={total} />
-          {review.length > 0 && (
-            <ul className="im-gr-review">
-              {review.map((row) => (
-                <li key={`${row.en}${row.it}`}>
-                  <span className="im-gr-review-q" lang="en">
-                    {row.en}
-                  </span>
-                  <b>{row.it}</b>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ) : (
-        <div className={`cb-one${outcome ? ' checked' : ''}`}>
-          <p className={`tr-en${prompt.length > 52 ? ' long' : ''}`} lang="en">
-            {prompt}
-          </p>
-
-          {item.kind === 'own' ? (
-            outcome ? (
-              <div className={`cb-res ${outcome.ok ? 'ok' : 'no'}`}>
-                <p className="tr-mine">
-                  <span className="cb-ico">{outcome.ok ? <IconCheck size={20} /> : <IconClose size={20} />}</span>
-                  <span className="cb-text">{outcome.diff ? <Changes ops={outcome.diff} /> : text.trim()}</span>
-                  <SayButton text={outcome.against || right} />
-                </p>
-                {!outcome.ok && <p className="cb-why">{shown(step.why, options)}</p>}
-              </div>
-            ) : (
-              <>
-                <textarea
-                  className="tr-box cb-box"
-                  placeholder="In italiano…"
-                  value={text}
-                  rows={2}
-                  lang="it"
-                  autoCapitalize="sentences"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  disabled={busy}
-                  aria-label="La frase in italiano"
-                  onChange={(e) => setText(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      checkTyped();
-                    }
-                  }}
-                />
-                {aiEnabled() && <AiQuotaNote />}
-              </>
-            )
-          ) : (
-            <>
-              <div className={`im-gr-built cb-line${outcome ? (outcome.ok ? ' ok' : ' no') : ''}`} aria-label="La tua frase">
-                {chosen.map((id) => {
-                  const tile = tileById[id];
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      className={`im-gr-word placed${tile.brick ? ' cb-brick' : ''}`}
-                      disabled={Boolean(outcome)}
-                      aria-label={`Togli: ${tile.text}`}
-                      onClick={() => setChosen(chosen.filter((c) => c !== id))}
-                    >
-                      {tile.text}
-                    </button>
-                  );
-                })}
-                {outcome && <span className="cb-ico">{outcome.ok ? <IconCheck size={20} /> : <IconClose size={20} />}</span>}
-              </div>
-              {outcome ? (
-                !outcome.ok && (
-                  <div className="cb-res no">
-                    <p className="cb-right">
-                      <span>{right}</span>
-                      <SayButton text={right} />
-                    </p>
-                    <p className="cb-why">{shown(step.why, options)}</p>
-                  </div>
-                )
-              ) : (
-                <div className="im-gr-words cb-pool">
-                  {tiles
-                    .filter((t) => !chosen.includes(t.id))
-                    .map((t) => (
-                      <button key={t.id} type="button" className={`im-gr-word${t.brick ? ' cb-brick' : ''}`} onClick={() => setChosen([...chosen, t.id])}>
-                        {t.text}
-                      </button>
-                    ))}
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      )}
-    </TaskScreen>
-  );
-}
-
-/* ---------- the level's six situations ---------- */
-
-export default function Costruisci({ onBack }) {
-  const [level, setLevel] = useState(startLevel);
-  const [picking, setPicking] = useState(false);
-  const [open, setOpen] = useState(null);
-  const [english] = useEnglish();
+export function CostruisciHub({ exam, level, label, onOpen, onBack }) {
   const done = useDone();
-  const units = UNITS_OF[level];
-  const unit = open ? units.find((u) => u.id === open) : null;
-
-  const choose = (next) => {
-    if (next !== level) {
-      setLevel(next);
-      try {
-        localStorage.setItem(LEVEL_KEY, JSON.stringify({ level: next, exam: chosenLevel() }));
-      } catch {
-        /* no storage: the level lasts until the app closes */
-      }
-    }
-    window.history.back();
-  };
-
   return (
-    <div className="im-page pt cb">
+    <div className="im-page pt cos">
       <ToolTop title="Costruisci" onBack={onBack}>
-        <button type="button" className="fc3-deck cb-level" aria-haspopup="dialog" aria-label={`Livello ${level}: cambia`} onClick={() => setPicking(true)}>
-          <span>{level}</span>
-          <IconChevron size={16} />
-        </button>
+        <span className="cos-exam">{label}</span>
       </ToolTop>
-      <div className="pt-tiles cb-tiles">
-        {units.map((u) => {
-          const record = done[`cos-${u.id}`];
+      <div className="cos-stages">
+        {STAGES.map((stage, i) => {
+          const rec = done[doneId(exam, level, stage.id)];
           return (
-            <button
-              key={u.id}
-              type="button"
-              className="im-tile"
-              aria-label={record ? `${u.title}: ultima volta ${record.score} su ${record.max}` : u.title}
-              onClick={() => setOpen(u.id)}
-            >
-              <img src={scene(u.photo)} alt="" />
+            <button key={stage.id} type="button" className="cos-stage" onClick={() => onOpen(stage.id)}>
+              <WholePhoto src={photo(stagePhoto(exam, stage.id))} />
               <span className="im-scrim" aria-hidden="true" />
-              <span className="im-tile-text">
-                <b>{u.title}</b>
-                {english ? <small lang="en">{u.en}</small> : <small>{u.ladders.length} frasi</small>}
+              <span className="cos-num">{i + 1}</span>
+              <span className="cos-stage-text">
+                <b>{stage.title}</b>
+                <span>{sampleFor(exam, level, stage.id)}</span>
+                {rec && (
+                  <span className="cos-line">
+                    <i aria-hidden="true">
+                      <i style={{ width: `${(rec.score / rec.max) * 100}%` }} />
+                    </i>
+                    <small>
+                      {rec.score} su {rec.max}
+                    </small>
+                  </span>
+                )}
               </span>
-              {record && (
-                <span className="cb-prog" aria-hidden="true">
-                  <i style={{ width: `${Math.round((record.score / record.max) * 100)}%` }} />
-                </span>
-              )}
             </button>
           );
         })}
       </div>
+    </div>
+  );
+}
 
-      {picking && (
-        <Sheet title="Scegli il livello" onClose={() => setPicking(false)}>
-          <ul className="im-fc-decks">
-            {data.levels.map((l) => {
-              const on = l.level === level;
-              return (
-                <li key={l.level}>
-                  <button type="button" className={`im-fc-deck cb-levelrow${on ? ' on' : ''}`} aria-pressed={on} onClick={() => choose(l.level)}>
-                    <b>{l.level}</b>
-                    <small>{l.units.map((u) => u.title).join(' · ')}</small>
-                    <span className="im-fc-deck-mark">{on && <IconCheck size={18} />}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </Sheet>
+/* ---------- one stage ---------- */
+
+export function CostruisciDrill({ exam, level, stage, onBack, onForward }) {
+  const info = STAGE_BY_ID[stage];
+  const [round, setRound] = useState(() => roundFor(exam, level, stage));
+  const [at, setAt] = useState(0);
+  const [results, setResults] = useState([]); // { item, ok }
+  const [ended, setEnded] = useState(false);
+  useEffect(() => () => stopSpeech(), []);
+
+  const item = round[at];
+  const record = (ok) => {
+    const next = [...results, { item, ok }];
+    setResults(next);
+    if (next.length === round.length) markDone(doneId(exam, level, stage), next.filter((r) => r.ok).length, round.length);
+  };
+  const advance = () => {
+    stopSpeech();
+    if (at + 1 >= round.length) setEnded(true);
+    else setAt(at + 1);
+  };
+  const again = () => {
+    setRound(roundFor(exam, level, stage));
+    setAt(0);
+    setResults([]);
+    setEnded(false);
+  };
+
+  return (
+    <div className={`im-page pt cos cos-${stage}`}>
+      <ToolTop title={info.title} onBack={onBack} />
+      <div className="pt-bar" aria-hidden="true">
+        <i style={{ width: `${((ended ? round.length : results.length) / round.length) * 100}%` }} />
+      </div>
+      {ended ? (
+        <End results={results} onAgain={again} onForward={onForward} />
+      ) : stage === 'parole' ? (
+        <WordStep key={at} item={item} onAnswer={record} onNext={advance} />
+      ) : stage === 'frasi' ? (
+        <TileStep key={at} item={item} kind="frasi" onAnswer={record} onNext={advance} />
+      ) : (
+        <SentenceStep key={at} item={item} onAnswer={record} onNext={advance} />
       )}
+    </div>
+  );
+}
 
-      {unit && <Unit key={unit.id} unit={unit} onClose={() => setOpen(null)} />}
+// The whole photo, never cropped: it sits on a blurred copy of itself that fills the frame.
+function WholePhoto({ src }) {
+  return (
+    <>
+      <img className="cos-photo-fill" src={src} alt="" aria-hidden="true" />
+      <img className="cos-photo" src={src} alt="" />
+    </>
+  );
+}
+
+function Scene({ sit, children }) {
+  const s = SITUATIONS[sit];
+  return (
+    <div className="cos-scene">
+      <WholePhoto src={photo(s.photo)} />
+      <span className="im-scrim" aria-hidden="true" />
+      <span className="cos-scene-title">{s.title}</span>
+      {children}
+    </div>
+  );
+}
+
+function Mark({ ok }) {
+  return <span className={`cos-mark ${ok ? 'ok' : 'no'}`}>{ok ? <IconCheck size={16} /> : <IconClose size={16} />}</span>;
+}
+
+/* parole: three forms, one right */
+function WordStep({ item, onAnswer, onNext }) {
+  const choices = useMemo(() => wordChoices(item), [item]);
+  const [picked, setPicked] = useState(null);
+  const pick = (c) => {
+    if (picked) return;
+    setPicked(c);
+    onAnswer(c === item.it);
+    say(item.it);
+  };
+  return (
+    <>
+      <Scene sit={item.sit}>
+        {picked && (
+          <button type="button" className="cos-say" onClick={() => say(item.it)} aria-label="Ascolta">
+            <IconSpeaker size={20} />
+          </button>
+        )}
+      </Scene>
+      <En it={item.it} en={item.en} className="cos-en" />
+      <div className="cos-options">
+        {choices.map((c) => {
+          const state = !picked ? '' : c === item.it ? 'right' : c === picked ? 'wrong' : 'faded';
+          return (
+            <button key={c} type="button" className={`cos-option ${state}`} onClick={() => pick(c)} disabled={Boolean(picked)}>
+              <span>{c}</span>
+              {state === 'right' && <Mark ok />}
+              {state === 'wrong' && <Mark ok={false} />}
+            </button>
+          );
+        })}
+      </div>
+      {picked && (
+        <button type="button" className="pt-go" onClick={onNext}>
+          Avanti
+        </button>
+      )}
+    </>
+  );
+}
+
+/* frasi and intere: tap the tiles in order */
+// Where a dragged tile would land in the answer line: before the first placed tile whose
+// centre is past the pointer, reading left to right, row by row.
+function dropIndex(line, x, y) {
+  const els = [...line.querySelectorAll('[data-tile]')];
+  for (let i = 0; i < els.length; i += 1) {
+    const r = els[i].getBoundingClientRect();
+    if (y < r.top) return i;
+    if (y <= r.bottom && x < r.left + r.width / 2) return i;
+  }
+  return els.length;
+}
+
+function inside(el, x, y) {
+  const r = el.getBoundingClientRect();
+  return x >= r.left - 16 && x <= r.right + 16 && y >= r.top - 24 && y <= r.bottom + 24;
+}
+
+const HOLD_MS = 220; // a finger lifts a tile after this long a press; a mouse lifts it as soon as it moves
+
+// Tiles are tapped (from the bank: added at the end; in the line: taken back) or pressed and
+// dragged: into the line at any place, around inside it, or out of it. While a tile is lifted
+// it follows the finger and the line opens a gap where it would land.
+function TileBoard({ item, kind, tiles, state, chosen, setChosen }) {
+  const target = kind === 'frasi' ? item.it : sentenceParts(item).join(' ');
+  const lineRef = useRef(null);
+  const press = useRef(null);
+  const [lift, setLift] = useState(null); // { t, placed, x, y, ox, oy, w, at }
+  const open = state === 'ask';
+  const liftedId = lift?.t.id;
+  const used = new Set(chosen.map((t) => t.id));
+
+  const chosenRef = useRef(chosen);
+  chosenRef.current = chosen;
+
+  // Ends a press however it ends: listeners off, timer off, nothing lifted.
+  const end = () => {
+    const p = press.current;
+    if (!p) return null;
+    clearTimeout(p.timer);
+    p.off();
+    press.current = null;
+    setLift(null);
+    return p;
+  };
+  useEffect(() => () => end(), []);
+
+  const where = (x, y) => {
+    const line = lineRef.current;
+    return line && inside(line, x, y) ? dropIndex(line, x, y) : null;
+  };
+
+  const startLift = (p, x, y) => {
+    p.live = true;
+    p.at = where(x, y);
+    navigator.vibrate?.(12);
+    setLift({ t: p.t, x, y, ox: p.ox, oy: p.oy, w: p.w, at: p.at });
+  };
+
+  // The press is followed on the window, so it survives the tile leaving the line while lifted.
+  const down = (e, t, placed) => {
+    if (!open || e.button > 0 || press.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const p = { t, placed, x0: e.clientX, y0: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, w: r.width, id: e.pointerId, live: false, at: null };
+    const onMove = (ev) => {
+      if (ev.pointerId !== p.id) return;
+      if (!p.live) {
+        if (Math.hypot(ev.clientX - p.x0, ev.clientY - p.y0) <= 6) return;
+        if (ev.pointerType === 'mouse') startLift(p, ev.clientX, ev.clientY);
+        else {
+          // The finger moved before the hold: neither a drag nor a tap.
+          p.cancelled = true;
+          clearTimeout(p.timer);
+          return;
+        }
+      }
+      if (p.cancelled) return;
+      ev.preventDefault();
+      p.at = where(ev.clientX, ev.clientY);
+      setLift((l) => l && { ...l, x: ev.clientX, y: ev.clientY, at: p.at });
+    };
+    const onUp = (ev) => {
+      if (ev.pointerId !== p.id) return;
+      end();
+      if (p.cancelled) return;
+      const now = chosenRef.current;
+      if (!p.live) {
+        setChosen(p.placed ? now.filter((c) => c.id !== p.t.id) : [...now, p.t]);
+        return;
+      }
+      const rest = now.filter((c) => c.id !== p.t.id);
+      if (p.at != null) setChosen([...rest.slice(0, p.at), p.t, ...rest.slice(p.at)]);
+      else if (p.placed) setChosen(rest);
+    };
+    const onCancel = (ev) => ev.pointerId === p.id && end();
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    p.off = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onCancel);
+    };
+    press.current = p;
+    if (e.pointerType !== 'mouse') p.timer = setTimeout(() => press.current === p && !p.cancelled && startLift(p, p.x0, p.y0), HOLD_MS);
+  };
+
+  const handlers = (t, placed) =>
+    open
+      ? {
+          onPointerDown: (e) => down(e, t, placed),
+          onContextMenu: (e) => e.preventDefault(),
+          // Keyboard: Enter or Space taps.
+          onClick: (e) => {
+            if (e.detail === 0) setChosen(placed ? chosen.filter((c) => c.id !== t.id) : [...chosen, t]);
+          },
+        }
+      : {};
+
+  // The line as it would read if the lifted tile were dropped now.
+  const inLine = chosen.filter((c) => c.id !== liftedId);
+  const parts = inLine.map((t) => ({ t }));
+  if (lift && lift.at != null) parts.splice(Math.min(lift.at, parts.length), 0, { gap: true });
+
+  return (
+    <>
+      <div ref={lineRef} className={`cos-line-answer ${state}${lift?.at != null ? ' over' : ''}`} aria-live="polite">
+        {parts.length === 0 && <span className="cos-placeholder" aria-hidden="true" />}
+        {parts.map((part) =>
+          part.gap ? (
+            <span key="gap" className="cos-tile cos-gap" style={{ width: lift.w }} aria-hidden="true" />
+          ) : (
+            <button
+              key={part.t.id}
+              type="button"
+              data-tile={part.t.id}
+              className={`cos-tile${part.t.solid ? ' solid' : ''}${state === 'wrong' && part.t.text === item.trap ? ' bad' : ''}`}
+              {...handlers(part.t, true)}
+            >
+              {part.t.text}
+            </button>
+          ),
+        )}
+      </div>
+      {state === 'wrong' && (
+        <p className="cos-fix">
+          <Mark ok={false} /> {target}
+        </p>
+      )}
+      <div className="cos-tiles">
+        {tiles.map((t) => {
+          const out = used.has(t.id) || t.id === liftedId;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              className={`cos-tile${t.solid ? ' solid' : ''}${out ? ' used' : ''}`}
+              disabled={used.has(t.id) || !open}
+              {...(used.has(t.id) ? {} : handlers(t, false))}
+            >
+              {t.text}
+            </button>
+          );
+        })}
+      </div>
+      {lift && (
+        <span
+          className={`cos-tile cos-float${lift.t.solid ? ' solid' : ''}`}
+          style={{ left: lift.x - lift.ox, top: lift.y - lift.oy, width: lift.w }}
+          aria-hidden="true"
+        >
+          {lift.t.text}
+        </span>
+      )}
+    </>
+  );
+}
+
+function TileStep({ item, kind, onAnswer, onNext, header }) {
+  const tiles = useMemo(() => (kind === 'frasi' ? phraseTiles(item) : sentenceTiles(item)), [item, kind]);
+  const need = tiles.length - 1; // every tile but the trap
+  const [chosen, setChosen] = useState([]);
+  const [state, setState] = useState('ask');
+  const check = () => {
+    const ok = isRightOrder(
+      chosen.map((t) => t.text),
+      item,
+      kind,
+    );
+    setState(ok ? 'right' : 'wrong');
+    onAnswer(ok);
+    say(item.it);
+  };
+  return (
+    <>
+      {header || (
+        <Scene sit={item.sit}>
+          <button type="button" className="cos-say" onClick={() => say(item.it)} aria-label="Ascolta">
+            <IconSpeaker size={20} />
+          </button>
+        </Scene>
+      )}
+      <En it={item.it} en={item.en} className="cos-en" />
+      <TileBoard item={item} kind={kind} tiles={tiles} state={state} chosen={chosen} setChosen={setChosen} />
+      {state === 'ask' ? (
+        <button type="button" className="pt-go" disabled={chosen.length !== need} onClick={check}>
+          Controlla
+        </button>
+      ) : (
+        <button type="button" className="pt-go" onClick={onNext}>
+          Avanti
+        </button>
+      )}
+    </>
+  );
+}
+
+/* intere: build it, then answer a question by typing it */
+function SentenceStep({ item, onAnswer, onNext }) {
+  const [part, setPart] = useState('build'); // build, type
+  const [built, setBuilt] = useState(null);
+  const [typed, setTyped] = useState('');
+  const [check, setCheck] = useState(null);
+
+  if (part === 'build') {
+    return (
+      <TileStep
+        item={item}
+        kind="intere"
+        header={<Scene sit={item.sit} />}
+        onAnswer={(ok) => setBuilt(ok)}
+        onNext={() => setPart('type')}
+      />
+    );
+  }
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (check || !typed.trim()) return;
+    const result = checkTyped(typed, item);
+    setCheck(result);
+    onAnswer(Boolean(built) && result.result !== 'wrong');
+    say(result.model);
+  };
+  return (
+    <>
+      <Scene sit={item.sit}>
+        <span className="cos-ask">
+          {item.ask}
+          <En it={item.ask} en={item.askEn} />
+        </span>
+      </Scene>
+      <form className="pt-answer cos-type" onSubmit={submit}>
+        <textarea
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          readOnly={Boolean(check)}
+          rows={2}
+          aria-label={item.ask}
+          lang="it"
+          autoCapitalize="sentences"
+          spellCheck={false}
+          className={check ? (check.result === 'wrong' ? 'wrong' : 'right') : ''}
+        />
+        {check && check.result !== 'right' && (
+          <p className="cos-fix">
+            <Mark ok={check.result !== 'wrong'} />{' '}
+            {check.result === 'accents' ? check.fixes.map(([a, b]) => `${a} → ${b}`).join(' · ') : check.model}
+          </p>
+        )}
+        {check ? (
+          <button type="button" className="pt-go" onClick={onNext}>
+            Avanti
+          </button>
+        ) : (
+          <button type="submit" className="pt-go" disabled={!typed.trim()}>
+            Controlla
+          </button>
+        )}
+      </form>
+    </>
+  );
+}
+
+/* the score, and only the items to look at again */
+function End({ results, onAgain, onForward }) {
+  const score = results.filter((r) => r.ok).length;
+  const misses = results.filter((r) => !r.ok).slice(0, 3);
+  return (
+    <div className="pt-end cos-end">
+      <p className="pt-score">
+        <b>{score}</b> su {results.length}
+      </p>
+      <ul className="pt-misses">
+        {misses.map((r, i) => (
+          <li key={i}>
+            <button type="button" onClick={() => say(r.item.it)}>
+              <b className="cos-miss">{r.item.it}</b>
+              <IconSpeaker size={18} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="cos-end-buttons">
+        <button type="button" className="pt-go cos-second" onClick={onAgain}>
+          Riprova
+        </button>
+        <button type="button" className="pt-go" onClick={onForward}>
+          Avanti
+        </button>
+      </div>
     </div>
   );
 }

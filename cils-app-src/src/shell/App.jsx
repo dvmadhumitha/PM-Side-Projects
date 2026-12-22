@@ -47,7 +47,8 @@ import { grammarCard } from '../data/grammar-map.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
 import ExamGuide, { ExamRow } from '../exams/ExamGuide.jsx';
 import { useDone } from '../exams/progress.js';
-import Costruisci from '../screens/Costruisci.jsx';
+import { CostruisciDrill, CostruisciHub } from '../screens/Costruisci.jsx';
+import { STAGE_BY_ID as COSTRUISCI_STAGES, STAGES as COSTRUISCI_ORDER } from '../exams/costruisci.js';
 import Flashcards from '../screens/Flashcards.jsx';
 import { GrammarCard, GrammarHome } from '../screens/Grammar.jsx';
 import LevelPractice from '../screens/LevelPractice.jsx';
@@ -861,7 +862,7 @@ export default function App() {
     screen = <GrammarHome onOpen={(id) => go(`gr-${id}`)} onBack={() => up('prove')} />;
   } else if (route.startsWith('gr-') && grammarCard(route.slice(3))) {
     const card = grammarCard(route.slice(3));
-    screen = <GrammarCard key={card.id} card={card} onBack={() => up('grammatica')} />;
+    screen = <GrammarCard key={card.id} card={card} exam={current.exam} level={current.level} onBack={() => up('grammatica')} />;
   } else if (sectionTabs[route]) {
     const section = PROVE_BY_ID[route];
     const hasAudio = route === 'ascolto' || route === 'esame';
@@ -891,7 +892,15 @@ export default function App() {
           <Flashcards onBack={back} />
         </div>
       ),
-      costruisci: () => <Costruisci onBack={back} />,
+      costruisci: () => (
+        <CostruisciHub
+          exam={current.exam}
+          level={current.level}
+          label={`${current.examInfo.name} ${current.level}`}
+          onOpen={(id) => go(`costruisci-${id}`)}
+          onBack={back}
+        />
+      ),
       visivo: () => <VisivoHome onOpen={(id) => go(`visivo-${id}`)} onBack={back} />,
       scopri: () => <Scopri onBack={back} />,
       frasi: () => <Phrases onOpen={(id) => go(`frasi-${id}`)} onBack={back} />,
@@ -921,6 +930,28 @@ export default function App() {
       <PhraseList key={group.id} group={group} onBack={() => up('frasi')} />
     ) : (
       <Phrases onOpen={(id) => replace(`frasi-${id}`)} onBack={() => up('vocabolario')} />
+    );
+  } else if (route.startsWith('costruisci-')) {
+    // One Costruisci stage; Avanti at the end opens the next one, the last goes back to the hub.
+    const stage = COSTRUISCI_STAGES[route.slice(11)] ? route.slice(11) : null;
+    const nextStage = COSTRUISCI_ORDER[COSTRUISCI_ORDER.findIndex((s) => s.id === stage) + 1];
+    screen = stage ? (
+      <CostruisciDrill
+        key={`${stage}-${current.exam}-${current.level}`}
+        exam={current.exam}
+        level={current.level}
+        stage={stage}
+        onBack={() => up('costruisci')}
+        onForward={() => (nextStage ? replace(`costruisci-${nextStage.id}`) : up('costruisci'))}
+      />
+    ) : (
+      <CostruisciHub
+        exam={current.exam}
+        level={current.level}
+        label={`${current.examInfo.name} ${current.level}`}
+        onOpen={(id) => replace(`costruisci-${id}`)}
+        onBack={() => up('vocabolario')}
+      />
     );
   } else if (route.startsWith('visivo-')) {
     // One room of Visivo. Its own arrow goes back to the rooms.

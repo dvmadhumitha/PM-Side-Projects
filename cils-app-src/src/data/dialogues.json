@@ -824,5 +824,207 @@
         "en": "You're welcome. The checkouts are at the exit on the right."
       }
     ]
+  },
+  {
+    "id": "iscrizione-esame",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/telefono.webp",
+    "label": "Iscriversi all'Esame",
+    "emoji": "📝",
+    "situation": "Calling a language centre to sign up for the CILS A2 exam",
+    "lines": [
+      {
+        "speaker": "Segreteria",
+        "it": "Centro linguistico Ponte, buongiorno. Come posso aiutarla?",
+        "en": "Ponte language centre, good morning. How can I help you?"
+      },
+      {
+        "speaker": "Studentessa",
+        "it": "Buongiorno. Vorrei iscrivermi all'esame di italiano di livello A2.",
+        "en": "Good morning. I'd like to sign up for the A2-level Italian exam."
+      },
+      {
+        "speaker": "Segreteria",
+        "it": "Certo. Da noi può fare il CILS o il PLIDA. Quale preferisce?",
+        "en": "Of course. With us you can take the CILS or the PLIDA. Which would you prefer?"
+      },
+      {
+        "speaker": "Studentessa",
+        "it": "Il CILS, per favore. Mi serve per il permesso di soggiorno.",
+        "en": "The CILS, please. I need it for my residence permit."
+      },
+      {
+        "speaker": "Segreteria",
+        "it": "Va bene. Può compilare il modulo sul nostro sito e pagare con la carta. Lo fa adesso? Io resto in linea.",
+        "en": "Fine. You can fill in the form on our website and pay by card. Will you do it now? I'll stay on the line."
+      },
+      {
+        "speaker": "Studentessa",
+        "it": "Sì, un momento… Ecco, ho finito. Ho pagato la quota.",
+        "en": "Yes, one moment… There, I've finished. I've paid the fee."
+      },
+      {
+        "speaker": "Segreteria",
+        "it": "Perfetto, vedo la sua iscrizione. È tutto a posto.",
+        "en": "Perfect, I can see your registration. Everything is in order."
+      },
+      {
+        "speaker": "Studentessa",
+        "it": "Quando c'è l'esame?",
+        "en": "When is the exam?"
+      },
+      {
+        "speaker": "Segreteria",
+        "it": "Giovedì 12 giugno alle nove. Le arriva subito una email di conferma.",
+        "en": "Thursday 12 June at nine. You'll get a confirmation email straight away."
+      },
+      {
+        "speaker": "Studentessa",
+        "it": "Devo portare qualcosa?",
+        "en": "Do I need to bring anything?"
+      },
+      {
+        "speaker": "Segreteria",
+        "it": "Il passaporto e la email di conferma. Buona fortuna!",
+        "en": "Your passport and the confirmation email. Good luck!"
+      },
+      {
+        "speaker": "Studentessa",
+        "it": "Grazie mille, buona giornata!",
+        "en": "Thanks a lot, have a good day!"
+      }
+    ]
+  },
+  {
+    "id": "dentista",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/dialogo-medico.webp",
+    "label": "Dal Dentista",
+    "emoji": "🦷",
+    "situation": "Toothache at the dentist: a cavity, then a filling",
+    "lines": [
+      {
+        "speaker": "Dentista",
+        "it": "Buongiorno, si accomodi. Che cosa la porta qui?",
+        "en": "Good morning, have a seat. What brings you here?"
+      },
+      {
+        "speaker": "Paziente",
+        "it": "Da tre giorni ho mal di denti, qui in basso a destra.",
+        "en": "I've had toothache for three days, here at the bottom on the right."
+      },
+      {
+        "speaker": "Dentista",
+        "it": "Le fa male con il freddo o con il caldo?",
+        "en": "Does it hurt with cold or with hot things?"
+      },
+      {
+        "speaker": "Paziente",
+        "it": "Soprattutto con il freddo. Quando bevo acqua fredda è terribile.",
+        "en": "Mostly with cold. When I drink cold water it's terrible."
+      },
+      {
+        "speaker": "Dentista",
+        "it": "Apra bene la bocca… Ecco, vedo una carie abbastanza profonda.",
+        "en": "Open wide… There, I can see a fairly deep cavity."
+      },
+      {
+        "speaker": "Paziente",
+        "it": "È grave? Devo togliere il dente?",
+        "en": "Is it serious? Do I have to have the tooth out?"
+      },
+      {
+        "speaker": "Dentista",
+        "it": "No, non si preoccupi. Basta un'otturazione. Possiamo farla anche oggi.",
+        "en": "No, don't worry. A filling is enough. We can even do it today."
+      },
+      {
+        "speaker": "Paziente",
+        "it": "Va bene. Farà male?",
+        "en": "All right. Will it hurt?"
+      },
+      {
+        "speaker": "Dentista",
+        "it": "Le faccio una piccola anestesia, così non sente niente.",
+        "en": "I'll give you a little local anaesthetic, so you won't feel a thing."
+      },
+      {
+        "speaker": "Dentista",
+        "it": "Ecco fatto, l'otturazione è a posto. Per due ore non mangi niente.",
+        "en": "There, done: the filling is in. Don't eat anything for two hours."
+      },
+      {
+        "speaker": "Paziente",
+        "it": "Grazie, dottoressa. Il dolore è già passato!",
+        "en": "Thank you, doctor. The pain has already gone!"
+      }
+    ]
+  },
+  {
+    "id": "riscaldamento",
+    "img": "/PM-Side-Projects/cils-app/img/scenes/soggiorno.webp",
+    "label": "Il Tubo del Termosifone",
+    "emoji": "🔧",
+    "situation": "A heating pipe leaks at home and the plumber fixes it",
+    "lines": [
+      {
+        "speaker": "Idraulico",
+        "it": "Buongiorno, sono l'idraulico. Mi ha chiamato per una perdita?",
+        "en": "Good morning, I'm the plumber. You called me about a leak?"
+      },
+      {
+        "speaker": "Inquilina",
+        "it": "Sì, venga. Il tubo sotto il termosifone del soggiorno perde acqua da ieri sera.",
+        "en": "Yes, come in. The pipe under the living-room radiator has been leaking since last night."
+      },
+      {
+        "speaker": "Idraulico",
+        "it": "Vediamo… Ha chiuso la valvola?",
+        "en": "Let's see… Did you close the valve?"
+      },
+      {
+        "speaker": "Inquilina",
+        "it": "Sì, l'ho chiusa subito e ho messo un secchio, ma il pavimento è tutto bagnato.",
+        "en": "Yes, I closed it straight away and put a bucket under it, but the floor is all wet."
+      },
+      {
+        "speaker": "Idraulico",
+        "it": "Ha fatto bene. Il problema è il raccordo: è vecchio e la guarnizione si è rotta.",
+        "en": "You did the right thing. The problem is the fitting: it's old and the seal has broken."
+      },
+      {
+        "speaker": "Inquilina",
+        "it": "È un lavoro lungo? Ho paura che l'acqua arrivi al vicino di sotto.",
+        "en": "Is it a long job? I'm afraid the water will reach the neighbour downstairs."
+      },
+      {
+        "speaker": "Idraulico",
+        "it": "No, mezz'ora. Cambio la guarnizione e il raccordo, poi riapro l'acqua.",
+        "en": "No, half an hour. I'll change the seal and the fitting, then turn the water back on."
+      },
+      {
+        "speaker": "Inquilina",
+        "it": "E i termosifoni? In casa fa molto freddo.",
+        "en": "And the radiators? It's very cold in the flat."
+      },
+      {
+        "speaker": "Idraulico",
+        "it": "Dopo il lavoro sfiato i termosifoni, così si scaldano bene.",
+        "en": "After the job I'll bleed the radiators, so they heat up properly."
+      },
+      {
+        "speaker": "Idraulico",
+        "it": "Ecco, ho finito. Non perde più e il termosifone è già caldo.",
+        "en": "There, I've finished. It doesn't leak any more and the radiator is already warm."
+      },
+      {
+        "speaker": "Inquilina",
+        "it": "Che sollievo! Mi fa la fattura, per favore? La mando al padrone di casa.",
+        "en": "What a relief! Could you give me the invoice, please? I'll send it to the landlord."
+      },
+      {
+        "speaker": "Idraulico",
+        "it": "Certo, gliela mando oggi per email.",
+        "en": "Of course, I'll email it to you today."
+      }
+    ]
   }
 ]

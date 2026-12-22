@@ -228,6 +228,72 @@
           "a": 2
         }
       ]
+    },
+    {
+      "id": "b1-asc-dentista",
+      "type": "Dialogo",
+      "title": "Una carie da curare",
+      "context": "Una paziente parla con la dentista.",
+      "photo": "medico",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Allora, mi diceva che il dolore è cominciato la settimana scorsa?"
+        },
+        {
+          "s": "B",
+          "it": "Sì, all’inizio era leggero, ma da due giorni non riesco neanche a bere un caffè."
+        },
+        {
+          "s": "A",
+          "it": "Dalla radiografia si vede una carie piuttosto profonda, ma per fortuna il nervo non è toccato."
+        },
+        {
+          "s": "B",
+          "it": "Quindi non serve la devitalizzazione? Avevo letto che è un intervento lungo."
+        },
+        {
+          "s": "A",
+          "it": "No, basta un’otturazione. Se fosse venuta un mese più tardi, però, sarebbe stato diverso."
+        },
+        {
+          "s": "B",
+          "it": "Meno male. Possiamo farla subito? Domani ho una giornata piena di lavoro."
+        },
+        {
+          "s": "A",
+          "it": "Certo. Le faccio l’anestesia e in mezz’ora abbiamo finito. Stasera eviti cibi troppo caldi."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Da quando il dolore è forte?",
+          "opts": [
+            "Dalla settimana scorsa",
+            "Da due giorni",
+            "Da un mese"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Che cosa mostra la radiografia?",
+          "opts": [
+            "Una carie profonda, ma il nervo è sano",
+            "Un dente rotto",
+            "Un’infezione del nervo"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Perché la paziente vuole fare subito la cura?",
+          "opts": [
+            "Perché ha paura",
+            "Perché domani lavora tutto il giorno",
+            "Perché lo studio chiude"
+          ],
+          "a": 1
+        }
+      ]
     }
   ],
   "lettura": [
@@ -378,6 +444,47 @@
             "Chi ha meno di 16 anni"
           ],
           "a": 2
+        }
+      ]
+    },
+    {
+      "id": "b1-let-certificazione",
+      "type": "E-mail",
+      "title": "Prima dell’esame",
+      "context": "Leggi l’e-mail che il centro d’esame manda ai candidati.",
+      "photo": "classe",
+      "text": [
+        "Gentili candidati, vi confermiamo che l’iscrizione all’esame CELI 2, che corrisponde al livello B1, è stata registrata correttamente. Troverete in allegato la convocazione con l’orario e l’aula assegnata a ciascuno.",
+        "Vi ricordiamo che l’esame si svolge in un’unica giornata: la mattina le prove scritte, il pomeriggio la prova orale, che si sostiene davanti a due esaminatori. Chi ha bisogno di condizioni particolari, per esempio tempo aggiuntivo per motivi di salute, deve segnalarlo alla segreteria entro una settimana, allegando un certificato.",
+        "In caso di assenza la quota non viene restituita, ma è possibile spostare l’iscrizione alla sessione successiva se si avvisa almeno quindici giorni prima."
+      ],
+      "questions": [
+        {
+          "q": "Che cosa trovano i candidati in allegato?",
+          "opts": [
+            "Il risultato dell’esame",
+            "La convocazione con orario e aula",
+            "Il modulo di iscrizione"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Che cosa deve fare chi ha bisogno di più tempo?",
+          "opts": [
+            "Avvisare la segreteria entro una settimana",
+            "Chiederlo agli esaminatori",
+            "Iscriversi alla sessione successiva"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Che cosa succede se un candidato non si presenta?",
+          "opts": [
+            "Riceve la quota indietro",
+            "Perde la quota",
+            "Fa l’esame il giorno dopo"
+          ],
+          "a": 1
         }
       ]
     }
@@ -607,6 +714,23 @@
         "Ricorda un momento bello del weekend"
       ],
       "model": "Cara Giulia, come stai? Ti scrivo perché ho trovato la tua sciarpa rossa sotto il divano! Se vuoi te la spedisco, oppure te la porto sabato prossimo, quando vengo in città per lavoro. Possiamo prendere un caffè insieme? Ripenso spesso alla nostra passeggiata sul lago al tramonto: è stato il momento più bello del fine settimana. Un abbraccio, Laura"
+    },
+    {
+      "id": "b1-scr-tubo",
+      "kind": "Lettera informale",
+      "title": "Una settimana senza riscaldamento",
+      "photo": "soggiorno",
+      "words": [
+        50,
+        80
+      ],
+      "prompt": "A casa tua il tubo del riscaldamento si è rotto, ma ora è tutto risolto. Scrivi a un’amica per raccontarle che cosa è successo.",
+      "points": [
+        "Che cosa si è rotto e quando",
+        "Che cosa hai fatto",
+        "Come si è risolto il problema"
+      ],
+      "model": "Cara Elena, scusa se non ti ho risposto prima, ma ho avuto una settimana complicata. Lunedì il tubo del termosifone in soggiorno si è rotto e l’acqua è arrivata fino al vicino di sotto. Ho chiuso la valvola e ho chiamato subito l’idraulico, che però poteva venire solo giovedì. Per tre giorni ho dormito con due coperte! Alla fine ha cambiato il raccordo e adesso la casa è di nuovo calda. Un abbraccio, Priya"
     }
   ],
   "orale": [

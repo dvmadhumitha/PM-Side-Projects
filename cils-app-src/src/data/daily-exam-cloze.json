@@ -778,5 +778,239 @@
         "a": 1
       }
     ]
+  },
+  {
+    "id": "c11",
+    "title": "Email al centro d'esame",
+    "intro": "Complete the email by choosing the correct word for each gap.",
+    "parts": [
+      "Gentile segreteria,\nmi chiamo Priya Rao e vorrei iscrivermi ",
+      "l'esame CILS di livello A2. Ho già compilato il modulo e ho pagato la quota ",
+      "bonifico. Potete confermarmi ",
+      "l'iscrizione è andata a buon fine? Vorrei anche sapere ",
+      "documento devo portare il giorno dell'esame.\nCordiali saluti,\nPriya Rao"
+    ],
+    "gaps": [
+      {
+        "opts": [
+          "a",
+          "all'",
+          "per",
+          "di"
+        ],
+        "a": 1,
+        "exp": "\"Iscriversi a\" + l'esame becomes \"all'esame\" (a + l'). The verb iscriversi always takes \"a\"."
+      },
+      {
+        "opts": [
+          "con",
+          "in",
+          "per",
+          "da"
+        ],
+        "a": 0,
+        "exp": "\"Pagare con un bonifico\" — use \"con\" for the means of payment (con la carta, con un bonifico). Here the article is dropped: \"con bonifico\"."
+      },
+      {
+        "opts": [
+          "che",
+          "se",
+          "quando",
+          "come"
+        ],
+        "a": 1,
+        "exp": "\"Potete confermarmi se...\" — use \"se\" (whether/if) for a yes-or-no question inside a sentence."
+      },
+      {
+        "opts": [
+          "quale",
+          "chi",
+          "dove",
+          "quanto"
+        ],
+        "a": 0,
+        "exp": "\"Quale documento\" — use \"quale\" (which) before a noun to ask which one."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "andare a buon fine",
+        "en": "to go through successfully",
+        "opts": [
+          "to finish late",
+          "to go through successfully",
+          "to be cancelled",
+          "to start again"
+        ],
+        "a": 1
+      },
+      {
+        "it": "la segreteria",
+        "en": "office / admin desk",
+        "opts": [
+          "office / admin desk",
+          "secretary's desk drawer",
+          "classroom",
+          "library"
+        ],
+        "a": 0
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "title": "Un messaggio dopo il dentista",
+    "intro": "Complete the message by choosing the correct word for each gap.",
+    "parts": [
+      "Ciao Marco! Ieri sono andata ",
+      "dentista perché avevo un mal di denti fortissimo. La dottoressa ha trovato una carie e ",
+      "ha fatto un'otturazione. Avevo paura, ma con l'anestesia non ho sentito ",
+      "! Adesso sto bene e stasera posso venire ",
+      "cena con voi."
+    ],
+    "gaps": [
+      {
+        "opts": [
+          "dal",
+          "al",
+          "nel",
+          "dalla"
+        ],
+        "a": 0,
+        "exp": "\"Andare dal dentista\" — use \"da\" + article for going to a person (dal medico, dal dentista, dal parrucchiere)."
+      },
+      {
+        "opts": [
+          "lo",
+          "mi",
+          "le",
+          "ti"
+        ],
+        "a": 1,
+        "exp": "\"Mi ha fatto\" — she did it to me: \"mi\" is the indirect pronoun for \"to me\"."
+      },
+      {
+        "opts": [
+          "niente",
+          "qualcosa",
+          "nessuno",
+          "tutto"
+        ],
+        "a": 0,
+        "exp": "\"Non ho sentito niente\" — in Italian \"non… niente\" means nothing (double negative)."
+      },
+      {
+        "opts": [
+          "a",
+          "in",
+          "per",
+          "da"
+        ],
+        "a": 0,
+        "exp": "\"Venire a cena\" — fixed expression: a cena, a pranzo, a casa."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "avere paura",
+        "en": "to be afraid",
+        "opts": [
+          "to be in a hurry",
+          "to be afraid",
+          "to be ashamed",
+          "to be right"
+        ],
+        "a": 1
+      },
+      {
+        "it": "l'anestesia",
+        "en": "anaesthetic",
+        "opts": [
+          "painkiller",
+          "anaesthetic",
+          "injection site",
+          "mouthwash"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "title": "Avviso dell'amministratore",
+    "intro": "Complete the notice by choosing the correct word for each gap.",
+    "parts": [
+      "Gentili condòmini,\nieri un tubo del riscaldamento ",
+      "rotto in cantina. L'idraulico verrà domani ",
+      "le 9 e le 12 per la riparazione. In quelle ore il riscaldamento sarà spento. ",
+      "termosifone non si scalda dopo i lavori, chiamate pure la portineria. Ci scusiamo ",
+      "il disagio.\nL'amministratore"
+    ],
+    "gaps": [
+      {
+        "opts": [
+          "ha",
+          "si è",
+          "è stato",
+          "era"
+        ],
+        "a": 1,
+        "exp": "\"Si è rotto\" — rompersi is reflexive, so the passato prossimo uses essere: il tubo si è rotto."
+      },
+      {
+        "opts": [
+          "tra",
+          "da",
+          "per",
+          "a"
+        ],
+        "a": 0,
+        "exp": "\"Tra le 9 e le 12\" — between: use \"tra… e…\" for a time window."
+      },
+      {
+        "opts": [
+          "Se il",
+          "Quando",
+          "Perché il",
+          "Anche se"
+        ],
+        "a": 0,
+        "exp": "\"Se il termosifone non si scalda\" — \"se\" (if) introduces a condition."
+      },
+      {
+        "opts": [
+          "per",
+          "di",
+          "con",
+          "a"
+        ],
+        "a": 0,
+        "exp": "\"Ci scusiamo per il disagio\" — fixed formula: scusarsi per qualcosa."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "il condòmino",
+        "en": "resident / owner in a building",
+        "opts": [
+          "building caretaker",
+          "resident / owner in a building",
+          "landlord",
+          "plumber"
+        ],
+        "a": 1
+      },
+      {
+        "it": "il disagio",
+        "en": "inconvenience",
+        "opts": [
+          "damage",
+          "inconvenience",
+          "noise",
+          "delay"
+        ],
+        "a": 1
+      }
+    ]
   }
 ]

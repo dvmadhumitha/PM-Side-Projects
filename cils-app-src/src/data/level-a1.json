@@ -644,6 +644,57 @@
           "a": 0
         }
       ]
+    },
+    {
+      "id": "a1-let-riscaldamento",
+      "type": "Avviso",
+      "title": "Il riscaldamento",
+      "context": "Leggi l’avviso nel palazzo.",
+      "photo": "soggiorno",
+      "text": [
+        "AVVISO AI CONDÒMINI",
+        "Un tubo del riscaldamento è rotto. Domani, martedì, viene l’idraulico.",
+        "Martedì mattina, dalle 8 alle 12, il riscaldamento è spento. L’acqua calda c’è.",
+        "Dopo le 12 il riscaldamento funziona di nuovo. Grazie!"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa è rotto?",
+          "opts": [
+            "Un tubo del riscaldamento",
+            "L’ascensore",
+            "La porta del palazzo"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Chi viene martedì?",
+          "opts": [
+            "Il vicino",
+            "L’idraulico",
+            "Il medico"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Martedì mattina…",
+          "opts": [
+            "non c’è l’acqua calda",
+            "il riscaldamento è spento",
+            "il palazzo è chiuso"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Quando funziona di nuovo il riscaldamento?",
+          "opts": [
+            "Alle 8",
+            "Dopo le 12",
+            "Mercoledì"
+          ],
+          "a": 1
+        }
+      ]
     }
   ],
   "strutture": [
@@ -1014,6 +1065,23 @@
         "Che cosa fai ogni giorno"
       ],
       "model": "Cara Giulia, sono al mare in Liguria con la mia famiglia. Fa caldo e c’è sempre il sole. La mattina andiamo in spiaggia e il pomeriggio facciamo una passeggiata in paese. Mangio tanto gelato! Un abbraccio, Sara"
+    },
+    {
+      "id": "a1-scr-esame",
+      "kind": "Messaggio",
+      "title": "Mi iscrivo all’esame",
+      "photo": "classe",
+      "words": [
+        20,
+        30
+      ],
+      "prompt": "Scrivi un messaggio alla scuola di italiano: vuoi fare l’esame di livello A1.",
+      "points": [
+        "Saluta e di’ come ti chiami",
+        "Di’ quale esame vuoi fare",
+        "Chiedi quando è l’esame"
+      ],
+      "model": "Buongiorno, mi chiamo Priya Rao. Vorrei fare l’esame CILS di livello A1. Quando è l’esame? Quanto costa? Grazie mille e buona giornata. Priya"
     }
   ],
   "orale": [
@@ -1056,6 +1124,20 @@
         "Chiedi il conto"
       ],
       "model": "Buonasera, un tavolo per due, per favore. Per me un piatto di spaghetti al pomodoro e per il mio amico una pizza margherita. Da bere, una bottiglia d’acqua naturale. Scusi, ci porta il conto, per favore?"
+    },
+    {
+      "id": "a1-ora-dentista",
+      "kind": "Dialogo",
+      "title": "Dal dentista",
+      "photo": "medico",
+      "prompt": "Hai mal di denti. Parla con il dentista (l’esaminatore).",
+      "points": [
+        "Di’ dove ti fa male",
+        "Di’ da quando",
+        "Chiedi se è grave",
+        "Ringrazia e saluta"
+      ],
+      "model": "Buongiorno, dottore. Ho mal di denti qui, a destra. Mi fa male da due giorni, soprattutto con l’acqua fredda. È grave? Ah, è una piccola carie. Va bene, grazie mille. Arrivederci!"
     }
   ]
 }

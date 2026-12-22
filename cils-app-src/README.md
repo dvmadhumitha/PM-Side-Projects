@@ -36,7 +36,7 @@ The choice is saved as `exam_choice`; finished exercises as `lv_done`. CILS A2 i
 
 ## Costruisci
 
-`src/data/costruisci.json` is Parole's sentence builder: for each level, six situations of four sentences, each built in three steps (a phrase of tapped words with one trap, a sentence with that phrase as one tile, a new sentence to type). `src/exams/costruisci.js` checks the answers on the phone; `npm test` checks that every phrase and sentence is spelt by its tiles, that the trap never makes a right answer, and that every listed alternative uses the same tiles. Write `arrivato/a` where the ending follows the learner, `{nome}` for their first name, and ’ for apostrophes. A situation's last score is saved in `lv_done` as `cos-<id>`.
+`src/data/costruisci.json` is Parole's sentence builder, in three stages: Parole (pick the right word), Frasi (build a phrase from tiles, one tile is a trap) and Frasi intere (build a sentence with the phrase as one tile, then type a new one). There is no picker: the exam chosen at the start picks the situations (five per exam, including the exam sign-up, the dentist and the heating repair) and the level sets the grammar and length. `src/exams/costruisci.js` builds the rounds and checks the answers on the phone (accents forgiven, with the fix shown); `npm test` checks that every phrase and sentence is spelt by its tiles, that the trap never makes a right answer, and that every listed answer is accepted. A stage's last score is saved in `lv_done` as `cos-<exam>-<level>-<stage>`.
 
 ## Writing a screen in the Immersione design
 
@@ -54,3 +54,7 @@ New and rewritten screens live in `src/screens/`, one file each. `ListeningPract
 The original source was lost; only the published build survived. In November 2026 this project was rebuilt from that build: library code became normal imports, every content table moved to `src/data/`, and the rest was reformatted. `src/app.js` therefore still uses the short names a minifier chose. It behaves exactly like the build it came from. Rename things as you work on them.
 
 To add or fix content (a flashcard, an exercise, a dialogue), edit the matching file in `src/data/` and rebuild.
+
+## Lezioni di grammatica
+
+`src/data/lessons.json` holds Grammatica's step-by-step lessons (preposizioni articolate, every tense, the pronouns), drawn by `src/screens/Lesson.jsx`: a few short cards that start from the very beginning, one idea and one picture each, then a short check. Cards, table rows and questions carry the first `level` they are for, and examples and questions tied to a situation (`sit`, as in `costruisci.json`) show only for the exams that practise it, so every exam and level sees its own. `src/data/grammar-map.js` points a row at a lesson with `lesson` (and `from`), and a row with a higher `level` waits, faded. `npm test` checks every mark, colour, situation and question, and that each exam at each level gets cards and at least two questions per lesson. A lesson's last check score is saved in `lv_done` as `lesson-<id>`.

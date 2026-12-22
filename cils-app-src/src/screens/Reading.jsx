@@ -63,6 +63,9 @@ const PHOTO = {
   'comp-questura': 'ufficio',
   'comp-giornata': 'strada',
   'comp-weekend-viaggio': 'stazione',
+  'comp-esame': 'classe',
+  'comp-dentista': 'medico',
+  'comp-condominio': 'soggiorno',
 };
 const photoFor = (exercise) => scene(PHOTO[exercise.id] || 'biblioteca');
 

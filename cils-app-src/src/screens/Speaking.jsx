@@ -62,6 +62,9 @@ const PHOTO = {
   s28: 'parco',
   s29: 'pasta',
   s30: 'stazione',
+  s31: 'medico',
+  s32: 'telefono',
+  s33: 'soggiorno',
 };
 const photoFor = (task) => scene(PHOTO[task.id] || 'bar');
 
@@ -432,7 +435,7 @@ function SpeakingTask({ task, onClose }) {
 }
 
 /*
- * The thirty tracks in six themes, each with one of the app's photos: Produzione
+ * The thirty-three tracks in six themes, each with one of the app's photos: Produzione
  * opens on the themes, and a theme on its tracks. Every topic of the tasks
  * belongs to exactly one theme.
  */

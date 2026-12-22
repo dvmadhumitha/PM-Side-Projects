@@ -119,5 +119,41 @@
       "Other verbs take \"avere\": ho cucinato, abbiamo invitato, ho guardato.",
       "Time markers: sabato mattina, nel pomeriggio, la domenica."
     ]
+  },
+  {
+    "id": "w11",
+    "type": "formal",
+    "prompt": "Scrivi una breve email a un centro linguistico per iscriverti all'esame CILS, CELI o PLIDA di livello A2. Chiedi come pagare e quando ricevi la conferma. (3-4 frasi)",
+    "model": "Gentile segreteria,\nvorrei iscrivermi all'esame CILS di livello A2 della prossima sessione. Mi serve per il permesso di soggiorno. Potete dirmi come posso pagare la quota e quando riceverò la conferma dell'iscrizione?\nGrazie e cordiali saluti,\nPriya Rao",
+    "tips": [
+      "Start with \"Gentile segreteria\" when you write to an office.",
+      "Name the exam and the level clearly: \"l'esame CILS di livello A2\".",
+      "Ask politely with \"Potete dirmi...?\" or \"Vorrei sapere...\".",
+      "Close with \"Cordiali saluti\" and your full name."
+    ]
+  },
+  {
+    "id": "w12",
+    "type": "narrative",
+    "prompt": "Racconta in 3-4 frasi una visita dal dentista: perché ci sei andato/a, che cosa ha fatto il dentista e come stai adesso. Usa il passato prossimo.",
+    "model": "La settimana scorsa avevo un forte mal di denti e ho chiamato lo studio dentistico. La dentista mi ha visitato e ha trovato una carie. Mi ha fatto un'otturazione con un po' di anestesia, così non ho sentito niente. Adesso non ho più dolore e posso mangiare tutto.",
+    "tips": [
+      "Use the imperfetto for the situation (\"avevo mal di denti\") and the passato prossimo for what happened (\"ho chiamato\").",
+      "Andare dal dentista: use \"da\" + article for people.",
+      "Add a time word: \"la settimana scorsa\", \"ieri\", \"poi\".",
+      "Finish with how you feel now: \"Adesso sto bene\"."
+    ]
+  },
+  {
+    "id": "w13",
+    "type": "informal",
+    "prompt": "Scrivi un messaggio a un'amica: il tubo del termosifone a casa tua perdeva acqua, ma adesso l'idraulico l'ha riparato. Racconta e invitala a casa. (3-4 frasi)",
+    "model": "Ciao Anna! Che settimana: il tubo del termosifone in soggiorno perdeva acqua e la casa era gelata. Per fortuna ieri è venuto l'idraulico e ha cambiato la guarnizione. Adesso è tutto a posto e in casa fa di nuovo caldo. Vieni a prendere un tè domenica?\nUn abbraccio",
+    "tips": [
+      "Use \"Ciao\" and the \"tu\" form with a friend.",
+      "Imperfetto for the problem (\"perdeva\", \"era\"), passato prossimo for the repair (\"è venuto\", \"ha cambiato\").",
+      "\"Per fortuna\" (luckily) links the problem to the solution.",
+      "End with an invitation: \"Vieni a...?\""
+    ]
   }
 ]

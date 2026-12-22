@@ -35,6 +35,9 @@ const PHOTO = {
   'l-luca': 'persona',
   'l-milano-lavoro': 'stazione',
   'l-marco-ristorante': 'pasta',
+  'l-esame': 'telefono',
+  'l-dentista': 'telefono',
+  'l-idraulico': 'soggiorno',
 };
 const photoFor = (item) => scene(PHOTO[item.id] || 'stazione');
 

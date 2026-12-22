@@ -1030,5 +1030,263 @@
         "a": 2
       }
     ]
+  },
+  {
+    "id": "l13",
+    "title": "Telefonata per l'esame",
+    "passage": "Centro linguistico Ponte, buongiorno. Buongiorno, vorrei iscrivermi all'esame CELI di livello A2. Certo. Deve compilare il modulo sul nostro sito, allegare una copia del passaporto e pagare la quota con un bonifico. Entro quando? Entro venerdì prossimo. Quando riceviamo il pagamento, le mandiamo una email di conferma con la data, l'ora e l'aula dell'esame. Perfetto, grazie mille.",
+    "questions": [
+      {
+        "q": "Che cosa vuole fare la persona?",
+        "opts": [
+          "Seguire un corso",
+          "Iscriversi a un esame",
+          "Chiedere un certificato",
+          "Cambiare la data dell'esame"
+        ],
+        "a": 1,
+        "exp": "The caller says: \"vorrei iscrivermi all'esame CELI di livello A2\" — I'd like to sign up for the CELI A2 exam."
+      },
+      {
+        "q": "Che cosa deve allegare al modulo?",
+        "opts": [
+          "Una foto",
+          "Il permesso di soggiorno",
+          "Una copia del passaporto",
+          "Il diploma"
+        ],
+        "a": 2,
+        "exp": "The secretary says: \"allegare una copia del passaporto\" — attach a copy of the passport."
+      },
+      {
+        "q": "Come si paga la quota?",
+        "opts": [
+          "In contanti",
+          "Con un bonifico",
+          "Con la carta allo sportello",
+          "Il giorno dell'esame"
+        ],
+        "a": 1,
+        "exp": "\"pagare la quota con un bonifico\" — pay the fee by bank transfer."
+      },
+      {
+        "q": "Che cosa arriva dopo il pagamento?",
+        "opts": [
+          "Un SMS",
+          "Una lettera",
+          "Una telefonata",
+          "Una email di conferma"
+        ],
+        "a": 3,
+        "exp": "\"le mandiamo una email di conferma\" — we'll send you a confirmation email with the date, time and room."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "la quota d'iscrizione",
+        "en": "registration fee",
+        "opts": [
+          "registration fee",
+          "exam result",
+          "enrolment form",
+          "receipt"
+        ],
+        "a": 0
+      },
+      {
+        "it": "allegare",
+        "en": "to attach (to a form or email)",
+        "opts": [
+          "to fill in",
+          "to attach (to a form or email)",
+          "to sign",
+          "to send back"
+        ],
+        "a": 1
+      },
+      {
+        "it": "il bonifico",
+        "en": "bank transfer",
+        "opts": [
+          "cash payment",
+          "bank transfer",
+          "credit card",
+          "invoice"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "l14",
+    "title": "Dal dentista",
+    "passage": "Allora, signora, ha mal di denti da quanto tempo? Da tre giorni, soprattutto quando bevo qualcosa di freddo. Vediamo… Sì, c'è una piccola carie. Non è grave: facciamo un'otturazione oggi stesso, con un po' di anestesia. Dopo, per due ore, non mangi e non beva niente di caldo. Tra sei mesi torni per un controllo.",
+    "questions": [
+      {
+        "q": "Da quanto tempo la signora ha mal di denti?",
+        "opts": [
+          "Da un giorno",
+          "Da tre giorni",
+          "Da una settimana",
+          "Da sei mesi"
+        ],
+        "a": 1,
+        "exp": "The patient says: \"Da tre giorni\" — for three days."
+      },
+      {
+        "q": "Che cosa trova il dentista?",
+        "opts": [
+          "Un dente rotto",
+          "Una piccola carie",
+          "Un'infezione grave",
+          "Niente di particolare"
+        ],
+        "a": 1,
+        "exp": "\"c'è una piccola carie. Non è grave\" — there's a small cavity, it isn't serious."
+      },
+      {
+        "q": "Che cosa fa il dentista oggi?",
+        "opts": [
+          "Toglie il dente",
+          "Prescrive un antibiotico",
+          "Fa un'otturazione",
+          "Fissa un altro appuntamento"
+        ],
+        "a": 2,
+        "exp": "\"facciamo un'otturazione oggi stesso\" — we'll do a filling today."
+      },
+      {
+        "q": "Quando deve tornare la signora?",
+        "opts": [
+          "Domani",
+          "Tra due ore",
+          "Tra sei mesi",
+          "Tra un anno"
+        ],
+        "a": 2,
+        "exp": "\"Tra sei mesi torni per un controllo\" — come back in six months for a check-up."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "la carie",
+        "en": "tooth decay / cavity",
+        "opts": [
+          "gum",
+          "tooth decay / cavity",
+          "toothbrush",
+          "filling"
+        ],
+        "a": 1
+      },
+      {
+        "it": "l'otturazione",
+        "en": "filling (of a tooth)",
+        "opts": [
+          "extraction",
+          "filling (of a tooth)",
+          "x-ray",
+          "crown"
+        ],
+        "a": 1
+      },
+      {
+        "it": "il controllo",
+        "en": "check-up",
+        "opts": [
+          "check-up",
+          "prescription",
+          "bill",
+          "treatment"
+        ],
+        "a": 0
+      }
+    ]
+  },
+  {
+    "id": "l15",
+    "title": "Un tubo che perde",
+    "passage": "Pronto, idraulico Ferri? Buongiorno, abito in via Roma 18. Il tubo sotto il termosifone della camera perde acqua da stamattina. Ha chiuso la valvola? Sì, e ho messo un asciugamano per terra. Bene. Vengo oggi pomeriggio verso le tre e cambio la guarnizione. Poi controllo anche gli altri termosifoni. Grazie, la aspetto.",
+    "questions": [
+      {
+        "q": "Dov'è il problema?",
+        "opts": [
+          "In cucina",
+          "Sotto il termosifone della camera",
+          "In bagno",
+          "Nella caldaia"
+        ],
+        "a": 1,
+        "exp": "The caller says: \"Il tubo sotto il termosifone della camera perde acqua\" — the pipe under the bedroom radiator is leaking."
+      },
+      {
+        "q": "Da quando perde acqua?",
+        "opts": [
+          "Da ieri sera",
+          "Da una settimana",
+          "Da stamattina",
+          "Da due giorni"
+        ],
+        "a": 2,
+        "exp": "\"perde acqua da stamattina\" — it has been leaking since this morning."
+      },
+      {
+        "q": "Che cosa ha messo per terra la donna?",
+        "opts": [
+          "Un secchio",
+          "Un asciugamano",
+          "Un tappeto",
+          "Della carta"
+        ],
+        "a": 1,
+        "exp": "\"ho messo un asciugamano per terra\" — I put a towel on the floor."
+      },
+      {
+        "q": "Quando arriva l'idraulico?",
+        "opts": [
+          "Domani mattina",
+          "Stasera alle otto",
+          "Oggi pomeriggio verso le tre",
+          "Subito"
+        ],
+        "a": 2,
+        "exp": "\"Vengo oggi pomeriggio verso le tre\" — I'll come this afternoon around three."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "perdere acqua",
+        "en": "to leak",
+        "opts": [
+          "to run out of water",
+          "to leak",
+          "to boil",
+          "to drip dry"
+        ],
+        "a": 1
+      },
+      {
+        "it": "la valvola",
+        "en": "valve",
+        "opts": [
+          "tap",
+          "valve",
+          "pipe",
+          "boiler"
+        ],
+        "a": 1
+      },
+      {
+        "it": "la guarnizione",
+        "en": "seal / washer",
+        "opts": [
+          "seal / washer",
+          "screw",
+          "radiator",
+          "spanner"
+        ],
+        "a": 0
+      }
+    ]
   }
 ]

@@ -2,7 +2,9 @@
  * How Grammatica is organised: three segments, three cards each, then a short
  * list. Every row is a topic of exercises (the set ids of
  * grammar-exercises.json), optionally with a rule (an id of grammar-rules.json,
- * and the card to start from), or a translation set (translation-sets.json).
+ * and the card to start from) or a step-by-step lesson (an id of lessons.json,
+ * screens/Lesson.jsx), or a translation set (translation-sets.json). `level`:
+ * the first level the topic is for; below it the row waits, faded.
  * Every exercise set and every translation set appears exactly once
  * (checked by `npm test`).
  */
@@ -14,38 +16,42 @@ export const GRAMMAR_SEGMENTS = [
       {
         id: 'presente',
         title: 'Il presente',
-        sample: 'sono · ho · mi chiamo',
+        sample: 'sono · faccio · sto facendo',
         photo: 'in-cucina',
         rows: [
           { title: 'Essere e avere', sets: ['essav-1'], rule: 'presente', from: 2 },
-          { title: 'Presente indicativo', sets: ['pres-1', 'pres-2'], rule: 'presente' },
+          { title: 'Presente indicativo', sets: ['pres-1', 'pres-2'], lesson: 'presente' },
+          { title: 'Sto facendo', sets: [], lesson: 'gerundio', level: 'A2' },
           { title: 'Verbi riflessivi', sets: ['rifl-1'] },
           { title: 'C’è e ci sono', sets: ['cisono-1'] },
           { title: 'Verbi modali', sets: ['modal-1'], rule: 'modali' },
-          { title: 'Negazione', sets: ['neg-1'], rule: 'negazione' },
         ],
       },
       {
         id: 'passato',
         title: 'Il passato',
-        sample: 'ho visto · ero · sono andata',
+        sample: 'ho fatto · facevo · avevo fatto',
         photo: 'dialogo-presentarsi',
         rows: [
-          { title: 'Passato prossimo', sets: ['pp-1', 'pp-2'], rule: 'passato' },
-          { title: 'Imperfetto', sets: ['imp-1'], rule: 'imperfetto' },
-          { title: 'Imperfetto o passato prossimo?', sets: ['imp-2'], rule: 'tempi' },
-          { title: 'Passato prossimo o presente?', sets: ['pp-pres-mix'] },
-          { title: 'Traduci: i tempi', translation: 'tr-tempi' },
+          { title: 'La mappa dei tempi', sets: [], lesson: 'mappa' },
+          { title: 'Passato prossimo', sets: ['pp-1', 'pp-2', 'pp-pres-mix'], lesson: 'passato' },
+          { title: 'Imperfetto', sets: ['imp-1'], lesson: 'imperfetto', level: 'A2' },
+          { title: 'Foto o video?', sets: ['imp-2'], lesson: 'fotovideo', level: 'A2' },
+          { title: 'Trapassato', sets: [], lesson: 'trapassato', level: 'B1' },
+          { title: 'Passato remoto', sets: [], lesson: 'remoto', level: 'B2' },
         ],
       },
       {
         id: 'futuro',
-        title: 'Il futuro e l’imperativo',
-        sample: 'farò · vieni!',
+        title: 'Futuro e desideri',
+        sample: 'farò · farei · che faccia · fai!',
         photo: 'strada',
         rows: [
-          { title: 'Futuro semplice', sets: ['fut-1'], rule: 'futuro' },
-          { title: 'Imperativo', sets: ['imper-1'] },
+          { title: 'Futuro', sets: ['fut-1'], lesson: 'futuro', level: 'A2' },
+          { title: 'Condizionale', sets: [], lesson: 'condizionale', level: 'A2' },
+          { title: 'Congiuntivo', sets: [], lesson: 'congiuntivo', level: 'B1' },
+          { title: 'Se avessi, farei', sets: [], lesson: 'congiuntivo', from: 2, level: 'B2' },
+          { title: 'Imperativo', sets: ['imper-1'], lesson: 'imperativo', level: 'A2' },
         ],
       },
     ],
@@ -71,8 +77,8 @@ export const GRAMMAR_SEGMENTS = [
         photo: 'dialogo-affitto',
         rows: [
           { title: 'A, in, da', sets: ['prep-1'], rule: 'preposizioni' },
-          { title: 'Preposizioni articolate', sets: ['prep-2', 'prepart-1'], rule: 'preposizioni', from: 3 },
-          { title: 'Preposizioni nelle foto', sets: ['prep-visual'], rule: 'preposizioni', from: 3 },
+          { title: 'Preposizioni articolate', sets: ['prep-2', 'prepart-1'], lesson: 'prep' },
+          { title: 'Preposizioni nelle foto', sets: ['prep-visual'], lesson: 'prep', from: 4 },
           { title: 'Traduci: le preposizioni', translation: 'tr-preposizioni' },
         ],
       },
@@ -82,8 +88,8 @@ export const GRAMMAR_SEGMENTS = [
         sample: 'lo · gli · mio · più… di',
         photo: 'famiglia',
         rows: [
-          { title: 'Pronomi diretti', sets: ['pron-1'], rule: 'pronomi' },
-          { title: 'Pronomi indiretti', sets: ['pron-2'], rule: 'pronomi', from: 1 },
+          { title: 'I pronomi, da zero', sets: [], lesson: 'pronomi' },
+          { title: 'Diretti e indiretti', sets: ['pron-1', 'pron-2'], lesson: 'pronomi', from: 1, level: 'A2' },
           { title: 'Possessivi e dimostrativi', sets: ['poss-1'] },
           { title: 'Accordo dell’aggettivo', sets: ['agg-1'] },
           { title: 'Comparativi', sets: ['comp-1'] },
@@ -103,6 +109,7 @@ export const GRAMMAR_SEGMENTS = [
         photo: 'presentarsi',
         rows: [
           { title: 'Parole interrogative', sets: ['inter-1'], rule: 'domande' },
+          { title: 'Negazione', sets: ['neg-1'], rule: 'negazione' },
           { title: 'Abbina le frasi', sets: ['match-1'] },
           { title: 'Domande e risposte', sets: ['match-2'] },
           { title: 'Trova l’errore', sets: ['error-1'] },
@@ -125,6 +132,7 @@ export const GRAMMAR_SEGMENTS = [
         sample: 'dall’inglese all’italiano',
         photo: 'cortesia',
         rows: [
+          { title: 'I tempi', translation: 'tr-tempi' },
           { title: 'Frasi per l’orale', translation: 'tr-orale' },
           { title: 'Frasi per la scrittura', translation: 'tr-scritto' },
           { title: 'Grammatica mista', translation: 'tr-mix' },

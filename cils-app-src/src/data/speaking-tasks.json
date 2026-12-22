@@ -579,5 +579,62 @@
       "Perché…"
     ],
     "model": "Mi piace molto viaggiare, soprattutto nelle città con il mare. In Italia sono già stata a Genova e mi è piaciuta tantissimo. Un posto che vorrei davvero visitare è la Sicilia: mi piacerebbe vedere il mare, mangiare il pesce fresco e visitare i mercati. Vorrei andarci con mio marito la prossima estate. Un giorno andrò anche in Giappone, ma è un viaggio lungo e caro, quindi per ora resto in Italia — per fortuna qui c'è tanto da vedere!"
+  },
+  {
+    "id": "s31",
+    "level": 2,
+    "type": "situation",
+    "topic": "Salute",
+    "title": "At the dentist's",
+    "it": "Dal dentista",
+    "prompt": "You have toothache. At the dentist's, explain where it hurts and since when, answer the dentist's questions and ask about the treatment.",
+    "duration": "1–1.5 minutes",
+    "cue": "Dal dentista: spiega dove ti fa male e da quando, rispondi alle domande, chiedi della cura.",
+    "keyPhrases": [
+      "Ho mal di denti da… giorni.",
+      "Mi fa male qui, in alto / in basso.",
+      "Mi fa male con il freddo / con il caldo.",
+      "È una carie? Serve un'otturazione?",
+      "Farà male?"
+    ],
+    "model": "Buongiorno dottoressa. Ho mal di denti da tre giorni, qui in basso a destra. Mi fa male soprattutto quando bevo qualcosa di freddo, e di notte dormo male. No, non ho la febbre. È una carie? Serve un'otturazione? Farà male? Ah, con l'anestesia non sento niente: meno male! Possiamo farla oggi?"
+  },
+  {
+    "id": "s32",
+    "level": 1,
+    "type": "situation",
+    "topic": "Lavoro & studio",
+    "title": "Signing up for the exam by phone",
+    "it": "Iscriversi all'esame",
+    "prompt": "You call a language centre to sign up for the A2 Italian exam. Say which exam you want and why, ask how to pay and when the exam is, and check that your registration is confirmed.",
+    "duration": "1 minute",
+    "cue": "Al telefono: chiedi di iscriverti all'esame, chiedi come pagare e quando c'è l'esame.",
+    "keyPhrases": [
+      "Vorrei iscrivermi all'esame di livello A2.",
+      "Mi serve per il permesso di soggiorno.",
+      "Come posso pagare la quota?",
+      "Quando c'è l'esame?",
+      "L'iscrizione è confermata?"
+    ],
+    "model": "Buongiorno, vorrei iscrivermi all'esame CILS di livello A2. Mi serve per il permesso di soggiorno. Come posso pagare la quota? Con la carta, va bene. Quando c'è l'esame? Giovedì alle nove, perfetto. Devo portare il passaporto? L'iscrizione è confermata? Grazie mille, arrivederci."
+  },
+  {
+    "id": "s33",
+    "level": 2,
+    "type": "narrate",
+    "topic": "Casa & famiglia",
+    "title": "A problem with the heating",
+    "it": "Un guasto al riscaldamento",
+    "prompt": "Tell the story of a problem with the heating at home: a pipe started leaking. Say what you did, who came to fix it, and how it ended.",
+    "duration": "1.5 minutes",
+    "cue": "Racconta: il tubo del termosifone perdeva acqua. Che cosa hai fatto? Chi è venuto? Come è finita?",
+    "keyPhrases": [
+      "Una sera ho visto che…",
+      "perdeva acqua",
+      "Ho chiuso la valvola e ho chiamato…",
+      "L'idraulico ha cambiato…",
+      "Alla fine…"
+    ],
+    "model": "L'inverno scorso, una sera, ho visto che il tubo sotto il termosifone del soggiorno perdeva acqua. Il pavimento era tutto bagnato! Ho chiuso subito la valvola, ho messo un secchio e ho chiamato un idraulico. È venuto la mattina dopo e ha cambiato un pezzo vecchio. Poi ha sfiatato i termosifoni. Alla fine la casa era di nuovo calda e io ero molto contenta."
   }
 ]

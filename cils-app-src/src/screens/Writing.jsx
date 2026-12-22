@@ -61,6 +61,9 @@ const PHOTO = {
   w27: 'parco',
   w28: 'parco',
   w29: 'stazione',
+  w30: 'classe',
+  w31: 'medico',
+  w32: 'soggiorno',
 };
 const photoFor = (task) => scene(PHOTO[task.id] || 'ufficio');
 

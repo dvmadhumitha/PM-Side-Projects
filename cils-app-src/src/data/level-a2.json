@@ -668,6 +668,56 @@
           "a": 1
         }
       ]
+    },
+    {
+      "id": "a2-let-esame",
+      "type": "E-mail",
+      "title": "La conferma dell’esame",
+      "context": "Leggi l’e-mail del centro d’esame.",
+      "photo": "classe",
+      "text": [
+        "Gentile Signora Rao, abbiamo ricevuto il suo modulo e il pagamento della quota. La sua iscrizione all’esame PLIDA di livello A2 è confermata.",
+        "L’esame è sabato 20 maggio. Le prove scritte cominciano alle 9:30, ma deve arrivare alle 9 per il controllo dei documenti. La prova orale è nel pomeriggio.",
+        "Porti il passaporto e una penna nera. Il telefono va spento e lasciato nell’armadietto. Il risultato arriva per e-mail dopo circa due mesi."
+      ],
+      "questions": [
+        {
+          "q": "Che cosa conferma l’e-mail?",
+          "opts": [
+            "Il risultato dell’esame",
+            "L’iscrizione all’esame",
+            "Un corso di italiano"
+          ],
+          "a": 1
+        },
+        {
+          "q": "A che ora deve arrivare la signora Rao?",
+          "opts": [
+            "Alle 9",
+            "Alle 9:30",
+            "Nel pomeriggio"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Che cosa deve fare con il telefono?",
+          "opts": [
+            "Lasciarlo a casa",
+            "Spegnerlo e lasciarlo nell’armadietto",
+            "Usarlo solo per l’orale"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Come arriva il risultato?",
+          "opts": [
+            "Per posta",
+            "Per telefono",
+            "Per e-mail"
+          ],
+          "a": 2
+        }
+      ]
     }
   ],
   "strutture": [
@@ -1101,6 +1151,23 @@
         "Com’era il tempo e come ti sei sentito"
       ],
       "model": "Ciao Marta! Lo scorso weekend sono andato al lago di Como con due colleghi. Sabato mattina abbiamo preso il treno e siamo arrivati a Varenna alle dieci. Faceva bel tempo, così abbiamo fatto un giro in barca e abbiamo mangiato il pesce in una trattoria. Ero stanco ma molto contento. E tu, che cosa hai fatto?"
+    },
+    {
+      "id": "a2-scr-dentista",
+      "kind": "Messaggio",
+      "title": "Sono stata dal dentista",
+      "photo": "medico",
+      "words": [
+        30,
+        45
+      ],
+      "prompt": "Ieri sei andato/a dal dentista per un mal di denti. Scrivi un messaggio a un amico.",
+      "points": [
+        "Di’ che problema avevi",
+        "Racconta che cosa ha fatto il dentista",
+        "Di’ come stai adesso"
+      ],
+      "model": "Ciao Luca! Ieri avevo un mal di denti terribile e sono andata dal dentista. Avevo una carie e mi ha fatto un’otturazione. Con l’anestesia non ho sentito niente. Adesso sto bene e posso di nuovo mangiare il gelato!"
     }
   ],
   "orale": [
@@ -1145,6 +1212,20 @@
         "Chiedi quanto costa e ringrazia"
       ],
       "model": "Buongiorno. Da due giorni ho il raffreddore e stanotte ho avuto un po’ di febbre. Mi può consigliare qualcosa? Quante volte al giorno devo prenderlo? Prima o dopo i pasti? Va bene, grazie. Quanto costa? Grazie mille, arrivederci."
+    },
+    {
+      "id": "a2-ora-tubo",
+      "kind": "Dialogo",
+      "title": "Un tubo che perde",
+      "photo": "soggiorno",
+      "prompt": "Il tubo sotto il termosifone perde acqua. Telefona all’idraulico (l’esaminatore).",
+      "points": [
+        "Spiega il problema e da quando",
+        "Di’ che cosa hai già fatto",
+        "Chiedi quando può venire",
+        "Dai l’indirizzo e ringrazia"
+      ],
+      "model": "Buongiorno, ho un problema in casa: il tubo sotto il termosifone della cucina perde acqua da stamattina. Ho già chiuso la valvola e ho messo un secchio. Può venire oggi? Alle tre va benissimo. Abito in via Roma 18, al secondo piano. Grazie mille!"
     }
   ]
 }

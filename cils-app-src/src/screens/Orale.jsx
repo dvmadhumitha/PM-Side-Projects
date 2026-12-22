@@ -120,20 +120,23 @@ const PHOTO = {
   'ritardo-lavoro': 'colleghi',
   'scuola-guida': 'strada',
   'colloquio-preferiti': 'aperitivo',
+  dentista: 'dialogo-medico',
+  'iscrizione-esame': 'telefono',
+  riscaldamento: 'soggiorno',
 };
 
 /* ---------- Esaminatore AI: eight photo tiles, each opening a short list ---------- */
 
-// The thirty situations in eight groups of three to five, so no screen scrolls.
+// The thirty-three situations in eight groups of three to five, so no screen scrolls.
 export const EXAMINER_GROUPS = [
   { id: 'te', title: 'Parlare di te', photo: 'presentarsi', ids: ['presentazione', 'colloquio-casa', 'colloquio-tempo', 'colloquio-citta', 'colloquio-preferiti'] },
-  { id: 'salute', title: 'Salute', photo: 'dialogo-medico', ids: ['medico', 'medico-base', 'prenotazione-medico', 'farmacia'] },
+  { id: 'salute', title: 'Salute', photo: 'dialogo-medico', ids: ['medico', 'medico-base', 'prenotazione-medico', 'farmacia', 'dentista'] },
   { id: 'lavoro', title: 'Lavoro', photo: 'colleghi', ids: ['colloquio', 'centro-impiego', 'centro-impiego-cv', 'ritardo-lavoro'] },
-  { id: 'scuola', title: 'Scuola e corsi', photo: 'classe', ids: ['scuola', 'segreteria-corso', 'scuola-guida'] },
+  { id: 'scuola', title: 'Scuola e corsi', photo: 'classe', ids: ['scuola', 'segreteria-corso', 'iscrizione-esame', 'scuola-guida'] },
   { id: 'giro', title: 'In giro', photo: 'stazione', ids: ['stazione', 'autobus-fermata', 'strada', 'info-turista'] },
   { id: 'negozi', title: 'Bar e negozi', photo: 'dialogo-bar', ids: ['bar', 'ristorante', 'mercato', 'negozio'] },
   { id: 'uffici', title: 'Uffici', photo: 'dialogo-comune', ids: ['posta', 'banca', 'telefono'] },
-  { id: 'casa', title: 'Casa', photo: 'dialogo-affitto', ids: ['casa', 'vicino', 'emergenza'] },
+  { id: 'casa', title: 'Casa', photo: 'dialogo-affitto', ids: ['casa', 'vicino', 'riscaldamento', 'emergenza'] },
 ];
 export const EXAMINER_GROUP_BY_ID = Object.fromEntries(EXAMINER_GROUPS.map((g) => [g.id, g]));
 

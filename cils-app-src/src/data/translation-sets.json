@@ -316,6 +316,21 @@
         "en": "How much does it cost and when can I start?",
         "it": "Quanto costa e quando posso cominciare?",
         "note": "two exam-typical questions joined"
+      },
+      {
+        "en": "I'd like to sign up for the A2 Italian exam.",
+        "it": "Vorrei iscrivermi all'esame di italiano di livello A2.",
+        "note": "iscriversi a + l'esame = all'esame"
+      },
+      {
+        "en": "I've had toothache since Monday.",
+        "it": "Ho mal di denti da lunedì.",
+        "note": "da + time for something still going on, with the presente"
+      },
+      {
+        "en": "The heating pipe is leaking: can you come today?",
+        "it": "Il tubo del riscaldamento perde acqua: può venire oggi?",
+        "note": "perdere acqua = to leak; può = polite Lei form"
       }
     ]
   },

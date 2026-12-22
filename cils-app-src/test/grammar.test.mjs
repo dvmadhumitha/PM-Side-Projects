@@ -1,6 +1,7 @@
 // Checks Grammatica's map (src/data/grammar-map.js): every exercise set and every
 // translation set appears exactly once, every rule exists with its starting
-// card, and every card has a photo, three cards per segment, six rows at most.
+// card, every lesson exists with its starting card, and every card has a photo,
+// three cards per segment, six rows at most.
 import { existsSync, readFileSync } from 'node:fs';
 import { GRAMMAR_SEGMENTS } from '../src/data/grammar-map.js';
 
@@ -8,6 +9,7 @@ const read = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}`, im
 const sets = read('grammar-exercises.json').map((set) => set.id);
 const translations = read('translation-sets.json').map((set) => set.id);
 const rules = read('grammar-rules.json');
+const lessons = read('lessons.json');
 
 let failures = 0;
 const check = (ok, message) => {
@@ -30,7 +32,12 @@ for (const segment of GRAMMAR_SEGMENTS) {
         check(translations.includes(row.translation), `${row.title}: no translation set ${row.translation}`);
         continue;
       }
-      check(row.sets && row.sets.length > 0, `${row.title}: no exercise sets`);
+      check((row.sets && row.sets.length > 0) || row.lesson, `${row.title}: no exercise sets and no lesson`);
+      if (row.lesson) {
+        const lesson = lessons[row.lesson];
+        check(Boolean(lesson), `${row.title}: no lesson ${row.lesson}`);
+        if (lesson) check((row.from || 0) < lesson.cards.length, `${row.title}: lesson ${row.lesson} has no card ${row.from}`);
+      }
       for (const id of row.sets || []) {
         usedSets.push(id);
         check(sets.includes(id), `${row.title}: no exercise set ${id}`);

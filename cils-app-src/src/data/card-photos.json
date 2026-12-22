@@ -1004,5 +1004,8 @@
  },
  "ricevere": {
   "img": "cards/pacco.webp"
+ },
+ "il termosifone": {
+  "img": "cards/riscaldamento.webp"
  }
 }

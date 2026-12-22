@@ -827,5 +827,185 @@
         "a": 1
       }
     ]
+  },
+  {
+    "id": "comp-esame",
+    "type": "comprehension",
+    "topic": "Conferma d'iscrizione all'esame",
+    "emoji": "📝",
+    "intro": "Read the email from the exam centre and answer the questions.",
+    "text": "Gentile Signora Rao,\n\nLa ringraziamo per l'iscrizione all'esame CILS di livello A2. Abbiamo ricevuto il modulo e il pagamento della quota.\n\nLe confermiamo i dettagli:\n\n- Data: giovedì 12 giugno\n- Ora: 9:00 (si prega di arrivare alle 8:30)\n- Luogo: Centro linguistico Ponte, aula 3, secondo piano\n- Documento: passaporto o permesso di soggiorno\n\nLa mattina ci sono le prove scritte e l'ascolto. La prova orale è nel pomeriggio, dalle 14:30. Durante l'esame non si possono usare il telefono e il dizionario.\n\nSe non può venire, ci scriva almeno dieci giorni prima.\n\nCordiali saluti,\nLa segreteria",
+    "questions": [
+      {
+        "q": "Per quale esame è iscritta la signora Rao?",
+        "opts": [
+          "CELI di livello B1",
+          "CILS di livello A2",
+          "PLIDA di livello A1",
+          "Un corso di italiano"
+        ],
+        "a": 1
+      },
+      {
+        "q": "A che ora deve arrivare?",
+        "opts": [
+          "Alle 8:00",
+          "Alle 8:30",
+          "Alle 9:00",
+          "Alle 14:30"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Quando c'è la prova orale?",
+        "opts": [
+          "Il giorno dopo",
+          "La mattina alle nove",
+          "Nel pomeriggio",
+          "Venerdì 13 giugno"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Che cosa non si può usare durante l'esame?",
+        "opts": [
+          "Il passaporto",
+          "La penna",
+          "Il dizionario",
+          "Il permesso di soggiorno"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Che cosa deve fare se non può venire?",
+        "opts": [
+          "Telefonare la mattina dell'esame",
+          "Scrivere almeno dieci giorni prima",
+          "Pagare di nuovo la quota",
+          "Andare nell'aula 3"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "comp-dentista",
+    "type": "comprehension",
+    "topic": "Promemoria del dentista",
+    "emoji": "🦷",
+    "intro": "Read the reminder from the dental practice and answer the questions.",
+    "text": "Studio dentistico Sorriso\n\nGentile paziente,\n\nLe ricordiamo l'appuntamento di martedì alle ore 17:30 con la dottoressa Galli per curare la carie con un'otturazione.\n\nLa visita dura circa quaranta minuti. Prima dell'appuntamento si lavi bene i denti. Dopo l'otturazione, per due ore, non mangi cibi molto caldi o molto freddi.\n\nSe il dolore aumenta prima della visita, chiami lo studio: cercheremo un posto prima.\n\nPer spostare l'appuntamento risponda a questo messaggio o telefoni dalle 9 alle 19.\n\nA presto!",
+    "questions": [
+      {
+        "q": "Perché la paziente va dal dentista?",
+        "opts": [
+          "Per una pulizia dei denti",
+          "Per curare una carie",
+          "Per togliere un dente",
+          "Per un controllo di routine"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Quanto dura la visita?",
+        "opts": [
+          "Circa 17 minuti",
+          "Circa 30 minuti",
+          "Circa 40 minuti",
+          "Circa due ore"
+        ],
+        "a": 2
+      },
+      {
+        "q": "Che cosa deve evitare dopo l'otturazione?",
+        "opts": [
+          "Cibi molto caldi o molto freddi",
+          "Lavarsi i denti",
+          "Bere acqua",
+          "Parlare al telefono"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Che cosa può fare se il dolore aumenta?",
+        "opts": [
+          "Aspettare martedì",
+          "Chiamare lo studio",
+          "Cambiare dentista",
+          "Scrivere al medico di base"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Come si sposta l'appuntamento?",
+        "opts": [
+          "Solo di persona",
+          "Rispondendo al messaggio o telefonando",
+          "Solo per email",
+          "Non si può spostare"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "comp-condominio",
+    "type": "comprehension",
+    "topic": "Avviso: lavori al riscaldamento",
+    "emoji": "🔧",
+    "intro": "Read the notice in the hall of the building and answer the questions.",
+    "text": "CONDOMINIO DI VIA ROMA 18\n\nAvviso a tutti i condòmini\n\nMercoledì scorso un tubo del riscaldamento ha perso acqua nella cantina. Per riparare il guasto, l'idraulico deve lavorare sull'impianto centrale.\n\nLunedì prossimo, dalle 8:00 alle 13:00, il riscaldamento sarà spento in tutto il palazzo. L'acqua calda funziona normalmente.\n\nDopo i lavori, se un termosifone non si scalda, bisogna sfiatarlo con l'apposita chiavetta. Chi ha bisogno di aiuto può chiamare l'idraulico: il numero è in portineria.\n\nCi scusiamo per il disagio.\n\nL'amministratore",
+    "questions": [
+      {
+        "q": "Qual è stato il problema?",
+        "opts": [
+          "Un tubo ha perso acqua",
+          "La caldaia si è rotta",
+          "L'ascensore non funzionava",
+          "Mancava la luce"
+        ],
+        "a": 0
+      },
+      {
+        "q": "Quando è spento il riscaldamento?",
+        "opts": [
+          "Tutto il giorno lunedì",
+          "Lunedì mattina, dalle 8 alle 13",
+          "Mercoledì sera",
+          "Per una settimana"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Durante i lavori, l'acqua calda…",
+        "opts": [
+          "non c'è",
+          "funziona normalmente",
+          "c'è solo la sera",
+          "costa di più"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Che cosa si fa se un termosifone non si scalda?",
+        "opts": [
+          "Si chiama l'amministratore",
+          "Si sfiata con la chiavetta",
+          "Si aspetta il giorno dopo",
+          "Si cambia il termosifone"
+        ],
+        "a": 1
+      },
+      {
+        "q": "Dove si trova il numero dell'idraulico?",
+        "opts": [
+          "Sul sito del comune",
+          "In portineria",
+          "Nella cassetta della posta",
+          "In cantina"
+        ],
+        "a": 1
+      }
+    ]
   }
 ]

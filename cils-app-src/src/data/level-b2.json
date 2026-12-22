@@ -212,6 +212,72 @@
           "a": 1
         }
       ]
+    },
+    {
+      "id": "b2-asc-riscaldamento",
+      "type": "Conversazione",
+      "title": "Chi paga il tubo?",
+      "context": "Un’inquilina parla al telefono con la proprietaria dell’appartamento.",
+      "photo": "soggiorno",
+      "lines": [
+        {
+          "s": "A",
+          "it": "Signora Colombo, buongiorno. La chiamo per il tubo del riscaldamento: l’idraulico è venuto stamattina."
+        },
+        {
+          "s": "B",
+          "it": "Ah, bene. E che cosa ha detto? Spero non si tratti di un lavoro enorme."
+        },
+        {
+          "s": "A",
+          "it": "Per fortuna no. Il raccordo era corroso e la guarnizione non teneva più. Li ha sostituiti entrambi e ha controllato tutto l’impianto."
+        },
+        {
+          "s": "B",
+          "it": "Meno male. Immagino che il vicino di sotto non abbia avuto danni."
+        },
+        {
+          "s": "A",
+          "it": "Solo una piccola macchia sul soffitto, che con il tempo dovrebbe asciugarsi. Le ho mandato la fattura per e-mail."
+        },
+        {
+          "s": "B",
+          "it": "Va benissimo. Trattandosi di un pezzo dell’impianto, la riparazione spetta a me: le faccio il bonifico entro venerdì."
+        },
+        {
+          "s": "A",
+          "it": "La ringrazio. E se fosse d’accordo, in primavera farei controllare anche la caldaia, così evitiamo sorprese il prossimo inverno."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Che cosa ha fatto l’idraulico?",
+          "opts": [
+            "Ha sostituito il raccordo e la guarnizione",
+            "Ha cambiato la caldaia",
+            "Ha rimandato il lavoro"
+          ],
+          "a": 0
+        },
+        {
+          "q": "Che conseguenze ci sono per il vicino?",
+          "opts": [
+            "Ha dovuto lasciare la casa",
+            "Ha una piccola macchia sul soffitto",
+            "Nessuna"
+          ],
+          "a": 1
+        },
+        {
+          "q": "Che cosa propone l’inquilina alla fine?",
+          "opts": [
+            "Di cambiare idraulico",
+            "Di dividere la spesa",
+            "Di far controllare la caldaia in primavera"
+          ],
+          "a": 2
+        }
+      ]
     }
   ],
   "lettura": [
@@ -591,6 +657,23 @@
         "Chiudi in modo formale"
       ],
       "model": "Gentile Direzione, mi chiamo Ana Costa e a marzo mi sono iscritta al vostro corso online di italiano commerciale. Vi scrivo per segnalare un problema: delle venti lezioni previste, dieci sono state annullate, spesso senza alcun preavviso. In più occasioni mi sono collegata all’orario stabilito senza trovare l’insegnante. Poiché ho pagato l’intera quota in anticipo, chiedo il rimborso della metà della somma oppure il recupero delle lezioni perse entro l’estate. Resto in attesa di una vostra risposta e porgo distinti saluti. Ana Costa"
+    },
+    {
+      "id": "b2-scr-iscrizione",
+      "kind": "Lettera formale",
+      "title": "Iscrizione all’esame",
+      "photo": "classe",
+      "words": [
+        80,
+        100
+      ],
+      "prompt": "Ti sei iscritto/a all’esame CELI 3 (B2), ma non hai ancora ricevuto la conferma. Scrivi alla segreteria del centro d’esame.",
+      "points": [
+        "Presentati e indica l’esame",
+        "Spiega che cosa hai già fatto",
+        "Chiedi la conferma e le informazioni pratiche"
+      ],
+      "model": "Gentile segreteria, mi chiamo Priya Rao e il 3 marzo ho completato l’iscrizione all’esame CELI 3, livello B2, presso la vostra sede. Ho inviato il modulo online, la copia del passaporto e la ricevuta del bonifico della quota. Tuttavia, a distanza di due settimane, non ho ancora ricevuto la conferma né la convocazione. Vi sarei grata se poteste verificare che la mia iscrizione sia stata registrata correttamente e indicarmi data, orario e aula della prova. Resto a disposizione per qualsiasi chiarimento. Cordiali saluti, Priya Rao"
     }
   ],
   "orale": [
@@ -621,6 +704,20 @@
         "Concludi con la tua posizione"
       ],
       "model": "È una domanda a cui non si può rispondere con un sì o con un no. Da un lato, la tecnologia mi permette di sentire ogni giorno la mia famiglia, che vive lontano: senza le videochiamate mi sentirei molto più solo. Dall’altro, mi capita di vedere amici seduti allo stesso tavolo, ognuno con gli occhi sul proprio schermo. Secondo me il problema non è lo strumento, ma l’uso che se ne fa. Se servisse a organizzare più incontri di persona, anziché a sostituirli, ci avvicinerebbe davvero."
+    },
+    {
+      "id": "b2-ora-dentista",
+      "kind": "Dialogo",
+      "title": "Una cura da decidere",
+      "photo": "medico",
+      "prompt": "Il dentista (l’esaminatore) ti propone di curare subito una carie, ma questa settimana hai molti impegni. Discutete e trovate una soluzione.",
+      "points": [
+        "Descrivi i sintomi con precisione",
+        "Fai domande sulla cura e sui tempi",
+        "Spiega i tuoi impegni",
+        "Accetta una soluzione e ringrazia"
+      ],
+      "model": "Il dolore è cominciato qualche giorno fa: all’inizio lo sentivo solo con il freddo, ora anche di notte. Capisco che sarebbe meglio intervenire subito, ma questa settimana ho una scadenza importante al lavoro. Quanto durerebbe l’otturazione? Se bastasse mezz’ora, potrei venire domani all’ora di pranzo. Va bene, allora facciamo domani alle 13. La ringrazio per la disponibilità."
     }
   ]
 }

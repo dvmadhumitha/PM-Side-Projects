@@ -25,6 +25,7 @@ import './styles/progress.css';
 import './styles/parole.css';
 import './styles/guide.css';
 import './styles/costruisci.css';
+import './styles/lessons.css';
 import { startDayClock } from './shell/daily.js';
 
 startDayClock();

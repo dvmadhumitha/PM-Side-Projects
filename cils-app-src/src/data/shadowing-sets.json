@@ -184,6 +184,18 @@
       {
         "it": "Mi sono fatto male alla caviglia.",
         "en": "I hurt my ankle."
+      },
+      {
+        "it": "Ho mal di denti e vorrei vedere il dentista oggi.",
+        "en": "I have toothache and I'd like to see the dentist today."
+      },
+      {
+        "it": "Per fortuna è bastata un'otturazione.",
+        "en": "Luckily a filling was enough."
+      },
+      {
+        "it": "Il termosifone perde acqua: chiamo subito l'idraulico.",
+        "en": "The radiator is leaking: I'll call the plumber right away."
       }
     ]
   },
@@ -278,6 +290,14 @@
       {
         "it": "Devo familiarizzare con le procedure dello sportello comunale.",
         "en": "I need to get familiar with the procedures at the council office."
+      },
+      {
+        "it": "Ho telefonato al centro linguistico per iscrivermi all'esame.",
+        "en": "I phoned the language centre to sign up for the exam."
+      },
+      {
+        "it": "La segreteria mi ha confermato l'iscrizione per email.",
+        "en": "The office confirmed my registration by email."
       }
     ]
   }

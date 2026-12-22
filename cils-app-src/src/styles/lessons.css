@@ -1,0 +1,468 @@
+/*
+ * Grammatica's step-by-step lessons (screens/Lesson.jsx). A card keeps the
+ * rule card's frame (.gr-rule), so it never scrolls: on short screens the
+ * second example gives way first.
+ */
+
+.im-app .ls-card {
+  gap: 10px;
+}
+
+.im-app .ls-card .ls-h-en {
+  margin-top: -6px;
+}
+
+.im-app .ls-sub {
+  margin: 0;
+  font: 500 15px/1.4 var(--font-ui);
+  color: #33443a;
+}
+
+.im-app .ls-sub .im-en-line,
+.im-app .ls-analogy .im-en-line {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+/* a + il → al */
+.im-app .ls-join {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.im-app .ls-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #ddd7c7;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 21px/1 var(--font-ui);
+}
+
+.im-app .ls-chip b {
+  font-weight: 700;
+}
+
+.im-app .ls-result {
+  border-width: 2px;
+}
+
+.im-app .ls-op {
+  color: #8a948e;
+  font: 500 20px/1 var(--font-ui);
+}
+
+.im-app .ls-row {
+  margin: 0;
+  text-align: center;
+  font: 600 15px/1.45 var(--font-ui);
+  color: #55635a;
+}
+
+.im-app .ls-analogy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid;
+  border-radius: 16px;
+}
+
+.im-app .ls-analogy p {
+  margin: 0;
+  font: 500 15px/1.35 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-analogy-i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+/* il → al, one per line; tapping reads it */
+.im-app .ls-pairs {
+  display: grid;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: #f5f1e7;
+}
+
+.im-app .ls-pair {
+  display: grid;
+  grid-template-columns: minmax(64px, auto) 24px 1fr;
+  align-items: center;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid #e4e0d4;
+  background: none;
+  color: #55635a;
+  font: 600 16px/1.2 var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .ls-pair:last-child {
+  border-bottom: 0;
+}
+
+.im-app .ls-pair > b {
+  color: var(--ink);
+  font: 600 19px/1.2 var(--font-ui);
+}
+
+.im-app .ls-means {
+  display: grid;
+  gap: 6px;
+}
+
+.im-app .ls-mean,
+.im-app .ls-shape {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: #f5f1e7;
+  font: 700 14px/1.2 var(--font-ui);
+}
+
+.im-app .ls-tag {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: #fff;
+  font: 700 15px/1 var(--font-ui);
+}
+
+.im-app .ls-shape > b {
+  font: 700 18px/1 var(--font-ui);
+}
+
+.im-app .ls-shape-w {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+  font: 600 16px/1 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-shape-w span {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* the whole table: every cell reads itself */
+.im-app .ls-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 600 14px/1 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-table thead th {
+  padding: 4px 1px 8px;
+  color: #55635a;
+  font-size: 13px;
+}
+
+.im-app .ls-table tbody th {
+  padding: 3px 4px 3px 0;
+}
+
+.im-app .ls-table .ls-tag {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 14px;
+}
+
+.im-app .ls-table td {
+  border-top: 1px solid #e4e0d4;
+  text-align: center;
+}
+
+.im-app .ls-table td button {
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.im-app .ls-table3 td,
+.im-app .ls-table3 tbody th {
+  padding: 6px 2px;
+  font-size: 15px;
+  text-align: left;
+}
+
+.im-app .ls-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.im-app .ls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border: 2px solid;
+  border-radius: 16px;
+}
+
+.im-app .ls-panel > b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 13px/1.2 var(--font-ui);
+}
+
+.im-app .ls-panel small {
+  font-size: 12px;
+  color: #55635a;
+}
+
+.im-app .ls-panel p {
+  margin: 2px 0 0;
+  font: 500 17px/1.3 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .ls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.im-app .ls-grid div {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #f5f1e7;
+}
+
+.im-app .ls-grid small {
+  display: block;
+  font-size: 13px;
+  color: #55635a;
+}
+
+.im-app .ls-grid b {
+  font: 700 24px/1.2 var(--font-ui);
+}
+
+.im-app .ls-strike {
+  padding: 4px 14px;
+  border-radius: 16px;
+  background: #f5f1e7;
+}
+
+.im-app .ls-strike p {
+  margin: 8px 0;
+  font: 500 19px/1.3 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .ls-strike s {
+  color: #8a948e;
+}
+
+/* the map: when on the line */
+.im-app .ls-map {
+  position: relative;
+  height: 112px;
+  margin: 0 18px;
+}
+
+.im-app .ls-map-when {
+  position: absolute;
+  top: 0;
+  font: 600 12px/1 var(--font-ui);
+  color: #55635a;
+}
+
+.im-app .ls-map-when.start {
+  left: -18px;
+}
+
+.im-app .ls-map-when.mid {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.im-app .ls-map-when.end {
+  right: -18px;
+}
+
+.im-app .ls-map-line {
+  position: absolute;
+  top: 37px;
+  right: -18px;
+  left: -18px;
+  height: 2px;
+  background: #cfc9b8;
+}
+
+.im-app .ls-map-dot,
+.im-app .ls-map-band {
+  position: absolute;
+  top: 30px;
+  transform: translateX(-50%);
+}
+
+.im-app .ls-map-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.im-app .ls-map-band {
+  top: 32px;
+  width: 54px;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.im-app .ls-map-w {
+  position: absolute;
+  top: 56px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 700 12px/1 var(--font-ui);
+}
+
+.im-app .ls-map-w.low {
+  top: 80px;
+}
+
+/* examples */
+.im-app .ls-ex {
+  display: grid;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .ls-ex li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px 9px 14px;
+  border-radius: 14px;
+  background: #f5f1e7;
+  font: 500 18px/1.3 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .ls-ex li > span {
+  flex: 1;
+}
+
+.im-app .ls-ex .im-en-line {
+  display: block;
+  margin-top: 2px;
+  font: 500 13px/1.3 var(--font-ui);
+}
+
+.im-app .ls-say {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #e7f1ec;
+  color: var(--green);
+}
+
+@media (max-height: 780px) {
+  .im-app .ls-card .ls-ex li:nth-child(2) {
+    display: none;
+  }
+}
+
+/* the check */
+.im-app .ls-check {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.im-app .ls-q {
+  margin: 8px 0 0;
+  font: 500 25px/1.35 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .ls-gap {
+  display: inline-block;
+  min-width: 70px;
+  border-bottom: 3px solid;
+  text-align: center;
+  font-weight: 600;
+}
+
+.im-app .ls-why {
+  margin: 0;
+  font: 500 15px/1.4 var(--font-ui);
+  color: #33443a;
+}
+
+.im-app .ls-end {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.im-app .ls-score {
+  margin: 12px 0 0;
+  font: 500 56px/1 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .ls-score span {
+  font-size: 28px;
+}
+
+.im-app .ls-end-go {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Grammatica's rows for a later level */
+.im-app .gr-row.later {
+  opacity: 0.55;
+}
+
+.im-app .gr-level {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #ebe6d8;
+  color: #55635a;
+  font: 800 12px/1 var(--font-ui);
+}

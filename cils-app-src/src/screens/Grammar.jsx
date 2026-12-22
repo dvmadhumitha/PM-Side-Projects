@@ -18,6 +18,9 @@ import translationSets from '../data/translation-sets.json';
 import { En, EnToggle, useEnglish } from '../shell/english.jsx';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { TopicTask } from './GrammarExercises.jsx';
+import LessonTask from './Lesson.jsx';
+import { LESSONS, questionsFor, reached } from '../exams/lessons.js';
+import { useDone } from '../exams/progress.js';
 import TaskScreen from './TaskScreen.jsx';
 import TranslationTask from './Traduci.jsx';
 
@@ -39,7 +42,18 @@ function bestScores() {
 const average = (values) => (values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : 0);
 
 // A row of a card, ready to show: its exercises (as the exercise layer wants them), size and progress.
-function prepareRow(row, best) {
+// A lesson with no exercises of its own counts its check: its questions and its last score.
+function prepareRow(row, best, done = {}, exam = 'cils', level = 'B2') {
+  if (row.lesson && !(row.sets && row.sets.length)) {
+    const lesson = LESSONS[row.lesson];
+    const rec = done[`lesson-${row.lesson}`];
+    return {
+      ...row,
+      count: lesson ? Math.min(5, questionsFor(lesson, exam, level).length) : 0,
+      noun: 'domande',
+      progress: rec && rec.max ? rec.score / rec.max : 0,
+    };
+  }
   if (row.translation) {
     const set = TRANSLATION_BY_ID[row.translation];
     return { ...row, count: set ? set.items.length : 0, progress: best[`trans-${row.translation}`] || 0 };
@@ -108,20 +122,23 @@ export function GrammarHome({ onOpen, onBack }) {
 
 /* ---------- 2. one card: its photo, then a short list ---------- */
 
-export function GrammarCard({ card, onBack }) {
+export function GrammarCard({ card, exam, level, onBack }) {
   // What is open over the card: the rule, the exercises (on top of the rule), a translation set.
   const [rule, setRule] = useState(null);
+  const [lesson, setLesson] = useState(null);
   const [drill, setDrill] = useState(null);
   const [translation, setTranslation] = useState(null);
   const [version, setVersion] = useState(0);
   const best = useMemo(bestScores, [version]);
-  const rows = card.rows.map((row) => prepareRow(row, best));
+  const done = useDone();
+  const rows = card.rows.map((row) => prepareRow(row, best, done, exam, level));
   const drillRows = rows.filter((row) => row.entry);
   const photo = scene(card.photo);
   const refresh = () => setVersion((v) => v + 1);
 
   const openRow = (row) => {
     if (row.translation) setTranslation(row);
+    else if (row.lesson) setLesson(row);
     else if (row.rule) setRule(row);
     else setDrill({ row, set: 0 });
   };
@@ -146,7 +163,11 @@ export function GrammarCard({ card, onBack }) {
       <ul className="gr-list">
         {rows.map((row) => (
           <li key={row.title}>
-            <button type="button" className={`gr-row${row.translation ? ' tr' : ''}`} onClick={() => openRow(row)}>
+            <button
+              type="button"
+              className={`gr-row${row.translation ? ' tr' : ''}${reached(row.level, level) ? '' : ' later'}`}
+              onClick={() => openRow(row)}
+            >
               <span className="gr-row-t">
                 <b>{row.title}</b>
                 <small>
@@ -154,17 +175,22 @@ export function GrammarCard({ card, onBack }) {
                     `${row.count} frasi da tradurre`
                   ) : (
                     <>
-                      {row.rule && <span className="gr-r">Regola · </span>}
+                      {row.lesson && <span className="gr-r">Lezione · </span>}
+                      {!row.lesson && row.rule && <span className="gr-r">Regola · </span>}
                       {row.count} {row.noun}
                     </>
                   )}
                 </small>
               </span>
-              <span
-                className="pv-ring"
-                style={{ '--p': `${Math.round(row.progress * 100)}%` }}
-                aria-label={`${Math.round(row.progress * 100)}%`}
-              />
+              {reached(row.level, level) ? (
+                <span
+                  className="pv-ring"
+                  style={{ '--p': `${Math.round(row.progress * 100)}%` }}
+                  aria-label={`${Math.round(row.progress * 100)}%`}
+                />
+              ) : (
+                <span className="gr-level">{row.level}</span>
+              )}
             </button>
           </li>
         ))}
@@ -178,6 +204,20 @@ export function GrammarCard({ card, onBack }) {
           onPractice={() => setDrill({ row: rule, set: 0 })}
           onClose={() => {
             setRule(null);
+            refresh();
+          }}
+        />
+      )}
+      {lesson && (
+        <LessonTask
+          lessonId={lesson.lesson}
+          from={lesson.from || 0}
+          title={lesson.title}
+          exam={exam}
+          level={reached(lesson.level, level) ? level : lesson.level}
+          onPractice={lesson.sets && lesson.sets.length ? () => setDrill({ row: lesson, set: 0 }) : null}
+          onClose={() => {
+            setLesson(null);
             refresh();
           }}
         />

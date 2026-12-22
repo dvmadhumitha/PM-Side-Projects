@@ -512,5 +512,55 @@
     "scene": "ufficio.webp",
     "accent": "#6A8A5E",
     "opening": "Bene, parliamo un po' di lei. Qual è il suo posto preferito nella città dove vive?"
+  },
+  {
+    "id": "dentista",
+    "label": "Dal Dentista",
+    "en": "At the dentist's",
+    "desc": "Hai mal di denti da qualche giorno. Il dentista ti visita, trova una carie e ti propone un'otturazione.",
+    "examinerRole": "il/la dentista: chiedi dove fa male, da quando e se fa male con il freddo o con il caldo; dopo la visita spiega che c'è una carie e che basta un'otturazione con una piccola anestesia; proponi di farla subito e dai un consiglio per dopo",
+    "userRole": "un paziente con mal di denti",
+    "persona": {
+      "name": "Dott.ssa Galli",
+      "emoji": "🦷"
+    },
+    "you": "Hai mal di denti da tre giorni. Spiega dove ti fa male, rispondi alle domande e chiedi della cura.",
+    "scene": "medico.webp",
+    "accent": "#3E8A6B",
+    "opening": "Buongiorno, si accomodi. Mi dica, che cosa succede?"
+  },
+  {
+    "id": "iscrizione-esame",
+    "lead": "user",
+    "label": "Iscriversi all'Esame",
+    "en": "Signing up for a language exam",
+    "desc": "Telefoni a un centro linguistico per iscriverti a un esame di italiano (CILS, CELI o PLIDA) e ricevere la conferma.",
+    "examinerRole": "l'impiegato/a della segreteria di un centro d'esame: chiedi quale certificazione e quale livello, a che cosa serve, nome e contatti; spiega come pagare la quota; alla fine conferma l'iscrizione con giorno, ora e documento da portare",
+    "userRole": "una persona che vuole iscriversi all'esame di italiano",
+    "persona": {
+      "name": "Laura (segreteria esami)",
+      "emoji": "📝"
+    },
+    "you": "Vuoi iscriverti all'esame di italiano di livello A2. Telefona al centro, fai le tue domande e fatti confermare l'iscrizione.",
+    "scene": "ufficio.webp",
+    "accent": "#2E6B5E",
+    "opening": "Centro linguistico Ponte, buongiorno. Come posso aiutarla?"
+  },
+  {
+    "id": "riscaldamento",
+    "lead": "user",
+    "label": "Il Tubo che Perde",
+    "en": "A leaking heating pipe",
+    "desc": "Il tubo del termosifone perde acqua. Chiami l'idraulico, spieghi il problema e vi mettete d'accordo per la riparazione.",
+    "examinerRole": "l'idraulico/a: chiedi dov'è la perdita e da quando, se la valvola è chiusa e se l'acqua arriva ai vicini; proponi un orario per venire; alla fine spiega che hai cambiato la guarnizione e che il riscaldamento funziona di nuovo",
+    "userRole": "un inquilino con un tubo del riscaldamento che perde",
+    "persona": {
+      "name": "Sig. Ferri (idraulico)",
+      "emoji": "🔧"
+    },
+    "you": "Il tubo sotto il termosifone perde acqua da ieri sera. Telefona all'idraulico, spiega il problema e fissa un orario.",
+    "scene": "soggiorno.webp",
+    "accent": "#B07A3E",
+    "opening": "Pronto, idraulico Ferri. Mi dica."
   }
 ]

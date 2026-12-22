@@ -200,6 +200,21 @@
         "it": "Mi sono sentito/a male stamattina e non sono andato/a al lavoro.",
         "en": "I felt ill this morning and did not go to work.",
         "tense": "passato prossimo"
+      },
+      {
+        "it": "Ho mal di denti da tre giorni. Posso avere un appuntamento dal dentista?",
+        "en": "I've had toothache for three days. Can I have an appointment with the dentist?",
+        "tense": "presente"
+      },
+      {
+        "it": "Mi fa male quando bevo qualcosa di freddo.",
+        "en": "It hurts when I drink something cold.",
+        "tense": "presente"
+      },
+      {
+        "it": "Il dentista ha trovato una carie e mi ha fatto un'otturazione.",
+        "en": "The dentist found a cavity and gave me a filling.",
+        "tense": "passato prossimo"
       }
     ]
   },
@@ -268,6 +283,21 @@
         "it": "Posso prenotare un appuntamento online?",
         "en": "Can I book an appointment online?",
         "tense": "presente"
+      },
+      {
+        "it": "Vorrei iscrivermi all'esame di italiano di livello A2.",
+        "en": "I'd like to sign up for the A2-level Italian exam.",
+        "tense": "condizionale"
+      },
+      {
+        "it": "Come posso pagare la quota d'iscrizione?",
+        "en": "How can I pay the registration fee?",
+        "tense": "presente"
+      },
+      {
+        "it": "Mi potrebbe confermare l'iscrizione per email?",
+        "en": "Could you confirm my registration by email?",
+        "tense": "condizionale"
       }
     ]
   },
@@ -452,6 +482,21 @@
         "it": "Mi trovo bene in questo quartiere — la gente è molto gentile.",
         "en": "I feel comfortable in this neighbourhood — the people are very kind.",
         "tense": "presente"
+      },
+      {
+        "it": "Il tubo del termosifone perde acqua da ieri sera.",
+        "en": "The radiator pipe has been leaking since last night.",
+        "tense": "presente"
+      },
+      {
+        "it": "Ho chiuso la valvola e ho chiamato l'idraulico.",
+        "en": "I closed the valve and called the plumber.",
+        "tense": "passato prossimo"
+      },
+      {
+        "it": "L'idraulico ha cambiato la guarnizione: adesso il riscaldamento funziona.",
+        "en": "The plumber changed the seal: now the heating works.",
+        "tense": "passato prossimo"
       }
     ]
   },

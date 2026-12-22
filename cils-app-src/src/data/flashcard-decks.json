@@ -322,6 +322,36 @@
         "en": "thermometer",
         "ex": "Usa il termometro per misurare la febbre.",
         "pic": "🌡️"
+      },
+      {
+        "it": "il dentista",
+        "en": "dentist",
+        "ex": "Ho un appuntamento dal dentista martedì.",
+        "pic": "🦷"
+      },
+      {
+        "it": "il mal di denti",
+        "en": "toothache",
+        "ex": "Ho mal di denti da tre giorni.",
+        "pic": "😣"
+      },
+      {
+        "it": "la carie",
+        "en": "tooth decay / cavity",
+        "ex": "Il dentista ha trovato una piccola carie.",
+        "pic": "🦷"
+      },
+      {
+        "it": "l'otturazione",
+        "en": "filling (of a tooth)",
+        "ex": "Mi hanno fatto un'otturazione e adesso sto bene.",
+        "pic": "🪥"
+      },
+      {
+        "it": "l'anestesia",
+        "en": "anaesthetic",
+        "ex": "Con l'anestesia non ho sentito niente.",
+        "pic": "💉"
       }
     ]
   },
@@ -915,6 +945,30 @@
         "en": "alone / by oneself",
         "ex": "Vivo da sola in questo appartamento.",
         "pic": "🧍"
+      },
+      {
+        "it": "il termosifone",
+        "en": "radiator",
+        "ex": "Il termosifone del soggiorno non si scalda.",
+        "pic": "♨️"
+      },
+      {
+        "it": "il tubo",
+        "en": "pipe",
+        "ex": "Il tubo sotto il lavandino è vecchio.",
+        "pic": "🔧"
+      },
+      {
+        "it": "la perdita d'acqua",
+        "en": "water leak",
+        "ex": "C'è una perdita d'acqua sotto il termosifone.",
+        "pic": "💧"
+      },
+      {
+        "it": "la valvola",
+        "en": "valve",
+        "ex": "Prima di tutto chiudi la valvola!",
+        "pic": "🚰"
       }
     ]
   },
@@ -3384,6 +3438,36 @@
         "en": "Good luck! — reply: Crepi!",
         "ex": "In bocca al lupo per l'esame! — Crepi il lupo!",
         "pic": "🐺"
+      },
+      {
+        "it": "iscriversi all'esame",
+        "en": "to sign up for the exam",
+        "ex": "Mi sono iscritta all'esame CILS di livello A2.",
+        "pic": "📝"
+      },
+      {
+        "it": "la quota d'iscrizione",
+        "en": "registration fee",
+        "ex": "Ho pagato la quota d'iscrizione con un bonifico.",
+        "pic": "💶"
+      },
+      {
+        "it": "la conferma d'iscrizione",
+        "en": "registration confirmation",
+        "ex": "Ho ricevuto la conferma d'iscrizione per email.",
+        "pic": "✅"
+      },
+      {
+        "it": "la sede d'esame",
+        "en": "exam centre",
+        "ex": "La sede d'esame è vicino alla stazione.",
+        "pic": "🏫"
+      },
+      {
+        "it": "la convocazione",
+        "en": "exam notice (date, time and room)",
+        "ex": "Nella convocazione ci sono la data e l'aula.",
+        "pic": "📨"
       }
     ]
   }

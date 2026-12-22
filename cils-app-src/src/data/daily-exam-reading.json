@@ -1030,5 +1030,263 @@
         "a": 2
       }
     ]
+  },
+  {
+    "id": "r13",
+    "title": "Come iscriversi all'esame",
+    "text": "Iscrizioni all'esame di italiano. Il nostro centro organizza gli esami CILS e PLIDA, dal livello A1 al livello C1. Per iscriversi bisogna compilare il modulo online, allegare la copia di un documento e pagare la quota. Le iscrizioni chiudono un mese prima dell'esame. Dopo il pagamento, ogni candidato riceve una email di conferma. Il giorno dell'esame si deve arrivare trenta minuti prima con un documento valido.",
+    "questions": [
+      {
+        "q": "Quali esami organizza il centro?",
+        "opts": [
+          "Solo il CILS",
+          "Il CILS e il PLIDA",
+          "Il CELI e il PLIDA",
+          "Solo il livello A2"
+        ],
+        "a": 1,
+        "exp": "The text says: \"organizza gli esami CILS e PLIDA\"."
+      },
+      {
+        "q": "Che cosa non serve per iscriversi?",
+        "opts": [
+          "Il modulo online",
+          "La copia di un documento",
+          "Il pagamento della quota",
+          "Una foto"
+        ],
+        "a": 3,
+        "exp": "The text lists the form, a copy of a document and the fee. A photo is not mentioned."
+      },
+      {
+        "q": "Quando chiudono le iscrizioni?",
+        "opts": [
+          "Una settimana prima",
+          "Il giorno dell'esame",
+          "Un mese prima dell'esame",
+          "Dopo il pagamento"
+        ],
+        "a": 2,
+        "exp": "\"Le iscrizioni chiudono un mese prima dell'esame\" — registration closes a month before the exam."
+      },
+      {
+        "q": "A che ora si deve arrivare il giorno dell'esame?",
+        "opts": [
+          "Trenta minuti prima",
+          "All'ora dell'esame",
+          "Un'ora prima",
+          "Quando si vuole"
+        ],
+        "a": 0,
+        "exp": "\"si deve arrivare trenta minuti prima\" — you must arrive thirty minutes early."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "il candidato",
+        "en": "candidate (for an exam)",
+        "opts": [
+          "examiner",
+          "candidate (for an exam)",
+          "teacher",
+          "secretary"
+        ],
+        "a": 1
+      },
+      {
+        "it": "l'iscrizione",
+        "en": "registration / sign-up",
+        "opts": [
+          "registration / sign-up",
+          "written test",
+          "receipt",
+          "timetable"
+        ],
+        "a": 0
+      },
+      {
+        "it": "un documento valido",
+        "en": "a valid ID document",
+        "opts": [
+          "a signed form",
+          "a valid ID document",
+          "a certificate",
+          "a receipt"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "r14",
+    "title": "Lo studio dentistico",
+    "text": "Studio dentistico Sorriso. Siamo aperti dal lunedì al venerdì, dalle 9 alle 19. Per le urgenze, come un forte mal di denti, teniamo libero ogni giorno un posto alle 17:30: telefonate la mattina presto. Curiamo carie, facciamo otturazioni e pulizia dei denti. Consigliamo un controllo ogni sei mesi. Si può pagare con la carta o in contanti e lo studio rilascia sempre la fattura, utile per la dichiarazione dei redditi.",
+    "questions": [
+      {
+        "q": "Quando è chiuso lo studio?",
+        "opts": [
+          "Il lunedì",
+          "Il sabato e la domenica",
+          "Il venerdì pomeriggio",
+          "Mai"
+        ],
+        "a": 1,
+        "exp": "The practice is open \"dal lunedì al venerdì\", so it is closed at the weekend."
+      },
+      {
+        "q": "Che cosa fa lo studio per le urgenze?",
+        "opts": [
+          "Apre anche la notte",
+          "Tiene libero un posto ogni giorno",
+          "Manda il paziente all'ospedale",
+          "Visita solo il sabato"
+        ],
+        "a": 1,
+        "exp": "\"teniamo libero ogni giorno un posto alle 17:30\" — we keep one slot free every day at 17:30."
+      },
+      {
+        "q": "Ogni quanto consiglia un controllo?",
+        "opts": [
+          "Ogni mese",
+          "Ogni anno",
+          "Ogni sei mesi",
+          "Solo quando fa male"
+        ],
+        "a": 2,
+        "exp": "\"Consigliamo un controllo ogni sei mesi\"."
+      },
+      {
+        "q": "Perché è utile la fattura?",
+        "opts": [
+          "Per avere uno sconto",
+          "Per la dichiarazione dei redditi",
+          "Per prenotare online",
+          "Per entrare in ospedale"
+        ],
+        "a": 1,
+        "exp": "\"utile per la dichiarazione dei redditi\" — useful for your tax return."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "l'urgenza",
+        "en": "emergency / urgent case",
+        "opts": [
+          "appointment",
+          "emergency / urgent case",
+          "waiting room",
+          "cleaning"
+        ],
+        "a": 1
+      },
+      {
+        "it": "la pulizia dei denti",
+        "en": "teeth cleaning",
+        "opts": [
+          "teeth cleaning",
+          "toothpaste",
+          "dental floss",
+          "tooth extraction"
+        ],
+        "a": 0
+      },
+      {
+        "it": "la dichiarazione dei redditi",
+        "en": "tax return",
+        "opts": [
+          "bank statement",
+          "tax return",
+          "pay slip",
+          "receipt"
+        ],
+        "a": 1
+      }
+    ]
+  },
+  {
+    "id": "r15",
+    "title": "Il riscaldamento non funziona",
+    "text": "Cara Giulia, ti scrivo dal mio appartamento gelato! Domenica il tubo del termosifone del soggiorno ha cominciato a perdere acqua. Ho chiuso la valvola, ma così in casa non c'era più riscaldamento. Lunedì è venuto l'idraulico: ha cambiato la guarnizione e ha sfiatato tutti i termosifoni. Adesso funziona tutto e la casa è di nuovo calda. Il padrone di casa ha pagato la fattura. Vieni a cena sabato? Un abbraccio, Priya",
+    "questions": [
+      {
+        "q": "Che cosa è successo domenica?",
+        "opts": [
+          "Si è rotta la caldaia",
+          "Un tubo ha cominciato a perdere acqua",
+          "È mancata la luce",
+          "Il termosifone è caduto"
+        ],
+        "a": 1,
+        "exp": "\"il tubo del termosifone del soggiorno ha cominciato a perdere acqua\"."
+      },
+      {
+        "q": "Perché in casa faceva freddo?",
+        "opts": [
+          "Perché Priya ha chiuso la valvola",
+          "Perché era estate",
+          "Perché la finestra era aperta",
+          "Perché non pagava le bollette"
+        ],
+        "a": 0,
+        "exp": "After closing the valve (\"Ho chiuso la valvola\") there was no more heating in the flat."
+      },
+      {
+        "q": "Che cosa ha fatto l'idraulico?",
+        "opts": [
+          "Ha cambiato il termosifone",
+          "Ha cambiato la guarnizione e sfiatato i termosifoni",
+          "Ha solo controllato",
+          "Ha chiamato un collega"
+        ],
+        "a": 1,
+        "exp": "\"ha cambiato la guarnizione e ha sfiatato tutti i termosifoni\"."
+      },
+      {
+        "q": "Chi ha pagato la fattura?",
+        "opts": [
+          "Priya",
+          "Giulia",
+          "Il padrone di casa",
+          "Il vicino"
+        ],
+        "a": 2,
+        "exp": "\"Il padrone di casa ha pagato la fattura\" — the landlord paid the invoice."
+      }
+    ],
+    "vocab": [
+      {
+        "it": "gelato (detto di una casa)",
+        "en": "freezing cold",
+        "opts": [
+          "freezing cold",
+          "damp",
+          "dark",
+          "empty"
+        ],
+        "a": 0
+      },
+      {
+        "it": "sfiatare il termosifone",
+        "en": "to bleed the radiator",
+        "opts": [
+          "to switch off the radiator",
+          "to bleed the radiator",
+          "to paint the radiator",
+          "to replace the radiator"
+        ],
+        "a": 1
+      },
+      {
+        "it": "il padrone di casa",
+        "en": "landlord",
+        "opts": [
+          "neighbour",
+          "landlord",
+          "building manager",
+          "plumber"
+        ],
+        "a": 1
+      }
+    ]
   }
 ]

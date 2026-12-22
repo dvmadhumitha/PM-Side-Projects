@@ -1,3911 +1,1943 @@
 {
- "levels": [
-  {
-   "level": "A1",
-   "units": [
-    {
-     "id": "a1-bar",
-     "title": "Al bar",
-     "en": "At the café",
-     "photo": "dialogo-bar",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a coffee",
-        "it": "un caffè",
-        "tiles": [
-         "un",
-         "caffè"
-        ],
-        "trap": "una",
-        "why": "caffè is masculine: un caffè."
-       },
-       "sentence": {
-        "en": "I’d like a coffee, please.",
-        "it": "Vorrei un caffè, per favore.",
-        "tiles": [
-         "vorrei",
-         "@",
-         "per",
-         "favore"
-        ],
-        "trap": "voglio",
-        "why": "I’d like = vorrei, the polite way to ask. Voglio is I want.",
-        "also": [
-         "Per favore, vorrei un caffè."
-        ]
-       },
-       "own": {
-        "en": "I’d like a coffee and a croissant, please.",
-        "it": "Vorrei un caffè e un cornetto, per favore.",
-        "why": "cornetto is masculine too: un cornetto. In Milan it is often una brioche.",
-        "also": [
-         "Vorrei un caffè e una brioche, per favore.",
-         "Per favore, vorrei un caffè e un cornetto.",
-         "Per favore, vorrei un caffè e una brioche."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "still water",
-        "it": "acqua naturale",
-        "tiles": [
-         "acqua",
-         "naturale"
-        ],
-        "trap": "frizzante",
-        "why": "naturale = still; frizzante = sparkling."
-       },
-       "sentence": {
-        "en": "For me, still water, thanks.",
-        "it": "Per me acqua naturale, grazie.",
-        "tiles": [
-         "per",
-         "me",
-         "@",
-         "grazie"
-        ],
-        "trap": "mi",
-        "why": "After per, use me: per me = for me.",
-        "also": [
-         "Acqua naturale per me, grazie."
-        ]
-       },
-       "own": {
-        "en": "For me a coffee and still water, thanks.",
-        "it": "Per me un caffè e acqua naturale, grazie.",
-        "why": "Per me… is the easy way to order.",
-        "also": [
-         "Per me un caffè e un’acqua naturale, grazie.",
-         "Per me un caffè e dell’acqua naturale, grazie.",
-         "Un caffè e acqua naturale per me, grazie."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "how much is",
-        "it": "quanto costa",
-        "tiles": [
-         "quanto",
-         "costa"
-        ],
-        "trap": "costi",
-        "why": "It costs: costa. Costi is you cost."
-       },
-       "sentence": {
-        "en": "How much is a cappuccino?",
-        "it": "Quanto costa un cappuccino?",
-        "tiles": [
-         "@",
-         "un",
-         "cappuccino"
-        ],
-        "trap": "uno",
-        "why": "un cappuccino: uno only before s + consonant, z, gn, ps.",
-        "also": [
-         "Un cappuccino quanto costa?"
-        ]
-       },
-       "own": {
-        "en": "How much are two cappuccinos?",
-        "it": "Quanto costano due cappuccini?",
-        "why": "More than one: costano, and cappuccino becomes cappuccini.",
-        "also": [
-         "Quanto costano 2 cappuccini?",
-         "Due cappuccini quanto costano?"
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "the bill",
-        "it": "il conto",
-        "tiles": [
-         "il",
-         "conto"
-        ],
-        "trap": "lo",
-        "why": "il conto: lo only before s + consonant, z, gn, ps."
-       },
-       "sentence": {
-        "en": "The bill, please.",
-        "it": "Il conto, per favore.",
-        "tiles": [
-         "@",
-         "per",
-         "favore"
-        ],
-        "trap": "prego",
-        "why": "per favore = please, when you ask. Prego = you’re welcome.",
-        "also": [
-         "Per favore, il conto."
-        ]
-       },
-       "own": {
-        "en": "The bill, please. Can I pay by card?",
-        "it": "Il conto, per favore. Posso pagare con la carta?",
-        "why": "posso + infinitive: posso pagare.",
-        "also": [
-         "Il conto, per favore. Posso pagare con carta?",
-         "Il conto, per favore. Posso pagare con la carta di credito?",
-         "Il conto, per favore. Si può pagare con la carta?",
-         "Il conto, per favore. Posso pagare col bancomat?",
-         "Il conto, per favore. Posso pagare con il bancomat?"
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a1-presentarsi",
-     "title": "Presentarsi",
-     "en": "Introducing yourself",
-     "photo": "presentarsi",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "my name is",
-        "it": "mi chiamo",
-        "tiles": [
-         "mi",
-         "chiamo"
-        ],
-        "trap": "ti",
-        "why": "mi chiamo = my name is (I call myself). Ti chiami = your name is."
-       },
-       "sentence": {
-        "en": "Hi, my name is {nome}.",
-        "it": "Ciao, mi chiamo {nome}.",
-        "tiles": [
-         "ciao",
-         "@",
-         "{nome}"
-        ],
-        "trap": "buonanotte",
-        "why": "Ciao = hi, and bye. Buonanotte = good night."
-       },
-       "own": {
-        "en": "My name is {nome} and I live in Milan.",
-        "it": "Mi chiamo {nome} e abito a Milano.",
-        "why": "a + city: abito a Milano.",
-        "also": [
-         "Mi chiamo {nome} e vivo a Milano.",
-         "Mi chiamo {nome} e io abito a Milano."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I come from",
-        "it": "vengo da",
-        "tiles": [
-         "vengo",
-         "da"
-        ],
-        "trap": "di",
-        "why": "vengo da + place = I come from."
-       },
-       "sentence": {
-        "en": "I come from London, in England.",
-        "it": "Vengo da Londra, in Inghilterra.",
-        "tiles": [
-         "@",
-         "Londra",
-         "in",
-         "Inghilterra"
-        ],
-        "trap": "a",
-        "why": "in + country: in Inghilterra. Cities take a."
-       },
-       "own": {
-        "en": "I come from London, but now I live in Milan.",
-        "it": "Vengo da Londra, ma adesso abito a Milano.",
-        "why": "a + city: a Milano. Countries take in.",
-        "also": [
-         "Vengo da Londra, ma ora abito a Milano.",
-         "Vengo da Londra, ma adesso vivo a Milano.",
-         "Vengo da Londra, ma ora vivo a Milano."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I’m thirty",
-        "it": "ho trent’anni",
-        "tiles": [
-         "ho",
-         "trent’anni"
-        ],
-        "trap": "sono",
-        "why": "Age uses avere: ho trent’anni (I have thirty years)."
-       },
-       "sentence": {
-        "en": "I’m thirty and I work in an office.",
-        "it": "Ho trent’anni e lavoro in un ufficio.",
-        "tiles": [
-         "@",
-         "e",
-         "lavoro",
-         "in",
-         "un",
-         "ufficio"
-        ],
-        "trap": "uno",
-        "why": "un before a vowel: un ufficio.",
-        "also": [
-         "Lavoro in un ufficio e ho trent’anni."
-        ]
-       },
-       "own": {
-        "en": "My sister is twenty-five.",
-        "it": "Mia sorella ha venticinque anni.",
-        "why": "Age with avere: ha venticinque anni. No article before mia sorella.",
-        "also": [
-         "Mia sorella ha 25 anni."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I speak a little",
-        "it": "parlo un po’",
-        "tiles": [
-         "parlo",
-         "un",
-         "po’"
-        ],
-        "trap": "parla",
-        "why": "io → parlo. Parla is he or she speaks."
-       },
-       "sentence": {
-        "en": "I speak a little Italian.",
-        "it": "Parlo un po’ di italiano.",
-        "tiles": [
-         "@",
-         "di",
-         "italiano"
-        ],
-        "trap": "italiana",
-        "why": "The language is l’italiano: un po’ di italiano."
-       },
-       "own": {
-        "en": "I speak English and a little Italian.",
-        "it": "Parlo inglese e un po’ di italiano.",
-        "why": "Languages are lowercase in Italian: inglese, italiano.",
-        "also": [
-         "Parlo l’inglese e un po’ di italiano.",
-         "Parlo inglese e un po’ d’italiano.",
-         "Parlo l’inglese e un po’ d’italiano."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a1-famiglia",
-     "title": "La famiglia",
-     "en": "Family",
-     "photo": "famiglia",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "my brother",
-        "it": "mio fratello",
-        "tiles": [
-         "mio",
-         "fratello"
-        ],
-        "trap": "il",
-        "why": "No article with mio and one family member: mio fratello."
-       },
-       "sentence": {
-        "en": "My brother lives in Rome.",
-        "it": "Mio fratello abita a Roma.",
-        "tiles": [
-         "@",
-         "abita",
-         "a",
-         "Roma"
-        ],
-        "trap": "in",
-        "why": "a + city: a Roma.",
-        "also": [
-         "A Roma abita mio fratello."
-        ]
-       },
-       "own": {
-        "en": "My brother and my sister live in Rome.",
-        "it": "Mio fratello e mia sorella abitano a Roma.",
-        "why": "Two people: abitano.",
-        "also": [
-         "Mio fratello e mia sorella vivono a Roma."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "two children",
-        "it": "due figli",
-        "tiles": [
-         "due",
-         "figli"
-        ],
-        "trap": "figlio",
-        "why": "Two: figli, the plural."
-       },
-       "sentence": {
-        "en": "We have two children, a boy and a girl.",
-        "it": "Abbiamo due figli, un maschio e una femmina.",
-        "tiles": [
-         "abbiamo",
-         "@",
-         "un",
-         "maschio",
-         "e",
-         "una",
-         "femmina"
-        ],
-        "trap": "avete",
-        "why": "noi → abbiamo. Avete is you (plural) have.",
-        "also": [
-         "Abbiamo due figli, una femmina e un maschio."
-        ]
-       },
-       "own": {
-        "en": "Our children are eight and ten.",
-        "it": "I nostri figli hanno otto e dieci anni.",
-        "why": "Plural family words keep the article: i nostri figli. Age uses avere.",
-        "also": [
-         "I nostri figli hanno 8 e 10 anni.",
-         "I nostri bambini hanno otto e dieci anni."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "my parents",
-        "it": "i miei genitori",
-        "tiles": [
-         "i",
-         "miei",
-         "genitori"
-        ],
-        "trap": "mie",
-        "why": "genitori is masculine plural: i miei."
-       },
-       "sentence": {
-        "en": "My parents are very kind.",
-        "it": "I miei genitori sono molto gentili.",
-        "tiles": [
-         "@",
-         "sono",
-         "molto",
-         "gentili"
-        ],
-        "trap": "gentile",
-        "why": "Two people: gentili, the plural."
-       },
-       "own": {
-        "en": "My parents are coming to Milan in May.",
-        "it": "I miei genitori vengono a Milano a maggio.",
-        "why": "Months are lowercase: a maggio.",
-        "also": [
-         "I miei genitori vengono a Milano in maggio.",
-         "A maggio i miei genitori vengono a Milano.",
-         "I miei genitori verranno a Milano a maggio.",
-         "A maggio i miei genitori verranno a Milano."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "an older sister",
-        "it": "una sorella più grande",
-        "tiles": [
-         "una",
-         "sorella",
-         "più",
-         "grande"
-        ],
-        "trap": "grandi",
-        "why": "One sister: grande, the singular."
-       },
-       "sentence": {
-        "en": "I have an older sister and a younger brother.",
-        "it": "Ho una sorella più grande e un fratello più piccolo.",
-        "tiles": [
-         "ho",
-         "@",
-         "e",
-         "un",
-         "fratello",
-         "più",
-         "piccolo"
-        ],
-        "trap": "piccola",
-        "why": "fratello is masculine: più piccolo.",
-        "also": [
-         "Ho un fratello più piccolo e una sorella più grande."
-        ]
-       },
-       "own": {
-        "en": "My older sister is a teacher.",
-        "it": "Mia sorella più grande fa l’insegnante.",
-        "why": "A job: fa l’insegnante, or è insegnante.",
-        "also": [
-         "Mia sorella più grande è insegnante.",
-         "Mia sorella più grande è un’insegnante.",
-         "Mia sorella maggiore fa l’insegnante.",
-         "Mia sorella maggiore è insegnante.",
-         "Mia sorella più grande fa la maestra.",
-         "Mia sorella più grande è maestra.",
-         "Mia sorella maggiore fa la maestra."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a1-citta",
-     "title": "In città",
-     "en": "In town",
-     "photo": "duomo",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "the station",
-        "it": "la stazione",
-        "tiles": [
-         "la",
-         "stazione"
-        ],
-        "trap": "il",
-        "why": "stazione is feminine: la stazione."
-       },
-       "sentence": {
-        "en": "Excuse me, where is the station?",
-        "it": "Scusi, dov’è la stazione?",
-        "tiles": [
-         "scusi",
-         "dov’è",
-         "@"
-        ],
-        "trap": "dove",
-        "why": "dov’è = dove è, where is.",
-        "also": [
-         "Dov’è la stazione, scusi?"
-        ]
-       },
-       "own": {
-        "en": "Excuse me, where is the metro?",
-        "it": "Scusi, dov’è la metropolitana?",
-        "why": "la metropolitana, or la metro for short.",
-        "also": [
-         "Scusi, dov’è la metro?",
-         "Mi scusi, dov’è la metropolitana?",
-         "Mi scusi, dov’è la metro?",
-         "Scusa, dov’è la metro?",
-         "Scusa, dov’è la metropolitana?",
-         "Dov’è la metro, scusi?",
-         "Dov’è la metropolitana, scusi?"
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "on the right",
-        "it": "a destra",
-        "tiles": [
-         "a",
-         "destra"
-        ],
-        "trap": "sinistra",
-        "why": "destra = right; sinistra = left."
-       },
-       "sentence": {
-        "en": "The bank is on the right.",
-        "it": "La banca è a destra.",
-        "tiles": [
-         "la",
-         "banca",
-         "è",
-         "@"
-        ],
-        "trap": "e",
-        "why": "è, with the accent, = is. e = and."
-       },
-       "own": {
-        "en": "The bank is on the left, after the bar.",
-        "it": "La banca è a sinistra, dopo il bar.",
-        "why": "sinistra = left; dopo = after.",
-        "also": [
-         "La banca è sulla sinistra, dopo il bar."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "near here",
-        "it": "qui vicino",
-        "tiles": [
-         "qui",
-         "vicino"
-        ],
-        "trap": "lontano",
-        "why": "vicino = near; lontano = far."
-       },
-       "sentence": {
-        "en": "Is there a pharmacy near here?",
-        "it": "C’è una farmacia qui vicino?",
-        "tiles": [
-         "c’è",
-         "una",
-         "farmacia",
-         "@"
-        ],
-        "trap": "ci sono",
-        "why": "One pharmacy: c’è. Ci sono is for more than one.",
-        "also": [
-         "Qui vicino c’è una farmacia?"
-        ]
-       },
-       "own": {
-        "en": "Are there any restaurants near here?",
-        "it": "Ci sono dei ristoranti qui vicino?",
-        "why": "More than one: ci sono.",
-        "also": [
-         "Ci sono ristoranti qui vicino?",
-         "Ci sono dei ristoranti qua vicino?",
-         "Ci sono ristoranti qua vicino?",
-         "Qui vicino ci sono dei ristoranti?",
-         "Qui vicino ci sono ristoranti?"
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a ticket",
-        "it": "un biglietto",
-        "tiles": [
-         "un",
-         "biglietto"
-        ],
-        "trap": "una",
-        "why": "biglietto is masculine: un biglietto."
-       },
-       "sentence": {
-        "en": "A ticket for the metro, please.",
-        "it": "Un biglietto per la metro, per favore.",
-        "tiles": [
-         "@",
-         "per",
-         "la",
-         "metro",
-         "per",
-         "favore"
-        ],
-        "trap": "il",
-        "why": "metro is feminine: la metro.",
-        "also": [
-         "Per favore, un biglietto per la metro."
-        ]
-       },
-       "own": {
-        "en": "Two tickets for Florence, please.",
-        "it": "Due biglietti per Firenze, per favore.",
-        "why": "Two: biglietti. No article before a city.",
-        "also": [
-         "2 biglietti per Firenze, per favore.",
-         "Per favore, due biglietti per Firenze."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a1-casa",
-     "title": "A casa",
-     "en": "At home",
-     "photo": "soggiorno",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a big kitchen",
-        "it": "una cucina grande",
-        "tiles": [
-         "una",
-         "cucina",
-         "grande"
-        ],
-        "trap": "un",
-        "why": "cucina is feminine: una cucina.",
-        "also": [
-         "una grande cucina"
-        ]
-       },
-       "sentence": {
-        "en": "My flat has a big kitchen.",
-        "it": "Il mio appartamento ha una cucina grande.",
-        "tiles": [
-         "il",
-         "mio",
-         "appartamento",
-         "ha",
-         "@"
-        ],
-        "trap": "è",
-        "why": "ha = has; è = is."
-       },
-       "own": {
-        "en": "My flat has two bedrooms and a big kitchen.",
-        "it": "Il mio appartamento ha due camere da letto e una cucina grande.",
-        "why": "bedroom = camera da letto; two: camere.",
-        "also": [
-         "Il mio appartamento ha due camere e una cucina grande.",
-         "Il mio appartamento ha due camere da letto e una grande cucina.",
-         "Il mio appartamento ha due camere e una grande cucina."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "on the third floor",
-        "it": "al terzo piano",
-        "tiles": [
-         "al",
-         "terzo",
-         "piano"
-        ],
-        "trap": "a",
-        "why": "a + il = al: al terzo piano."
-       },
-       "sentence": {
-        "en": "I live on the third floor, without a lift.",
-        "it": "Abito al terzo piano, senza ascensore.",
-        "tiles": [
-         "abito",
-         "@",
-         "senza",
-         "ascensore"
-        ],
-        "trap": "abita",
-        "why": "io → abito. Abita is he or she lives."
-       },
-       "own": {
-        "en": "We live on the second floor, with a lift.",
-        "it": "Abitiamo al secondo piano, con l’ascensore.",
-        "why": "noi → abitiamo.",
-        "also": [
-         "Abitiamo al secondo piano, con ascensore.",
-         "Viviamo al secondo piano, con l’ascensore.",
-         "Viviamo al secondo piano, con ascensore."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "in the living room",
-        "it": "in soggiorno",
-        "tiles": [
-         "in",
-         "soggiorno"
-        ],
-        "trap": "a",
-        "why": "Rooms take in: in soggiorno, in cucina."
-       },
-       "sentence": {
-        "en": "The TV is in the living room.",
-        "it": "La televisione è in soggiorno.",
-        "tiles": [
-         "la",
-         "televisione",
-         "è",
-         "@"
-        ],
-        "trap": "il",
-        "why": "televisione is feminine: la televisione."
-       },
-       "own": {
-        "en": "The sofa is in the living room and the table is in the kitchen.",
-        "it": "Il divano è in soggiorno e il tavolo è in cucina.",
-        "why": "in + room: in soggiorno, in cucina.",
-        "also": [
-         "Il divano è in soggiorno e il tavolo in cucina.",
-         "Il divano è nel soggiorno e il tavolo è nella cucina.",
-         "Il divano è in salotto e il tavolo è in cucina.",
-         "Il divano è in salotto e il tavolo in cucina."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a quiet street",
-        "it": "una strada tranquilla",
-        "tiles": [
-         "una",
-         "strada",
-         "tranquilla"
-        ],
-        "trap": "tranquillo",
-        "why": "strada is feminine: tranquilla."
-       },
-       "sentence": {
-        "en": "The house is on a quiet street.",
-        "it": "La casa è in una strada tranquilla.",
-        "tiles": [
-         "la",
-         "casa",
-         "è",
-         "in",
-         "@"
-        ],
-        "trap": "a",
-        "why": "in una strada = on a street."
-       },
-       "own": {
-        "en": "My house is small but quiet.",
-        "it": "La mia casa è piccola ma tranquilla.",
-        "why": "casa is feminine: piccola, tranquilla.",
-        "also": [
-         "Casa mia è piccola ma tranquilla."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a1-mercato",
-     "title": "Al mercato",
-     "en": "At the market",
-     "photo": "mercato",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a kilo of apples",
-        "it": "un chilo di mele",
-        "tiles": [
-         "un",
-         "chilo",
-         "di",
-         "mele"
-        ],
-        "trap": "delle",
-        "why": "un chilo di + the plural: un chilo di mele."
-       },
-       "sentence": {
-        "en": "I’d like a kilo of apples, please.",
-        "it": "Vorrei un chilo di mele, per favore.",
-        "tiles": [
-         "vorrei",
-         "@",
-         "per",
-         "favore"
-        ],
-        "trap": "vuole",
-        "why": "I’d like = vorrei.",
-        "also": [
-         "Per favore, vorrei un chilo di mele."
-        ]
-       },
-       "own": {
-        "en": "I’d like half a kilo of tomatoes.",
-        "it": "Vorrei mezzo chilo di pomodori.",
-        "why": "half a kilo = mezzo chilo.",
-        "also": [
-         "Vorrei mezzo chilo di pomodori, per favore.",
-         "Vorrei mezzo kg di pomodori.",
-         "Vorrei 500 grammi di pomodori."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "how much are",
-        "it": "quanto costano",
-        "tiles": [
-         "quanto",
-         "costano"
-        ],
-        "trap": "costa",
-        "why": "More than one thing: costano."
-       },
-       "sentence": {
-        "en": "How much are the strawberries?",
-        "it": "Quanto costano le fragole?",
-        "tiles": [
-         "@",
-         "le",
-         "fragole"
-        ],
-        "trap": "i",
-        "why": "fragole is feminine plural: le fragole.",
-        "also": [
-         "Le fragole quanto costano?"
-        ]
-       },
-       "own": {
-        "en": "How much are the oranges and the lemons?",
-        "it": "Quanto costano le arance e i limoni?",
-        "why": "le arance is feminine, i limoni masculine.",
-        "also": [
-         "Le arance e i limoni quanto costano?"
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "very fresh",
-        "it": "molto fresco",
-        "tiles": [
-         "molto",
-         "fresco"
-        ],
-        "trap": "molta",
-        "why": "molto before an adjective never changes."
-       },
-       "sentence": {
-        "en": "The fish is very fresh today.",
-        "it": "Il pesce è molto fresco oggi.",
-        "tiles": [
-         "il",
-         "pesce",
-         "è",
-         "@",
-         "oggi"
-        ],
-        "trap": "e",
-        "why": "è, with the accent, = is. e = and.",
-        "also": [
-         "Oggi il pesce è molto fresco."
-        ]
-       },
-       "own": {
-        "en": "The vegetables are very fresh today.",
-        "it": "Oggi la verdura è molto fresca.",
-        "why": "la verdura is feminine: fresca.",
-        "also": [
-         "La verdura è molto fresca oggi.",
-         "Le verdure sono molto fresche oggi.",
-         "Oggi le verdure sono molto fresche."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "that’s all",
-        "it": "basta così",
-        "tiles": [
-         "basta",
-         "così"
-        ],
-        "trap": "troppo",
-        "why": "basta così = that’s all, nothing else."
-       },
-       "sentence": {
-        "en": "No, thanks, that’s all.",
-        "it": "No, grazie, basta così.",
-        "tiles": [
-         "no",
-         "grazie",
-         "@"
-        ],
-        "trap": "prego",
-        "why": "grazie = thank you; prego = you’re welcome.",
-        "also": [
-         "No, basta così, grazie."
-        ]
-       },
-       "own": {
-        "en": "That’s all, thanks. How much is it?",
-        "it": "Basta così, grazie. Quanto costa?",
-        "why": "Quant’è? or Quanto costa? = how much is it?",
-        "also": [
-         "Basta così, grazie. Quant’è?",
-         "Basta così, grazie. Quanto viene?",
-         "Basta così, grazie. Quanto fa?",
-         "Basta così, grazie. Quanto le devo?",
-         "Basta così, grazie. Quanto pago?"
-        ]
-       }
-      }
-     ]
-    }
-   ]
+ "situations": {
+  "iscrizione": {
+   "title": "Iscrizione all'esame",
+   "en": "Signing up for the exam",
+   "photo": "telefono"
   },
-  {
-   "level": "A2",
-   "units": [
-    {
-     "id": "a2-medico",
-     "title": "Dal medico",
-     "en": "At the doctor’s",
-     "photo": "medico",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "to make an appointment",
-        "it": "prendere un appuntamento",
-        "tiles": [
-         "prendere",
-         "un",
-         "appuntamento"
-        ],
-        "trap": "uno",
-        "why": "un before a vowel: un appuntamento."
-       },
-       "sentence": {
-        "en": "I’d like to make an appointment with the doctor.",
-        "it": "Vorrei prendere un appuntamento con il medico.",
-        "tiles": [
-         "vorrei",
-         "@",
-         "con",
-         "il",
-         "medico"
-        ],
-        "trap": "voglio",
-        "why": "I’d like = vorrei, the polite form. Voglio is I want."
-       },
-       "own": {
-        "en": "Yesterday I made an appointment with the doctor.",
-        "it": "Ieri ho preso un appuntamento con il medico.",
-        "why": "prendere → preso: ho preso.",
-        "also": [
-         "Ho preso un appuntamento con il medico ieri.",
-         "Ieri ho preso un appuntamento col medico.",
-         "Ieri ho preso un appuntamento dal medico.",
-         "Ieri ho preso appuntamento con il medico.",
-         "Ieri ho preso appuntamento dal medico.",
-         "Ieri ho fissato un appuntamento con il medico."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a sore throat",
-        "it": "mal di gola",
-        "tiles": [
-         "mal",
-         "di",
-         "gola"
-        ],
-        "trap": "testa",
-        "why": "gola = throat; testa = head."
-       },
-       "sentence": {
-        "en": "I’ve had a sore throat for three days.",
-        "it": "Ho mal di gola da tre giorni.",
-        "tiles": [
-         "ho",
-         "@",
-         "da",
-         "tre",
-         "giorni"
-        ],
-        "trap": "per",
-        "why": "Still true now: the present + da. Ho mal di gola da tre giorni.",
-        "also": [
-         "Da tre giorni ho mal di gola."
-        ]
-       },
-       "own": {
-        "en": "Last week I had a headache.",
-        "it": "La settimana scorsa ho avuto mal di testa.",
-        "why": "avere → avuto: ho avuto mal di testa.",
-        "also": [
-         "La settimana scorsa avevo mal di testa.",
-         "La scorsa settimana ho avuto mal di testa.",
-         "La scorsa settimana avevo mal di testa.",
-         "La settimana scorsa ho avuto il mal di testa."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "twice a day",
-        "it": "due volte al giorno",
-        "tiles": [
-         "due",
-         "volte",
-         "al",
-         "giorno"
-        ],
-        "trap": "il",
-        "why": "al giorno = a day (a + il)."
-       },
-       "sentence": {
-        "en": "I take this medicine twice a day.",
-        "it": "Prendo questa medicina due volte al giorno.",
-        "tiles": [
-         "prendo",
-         "questa",
-         "medicina",
-         "@"
-        ],
-        "trap": "questo",
-        "why": "medicina is feminine: questa medicina."
-       },
-       "own": {
-        "en": "I took the medicine twice a day for a week.",
-        "it": "Ho preso la medicina due volte al giorno per una settimana.",
-        "why": "A finished stretch of time: per una settimana, with the passato prossimo.",
-        "also": [
-         "Per una settimana ho preso la medicina due volte al giorno.",
-         "Ho preso il farmaco due volte al giorno per una settimana.",
-         "Per una settimana ho preso il farmaco due volte al giorno."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "to stay at home",
-        "it": "stare a casa",
-        "tiles": [
-         "stare",
-         "a",
-         "casa"
-        ],
-        "trap": "alla",
-        "why": "a casa, with no article."
-       },
-       "sentence": {
-        "en": "The doctor says I have to stay at home.",
-        "it": "Il medico dice che devo stare a casa.",
-        "tiles": [
-         "il",
-         "medico",
-         "dice",
-         "che",
-         "devo",
-         "@"
-        ],
-        "trap": "deve",
-        "why": "io → devo. Deve is he or she must."
-       },
-       "own": {
-        "en": "I stayed at home for two days.",
-        "it": "Sono stato/a a casa per due giorni.",
-        "why": "stare takes essere: sono stato/a.",
-        "also": [
-         "Sono rimasto/a a casa per due giorni.",
-         "Sono stato/a a casa due giorni.",
-         "Sono rimasto/a a casa due giorni."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a2-comune",
-     "title": "Al comune",
-     "en": "At the town hall",
-     "photo": "municipio",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "the residence permit",
-        "it": "il permesso di soggiorno",
-        "tiles": [
-         "il",
-         "permesso",
-         "di",
-         "soggiorno"
-        ],
-        "trap": "lo",
-        "why": "il permesso: lo only before s + consonant, z, gn, ps."
-       },
-       "sentence": {
-        "en": "I have to renew my residence permit.",
-        "it": "Devo rinnovare il permesso di soggiorno.",
-        "tiles": [
-         "devo",
-         "rinnovare",
-         "@"
-        ],
-        "trap": "rinnovo",
-        "why": "After devo, the infinitive: devo rinnovare."
-       },
-       "own": {
-        "en": "Last month I renewed my residence permit.",
-        "it": "Il mese scorso ho rinnovato il permesso di soggiorno.",
-        "why": "rinnovare → ho rinnovato.",
-        "also": [
-         "Il mese scorso ho rinnovato il mio permesso di soggiorno.",
-         "Ho rinnovato il permesso di soggiorno il mese scorso.",
-         "Ho rinnovato il mio permesso di soggiorno il mese scorso.",
-         "Lo scorso mese ho rinnovato il permesso di soggiorno.",
-         "Lo scorso mese ho rinnovato il mio permesso di soggiorno."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "the identity card",
-        "it": "la carta d’identità",
-        "tiles": [
-         "la",
-         "carta",
-         "d’identità"
-        ],
-        "trap": "il",
-        "why": "carta is feminine: la carta d’identità."
-       },
-       "sentence": {
-        "en": "I need the identity card.",
-        "it": "Mi serve la carta d’identità.",
-        "tiles": [
-         "mi",
-         "serve",
-         "@"
-        ],
-        "trap": "servono",
-        "why": "One thing: mi serve. Two or more: mi servono.",
-        "also": [
-         "La carta d’identità mi serve."
-        ]
-       },
-       "own": {
-        "en": "I need a passport photo and the identity card.",
-        "it": "Mi servono una fototessera e la carta d’identità.",
-        "why": "Two things: mi servono.",
-        "also": [
-         "Mi servono una foto tessera e la carta d’identità.",
-         "Mi servono una foto e la carta d’identità.",
-         "Ho bisogno di una fototessera e della carta d’identità."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "the form",
-        "it": "il modulo",
-        "tiles": [
-         "il",
-         "modulo"
-        ],
-        "trap": "la",
-        "why": "modulo is masculine: il modulo."
-       },
-       "sentence": {
-        "en": "Where do I sign the form?",
-        "it": "Dove firmo il modulo?",
-        "tiles": [
-         "dove",
-         "firmo",
-         "@"
-        ],
-        "trap": "firma",
-        "why": "io → firmo."
-       },
-       "own": {
-        "en": "I filled in the form and signed it.",
-        "it": "Ho compilato il modulo e l’ho firmato.",
-        "why": "lo + ho = l’ho: l’ho firmato.",
-        "also": [
-         "Ho compilato e firmato il modulo."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "from Monday to Friday",
-        "it": "dal lunedì al venerdì",
-        "tiles": [
-         "dal",
-         "lunedì",
-         "al",
-         "venerdì"
-        ],
-        "trap": "da",
-        "why": "da + il = dal; a + il = al."
-       },
-       "sentence": {
-        "en": "The office is open from Monday to Friday.",
-        "it": "L’ufficio è aperto dal lunedì al venerdì.",
-        "tiles": [
-         "l’ufficio",
-         "è",
-         "aperto",
-         "@"
-        ],
-        "trap": "aperta",
-        "why": "ufficio is masculine: aperto.",
-        "also": [
-         "Dal lunedì al venerdì l’ufficio è aperto."
-        ]
-       },
-       "own": {
-        "en": "Tomorrow the office will be closed.",
-        "it": "Domani l’ufficio sarà chiuso.",
-        "why": "essere in the future: sarà.",
-        "also": [
-         "L’ufficio domani sarà chiuso.",
-         "L’ufficio sarà chiuso domani.",
-         "Domani l’ufficio è chiuso.",
-         "L’ufficio domani è chiuso."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a2-weekend",
-     "title": "Il fine settimana",
-     "en": "The weekend",
-     "photo": "parco",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a walk in the park",
-        "it": "una passeggiata al parco",
-        "tiles": [
-         "una",
-         "passeggiata",
-         "al",
-         "parco"
-        ],
-        "trap": "alla",
-        "why": "parco is masculine: al parco."
-       },
-       "sentence": {
-        "en": "On Saturday I took a walk in the park.",
-        "it": "Sabato ho fatto una passeggiata al parco.",
-        "tiles": [
-         "sabato",
-         "ho",
-         "fatto",
-         "@"
-        ],
-        "trap": "sono",
-        "why": "fare takes avere: ho fatto.",
-        "also": [
-         "Ho fatto una passeggiata al parco sabato."
-        ]
-       },
-       "own": {
-        "en": "On Sunday we took a walk by the lake.",
-        "it": "Domenica abbiamo fatto una passeggiata al lago.",
-        "why": "noi → abbiamo fatto.",
-        "also": [
-         "Domenica abbiamo fatto una passeggiata sul lago.",
-         "Domenica abbiamo fatto una passeggiata vicino al lago.",
-         "Domenica abbiamo fatto una passeggiata lungo il lago.",
-         "Abbiamo fatto una passeggiata al lago domenica."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "to the cinema",
-        "it": "al cinema",
-        "tiles": [
-         "al",
-         "cinema"
-        ],
-        "trap": "alla",
-        "why": "cinema is masculine: al cinema."
-       },
-       "sentence": {
-        "en": "On Friday evening Marco went to the cinema.",
-        "it": "Venerdì sera Marco è andato al cinema.",
-        "tiles": [
-         "venerdì",
-         "sera",
-         "Marco",
-         "è",
-         "andato",
-         "@"
-        ],
-        "trap": "ha",
-        "why": "andare takes essere: è andato.",
-        "also": [
-         "Marco è andato al cinema venerdì sera."
-        ]
-       },
-       "own": {
-        "en": "On Friday evening Giulia went to the cinema with her friends.",
-        "it": "Venerdì sera Giulia è andata al cinema con le sue amiche.",
-        "why": "Giulia is a woman: è andata.",
-        "also": [
-         "Venerdì sera Giulia è andata al cinema con i suoi amici.",
-         "Venerdì sera Giulia è andata al cinema con le amiche.",
-         "Venerdì sera Giulia è andata al cinema con gli amici.",
-         "Giulia è andata al cinema venerdì sera con le sue amiche.",
-         "Giulia è andata al cinema con le sue amiche venerdì sera."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "to have breakfast",
-        "it": "fare colazione",
-        "tiles": [
-         "fare",
-         "colazione"
-        ],
-        "trap": "prendere",
-        "why": "Breakfast is made: fare colazione."
-       },
-       "sentence": {
-        "en": "On Sundays I like to have breakfast at the bar.",
-        "it": "La domenica mi piace fare colazione al bar.",
-        "tiles": [
-         "la",
-         "domenica",
-         "mi",
-         "piace",
-         "@",
-         "al",
-         "bar"
-        ],
-        "trap": "piaccio",
-        "why": "mi piace + infinitive: mi piace fare colazione.",
-        "also": [
-         "Mi piace fare colazione al bar la domenica."
-        ]
-       },
-       "own": {
-        "en": "Last Sunday we had breakfast at the bar.",
-        "it": "Domenica scorsa abbiamo fatto colazione al bar.",
-        "why": "One past Sunday: domenica scorsa. Every Sunday: la domenica.",
-        "also": [
-         "La domenica scorsa abbiamo fatto colazione al bar.",
-         "Abbiamo fatto colazione al bar domenica scorsa."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "next weekend",
-        "it": "il prossimo fine settimana",
-        "tiles": [
-         "il",
-         "prossimo",
-         "fine",
-         "settimana"
-        ],
-        "trap": "la",
-        "why": "fine settimana is masculine: il prossimo fine settimana.",
-        "also": [
-         "il fine settimana prossimo"
-        ]
-       },
-       "sentence": {
-        "en": "Next weekend we’ll go to the sea.",
-        "it": "Il prossimo fine settimana andremo al mare.",
-        "tiles": [
-         "@",
-         "andremo",
-         "al",
-         "mare"
-        ],
-        "trap": "andremmo",
-        "why": "We will go: andremo. Andremmo means we would go.",
-        "also": [
-         "Andremo al mare il prossimo fine settimana."
-        ]
-       },
-       "own": {
-        "en": "Next weekend I’ll visit my friends in Turin.",
-        "it": "Il prossimo fine settimana andrò a trovare i miei amici a Torino.",
-        "why": "andare a trovare = to visit people. The future: andrò.",
-        "also": [
-         "Il prossimo fine settimana visiterò i miei amici a Torino.",
-         "Il prossimo weekend andrò a trovare i miei amici a Torino.",
-         "Il fine settimana prossimo andrò a trovare i miei amici a Torino.",
-         "Il prossimo fine settimana vado a trovare i miei amici a Torino.",
-         "Il prossimo fine settimana andrò a Torino a trovare i miei amici."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a2-lavoro",
-     "title": "Al lavoro",
-     "en": "At work",
-     "photo": "ufficio",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a meeting",
-        "it": "una riunione",
-        "tiles": [
-         "una",
-         "riunione"
-        ],
-        "trap": "un",
-        "why": "riunione is feminine: una riunione."
-       },
-       "sentence": {
-        "en": "This afternoon I have a meeting with my boss.",
-        "it": "Oggi pomeriggio ho una riunione con il mio capo.",
-        "tiles": [
-         "oggi",
-         "pomeriggio",
-         "ho",
-         "@",
-         "con",
-         "il",
-         "mio",
-         "capo"
-        ],
-        "trap": "mia",
-        "why": "capo is masculine: il mio capo.",
-        "also": [
-         "Ho una riunione con il mio capo oggi pomeriggio."
-        ]
-       },
-       "own": {
-        "en": "The meeting started at nine and ended at eleven.",
-        "it": "La riunione è cominciata alle nove ed è finita alle undici.",
-        "why": "Here cominciare and finire take essere: è cominciata, è finita.",
-        "also": [
-         "La riunione è iniziata alle nove ed è finita alle undici.",
-         "La riunione è cominciata alle nove e è finita alle undici.",
-         "La riunione è iniziata alle nove e è finita alle undici.",
-         "La riunione è cominciata alle 9 ed è finita alle 11.",
-         "La riunione è iniziata alle 9 ed è finita alle 11."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "to work from home",
-        "it": "lavorare da casa",
-        "tiles": [
-         "lavorare",
-         "da",
-         "casa"
-        ],
-        "trap": "a",
-        "why": "da casa = from home."
-       },
-       "sentence": {
-        "en": "On Fridays I can work from home.",
-        "it": "Il venerdì posso lavorare da casa.",
-        "tiles": [
-         "il",
-         "venerdì",
-         "posso",
-         "@"
-        ],
-        "trap": "puoi",
-        "why": "io → posso. Puoi is you can.",
-        "also": [
-         "Posso lavorare da casa il venerdì."
-        ]
-       },
-       "own": {
-        "en": "Yesterday I worked from home all day.",
-        "it": "Ieri ho lavorato da casa tutto il giorno.",
-        "why": "lavorare → ho lavorato.",
-        "also": [
-         "Ieri ho lavorato da casa per tutto il giorno.",
-         "Ieri ho lavorato tutto il giorno da casa.",
-         "Ieri ho lavorato da casa tutta la giornata."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "an email to the client",
-        "it": "un’email al cliente",
-        "tiles": [
-         "un’email",
-         "al",
-         "cliente"
-        ],
-        "trap": "il",
-        "why": "a + il = al: to the client."
-       },
-       "sentence": {
-        "en": "Tomorrow I’ll write an email to the client.",
-        "it": "Domani scriverò un’email al cliente.",
-        "tiles": [
-         "domani",
-         "scriverò",
-         "@"
-        ],
-        "trap": "scritto",
-        "why": "I will write: scriverò, the future.",
-        "also": [
-         "Scriverò un’email al cliente domani."
-        ]
-       },
-       "own": {
-        "en": "I have already sent the email to the client.",
-        "it": "Ho già mandato l’email al cliente.",
-        "why": "già sits between ho and the participle: ho già mandato.",
-        "also": [
-         "Ho già inviato l’email al cliente.",
-         "Ho già mandato la mail al cliente.",
-         "Ho già inviato la mail al cliente.",
-         "Ho già spedito l’email al cliente.",
-         "Ho già mandato l’e-mail al cliente.",
-         "Ho già inviato l’e-mail al cliente."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a day off",
-        "it": "un giorno libero",
-        "tiles": [
-         "un",
-         "giorno",
-         "libero"
-        ],
-        "trap": "libera",
-        "why": "giorno is masculine: libero."
-       },
-       "sentence": {
-        "en": "I’d like to ask for a day off on Monday.",
-        "it": "Vorrei chiedere un giorno libero lunedì.",
-        "tiles": [
-         "vorrei",
-         "chiedere",
-         "@",
-         "lunedì"
-        ],
-        "trap": "chiesto",
-        "why": "After vorrei, the infinitive: chiedere.",
-        "also": [
-         "Lunedì vorrei chiedere un giorno libero."
-        ]
-       },
-       "own": {
-        "en": "The boss gave me a day off.",
-        "it": "Il capo mi ha dato un giorno libero.",
-        "why": "mi ha dato = gave me: mi goes before ha.",
-        "also": [
-         "Il mio capo mi ha dato un giorno libero.",
-         "Il capo mi ha concesso un giorno libero.",
-         "Il mio capo mi ha concesso un giorno libero."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a2-casa",
-     "title": "Cercare casa",
-     "en": "Flat hunting",
-     "photo": "dialogo-affitto",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a flat to rent",
-        "it": "un appartamento in affitto",
-        "tiles": [
-         "un",
-         "appartamento",
-         "in",
-         "affitto"
-        ],
-        "trap": "uno",
-        "why": "un before a vowel: un appartamento."
-       },
-       "sentence": {
-        "en": "I’m looking for a flat to rent near the centre.",
-        "it": "Cerco un appartamento in affitto vicino al centro.",
-        "tiles": [
-         "cerco",
-         "@",
-         "vicino",
-         "al",
-         "centro"
-        ],
-        "trap": "cerca",
-        "why": "io → cerco."
-       },
-       "own": {
-        "en": "We found a flat to rent in Milan.",
-        "it": "Abbiamo trovato un appartamento in affitto a Milano.",
-        "why": "trovare → abbiamo trovato.",
-        "also": [
-         "Abbiamo trovato un appartamento da affittare a Milano.",
-         "A Milano abbiamo trovato un appartamento in affitto."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "bills included",
-        "it": "spese comprese",
-        "tiles": [
-         "spese",
-         "comprese"
-        ],
-        "trap": "compresi",
-        "why": "spese is feminine plural: comprese."
-       },
-       "sentence": {
-        "en": "The rent is 900 euros, bills included.",
-        "it": "L’affitto è di 900 euro, spese comprese.",
-        "tiles": [
-         "l’affitto",
-         "è",
-         "di",
-         "900",
-         "euro",
-         "@"
-        ],
-        "trap": "euri",
-        "why": "euro never changes: 900 euro."
-       },
-       "own": {
-        "en": "Are the bills included in the rent?",
-        "it": "Le spese sono comprese nell’affitto?",
-        "why": "in + l’ = nell’: nell’affitto.",
-        "also": [
-         "Le spese sono incluse nell’affitto?",
-         "Nell’affitto sono comprese le spese?",
-         "Sono comprese le spese nell’affitto?"
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a furnished flat",
-        "it": "un appartamento arredato",
-        "tiles": [
-         "un",
-         "appartamento",
-         "arredato"
-        ],
-        "trap": "arredata",
-        "why": "appartamento is masculine: arredato."
-       },
-       "sentence": {
-        "en": "They showed me a furnished flat.",
-        "it": "Mi hanno mostrato un appartamento arredato.",
-        "tiles": [
-         "mi",
-         "hanno",
-         "mostrato",
-         "@"
-        ],
-        "trap": "ha",
-        "why": "They: hanno mostrato."
-       },
-       "own": {
-        "en": "The flat was nice but too expensive.",
-        "it": "L’appartamento era bello ma troppo caro.",
-        "why": "Describing the past: era, the imperfetto.",
-        "also": [
-         "L’appartamento era carino ma troppo caro.",
-         "L’appartamento era bello però troppo caro."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "to sign the contract",
-        "it": "firmare il contratto",
-        "tiles": [
-         "firmare",
-         "il",
-         "contratto"
-        ],
-        "trap": "lo",
-        "why": "il contratto: lo only before s + consonant, z, gn, ps."
-       },
-       "sentence": {
-        "en": "When can we sign the contract?",
-        "it": "Quando possiamo firmare il contratto?",
-        "tiles": [
-         "quando",
-         "possiamo",
-         "@"
-        ],
-        "trap": "potete",
-        "why": "noi → possiamo. Potete is you (plural) can."
-       },
-       "own": {
-        "en": "We will sign the contract next week.",
-        "it": "Firmeremo il contratto la settimana prossima.",
-        "why": "noi in the future: firmeremo.",
-        "also": [
-         "La settimana prossima firmeremo il contratto.",
-         "Firmeremo il contratto la prossima settimana.",
-         "La prossima settimana firmeremo il contratto.",
-         "Firmiamo il contratto la settimana prossima.",
-         "La settimana prossima firmiamo il contratto."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "a2-ristorante",
-     "title": "Al ristorante",
-     "en": "At the restaurant",
-     "photo": "dialogo-ristorante",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "a table for two",
-        "it": "un tavolo per due",
-        "tiles": [
-         "un",
-         "tavolo",
-         "per",
-         "due"
-        ],
-        "trap": "una",
-        "why": "tavolo is masculine: un tavolo."
-       },
-       "sentence": {
-        "en": "I’d like to book a table for two for tonight.",
-        "it": "Vorrei prenotare un tavolo per due per stasera.",
-        "tiles": [
-         "vorrei",
-         "prenotare",
-         "@",
-         "per",
-         "stasera"
-        ],
-        "trap": "prenoto",
-        "why": "After vorrei, the infinitive: prenotare.",
-        "also": [
-         "Per stasera vorrei prenotare un tavolo per due."
-        ]
-       },
-       "own": {
-        "en": "I booked a table for four for Saturday.",
-        "it": "Ho prenotato un tavolo per quattro per sabato.",
-        "why": "prenotare → ho prenotato.",
-        "also": [
-         "Ho prenotato un tavolo per 4 per sabato.",
-         "Ho prenotato un tavolo per quattro persone per sabato.",
-         "Per sabato ho prenotato un tavolo per quattro.",
-         "Per sabato ho prenotato un tavolo per quattro persone."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "as a first course",
-        "it": "come primo",
-        "tiles": [
-         "come",
-         "primo"
-        ],
-        "trap": "prima",
-        "why": "il primo = the first course."
-       },
-       "sentence": {
-        "en": "As a first course I’ll have the risotto.",
-        "it": "Come primo prendo il risotto.",
-        "tiles": [
-         "@",
-         "prendo",
-         "il",
-         "risotto"
-        ],
-        "trap": "lo",
-        "why": "il risotto: lo only before s + consonant, z, gn, ps."
-       },
-       "own": {
-        "en": "As a first course we’ll have pasta, and as a second course fish.",
-        "it": "Come primo prendiamo la pasta e come secondo il pesce.",
-        "why": "il primo, il secondo: the courses of an Italian meal.",
-        "also": [
-         "Come primo prendiamo la pasta, come secondo il pesce.",
-         "Come primo prendiamo la pasta e come secondo prendiamo il pesce.",
-         "Come primo prenderemo la pasta e come secondo il pesce."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "gluten-free",
-        "it": "senza glutine",
-        "tiles": [
-         "senza",
-         "glutine"
-        ],
-        "trap": "con",
-        "why": "senza = without; con = with."
-       },
-       "sentence": {
-        "en": "Do you have gluten-free dishes?",
-        "it": "Avete piatti senza glutine?",
-        "tiles": [
-         "avete",
-         "piatti",
-         "@"
-        ],
-        "trap": "abbiamo",
-        "why": "Asking the restaurant (voi): avete."
-       },
-       "own": {
-        "en": "My friend can’t eat gluten.",
-        "it": "La mia amica non può mangiare il glutine.",
-        "why": "non può + infinitive: non può mangiare.",
-        "also": [
-         "Il mio amico non può mangiare il glutine.",
-         "Il mio amico non può mangiare glutine.",
-         "La mia amica non può mangiare glutine."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "was excellent",
-        "it": "era ottimo",
-        "tiles": [
-         "era",
-         "ottimo"
-        ],
-        "trap": "ottima",
-        "why": "One masculine thing: ottimo."
-       },
-       "sentence": {
-        "en": "The risotto was excellent, compliments to the chef!",
-        "it": "Il risotto era ottimo, complimenti al cuoco!",
-        "tiles": [
-         "il",
-         "risotto",
-         "@",
-         "complimenti",
-         "al",
-         "cuoco"
-        ],
-        "trap": "alla",
-        "why": "cuoco is masculine: al cuoco.",
-        "also": [
-         "Complimenti al cuoco, il risotto era ottimo!"
-        ]
-       },
-       "own": {
-        "en": "Everything was excellent. Can we have the bill?",
-        "it": "Era tutto ottimo. Possiamo avere il conto?",
-        "why": "Possiamo avere…? = can we have…?",
-        "also": [
-         "Tutto era ottimo. Possiamo avere il conto?",
-         "È stato tutto ottimo. Possiamo avere il conto?",
-         "Era tutto buonissimo. Possiamo avere il conto?",
-         "Era tutto ottimo. Ci porta il conto?",
-         "Era tutto ottimo. Potremmo avere il conto?"
-        ]
-       }
-      }
-     ]
-    }
-   ]
+  "dentista": {
+   "title": "Dal dentista",
+   "en": "At the dentist",
+   "photo": "dialogo-medico"
   },
-  {
-   "level": "B1",
-   "units": [
-    {
-     "id": "b1-lavoro",
-     "title": "Il lavoro",
-     "en": "Work",
-     "photo": "colleghi",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "to find work",
-        "it": "trovare lavoro",
-        "tiles": [
-         "trovare",
-         "lavoro"
-        ],
-        "trap": "trovato",
-        "why": "to find = trovare, the infinitive."
-       },
-       "sentence": {
-        "en": "I think it’s hard to find work in Milan.",
-        "it": "Penso che sia difficile trovare lavoro a Milano.",
-        "tiles": [
-         "penso",
-         "che",
-         "sia",
-         "difficile",
-         "@",
-         "a",
-         "Milano"
-        ],
-        "trap": "è",
-        "why": "After penso che, the congiuntivo: sia."
-       },
-       "own": {
-        "en": "When I arrived in Milan, it was hard to find work.",
-        "it": "Quando sono arrivato/a a Milano, era difficile trovare lavoro.",
-        "why": "The arrival, sono arrivato/a; the situation around it, era: the imperfetto.",
-        "also": [
-         "Quando sono arrivato/a a Milano, era difficile trovare un lavoro.",
-         "Quando sono arrivato/a a Milano, trovare lavoro era difficile.",
-         "Quando sono arrivato/a a Milano, trovare un lavoro era difficile."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a job interview",
-        "it": "un colloquio di lavoro",
-        "tiles": [
-         "un",
-         "colloquio",
-         "di",
-         "lavoro"
-        ],
-        "trap": "uno",
-        "why": "un colloquio: uno only before s + consonant, z, gn, ps."
-       },
-       "sentence": {
-        "en": "Marco was nervous because he had a job interview.",
-        "it": "Marco era nervoso perché aveva un colloquio di lavoro.",
-        "tiles": [
-         "Marco",
-         "era",
-         "nervoso",
-         "perché",
-         "aveva",
-         "@"
-        ],
-        "trap": "ha avuto",
-        "why": "The background in the past: aveva, the imperfetto."
-       },
-       "own": {
-        "en": "If the interview goes well, I’ll start next month.",
-        "it": "Se il colloquio va bene, comincerò il mese prossimo.",
-        "why": "se + the present, then the future: va bene, comincerò.",
-        "also": [
-         "Se il colloquio va bene, inizierò il mese prossimo.",
-         "Se il colloquio va bene, comincio il mese prossimo.",
-         "Se il colloquio va bene, inizio il mese prossimo.",
-         "Se il colloquio andrà bene, comincerò il mese prossimo.",
-         "Se il colloquio andrà bene, inizierò il mese prossimo.",
-         "Se il colloquio va bene, comincerò il prossimo mese.",
-         "Se il colloquio va bene, inizierò il prossimo mese."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "to change jobs",
-        "it": "cambiare lavoro",
-        "tiles": [
-         "cambiare",
-         "lavoro"
-        ],
-        "trap": "cambio",
-        "why": "to change = cambiare, the infinitive."
-       },
-       "sentence": {
-        "en": "I would like to change jobs, but it’s risky.",
-        "it": "Vorrei cambiare lavoro, ma è rischioso.",
-        "tiles": [
-         "vorrei",
-         "@",
-         "ma",
-         "è",
-         "rischioso"
-        ],
-        "trap": "rischiosa",
-        "why": "It’s risky: è rischioso, masculine."
-       },
-       "own": {
-        "en": "I’ve been thinking about changing jobs for months.",
-        "it": "Sono mesi che penso di cambiare lavoro.",
-        "why": "Still going on: the present, with da mesi or sono mesi che.",
-        "also": [
-         "Da mesi penso di cambiare lavoro.",
-         "Penso di cambiare lavoro da mesi.",
-         "Sono mesi che penso a cambiare lavoro.",
-         "È da mesi che penso di cambiare lavoro."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a better salary",
-        "it": "uno stipendio migliore",
-        "tiles": [
-         "uno",
-         "stipendio",
-         "migliore"
-        ],
-        "trap": "un",
-        "why": "stipendio starts with s + consonant: uno stipendio."
-       },
-       "sentence": {
-        "en": "I’m looking for a job with a better salary.",
-        "it": "Cerco un lavoro con uno stipendio migliore.",
-        "tiles": [
-         "cerco",
-         "un",
-         "lavoro",
-         "con",
-         "@"
-        ],
-        "trap": "una",
-        "why": "lavoro is masculine: un lavoro."
-       },
-       "own": {
-        "en": "They offered me a better salary, but I said no.",
-        "it": "Mi hanno offerto uno stipendio migliore, ma ho detto di no.",
-        "why": "offrire → offerto; dire → detto.",
-        "also": [
-         "Mi hanno offerto uno stipendio migliore, ma ho detto no.",
-         "Mi hanno offerto uno stipendio migliore, ma ho rifiutato.",
-         "Mi hanno offerto uno stipendio più alto, ma ho detto di no.",
-         "Mi hanno offerto uno stipendio più alto, ma ho detto no."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b1-viaggio",
-     "title": "In viaggio",
-     "en": "Travelling",
-     "photo": "stazione",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "the train was late",
-        "it": "il treno era in ritardo",
-        "tiles": [
-         "il",
-         "treno",
-         "era",
-         "in",
-         "ritardo"
-        ],
-        "trap": "ha",
-        "why": "essere in ritardo = to be late: era in ritardo."
-       },
-       "sentence": {
-        "en": "I missed the meeting because the train was late.",
-        "it": "Ho perso la riunione perché il treno era in ritardo.",
-        "tiles": [
-         "ho",
-         "perso",
-         "la",
-         "riunione",
-         "perché",
-         "@"
-        ],
-        "trap": "sono",
-        "why": "perdere takes avere: ho perso."
-       },
-       "own": {
-        "en": "When I arrived at the station, the train had already left.",
-        "it": "Quando sono arrivato/a in stazione, il treno era già partito.",
-        "why": "Before another past moment: era già partito, the trapassato prossimo.",
-        "also": [
-         "Quando sono arrivato/a alla stazione, il treno era già partito."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "a cheaper ticket",
-        "it": "un biglietto più economico",
-        "tiles": [
-         "un",
-         "biglietto",
-         "più",
-         "economico"
-        ],
-        "trap": "economica",
-        "why": "biglietto is masculine: economico."
-       },
-       "sentence": {
-        "en": "If you book early, you find a cheaper ticket.",
-        "it": "Se prenoti presto, trovi un biglietto più economico.",
-        "tiles": [
-         "se",
-         "prenoti",
-         "presto",
-         "trovi",
-         "@"
-        ],
-        "trap": "prenota",
-        "why": "tu in both halves: prenoti, trovi.",
-        "also": [
-         "Trovi un biglietto più economico se prenoti presto."
-        ]
-       },
-       "own": {
-        "en": "Next time I’ll book a cheaper ticket online.",
-        "it": "La prossima volta prenoterò online un biglietto più economico.",
-        "why": "A plan: the future, prenoterò.",
-        "also": [
-         "La prossima volta prenoterò un biglietto più economico online.",
-         "La prossima volta comprerò online un biglietto più economico.",
-         "La prossima volta comprerò un biglietto più economico online.",
-         "La prossima volta prenoterò un biglietto più economico su internet."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "they lost my suitcase",
-        "it": "hanno perso la mia valigia",
-        "tiles": [
-         "hanno",
-         "perso",
-         "la",
-         "mia",
-         "valigia"
-        ],
-        "trap": "ha",
-        "why": "They: hanno perso."
-       },
-       "sentence": {
-        "en": "At the airport they lost my suitcase, so I bought new clothes.",
-        "it": "All’aeroporto hanno perso la mia valigia, quindi ho comprato vestiti nuovi.",
-        "tiles": [
-         "all’aeroporto",
-         "@",
-         "quindi",
-         "ho",
-         "comprato",
-         "vestiti",
-         "nuovi"
-        ],
-        "trap": "nuove",
-        "why": "vestiti is masculine plural: nuovi."
-       },
-       "own": {
-        "en": "I’d like to complain because my suitcase arrived broken.",
-        "it": "Vorrei fare un reclamo perché la mia valigia è arrivata rotta.",
-        "why": "arrivare takes essere and agrees: la valigia è arrivata rotta.",
-        "also": [
-         "Vorrei fare reclamo perché la mia valigia è arrivata rotta.",
-         "Vorrei lamentarmi perché la mia valigia è arrivata rotta.",
-         "Vorrei fare un reclamo perché la mia valigia è arrivata danneggiata.",
-         "Vorrei presentare un reclamo perché la mia valigia è arrivata rotta."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "the most beautiful trip",
-        "it": "il viaggio più bello",
-        "tiles": [
-         "il",
-         "viaggio",
-         "più",
-         "bello"
-        ],
-        "trap": "bella",
-        "why": "viaggio is masculine: il viaggio più bello."
-       },
-       "sentence": {
-        "en": "It was the most beautiful trip of my life.",
-        "it": "È stato il viaggio più bello della mia vita.",
-        "tiles": [
-         "è",
-         "stato",
-         "@",
-         "della",
-         "mia",
-         "vita"
-        ],
-        "trap": "del",
-        "why": "vita is feminine: della mia vita."
-       },
-       "own": {
-        "en": "I’ve never seen a more beautiful place.",
-        "it": "Non ho mai visto un posto più bello.",
-        "why": "non … mai = never: non ho mai visto.",
-        "also": [
-         "Non ho mai visto un luogo più bello.",
-         "Non ho mai visto posto più bello."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b1-ricordi",
-     "title": "Ricordi",
-     "en": "Memories",
-     "photo": "dialogo-presentarsi",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "when we were children",
-        "it": "quando eravamo bambini",
-        "tiles": [
-         "quando",
-         "eravamo",
-         "bambini"
-        ],
-        "trap": "siamo stati",
-        "why": "A state in the past: eravamo, the imperfetto."
-       },
-       "sentence": {
-        "en": "When we were children, we played in the park every day.",
-        "it": "Quando eravamo bambini, giocavamo al parco ogni giorno.",
-        "tiles": [
-         "@",
-         "giocavamo",
-         "al",
-         "parco",
-         "ogni",
-         "giorno"
-        ],
-        "trap": "abbiamo giocato",
-        "why": "A habit in the past: giocavamo, the imperfetto.",
-        "also": [
-         "Giocavamo al parco ogni giorno quando eravamo bambini.",
-         "Quando eravamo bambini, ogni giorno giocavamo al parco."
-        ]
-       },
-       "own": {
-        "en": "When I was a child, I spent the summers at my grandparents’.",
-        "it": "Quando ero bambino/a, passavo l’estate dai nonni.",
-        "why": "dai nonni = at the grandparents’. A habit: passavo.",
-        "also": [
-         "Quando ero bambino/a, passavo le estati dai nonni.",
-         "Quando ero piccolo/a, passavo l’estate dai nonni.",
-         "Quando ero piccolo/a, passavo le estati dai nonni.",
-         "Da bambino/a passavo l’estate dai nonni.",
-         "Da bambino/a passavo le estati dai nonni.",
-         "Quando ero bambino/a, passavo l’estate dai miei nonni.",
-         "Quando ero bambino/a, passavo le estati dai miei nonni.",
-         "Quando ero bambino/a, passavo l’estate a casa dei nonni.",
-         "Quando ero bambino/a, passavo le estati a casa dei nonni."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I used to live in a small town",
-        "it": "abitavo in un paese piccolo",
-        "tiles": [
-         "abitavo",
-         "in",
-         "un",
-         "paese",
-         "piccolo"
-        ],
-        "trap": "ho abitato",
-        "why": "used to: abitavo, the imperfetto.",
-        "also": [
-         "abitavo in un piccolo paese"
-        ]
-       },
-       "sentence": {
-        "en": "Ten years ago I used to live in a small town.",
-        "it": "Dieci anni fa abitavo in un paese piccolo.",
-        "tiles": [
-         "dieci",
-         "anni",
-         "fa",
-         "@"
-        ],
-        "trap": "prima",
-        "why": "ago = fa, after the time: dieci anni fa.",
-        "also": [
-         "Abitavo in un paese piccolo dieci anni fa."
-        ]
-       },
-       "own": {
-        "en": "Ten years ago I moved to Milan.",
-        "it": "Dieci anni fa mi sono trasferito/a a Milano.",
-        "why": "trasferirsi takes essere: mi sono trasferito/a.",
-        "also": [
-         "Mi sono trasferito/a a Milano dieci anni fa."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I didn’t know anyone",
-        "it": "non conoscevo nessuno",
-        "tiles": [
-         "non",
-         "conoscevo",
-         "nessuno"
-        ],
-        "trap": "qualcuno",
-        "why": "With non, use nessuno: non conoscevo nessuno."
-       },
-       "sentence": {
-        "en": "When I arrived, I didn’t know anyone.",
-        "it": "Quando sono arrivato/a, non conoscevo nessuno.",
-        "tiles": [
-         "quando",
-         "sono",
-         "arrivato/a",
-         "@"
-        ],
-        "trap": "ho",
-        "why": "arrivare takes essere: sono arrivato/a.",
-        "also": [
-         "Non conoscevo nessuno quando sono arrivato/a."
-        ]
-       },
-       "own": {
-        "en": "When I moved here, I didn’t speak Italian.",
-        "it": "Quando mi sono trasferito/a qui, non parlavo italiano.",
-        "why": "One moment, mi sono trasferito/a; the situation, non parlavo.",
-        "also": [
-         "Quando mi sono trasferito/a qui, non parlavo l’italiano.",
-         "Quando mi sono trasferito/a qui, non sapevo l’italiano.",
-         "Quando sono venuto/a qui, non parlavo italiano.",
-         "Quando sono arrivato/a qui, non parlavo italiano.",
-         "Quando sono arrivato/a qui, non parlavo l’italiano."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I still remember",
-        "it": "mi ricordo ancora",
-        "tiles": [
-         "mi",
-         "ricordo",
-         "ancora"
-        ],
-        "trap": "ricorda",
-        "why": "io → mi ricordo.",
-        "also": [
-         "ancora mi ricordo"
-        ]
-       },
-       "sentence": {
-        "en": "I still remember the first day of school.",
-        "it": "Mi ricordo ancora il primo giorno di scuola.",
-        "tiles": [
-         "@",
-         "il",
-         "primo",
-         "giorno",
-         "di",
-         "scuola"
-        ],
-        "trap": "prima",
-        "why": "giorno is masculine: il primo giorno."
-       },
-       "own": {
-        "en": "I remember that my teacher was very strict.",
-        "it": "Mi ricordo che la mia maestra era molto severa.",
-        "why": "Describing the past: era, the imperfetto.",
-        "also": [
-         "Ricordo che la mia maestra era molto severa.",
-         "Mi ricordo che il mio maestro era molto severo.",
-         "Ricordo che il mio maestro era molto severo.",
-         "Mi ricordo che la mia insegnante era molto severa.",
-         "Ricordo che la mia insegnante era molto severa.",
-         "Mi ricordo che il mio insegnante era molto severo.",
-         "Ricordo che il mio insegnante era molto severo.",
-         "Mi ricordo che la mia professoressa era molto severa.",
-         "Mi ricordo che il mio professore era molto severo."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b1-salute",
-     "title": "La salute",
-     "en": "Health",
-     "photo": "dialogo-medico",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "I should rest",
-        "it": "dovrei riposarmi",
-        "tiles": [
-         "dovrei",
-         "riposarmi"
-        ],
-        "trap": "devo",
-        "why": "should = dovrei, the condizionale of dovere."
-       },
-       "sentence": {
-        "en": "The doctor says I should rest for a few days.",
-        "it": "Il medico dice che dovrei riposarmi per qualche giorno.",
-        "tiles": [
-         "il",
-         "medico",
-         "dice",
-         "che",
-         "@",
-         "per",
-         "qualche",
-         "giorno"
-        ],
-        "trap": "giorni",
-        "why": "qualche is always followed by the singular: qualche giorno."
-       },
-       "own": {
-        "en": "If I rest, I’ll get better soon.",
-        "it": "Se mi riposo, guarirò presto.",
-        "why": "se + the present, then the future: mi riposo, guarirò.",
-        "also": [
-         "Se mi riposo, starò meglio presto.",
-         "Se mi riposo, starò presto meglio.",
-         "Se mi riposo, presto starò meglio.",
-         "Se mi riposo, guarisco presto.",
-         "Se mi riposo, sto meglio presto.",
-         "Se mi riposo, guarirò in fretta."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I’ve had a fever since",
-        "it": "ho la febbre da",
-        "tiles": [
-         "ho",
-         "la",
-         "febbre",
-         "da"
-        ],
-        "trap": "per",
-        "why": "Still true now: the present + da."
-       },
-       "sentence": {
-        "en": "I’ve had a fever since yesterday evening.",
-        "it": "Ho la febbre da ieri sera.",
-        "tiles": [
-         "@",
-         "ieri",
-         "sera"
-        ],
-        "trap": "notte",
-        "why": "ieri sera = yesterday evening; ieri notte = last night."
-       },
-       "own": {
-        "en": "I had a fever for three days; now I’m better.",
-        "it": "Ho avuto la febbre per tre giorni, adesso sto meglio.",
-        "why": "Finished: ho avuto … per tre giorni. Still going on: ho la febbre da…",
-        "also": [
-         "Ho avuto la febbre per tre giorni, ora sto meglio.",
-         "Ho avuto la febbre tre giorni, adesso sto meglio.",
-         "Ho avuto la febbre per tre giorni e adesso sto meglio.",
-         "Ho avuto la febbre per tre giorni, ma adesso sto meglio.",
-         "Ho avuto la febbre per tre giorni, ma ora sto meglio."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "you need a prescription",
-        "it": "ci vuole la ricetta",
-        "tiles": [
-         "ci",
-         "vuole",
-         "la",
-         "ricetta"
-        ],
-        "trap": "vogliono",
-        "why": "One thing: ci vuole. More than one: ci vogliono."
-       },
-       "sentence": {
-        "en": "For this medicine you need a prescription.",
-        "it": "Per questa medicina ci vuole la ricetta.",
-        "tiles": [
-         "per",
-         "questa",
-         "medicina",
-         "@"
-        ],
-        "trap": "questo",
-        "why": "medicina is feminine: questa medicina.",
-        "also": [
-         "Ci vuole la ricetta per questa medicina."
-        ]
-       },
-       "own": {
-        "en": "It takes two weeks to get an appointment.",
-        "it": "Ci vogliono due settimane per avere un appuntamento.",
-        "why": "More than one: ci vogliono due settimane.",
-        "also": [
-         "Ci vogliono due settimane per prendere un appuntamento.",
-         "Ci vogliono due settimane per ottenere un appuntamento.",
-         "Per avere un appuntamento ci vogliono due settimane.",
-         "Per un appuntamento ci vogliono due settimane."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "it’s better that you",
-        "it": "è meglio che tu",
-        "tiles": [
-         "è",
-         "meglio",
-         "che",
-         "tu"
-        ],
-        "trap": "e",
-        "why": "è, with the accent, = is."
-       },
-       "sentence": {
-        "en": "It’s better that you stay in bed today.",
-        "it": "È meglio che tu stia a letto oggi.",
-        "tiles": [
-         "@",
-         "stia",
-         "a",
-         "letto",
-         "oggi"
-        ],
-        "trap": "stai",
-        "why": "After è meglio che, the congiuntivo: tu stia.",
-        "also": [
-         "Oggi è meglio che tu stia a letto."
-        ]
-       },
-       "own": {
-        "en": "It’s better that you drink a lot of water.",
-        "it": "È meglio che tu beva molta acqua.",
-        "why": "bere → che tu beva, the congiuntivo.",
-        "also": [
-         "È meglio che tu beva tanta acqua.",
-         "È meglio che beva molta acqua.",
-         "È meglio che beva tanta acqua."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b1-opinioni",
-     "title": "Opinioni",
-     "en": "Opinions",
-     "photo": "aperitivo",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "in my opinion",
-        "it": "secondo me",
-        "tiles": [
-         "secondo",
-         "me"
-        ],
-        "trap": "mi",
-        "why": "After secondo, use me: secondo me."
-       },
-       "sentence": {
-        "en": "In my opinion, Milan is too expensive.",
-        "it": "Secondo me, Milano è troppo cara.",
-        "tiles": [
-         "@",
-         "Milano",
-         "è",
-         "troppo",
-         "cara"
-        ],
-        "trap": "caro",
-        "why": "Cities are feminine: Milano è cara.",
-        "also": [
-         "Milano è troppo cara, secondo me."
-        ]
-       },
-       "own": {
-        "en": "I think Milan is too expensive for young people.",
-        "it": "Penso che Milano sia troppo cara per i giovani.",
-        "why": "After penso che, the congiuntivo: sia.",
-        "also": [
-         "Credo che Milano sia troppo cara per i giovani.",
-         "Penso che Milano sia troppo costosa per i giovani.",
-         "Credo che Milano sia troppo costosa per i giovani.",
-         "Secondo me Milano è troppo cara per i giovani.",
-         "Secondo me Milano è troppo costosa per i giovani."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I agree with you",
-        "it": "sono d’accordo con te",
-        "tiles": [
-         "sono",
-         "d’accordo",
-         "con",
-         "te"
-        ],
-        "trap": "ho",
-        "why": "essere d’accordo: sono d’accordo."
-       },
-       "sentence": {
-        "en": "I agree with you, but not completely.",
-        "it": "Sono d’accordo con te, ma non del tutto.",
-        "tiles": [
-         "@",
-         "ma",
-         "non",
-         "del",
-         "tutto"
-        ],
-        "trap": "tutta",
-        "why": "non del tutto = not completely."
-       },
-       "own": {
-        "en": "I don’t agree with those who say the city is dangerous.",
-        "it": "Non sono d’accordo con chi dice che la città è pericolosa.",
-        "why": "chi = those who, with a singular verb: chi dice.",
-        "also": [
-         "Non sono d’accordo con chi dice che la città sia pericolosa.",
-         "Non sono d’accordo con quelli che dicono che la città è pericolosa.",
-         "Non sono d’accordo con quelli che dicono che la città sia pericolosa.",
-         "Non sono d’accordo con coloro che dicono che la città è pericolosa."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "it seems to me that",
-        "it": "mi sembra che",
-        "tiles": [
-         "mi",
-         "sembra",
-         "che"
-        ],
-        "trap": "sembro",
-        "why": "mi sembra = it seems to me."
-       },
-       "sentence": {
-        "en": "It seems to me that people work too much.",
-        "it": "Mi sembra che la gente lavori troppo.",
-        "tiles": [
-         "@",
-         "la",
-         "gente",
-         "lavori",
-         "troppo"
-        ],
-        "trap": "lavorano",
-        "why": "la gente takes the singular, and after mi sembra che comes the congiuntivo: lavori."
-       },
-       "own": {
-        "en": "It seems to me that young people read less than before.",
-        "it": "Mi sembra che i giovani leggano meno di prima.",
-        "why": "leggere → che leggano, the congiuntivo.",
-        "also": [
-         "Mi sembra che i ragazzi leggano meno di prima.",
-         "Mi sembra che i giovani leggano meno rispetto a prima.",
-         "Mi pare che i giovani leggano meno di prima.",
-         "Mi sembra che i giovani leggano meno di una volta."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "on the one hand",
-        "it": "da una parte",
-        "tiles": [
-         "da",
-         "una",
-         "parte"
-        ],
-        "trap": "di",
-        "why": "da una parte… dall’altra = on the one hand… on the other."
-       },
-       "sentence": {
-        "en": "On the one hand I like the city, on the other I miss the sea.",
-        "it": "Da una parte mi piace la città, dall’altra mi manca il mare.",
-        "tiles": [
-         "@",
-         "mi",
-         "piace",
-         "la",
-         "città",
-         "dall’altra",
-         "mi",
-         "manca",
-         "il",
-         "mare"
-        ],
-        "trap": "manco",
-        "why": "mi manca il mare = I miss the sea: the sea is missing to me."
-       },
-       "own": {
-        "en": "I miss my family a lot.",
-        "it": "Mi manca molto la mia famiglia.",
-        "why": "mancare works like piacere: mi manca la famiglia.",
-        "also": [
-         "La mia famiglia mi manca molto.",
-         "Mi manca tanto la mia famiglia.",
-         "La mia famiglia mi manca tanto."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b1-reclamo",
-     "title": "Un reclamo",
-     "en": "A complaint",
-     "photo": "telefono",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "it doesn’t work",
-        "it": "non funziona",
-        "tiles": [
-         "non",
-         "funziona"
-        ],
-        "trap": "funzionano",
-        "why": "One thing: funziona."
-       },
-       "sentence": {
-        "en": "The washing machine I bought last week doesn’t work.",
-        "it": "La lavatrice che ho comprato la settimana scorsa non funziona.",
-        "tiles": [
-         "la",
-         "lavatrice",
-         "che",
-         "ho",
-         "comprato",
-         "la",
-         "settimana",
-         "scorsa",
-         "@"
-        ],
-        "trap": "cui",
-        "why": "che links the object: la lavatrice che ho comprato."
-       },
-       "own": {
-        "en": "The laptop I bought online doesn’t turn on.",
-        "it": "Il portatile che ho comprato online non si accende.",
-        "why": "accendersi = to turn on, by itself: non si accende.",
-        "also": [
-         "Il computer portatile che ho comprato online non si accende.",
-         "Il computer che ho comprato online non si accende.",
-         "Il portatile che ho comprato su internet non si accende.",
-         "Il laptop che ho comprato online non si accende."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I’d like a refund",
-        "it": "vorrei il rimborso",
-        "tiles": [
-         "vorrei",
-         "il",
-         "rimborso"
-        ],
-        "trap": "vorrò",
-        "why": "I’d like = vorrei, the condizionale. Vorrò is I will want."
-       },
-       "sentence": {
-        "en": "I’d like a refund or a new product.",
-        "it": "Vorrei il rimborso o un prodotto nuovo.",
-        "tiles": [
-         "@",
-         "o",
-         "un",
-         "prodotto",
-         "nuovo"
-        ],
-        "trap": "nuova",
-        "why": "prodotto is masculine: nuovo."
-       },
-       "own": {
-        "en": "If they don’t give me a refund, I’ll write to the consumer association.",
-        "it": "Se non mi danno il rimborso, scriverò all’associazione dei consumatori.",
-        "why": "se + the present, then the future: danno, scriverò.",
-        "also": [
-         "Se non mi danno il rimborso, scrivo all’associazione dei consumatori.",
-         "Se non mi daranno il rimborso, scriverò all’associazione dei consumatori.",
-         "Se non mi rimborsano, scriverò all’associazione dei consumatori.",
-         "Se non mi rimborsano, scrivo all’associazione dei consumatori."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "for two weeks",
-        "it": "da due settimane",
-        "tiles": [
-         "da",
-         "due",
-         "settimane"
-        ],
-        "trap": "per",
-        "why": "Still going on: da + the time."
-       },
-       "sentence": {
-        "en": "I’ve been waiting for an answer for two weeks.",
-        "it": "Aspetto una risposta da due settimane.",
-        "tiles": [
-         "aspetto",
-         "una",
-         "risposta",
-         "@"
-        ],
-        "trap": "ho aspettato",
-        "why": "Still waiting now: aspetto, the present, + da.",
-        "also": [
-         "Da due settimane aspetto una risposta."
-        ]
-       },
-       "own": {
-        "en": "Nobody has answered my emails yet.",
-        "it": "Nessuno ha ancora risposto alle mie email.",
-        "why": "rispondere a: alle mie email. The participle: risposto.",
-        "also": [
-         "Nessuno ha ancora risposto alle mie e-mail.",
-         "Nessuno ha ancora risposto alle mie mail.",
-         "Ancora nessuno ha risposto alle mie email.",
-         "Ancora nessuno ha risposto alle mie mail."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I’m writing to complain",
-        "it": "scrivo per lamentarmi",
-        "tiles": [
-         "scrivo",
-         "per",
-         "lamentarmi"
-        ],
-        "trap": "lamentare",
-        "why": "lamentarsi is reflexive: per lamentarmi."
-       },
-       "sentence": {
-        "en": "Dear Sir or Madam, I’m writing to complain about the service.",
-        "it": "Gentili signori, scrivo per lamentarmi del servizio.",
-        "tiles": [
-         "gentili",
-         "signori",
-         "@",
-         "del",
-         "servizio"
-        ],
-        "trap": "dal",
-        "why": "lamentarsi di + il = del servizio."
-       },
-       "own": {
-        "en": "I’m writing to ask for information about the course.",
-        "it": "Scrivo per chiedere informazioni sul corso.",
-        "why": "per + infinitive = in order to: per chiedere.",
-        "also": [
-         "Scrivo per chiedere delle informazioni sul corso.",
-         "Le scrivo per chiedere informazioni sul corso.",
-         "Vi scrivo per chiedere informazioni sul corso.",
-         "Scrivo per avere informazioni sul corso.",
-         "Le scrivo per avere informazioni sul corso.",
-         "Vi scrivo per avere informazioni sul corso."
-        ]
-       }
-      }
-     ]
-    }
-   ]
+  "riscaldamento": {
+   "title": "Il riscaldamento",
+   "en": "The heating",
+   "photo": "soggiorno"
   },
-  {
-   "level": "B2",
-   "units": [
-    {
-     "id": "b2-scelte",
-     "title": "Scelte",
-     "en": "Choices",
-     "photo": "persona",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "if I had more time",
-        "it": "se avessi più tempo",
-        "tiles": [
-         "se",
-         "avessi",
-         "più",
-         "tempo"
-        ],
-        "trap": "avrei",
-        "why": "After se, the congiuntivo imperfetto: avessi."
-       },
-       "sentence": {
-        "en": "If I had more time, I would study more.",
-        "it": "Se avessi più tempo, studierei di più.",
-        "tiles": [
-         "@",
-         "studierei",
-         "di",
-         "più"
-        ],
-        "trap": "studiassi",
-        "why": "The result takes the condizionale: studierei.",
-        "also": [
-         "Studierei di più se avessi più tempo."
-        ]
-       },
-       "own": {
-        "en": "If I had had more time, I would have studied more.",
-        "it": "Se avessi avuto più tempo, avrei studiato di più.",
-        "why": "A past that didn’t happen: se avessi avuto…, avrei studiato.",
-        "also": [
-         "Avrei studiato di più se avessi avuto più tempo."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "although it was hard",
-        "it": "nonostante fosse difficile",
-        "tiles": [
-         "nonostante",
-         "fosse",
-         "difficile"
-        ],
-        "trap": "era",
-        "why": "After nonostante, the congiuntivo: fosse."
-       },
-       "sentence": {
-        "en": "Although it was hard, I decided to stay in Italy.",
-        "it": "Nonostante fosse difficile, ho deciso di restare in Italia.",
-        "tiles": [
-         "@",
-         "ho",
-         "deciso",
-         "di",
-         "restare",
-         "in",
-         "Italia"
-        ],
-        "trap": "a",
-        "why": "decidere di + infinitive: ho deciso di restare.",
-        "also": [
-         "Ho deciso di restare in Italia nonostante fosse difficile."
-        ]
-       },
-       "own": {
-        "en": "Although I miss my family, I don’t regret it.",
-        "it": "Nonostante mi manchi la mia famiglia, non me ne pento.",
-        "why": "nonostante + the congiuntivo: mi manchi. pentirsene: non me ne pento.",
-        "also": [
-         "Nonostante la mia famiglia mi manchi, non me ne pento.",
-         "Benché mi manchi la mia famiglia, non me ne pento.",
-         "Sebbene mi manchi la mia famiglia, non me ne pento.",
-         "Anche se mi manca la mia famiglia, non me ne pento.",
-         "Anche se la mia famiglia mi manca, non me ne pento.",
-         "Benché la mia famiglia mi manchi, non me ne pento.",
-         "Sebbene la mia famiglia mi manchi, non me ne pento."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I would have preferred",
-        "it": "avrei preferito",
-        "tiles": [
-         "avrei",
-         "preferito"
-        ],
-        "trap": "preferirei",
-        "why": "A past wish: avrei preferito, the condizionale passato."
-       },
-       "sentence": {
-        "en": "I would have preferred you to tell me the truth.",
-        "it": "Avrei preferito che tu mi dicessi la verità.",
-        "tiles": [
-         "@",
-         "che",
-         "tu",
-         "mi",
-         "dicessi",
-         "la",
-         "verità"
-        ],
-        "trap": "dica",
-        "why": "After avrei preferito che, the congiuntivo imperfetto: dicessi."
-       },
-       "own": {
-        "en": "I would have liked you to come with us.",
-        "it": "Mi sarebbe piaciuto che tu venissi con noi.",
-        "why": "Mi sarebbe piaciuto che + the congiuntivo imperfetto: venissi.",
-        "also": [
-         "Avrei voluto che tu venissi con noi.",
-         "Mi sarebbe piaciuto che venissi con noi.",
-         "Avrei voluto che venissi con noi."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "whatever happens",
-        "it": "qualunque cosa succeda",
-        "tiles": [
-         "qualunque",
-         "cosa",
-         "succeda"
-        ],
-        "trap": "succede",
-        "why": "After qualunque cosa, the congiuntivo: succeda."
-       },
-       "sentence": {
-        "en": "Whatever happens, I’ll take the exam in June.",
-        "it": "Qualunque cosa succeda, farò l’esame a giugno.",
-        "tiles": [
-         "@",
-         "farò",
-         "l’esame",
-         "a",
-         "giugno"
-        ],
-        "trap": "facessi",
-        "why": "A plan: the future, farò.",
-        "also": [
-         "Farò l’esame a giugno, qualunque cosa succeda."
-        ]
-       },
-       "own": {
-        "en": "Wherever I go, I’ll take my books with me.",
-        "it": "Ovunque io vada, porterò con me i miei libri.",
-        "why": "ovunque or dovunque + the congiuntivo: vada.",
-        "also": [
-         "Ovunque io vada, porterò i miei libri con me.",
-         "Ovunque vada, porterò con me i miei libri.",
-         "Ovunque vada, porterò i miei libri con me.",
-         "Dovunque io vada, porterò con me i miei libri.",
-         "Dovunque io vada, porterò i miei libri con me.",
-         "Dovunque vada, porterò con me i miei libri.",
-         "Dovunque vada, porterò i miei libri con me."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b2-citta",
-     "title": "Vivere in città",
-     "en": "City life",
-     "photo": "via-negozi",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "it’s said that",
-        "it": "si dice che",
-        "tiles": [
-         "si",
-         "dice",
-         "che"
-        ],
-        "trap": "ci",
-        "why": "si dice che = people say, it’s said that."
-       },
-       "sentence": {
-        "en": "It’s said that the city will become greener.",
-        "it": "Si dice che la città diventerà più verde.",
-        "tiles": [
-         "@",
-         "la",
-         "città",
-         "diventerà",
-         "più",
-         "verde"
-        ],
-        "trap": "verdi",
-        "why": "One city: più verde."
-       },
-       "own": {
-        "en": "It’s said that the new metro line will be ready next year.",
-        "it": "Si dice che la nuova linea della metro sarà pronta l’anno prossimo.",
-        "why": "linea is feminine: pronta.",
-        "also": [
-         "Si dice che la nuova linea della metropolitana sarà pronta l’anno prossimo.",
-         "Si dice che la nuova linea della metro sia pronta l’anno prossimo.",
-         "Si dice che la nuova linea della metro sarà pronta il prossimo anno.",
-         "Si dice che la nuova linea della metropolitana sarà pronta il prossimo anno.",
-         "Dicono che la nuova linea della metro sarà pronta l’anno prossimo.",
-         "Dicono che la nuova linea della metropolitana sarà pronta l’anno prossimo."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "was built in",
-        "it": "è stato costruito nel",
-        "tiles": [
-         "è",
-         "stato",
-         "costruito",
-         "nel"
-        ],
-        "trap": "ha",
-        "why": "The passive: essere + the participle, è stato costruito."
-       },
-       "sentence": {
-        "en": "The bridge was built in 1950.",
-        "it": "Il ponte è stato costruito nel 1950.",
-        "tiles": [
-         "il",
-         "ponte",
-         "@",
-         "1950"
-        ],
-        "trap": "la",
-        "why": "ponte is masculine: il ponte."
-       },
-       "own": {
-        "en": "The square was renovated last year.",
-        "it": "La piazza è stata rinnovata l’anno scorso.",
-        "why": "piazza is feminine: è stata rinnovata.",
-        "also": [
-         "La piazza è stata ristrutturata l’anno scorso.",
-         "La piazza è stata rinnovata lo scorso anno.",
-         "La piazza è stata ristrutturata lo scorso anno.",
-         "La piazza è stata riqualificata l’anno scorso.",
-         "La piazza è stata rifatta l’anno scorso.",
-         "La piazza è stata restaurata l’anno scorso."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "so that everyone can",
-        "it": "affinché tutti possano",
-        "tiles": [
-         "affinché",
-         "tutti",
-         "possano"
-        ],
-        "trap": "possono",
-        "why": "After affinché, the congiuntivo: possano."
-       },
-       "sentence": {
-        "en": "They closed the centre to cars so that everyone can walk.",
-        "it": "Hanno chiuso il centro alle auto affinché tutti possano camminare.",
-        "tiles": [
-         "hanno",
-         "chiuso",
-         "il",
-         "centro",
-         "alle",
-         "auto",
-         "@",
-         "camminare"
-        ],
-        "trap": "ai",
-        "why": "auto is feminine: alle auto."
-       },
-       "own": {
-        "en": "I’m explaining it to you so that you understand.",
-        "it": "Te lo spiego perché tu capisca.",
-        "why": "Purpose: perché or affinché + the congiuntivo, tu capisca.",
-        "also": [
-         "Te lo spiego affinché tu capisca.",
-         "Te lo spiego perché capisca.",
-         "Te lo spiego affinché capisca."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "the more I live here",
-        "it": "più vivo qui",
-        "tiles": [
-         "più",
-         "vivo",
-         "qui"
-        ],
-        "trap": "meno",
-        "why": "più … più = the more … the more."
-       },
-       "sentence": {
-        "en": "The more I live here, the more I like it.",
-        "it": "Più vivo qui, più mi piace.",
-        "tiles": [
-         "@",
-         "più",
-         "mi",
-         "piace"
-        ],
-        "trap": "piaccio",
-        "why": "mi piace = I like it: it pleases me."
-       },
-       "own": {
-        "en": "The more I work, the less time I have.",
-        "it": "Più lavoro, meno tempo ho.",
-        "why": "più … meno = the more … the less.",
-        "also": [
-         "Più lavoro, meno tempo libero ho.",
-         "Più lavoro e meno tempo ho."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b2-studio",
-     "title": "Lo studio",
-     "en": "Studying",
-     "photo": "biblioteca",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "I had already studied",
-        "it": "avevo già studiato",
-        "tiles": [
-         "avevo",
-         "già",
-         "studiato"
-        ],
-        "trap": "ho",
-        "why": "Before another past moment: avevo studiato, the trapassato."
-       },
-       "sentence": {
-        "en": "I had already studied Italian before moving here.",
-        "it": "Avevo già studiato l’italiano prima di trasferirmi qui.",
-        "tiles": [
-         "@",
-         "l’italiano",
-         "prima",
-         "di",
-         "trasferirmi",
-         "qui"
-        ],
-        "trap": "che",
-        "why": "prima di + infinitive: prima di trasferirmi."
-       },
-       "own": {
-        "en": "Before taking the exam, I had done many practice tests.",
-        "it": "Prima di fare l’esame, avevo fatto molte simulazioni.",
-        "why": "prima di + infinitive, then avevo fatto, the trapassato.",
-        "also": [
-         "Prima di sostenere l’esame, avevo fatto molte simulazioni.",
-         "Prima di fare l’esame, avevo fatto tante simulazioni.",
-         "Prima di fare l’esame, avevo fatto molti test di prova.",
-         "Prima di sostenere l’esame, avevo fatto molti test di prova.",
-         "Prima dell’esame avevo fatto molte simulazioni.",
-         "Prima di fare l’esame, avevo fatto molte prove."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "it’s essential that",
-        "it": "è fondamentale che",
-        "tiles": [
-         "è",
-         "fondamentale",
-         "che"
-        ],
-        "trap": "e",
-        "why": "è, with the accent, = is."
-       },
-       "sentence": {
-        "en": "It’s essential that students practise every day.",
-        "it": "È fondamentale che gli studenti si esercitino ogni giorno.",
-        "tiles": [
-         "@",
-         "gli",
-         "studenti",
-         "si",
-         "esercitino",
-         "ogni",
-         "giorno"
-        ],
-        "trap": "esercitano",
-        "why": "After è fondamentale che, the congiuntivo: si esercitino."
-       },
-       "own": {
-        "en": "It’s important that you read the instructions carefully.",
-        "it": "È importante che tu legga le istruzioni con attenzione.",
-        "why": "leggere → che tu legga, the congiuntivo.",
-        "also": [
-         "È importante che tu legga attentamente le istruzioni.",
-         "È importante che tu legga le istruzioni attentamente.",
-         "È importante che legga le istruzioni con attenzione.",
-         "È importante che tu legga bene le istruzioni."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "if I had known",
-        "it": "se l’avessi saputo",
-        "tiles": [
-         "se",
-         "l’avessi",
-         "saputo"
-        ],
-        "trap": "l’avrei",
-        "why": "After se, the congiuntivo trapassato: l’avessi saputo."
-       },
-       "sentence": {
-        "en": "If I had known, I would have called you.",
-        "it": "Se l’avessi saputo, ti avrei chiamato.",
-        "tiles": [
-         "@",
-         "ti",
-         "avrei",
-         "chiamato"
-        ],
-        "trap": "chiamerei",
-        "why": "A past that didn’t happen: avrei chiamato, the condizionale passato.",
-        "also": [
-         "Ti avrei chiamato se l’avessi saputo."
-        ]
-       },
-       "own": {
-        "en": "If they had told me, I would have helped them.",
-        "it": "Se me l’avessero detto, li avrei aiutati.",
-        "why": "se + avessero detto, then avrei aiutato; aiutati agrees with li.",
-        "also": [
-         "Se me lo avessero detto, li avrei aiutati.",
-         "Li avrei aiutati se me l’avessero detto.",
-         "Se me l’avessero detto, le avrei aiutate."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "one gets used to it",
-        "it": "ci si abitua",
-        "tiles": [
-         "ci",
-         "si",
-         "abitua"
-        ],
-        "trap": "abituano",
-        "why": "Impersonal: ci si abitua, one gets used to it."
-       },
-       "sentence": {
-        "en": "At first it’s hard, but one gets used to it.",
-        "it": "All’inizio è difficile, ma ci si abitua.",
-        "tiles": [
-         "all’inizio",
-         "è",
-         "difficile",
-         "ma",
-         "@"
-        ],
-        "trap": "e",
-        "why": "è, with the accent, = is."
-       },
-       "own": {
-        "en": "After a few months, one gets used to the pace of the city.",
-        "it": "Dopo qualche mese, ci si abitua al ritmo della città.",
-        "why": "abituarsi a: al ritmo. qualche + the singular: qualche mese.",
-        "also": [
-         "Dopo alcuni mesi, ci si abitua al ritmo della città.",
-         "Dopo qualche mese, ci si abitua ai ritmi della città.",
-         "Dopo alcuni mesi, ci si abitua ai ritmi della città."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b2-ambiente",
-     "title": "L’ambiente",
-     "en": "The environment",
-     "photo": "parco-fontana",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "we should use less plastic",
-        "it": "dovremmo usare meno plastica",
-        "tiles": [
-         "dovremmo",
-         "usare",
-         "meno",
-         "plastica"
-        ],
-        "trap": "dobbiamo",
-        "why": "should = the condizionale: dovremmo."
-       },
-       "sentence": {
-        "en": "To protect the sea, we should use less plastic.",
-        "it": "Per proteggere il mare, dovremmo usare meno plastica.",
-        "tiles": [
-         "per",
-         "proteggere",
-         "il",
-         "mare",
-         "@"
-        ],
-        "trap": "proteggendo",
-        "why": "to, meaning in order to, = per + infinitive.",
-        "also": [
-         "Dovremmo usare meno plastica per proteggere il mare."
-        ]
-       },
-       "own": {
-        "en": "If everyone used less plastic, the sea would be cleaner.",
-        "it": "Se tutti usassero meno plastica, il mare sarebbe più pulito.",
-        "why": "se + the congiuntivo imperfetto, then the condizionale: usassero, sarebbe.",
-        "also": [
-         "Il mare sarebbe più pulito se tutti usassero meno plastica."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "is recycled",
-        "it": "viene riciclata",
-        "tiles": [
-         "viene",
-         "riciclata"
-        ],
-        "trap": "riciclato",
-        "why": "The passive with venire: viene + the participle, which agrees."
-       },
-       "sentence": {
-        "en": "In Milan most of the paper is recycled.",
-        "it": "A Milano la maggior parte della carta viene riciclata.",
-        "tiles": [
-         "a",
-         "Milano",
-         "la",
-         "maggior",
-         "parte",
-         "della",
-         "carta",
-         "@"
-        ],
-        "trap": "del",
-        "why": "carta is feminine: della carta.",
-        "also": [
-         "La maggior parte della carta viene riciclata a Milano."
-        ]
-       },
-       "own": {
-        "en": "Glass must be separated from plastic.",
-        "it": "Il vetro va separato dalla plastica.",
-        "why": "andare + the participle = must be: va separato.",
-        "also": [
-         "Il vetro deve essere separato dalla plastica.",
-         "Il vetro va diviso dalla plastica.",
-         "Il vetro deve essere diviso dalla plastica.",
-         "Bisogna separare il vetro dalla plastica.",
-         "Il vetro va tenuto separato dalla plastica."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "unless we act now",
-        "it": "a meno che non agiamo subito",
-        "tiles": [
-         "a",
-         "meno",
-         "che",
-         "non",
-         "agiamo",
-         "subito"
-        ],
-        "trap": "agiremo",
-        "why": "After a meno che (non), the congiuntivo: agiamo."
-       },
-       "sentence": {
-        "en": "The climate will get worse unless we act now.",
-        "it": "Il clima peggiorerà a meno che non agiamo subito.",
-        "tiles": [
-         "il",
-         "clima",
-         "peggiorerà",
-         "@"
-        ],
-        "trap": "la",
-        "why": "clima is masculine: il clima."
-       },
-       "own": {
-        "en": "We won’t change anything unless governments work together.",
-        "it": "Non cambieremo niente a meno che i governi non lavorino insieme.",
-        "why": "a meno che + the congiuntivo: lavorino.",
-        "also": [
-         "Non cambieremo nulla a meno che i governi non lavorino insieme.",
-         "Non cambieremo niente a meno che i governi lavorino insieme.",
-         "Non cambieremo nulla a meno che i governi lavorino insieme.",
-         "Non cambieremo niente a meno che i governi non collaborino.",
-         "Non cambieremo nulla a meno che i governi non collaborino."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "it’s worth",
-        "it": "vale la pena",
-        "tiles": [
-         "vale",
-         "la",
-         "pena"
-        ],
-        "trap": "valgono",
-        "why": "vale la pena = it’s worth it."
-       },
-       "sentence": {
-        "en": "It’s worth taking public transport.",
-        "it": "Vale la pena prendere i mezzi pubblici.",
-        "tiles": [
-         "@",
-         "prendere",
-         "i",
-         "mezzi",
-         "pubblici"
-        ],
-        "trap": "gli",
-        "why": "mezzi starts with m: i mezzi."
-       },
-       "own": {
-        "en": "It’s not worth taking the car in the centre.",
-        "it": "Non vale la pena prendere la macchina in centro.",
-        "why": "non vale la pena + infinitive.",
-        "also": [
-         "Non vale la pena prendere l’auto in centro.",
-         "Non vale la pena di prendere la macchina in centro.",
-         "Non vale la pena di prendere l’auto in centro.",
-         "Non vale la pena usare la macchina in centro.",
-         "In centro non vale la pena prendere la macchina.",
-         "In centro non vale la pena prendere l’auto."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b2-colloquio",
-     "title": "Il colloquio",
-     "en": "The job interview",
-     "photo": "colleghi",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "it would be a great opportunity",
-        "it": "sarebbe una grande opportunità",
-        "tiles": [
-         "sarebbe",
-         "una",
-         "grande",
-         "opportunità"
-        ],
-        "trap": "fosse",
-        "why": "would be = sarebbe, the condizionale."
-       },
-       "sentence": {
-        "en": "For me this job would be a great opportunity.",
-        "it": "Per me questo lavoro sarebbe una grande opportunità.",
-        "tiles": [
-         "per",
-         "me",
-         "questo",
-         "lavoro",
-         "@"
-        ],
-        "trap": "questa",
-        "why": "lavoro is masculine: questo lavoro.",
-        "also": [
-         "Questo lavoro per me sarebbe una grande opportunità.",
-         "Questo lavoro sarebbe una grande opportunità per me."
-        ]
-       },
-       "own": {
-        "en": "If they hired me, it would be a great opportunity.",
-        "it": "Se mi assumessero, sarebbe una grande opportunità.",
-        "why": "se + the congiuntivo imperfetto: mi assumessero.",
-        "also": [
-         "Sarebbe una grande opportunità se mi assumessero.",
-         "Se mi prendessero, sarebbe una grande opportunità.",
-         "Se mi assumessero, sarebbe un’ottima opportunità.",
-         "Se mi assumessero, sarebbe una grande occasione."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "my strengths",
-        "it": "i miei punti di forza",
-        "tiles": [
-         "i",
-         "miei",
-         "punti",
-         "di",
-         "forza"
-        ],
-        "trap": "mie",
-        "why": "punti is masculine plural: i miei."
-       },
-       "sentence": {
-        "en": "Among my strengths is the ability to work in a team.",
-        "it": "Tra i miei punti di forza c’è la capacità di lavorare in gruppo.",
-        "tiles": [
-         "tra",
-         "@",
-         "c’è",
-         "la",
-         "capacità",
-         "di",
-         "lavorare",
-         "in",
-         "gruppo"
-        ],
-        "trap": "ci sono",
-        "why": "One ability: c’è."
-       },
-       "own": {
-        "en": "They asked me what my weaknesses were.",
-        "it": "Mi hanno chiesto quali fossero i miei punti deboli.",
-        "why": "A reported question: quali fossero, or quali erano, i miei punti deboli.",
-        "also": [
-         "Mi hanno chiesto quali erano i miei punti deboli.",
-         "Mi hanno domandato quali fossero i miei punti deboli.",
-         "Mi hanno domandato quali erano i miei punti deboli."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "they told me that",
-        "it": "mi hanno detto che",
-        "tiles": [
-         "mi",
-         "hanno",
-         "detto",
-         "che"
-        ],
-        "trap": "ha",
-        "why": "They: hanno detto."
-       },
-       "sentence": {
-        "en": "They told me they would let me know within a week.",
-        "it": "Mi hanno detto che mi avrebbero fatto sapere entro una settimana.",
-        "tiles": [
-         "@",
-         "mi",
-         "avrebbero",
-         "fatto",
-         "sapere",
-         "entro",
-         "una",
-         "settimana"
-        ],
-        "trap": "avranno",
-        "why": "The future seen from the past: avrebbero fatto sapere."
-       },
-       "own": {
-        "en": "The manager said he would answer by Friday.",
-        "it": "Il responsabile ha detto che avrebbe risposto entro venerdì.",
-        "why": "In reported speech, will answer becomes avrebbe risposto.",
-        "also": [
-         "Il direttore ha detto che avrebbe risposto entro venerdì.",
-         "Il manager ha detto che avrebbe risposto entro venerdì.",
-         "Il capo ha detto che avrebbe risposto entro venerdì.",
-         "Il responsabile ha detto che avrebbe risposto per venerdì.",
-         "Il responsabile ha detto che avrebbe dato una risposta entro venerdì."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "as soon as possible",
-        "it": "il prima possibile",
-        "tiles": [
-         "il",
-         "prima",
-         "possibile"
-        ],
-        "trap": "più",
-        "why": "il prima possibile = as soon as possible."
-       },
-       "sentence": {
-        "en": "I could start as soon as possible.",
-        "it": "Potrei cominciare il prima possibile.",
-        "tiles": [
-         "potrei",
-         "cominciare",
-         "@"
-        ],
-        "trap": "potessi",
-        "why": "could = potrei, the condizionale."
-       },
-       "own": {
-        "en": "I would be available to start next month.",
-        "it": "Sarei disponibile a cominciare il mese prossimo.",
-        "why": "disponibile a + infinitive.",
-        "also": [
-         "Sarei disponibile a iniziare il mese prossimo.",
-         "Sarei disponibile a cominciare dal mese prossimo.",
-         "Sarei disponibile a iniziare dal mese prossimo.",
-         "Sarei disponibile a cominciare il prossimo mese.",
-         "Sarei disponibile a iniziare il prossimo mese.",
-         "Sarei disponibile a cominciare dal prossimo mese.",
-         "Sarei disponibile a iniziare dal prossimo mese."
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "id": "b2-burocrazia",
-     "title": "La burocrazia",
-     "en": "Red tape",
-     "photo": "dialogo-comune",
-     "ladders": [
-      {
-       "phrase": {
-        "en": "the documents must be",
-        "it": "i documenti devono essere",
-        "tiles": [
-         "i",
-         "documenti",
-         "devono",
-         "essere"
-        ],
-        "trap": "deve",
-        "why": "documenti is plural: devono."
-       },
-       "sentence": {
-        "en": "The documents must be sent by the end of the month.",
-        "it": "I documenti devono essere inviati entro la fine del mese.",
-        "tiles": [
-         "@",
-         "inviati",
-         "entro",
-         "la",
-         "fine",
-         "del",
-         "mese"
-        ],
-        "trap": "inviate",
-        "why": "documenti is masculine plural: inviati."
-       },
-       "own": {
-        "en": "The application must be submitted online.",
-        "it": "La domanda deve essere presentata online.",
-        "why": "domanda is feminine: presentata.",
-        "also": [
-         "La domanda va presentata online.",
-         "La domanda deve essere inviata online.",
-         "La domanda va inviata online.",
-         "La richiesta deve essere presentata online.",
-         "La richiesta va presentata online.",
-         "La domanda deve essere fatta online.",
-         "La domanda va fatta online."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "provided that you bring",
-        "it": "purché porti",
-        "tiles": [
-         "purché",
-         "porti"
-        ],
-        "trap": "porta",
-        "why": "After purché, the congiuntivo: tu porti."
-       },
-       "sentence": {
-        "en": "You can do it today, provided that you bring all the documents.",
-        "it": "Puoi farlo oggi, purché porti tutti i documenti.",
-        "tiles": [
-         "puoi",
-         "farlo",
-         "oggi",
-         "@",
-         "tutti",
-         "i",
-         "documenti"
-        ],
-        "trap": "gli",
-        "why": "documenti starts with d: i documenti."
-       },
-       "own": {
-        "en": "They will accept the application provided that it is complete.",
-        "it": "Accetteranno la domanda purché sia completa.",
-        "why": "purché + the congiuntivo: sia completa.",
-        "also": [
-         "Accetteranno la domanda a patto che sia completa.",
-         "Accetteranno la domanda a condizione che sia completa.",
-         "Accetteranno la richiesta purché sia completa.",
-         "Accetteranno la richiesta a patto che sia completa."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "I was told that",
-        "it": "mi è stato detto che",
-        "tiles": [
-         "mi",
-         "è",
-         "stato",
-         "detto",
-         "che"
-        ],
-        "trap": "ha",
-        "why": "The passive: mi è stato detto, it was said to me."
-       },
-       "sentence": {
-        "en": "I was told that the office had moved.",
-        "it": "Mi è stato detto che l’ufficio si era trasferito.",
-        "tiles": [
-         "@",
-         "l’ufficio",
-         "si",
-         "era",
-         "trasferito"
-        ],
-        "trap": "è",
-        "why": "Before another past moment: si era trasferito, the trapassato."
-       },
-       "own": {
-        "en": "I was told to come back next week.",
-        "it": "Mi è stato detto di tornare la settimana prossima.",
-        "why": "Telling someone to do something: dire di + infinitive.",
-        "also": [
-         "Mi hanno detto di tornare la settimana prossima.",
-         "Mi è stato detto di tornare la prossima settimana.",
-         "Mi hanno detto di tornare la prossima settimana.",
-         "Mi è stato detto di ritornare la settimana prossima.",
-         "Mi hanno detto di ritornare la settimana prossima."
-        ]
-       }
-      },
-      {
-       "phrase": {
-        "en": "without having received",
-        "it": "senza aver ricevuto",
-        "tiles": [
-         "senza",
-         "aver",
-         "ricevuto"
-        ],
-        "trap": "ricevere",
-        "why": "senza + the past infinitive: senza aver ricevuto."
-       },
-       "sentence": {
-        "en": "Three months have passed without receiving an answer.",
-        "it": "Sono passati tre mesi senza aver ricevuto una risposta.",
-        "tiles": [
-         "sono",
-         "passati",
-         "tre",
-         "mesi",
-         "@",
-         "una",
-         "risposta"
-        ],
-        "trap": "hanno",
-        "why": "Time passing takes essere: sono passati."
-       },
-       "own": {
-        "en": "I left without having understood what to do.",
-        "it": "Sono uscito/a senza aver capito cosa fare.",
-        "why": "senza aver + the participle = without having.",
-        "also": [
-         "Sono uscito/a senza avere capito cosa fare.",
-         "Sono uscito/a senza aver capito che cosa fare.",
-         "Sono andato/a via senza aver capito cosa fare.",
-         "Me ne sono andato/a senza aver capito cosa fare.",
-         "Me ne sono andato/a senza aver capito che cosa fare."
-        ]
-       }
-      }
-     ]
-    }
-   ]
+  "comune": {
+   "title": "In comune",
+   "en": "At the town hall",
+   "photo": "municipio"
+  },
+  "affitto": {
+   "title": "La casa in affitto",
+   "en": "Renting a home",
+   "photo": "dialogo-affitto"
+  },
+  "ristorante": {
+   "title": "Al ristorante",
+   "en": "At the restaurant",
+   "photo": "dialogo-ristorante"
+  },
+  "lavoro": {
+   "title": "Al lavoro",
+   "en": "At work",
+   "photo": "colleghi"
   }
- ]
+ },
+ "exams": {
+  "cils": [
+   "iscrizione",
+   "dentista",
+   "riscaldamento",
+   "comune",
+   "affitto"
+  ],
+  "celi": [
+   "iscrizione",
+   "dentista",
+   "riscaldamento",
+   "lavoro",
+   "ristorante"
+  ],
+  "plida": [
+   "iscrizione",
+   "dentista",
+   "riscaldamento",
+   "ristorante",
+   "affitto"
+  ]
+ },
+ "levels": {
+  "A1": {
+   "iscrizione": {
+    "words": [
+     {
+      "it": "l'esame",
+      "en": "the exam",
+      "wrong": [
+       "lo esame",
+       "la esame"
+      ]
+     },
+     {
+      "it": "la data",
+      "en": "the date",
+      "wrong": [
+       "il data",
+       "lo data"
+      ]
+     },
+     {
+      "it": "il modulo",
+      "en": "the form",
+      "wrong": [
+       "la modulo",
+       "lo modulo"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "fare l'esame",
+      "en": "to take the exam",
+      "trap": "faccio"
+     },
+     {
+      "it": "pagare la tassa",
+      "en": "to pay the fee",
+      "trap": "il"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Vorrei fare l'esame a giugno.",
+      "en": "I'd like to take the exam in June.",
+      "phrase": "fare l'esame",
+      "trap": "faccio",
+      "ask": "Quando vuoi fare l'esame?",
+      "askEn": "When do you want to take the exam?",
+      "answers": [
+       "Vorrei fare l'esame a giugno.",
+       "Voglio fare l'esame a giugno.",
+       "A giugno."
+      ]
+     },
+     {
+      "it": "La segreteria è aperta il lunedì.",
+      "en": "The office is open on Mondays.",
+      "phrase": "il lunedì",
+      "trap": "e",
+      "ask": "Quando è aperta la segreteria?",
+      "askEn": "When is the office open?",
+      "answers": [
+       "La segreteria è aperta il lunedì.",
+       "È aperta il lunedì.",
+       "Il lunedì."
+      ]
+     }
+    ]
+   },
+   "dentista": {
+    "words": [
+     {
+      "it": "il dente",
+      "en": "the tooth",
+      "wrong": [
+       "la dente",
+       "lo dente"
+      ]
+     },
+     {
+      "it": "la bocca",
+      "en": "the mouth",
+      "wrong": [
+       "il bocca",
+       "lo bocca"
+      ]
+     },
+     {
+      "it": "lo studio",
+      "en": "the practice",
+      "wrong": [
+       "il studio",
+       "la studio"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "ho mal di denti",
+      "en": "I have toothache",
+      "trap": "hai"
+     },
+     {
+      "it": "un appuntamento",
+      "en": "an appointment",
+      "trap": "uno"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Ho mal di denti da due giorni.",
+      "en": "I've had toothache for two days.",
+      "phrase": "mal di denti",
+      "trap": "dai",
+      "ask": "Da quanto tempo hai mal di denti?",
+      "askEn": "How long have you had toothache?",
+      "answers": [
+       "Ho mal di denti da due giorni.",
+       "Da due giorni."
+      ]
+     },
+     {
+      "it": "Vorrei un appuntamento per domani.",
+      "en": "I'd like an appointment for tomorrow.",
+      "phrase": "un appuntamento",
+      "trap": "uno",
+      "ask": "Quando vuoi l'appuntamento?",
+      "askEn": "When do you want the appointment?",
+      "answers": [
+       "Vorrei un appuntamento per domani.",
+       "Per domani.",
+       "Domani."
+      ]
+     }
+    ]
+   },
+   "riscaldamento": {
+    "words": [
+     {
+      "it": "il termosifone",
+      "en": "the radiator",
+      "wrong": [
+       "la termosifone",
+       "lo termosifone"
+      ]
+     },
+     {
+      "it": "il tubo",
+      "en": "the pipe",
+      "wrong": [
+       "lo tubo",
+       "la tubo"
+      ]
+     },
+     {
+      "it": "l'acqua",
+      "en": "the water",
+      "wrong": [
+       "la acqua",
+       "il acqua"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "fa freddo",
+      "en": "it's cold",
+      "trap": "fai"
+     },
+     {
+      "it": "chiamare l'idraulico",
+      "en": "to call the plumber",
+      "trap": "il"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Il termosifone non funziona.",
+      "en": "The radiator doesn't work.",
+      "phrase": "non funziona",
+      "trap": "funzione",
+      "ask": "Che problema c'è in casa?",
+      "askEn": "What's the problem at home?",
+      "answers": [
+       "Il termosifone non funziona.",
+       "Il riscaldamento non funziona."
+      ]
+     },
+     {
+      "it": "Oggi in casa fa freddo.",
+      "en": "It's cold at home today.",
+      "phrase": "fa freddo",
+      "trap": "fai",
+      "ask": "Com'è la casa oggi?",
+      "askEn": "What's the house like today?",
+      "answers": [
+       "Oggi in casa fa freddo.",
+       "In casa fa freddo.",
+       "Fa freddo."
+      ]
+     }
+    ]
+   },
+   "comune": {
+    "words": [
+     {
+      "it": "l'ufficio",
+      "en": "the office",
+      "wrong": [
+       "lo ufficio",
+       "la ufficio"
+      ]
+     },
+     {
+      "it": "il documento",
+      "en": "the document",
+      "wrong": [
+       "la documento",
+       "lo documento"
+      ]
+     },
+     {
+      "it": "la fila",
+      "en": "the queue",
+      "wrong": [
+       "il fila",
+       "lo fila"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "fare la fila",
+      "en": "to queue",
+      "trap": "il"
+     },
+     {
+      "it": "il permesso di soggiorno",
+      "en": "the residence permit",
+      "trap": "del"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Oggi vado in comune.",
+      "en": "Today I'm going to the town hall.",
+      "phrase": "in comune",
+      "trap": "andare",
+      "ask": "Dove vai oggi?",
+      "askEn": "Where are you going today?",
+      "answers": [
+       "Oggi vado in comune.",
+       "Vado in comune.",
+       "In comune."
+      ]
+     },
+     {
+      "it": "Ho bisogno del permesso di soggiorno.",
+      "en": "I need the residence permit.",
+      "phrase": "permesso di soggiorno",
+      "trap": "dal",
+      "ask": "Di che cosa hai bisogno?",
+      "askEn": "What do you need?",
+      "answers": [
+       "Ho bisogno del permesso di soggiorno.",
+       "Del permesso di soggiorno."
+      ]
+     }
+    ]
+   },
+   "affitto": {
+    "words": [
+     {
+      "it": "la casa",
+      "en": "the house",
+      "wrong": [
+       "il casa",
+       "lo casa"
+      ]
+     },
+     {
+      "it": "l'affitto",
+      "en": "the rent",
+      "wrong": [
+       "lo affitto",
+       "la affitto"
+      ]
+     },
+     {
+      "it": "la camera",
+      "en": "the room",
+      "wrong": [
+       "il camera",
+       "lo camera"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "pagare l'affitto",
+      "en": "to pay the rent",
+      "trap": "lo"
+     },
+     {
+      "it": "una casa piccola",
+      "en": "a small house",
+      "trap": "piccolo"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Cerco una casa in centro.",
+      "en": "I'm looking for a house in the centre.",
+      "phrase": "una casa",
+      "trap": "un",
+      "ask": "Che cosa cerchi?",
+      "askEn": "What are you looking for?",
+      "answers": [
+       "Cerco una casa in centro.",
+       "Una casa in centro."
+      ]
+     },
+     {
+      "it": "L'affitto costa 600 euro al mese.",
+      "en": "The rent is 600 euros a month.",
+      "phrase": "al mese",
+      "trap": "costo",
+      "ask": "Quanto costa l'affitto?",
+      "askEn": "How much is the rent?",
+      "answers": [
+       "L'affitto costa 600 euro al mese.",
+       "Costa 600 euro al mese.",
+       "600 euro al mese."
+      ]
+     }
+    ]
+   },
+   "ristorante": {
+    "words": [
+     {
+      "it": "il menù",
+      "en": "the menu",
+      "wrong": [
+       "la menù",
+       "lo menù"
+      ]
+     },
+     {
+      "it": "il conto",
+      "en": "the bill",
+      "wrong": [
+       "la conto",
+       "lo conto"
+      ]
+     },
+     {
+      "it": "la pizza",
+      "en": "the pizza",
+      "wrong": [
+       "il pizza",
+       "lo pizza"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "un tavolo per due",
+      "en": "a table for two",
+      "trap": "uno"
+     },
+     {
+      "it": "il conto, per favore",
+      "en": "the bill, please",
+      "trap": "la"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Vorrei un tavolo per due.",
+      "en": "I'd like a table for two.",
+      "phrase": "un tavolo per due",
+      "trap": "prenoto",
+      "ask": "Che cosa chiedi al cameriere?",
+      "askEn": "What do you ask the waiter?",
+      "answers": [
+       "Vorrei un tavolo per due.",
+       "Un tavolo per due, per favore."
+      ]
+     },
+     {
+      "it": "Io prendo la pizza margherita.",
+      "en": "I'll have the margherita pizza.",
+      "phrase": "la pizza margherita",
+      "trap": "prende",
+      "ask": "Che cosa prendi?",
+      "askEn": "What will you have?",
+      "answers": [
+       "Io prendo la pizza margherita.",
+       "Prendo la pizza margherita.",
+       "La pizza margherita."
+      ]
+     }
+    ]
+   },
+   "lavoro": {
+    "words": [
+     {
+      "it": "il lavoro",
+      "en": "the job",
+      "wrong": [
+       "la lavoro",
+       "lo lavoro"
+      ]
+     },
+     {
+      "it": "lo stipendio",
+      "en": "the salary",
+      "wrong": [
+       "il stipendio",
+       "la stipendio"
+      ]
+     },
+     {
+      "it": "l'orario",
+      "en": "the hours",
+      "wrong": [
+       "lo orario",
+       "la orario"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "lavoro in ufficio",
+      "en": "I work in an office",
+      "trap": "nel"
+     },
+     {
+      "it": "dalle nove alle cinque",
+      "en": "from nine to five",
+      "trap": "dai"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Lavoro in ufficio dalle nove alle cinque.",
+      "en": "I work in an office from nine to five.",
+      "phrase": "dalle nove alle cinque",
+      "trap": "lavorare",
+      "ask": "Qual è il tuo orario di lavoro?",
+      "askEn": "What are your working hours?",
+      "answers": [
+       "Lavoro in ufficio dalle nove alle cinque.",
+       "Lavoro dalle nove alle cinque.",
+       "Dalle nove alle cinque."
+      ]
+     },
+     {
+      "it": "Il mio collega è molto gentile.",
+      "en": "My colleague is very kind.",
+      "phrase": "molto gentile",
+      "trap": "e",
+      "ask": "Com'è il tuo collega?",
+      "askEn": "What's your colleague like?",
+      "answers": [
+       "Il mio collega è molto gentile.",
+       "È molto gentile.",
+       "Molto gentile."
+      ]
+     }
+    ]
+   }
+  },
+  "A2": {
+   "iscrizione": {
+    "words": [
+     {
+      "it": "l'iscrizione",
+      "en": "the registration",
+      "wrong": [
+       "lo iscrizione",
+       "il iscrizione"
+      ]
+     },
+     {
+      "it": "la sessione",
+      "en": "the exam session",
+      "wrong": [
+       "il sessione",
+       "lo sessione"
+      ]
+     },
+     {
+      "it": "la ricevuta",
+      "en": "the receipt",
+      "wrong": [
+       "il ricevuta",
+       "lo ricevuta"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "iscrivermi all'esame",
+      "en": "to register for the exam",
+      "trap": "al"
+     },
+     {
+      "it": "ho pagato la tassa",
+      "en": "I paid the fee",
+      "trap": "pagata"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Ieri ho chiamato l'università per iscrivermi all'esame.",
+      "en": "Yesterday I called the university to register for the exam.",
+      "phrase": "iscrivermi all'esame",
+      "trap": "chiamata",
+      "ask": "Perché hai chiamato l'università?",
+      "askEn": "Why did you call the university?",
+      "answers": [
+       "Ieri ho chiamato l'università per iscrivermi all'esame.",
+       "Ho chiamato l'università per iscrivermi all'esame.",
+       "Per iscrivermi all'esame."
+      ]
+     },
+     {
+      "it": "La segreteria mi ha mandato una mail di conferma.",
+      "en": "The office sent me a confirmation email.",
+      "phrase": "una mail di conferma",
+      "trap": "mandata",
+      "ask": "Come ti hanno confermato l'iscrizione?",
+      "askEn": "How did they confirm your registration?",
+      "answers": [
+       "La segreteria mi ha mandato una mail di conferma.",
+       "Mi hanno mandato una mail di conferma.",
+       "Con una mail di conferma."
+      ]
+     }
+    ]
+   },
+   "dentista": {
+    "words": [
+     {
+      "it": "la carie",
+      "en": "the cavity",
+      "wrong": [
+       "il carie",
+       "lo carie"
+      ]
+     },
+     {
+      "it": "l'otturazione",
+      "en": "the filling",
+      "wrong": [
+       "lo otturazione",
+       "il otturazione"
+      ]
+     },
+     {
+      "it": "l'anestesia",
+      "en": "the anaesthetic",
+      "wrong": [
+       "lo anestesia",
+       "il anestesia"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "mi faceva male un dente",
+      "en": "a tooth was hurting",
+      "trap": "facevo"
+     },
+     {
+      "it": "ho preso un appuntamento",
+      "en": "I made an appointment",
+      "trap": "presa"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Da giorni mi faceva male un dente.",
+      "en": "A tooth had been hurting for days.",
+      "phrase": "mi faceva male",
+      "trap": "facevo",
+      "ask": "Che cosa avevi?",
+      "askEn": "What was wrong?",
+      "answers": [
+       "Da giorni mi faceva male un dente.",
+       "Mi faceva male un dente."
+      ]
+     },
+     {
+      "it": "Il dentista mi ha curato la carie.",
+      "en": "The dentist treated my cavity.",
+      "phrase": "la carie",
+      "trap": "curata",
+      "ask": "Che cosa ha fatto il dentista?",
+      "askEn": "What did the dentist do?",
+      "answers": [
+       "Il dentista mi ha curato la carie.",
+       "Mi ha curato la carie.",
+       "Mi ha fatto un'otturazione."
+      ]
+     }
+    ]
+   },
+   "riscaldamento": {
+    "words": [
+     {
+      "it": "la caldaia",
+      "en": "the boiler",
+      "wrong": [
+       "il caldaia",
+       "lo caldaia"
+      ]
+     },
+     {
+      "it": "l'idraulico",
+      "en": "the plumber",
+      "wrong": [
+       "lo idraulico",
+       "il idraulico"
+      ]
+     },
+     {
+      "it": "la perdita",
+      "en": "the leak",
+      "wrong": [
+       "il perdita",
+       "lo perdita"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "il tubo perdeva acqua",
+      "en": "the pipe was leaking water",
+      "trap": "perso"
+     },
+     {
+      "it": "è venuto l'idraulico",
+      "en": "the plumber came",
+      "trap": "venuta"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Sabato il tubo del termosifone perdeva acqua.",
+      "en": "On Saturday the radiator pipe was leaking water.",
+      "phrase": "il tubo del termosifone",
+      "trap": "perso",
+      "ask": "Che problema avevi in casa sabato?",
+      "askEn": "What was the problem at home on Saturday?",
+      "answers": [
+       "Sabato il tubo del termosifone perdeva acqua.",
+       "Il tubo del termosifone perdeva acqua."
+      ]
+     },
+     {
+      "it": "Lunedì è venuto l'idraulico e ha cambiato il tubo.",
+      "en": "On Monday the plumber came and changed the pipe.",
+      "phrase": "ha cambiato il tubo",
+      "trap": "venuta",
+      "ask": "Chi ha riparato il tubo?",
+      "askEn": "Who fixed the pipe?",
+      "answers": [
+       "Lunedì è venuto l'idraulico e ha cambiato il tubo.",
+       "È venuto l'idraulico e ha cambiato il tubo.",
+       "L'idraulico."
+      ]
+     }
+    ]
+   },
+   "comune": {
+    "words": [
+     {
+      "it": "lo sportello",
+      "en": "the counter",
+      "wrong": [
+       "il sportello",
+       "la sportello"
+      ]
+     },
+     {
+      "it": "il permesso",
+      "en": "the permit",
+      "wrong": [
+       "lo permesso",
+       "la permesso"
+      ]
+     },
+     {
+      "it": "la residenza",
+      "en": "the residence",
+      "wrong": [
+       "il residenza",
+       "lo residenza"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "prendere il numero",
+      "en": "to take a number",
+      "trap": "lo"
+     },
+     {
+      "it": "rinnovare il permesso",
+      "en": "to renew the permit",
+      "trap": "lo"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Stamattina ho fatto la fila allo sportello.",
+      "en": "This morning I queued at the counter.",
+      "phrase": "allo sportello",
+      "trap": "al",
+      "ask": "Che cosa hai fatto stamattina?",
+      "askEn": "What did you do this morning?",
+      "answers": [
+       "Stamattina ho fatto la fila allo sportello.",
+       "Ho fatto la fila allo sportello."
+      ]
+     },
+     {
+      "it": "Ho chiesto di rinnovare il permesso di soggiorno.",
+      "en": "I asked to renew my residence permit.",
+      "phrase": "rinnovare il permesso",
+      "trap": "chiedo",
+      "ask": "Che cosa hai chiesto in comune?",
+      "askEn": "What did you ask for at the town hall?",
+      "answers": [
+       "Ho chiesto di rinnovare il permesso di soggiorno.",
+       "Di rinnovare il permesso di soggiorno."
+      ]
+     }
+    ]
+   },
+   "affitto": {
+    "words": [
+     {
+      "it": "il contratto",
+      "en": "the contract",
+      "wrong": [
+       "la contratto",
+       "lo contratto"
+      ]
+     },
+     {
+      "it": "il proprietario",
+      "en": "the landlord",
+      "wrong": [
+       "lo proprietario",
+       "la proprietario"
+      ]
+     },
+     {
+      "it": "la bolletta",
+      "en": "the bill",
+      "wrong": [
+       "il bolletta",
+       "lo bolletta"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "ho firmato il contratto",
+      "en": "I signed the contract",
+      "trap": "firmata"
+     },
+     {
+      "it": "le spese sono incluse",
+      "en": "the costs are included",
+      "trap": "incluso"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "La settimana scorsa ho firmato il contratto d'affitto.",
+      "en": "Last week I signed the rental contract.",
+      "phrase": "ho firmato il contratto",
+      "trap": "firmata",
+      "ask": "Che cosa hai fatto la settimana scorsa?",
+      "askEn": "What did you do last week?",
+      "answers": [
+       "La settimana scorsa ho firmato il contratto d'affitto.",
+       "Ho firmato il contratto d'affitto."
+      ]
+     },
+     {
+      "it": "Il proprietario mi ha detto che le spese sono incluse.",
+      "en": "The landlord told me the costs are included.",
+      "phrase": "le spese sono incluse",
+      "trap": "detta",
+      "ask": "Che cosa ti ha detto il proprietario?",
+      "askEn": "What did the landlord tell you?",
+      "answers": [
+       "Il proprietario mi ha detto che le spese sono incluse.",
+       "Mi ha detto che le spese sono incluse.",
+       "Le spese sono incluse."
+      ]
+     }
+    ]
+   },
+   "ristorante": {
+    "words": [
+     {
+      "it": "la prenotazione",
+      "en": "the booking",
+      "wrong": [
+       "il prenotazione",
+       "lo prenotazione"
+      ]
+     },
+     {
+      "it": "il cameriere",
+      "en": "the waiter",
+      "wrong": [
+       "lo cameriere",
+       "la cameriere"
+      ]
+     },
+     {
+      "it": "il contorno",
+      "en": "the side dish",
+      "wrong": [
+       "lo contorno",
+       "la contorno"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "prenotare un tavolo",
+      "en": "to book a table",
+      "trap": "prenotato"
+     },
+     {
+      "it": "con degli amici",
+      "en": "with some friends",
+      "trap": "dei"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Vorrei prenotare un tavolo per due per stasera.",
+      "en": "I'd like to book a table for two for tonight.",
+      "phrase": "un tavolo per due",
+      "trap": "prenoto",
+      "ask": "Che cosa dici al telefono al ristorante?",
+      "askEn": "What do you say on the phone to the restaurant?",
+      "answers": [
+       "Vorrei prenotare un tavolo per due per stasera.",
+       "Un tavolo per due per stasera."
+      ]
+     },
+     {
+      "it": "Ieri sera ho mangiato al ristorante con degli amici.",
+      "en": "Last night I ate at a restaurant with some friends.",
+      "phrase": "con degli amici",
+      "trap": "mangiata",
+      "ask": "Che cosa hai fatto ieri sera?",
+      "askEn": "What did you do last night?",
+      "answers": [
+       "Ieri sera ho mangiato al ristorante con degli amici.",
+       "Ho mangiato al ristorante con degli amici."
+      ]
+     }
+    ]
+   },
+   "lavoro": {
+    "words": [
+     {
+      "it": "il colloquio",
+      "en": "the interview",
+      "wrong": [
+       "lo colloquio",
+       "la colloquio"
+      ]
+     },
+     {
+      "it": "la riunione",
+      "en": "the meeting",
+      "wrong": [
+       "il riunione",
+       "lo riunione"
+      ]
+     },
+     {
+      "it": "le ferie",
+      "en": "the holidays",
+      "wrong": [
+       "i ferie",
+       "gli ferie"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "una riunione importante",
+      "en": "an important meeting",
+      "trap": "importanta"
+     },
+     {
+      "it": "ho chiesto le ferie",
+      "en": "I asked for holidays",
+      "trap": "chieste"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Questa mattina avevo una riunione importante.",
+      "en": "This morning I had an important meeting.",
+      "phrase": "una riunione importante",
+      "trap": "uno",
+      "ask": "Che cosa avevi questa mattina?",
+      "askEn": "What did you have this morning?",
+      "answers": [
+       "Questa mattina avevo una riunione importante.",
+       "Avevo una riunione importante.",
+       "Una riunione importante."
+      ]
+     },
+     {
+      "it": "Ho chiesto due settimane di ferie ad agosto.",
+      "en": "I asked for two weeks' holiday in August.",
+      "phrase": "due settimane di ferie",
+      "trap": "chiesta",
+      "ask": "Quando vai in ferie?",
+      "askEn": "When are you going on holiday?",
+      "answers": [
+       "Ho chiesto due settimane di ferie ad agosto.",
+       "Ad agosto.",
+       "Vado in ferie ad agosto."
+      ]
+     }
+    ]
+   }
+  },
+  "B1": {
+   "iscrizione": {
+    "words": [
+     {
+      "it": "la scadenza",
+      "en": "the deadline",
+      "wrong": [
+       "la scadenzia",
+       "lo scadimento"
+      ]
+     },
+     {
+      "it": "il candidato",
+      "en": "the candidate",
+      "wrong": [
+       "il candidante",
+       "il candidatore"
+      ]
+     },
+     {
+      "it": "la conferma",
+      "en": "the confirmation",
+      "wrong": [
+       "il confermo",
+       "la confermazione"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "entro la scadenza",
+      "en": "by the deadline",
+      "trap": "dentro"
+     },
+     {
+      "it": "me l'hanno confermato",
+      "en": "they confirmed it to me",
+      "trap": "mi"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Vorrei sapere se ci sono ancora posti per la sessione di giugno.",
+      "en": "I'd like to know if there are still places for the June session.",
+      "phrase": "la sessione di giugno",
+      "trap": "ce",
+      "ask": "Che cosa chiedi alla segreteria?",
+      "askEn": "What do you ask the office?",
+      "answers": [
+       "Vorrei sapere se ci sono ancora posti per la sessione di giugno.",
+       "Se ci sono ancora posti per la sessione di giugno."
+      ]
+     },
+     {
+      "it": "Ho mandato i documenti e me l'hanno confermato subito.",
+      "en": "I sent the documents and they confirmed it straight away.",
+      "phrase": "me l'hanno confermato",
+      "trap": "mi",
+      "ask": "L'università ha confermato la tua iscrizione?",
+      "askEn": "Did the university confirm your registration?",
+      "answers": [
+       "Ho mandato i documenti e me l'hanno confermato subito.",
+       "Sì, me l'hanno confermato subito.",
+       "Sì, me l'hanno confermata subito."
+      ]
+     }
+    ]
+   },
+   "dentista": {
+    "words": [
+     {
+      "it": "la radiografia",
+      "en": "the X-ray",
+      "wrong": [
+       "la radiografazione",
+       "il radiografio"
+      ]
+     },
+     {
+      "it": "il dolore",
+      "en": "the pain",
+      "wrong": [
+       "la dolenza",
+       "il dolorio"
+      ]
+     },
+     {
+      "it": "la pulizia",
+      "en": "the cleaning",
+      "wrong": [
+       "la pulizione",
+       "il pulimento"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "prima che peggiori",
+      "en": "before it gets worse",
+      "trap": "peggiora"
+     },
+     {
+      "it": "fare una radiografia",
+      "en": "to have an X-ray",
+      "trap": "fatto"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Il dentista pensa che la carie sia profonda.",
+      "en": "The dentist thinks the cavity is deep.",
+      "phrase": "la carie",
+      "trap": "è",
+      "ask": "Che cosa pensa il dentista?",
+      "askEn": "What does the dentist think?",
+      "answers": [
+       "Il dentista pensa che la carie sia profonda.",
+       "Pensa che la carie sia profonda."
+      ]
+     },
+     {
+      "it": "Mi ha consigliato di curarla prima che peggiori.",
+      "en": "They advised me to treat it before it gets worse.",
+      "phrase": "prima che peggiori",
+      "trap": "peggiora",
+      "ask": "Che cosa ti ha consigliato il dentista?",
+      "askEn": "What did the dentist advise you?",
+      "answers": [
+       "Mi ha consigliato di curarla prima che peggiori.",
+       "Di curarla prima che peggiori."
+      ]
+     }
+    ]
+   },
+   "riscaldamento": {
+    "words": [
+     {
+      "it": "il guasto",
+      "en": "the fault",
+      "wrong": [
+       "la guastatura",
+       "il guastamento"
+      ]
+     },
+     {
+      "it": "la manutenzione",
+      "en": "the maintenance",
+      "wrong": [
+       "la manutenzia",
+       "la manutenimento"
+      ]
+     },
+     {
+      "it": "il riscaldamento",
+      "en": "the heating",
+      "wrong": [
+       "il riscaldazione",
+       "la riscaldatura"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "appena possibile",
+      "en": "as soon as possible",
+      "trap": "possibilmente"
+     },
+     {
+      "it": "verrà domani mattina",
+      "en": "will come tomorrow morning",
+      "trap": "venirà"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Potrebbe mandare un idraulico appena possibile?",
+      "en": "Could you send a plumber as soon as possible?",
+      "phrase": "appena possibile",
+      "trap": "mandato",
+      "ask": "Che cosa chiedi all'amministratore?",
+      "askEn": "What do you ask the building manager?",
+      "answers": [
+       "Potrebbe mandare un idraulico appena possibile?",
+       "Potrebbe mandare un idraulico?"
+      ]
+     },
+     {
+      "it": "L'idraulico ha detto che verrà domani mattina.",
+      "en": "The plumber said they'll come tomorrow morning.",
+      "phrase": "verrà domani mattina",
+      "trap": "venirà",
+      "ask": "Quando verrà l'idraulico?",
+      "askEn": "When will the plumber come?",
+      "answers": [
+       "L'idraulico ha detto che verrà domani mattina.",
+       "Verrà domani mattina.",
+       "Domani mattina."
+      ]
+     }
+    ]
+   },
+   "comune": {
+    "words": [
+     {
+      "it": "il rinnovo",
+      "en": "the renewal",
+      "wrong": [
+       "il rinnovaggio",
+       "la rinnovata"
+      ]
+     },
+     {
+      "it": "la questura",
+      "en": "the police headquarters",
+      "wrong": [
+       "la questoria",
+       "il questorio"
+      ]
+     },
+     {
+      "it": "l'appuntamento",
+      "en": "the appointment",
+      "wrong": [
+       "l'appuntazione",
+       "l'appuntamenta"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "ci vorranno due mesi",
+      "en": "it'll take two months",
+      "trap": "vorrà"
+     },
+     {
+      "it": "mi hanno detto di tornare",
+      "en": "they told me to come back",
+      "trap": "a"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Per il rinnovo del permesso ci vorranno almeno due mesi.",
+      "en": "Renewing the permit will take at least two months.",
+      "phrase": "ci vorranno",
+      "trap": "vorrà",
+      "ask": "Quanto tempo ci vuole per il rinnovo?",
+      "askEn": "How long does the renewal take?",
+      "answers": [
+       "Per il rinnovo del permesso ci vorranno almeno due mesi.",
+       "Ci vorranno almeno due mesi.",
+       "Almeno due mesi."
+      ]
+     },
+     {
+      "it": "In questura mi hanno detto di tornare con le foto.",
+      "en": "At the police headquarters they told me to come back with the photos.",
+      "phrase": "di tornare",
+      "trap": "a",
+      "ask": "Che cosa ti hanno detto in questura?",
+      "askEn": "What did they tell you at the police headquarters?",
+      "answers": [
+       "In questura mi hanno detto di tornare con le foto.",
+       "Mi hanno detto di tornare con le foto.",
+       "Di tornare con le foto."
+      ]
+     }
+    ]
+   },
+   "affitto": {
+    "words": [
+     {
+      "it": "la caparra",
+      "en": "the deposit",
+      "wrong": [
+       "la caparrata",
+       "il caparro"
+      ]
+     },
+     {
+      "it": "il preavviso",
+      "en": "the notice",
+      "wrong": [
+       "il preavvisamento",
+       "la preavvisione"
+      ]
+     },
+     {
+      "it": "l'inquilino",
+      "en": "the tenant",
+      "wrong": [
+       "l'inquilinante",
+       "l'inquilinista"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "tre mesi di preavviso",
+      "en": "three months' notice",
+      "trap": "preavvisi"
+     },
+     {
+      "it": "me la restituisca",
+      "en": "give it back to me",
+      "trap": "mi"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Se cambio casa, darò tre mesi di preavviso.",
+      "en": "If I move house, I'll give three months' notice.",
+      "phrase": "tre mesi di preavviso",
+      "trap": "darrò",
+      "ask": "Quanto preavviso darai?",
+      "askEn": "How much notice will you give?",
+      "answers": [
+       "Se cambio casa, darò tre mesi di preavviso.",
+       "Darò tre mesi di preavviso.",
+       "Tre mesi di preavviso."
+      ]
+     },
+     {
+      "it": "Spero che il proprietario mi restituisca la caparra.",
+      "en": "I hope the landlord gives me back the deposit.",
+      "phrase": "la caparra",
+      "trap": "restituisce",
+      "ask": "Che cosa speri?",
+      "askEn": "What do you hope?",
+      "answers": [
+       "Spero che il proprietario mi restituisca la caparra.",
+       "Che il proprietario mi restituisca la caparra."
+      ]
+     }
+    ]
+   },
+   "ristorante": {
+    "words": [
+     {
+      "it": "il reclamo",
+      "en": "the complaint",
+      "wrong": [
+       "il reclamamento",
+       "la reclamata"
+      ]
+     },
+     {
+      "it": "il rimborso",
+      "en": "the refund",
+      "wrong": [
+       "la rimborsata",
+       "il rimborsio"
+      ]
+     },
+     {
+      "it": "l'allergia",
+      "en": "the allergy",
+      "wrong": [
+       "l'allergità",
+       "l'allergenza"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "debba rimborsarmi",
+      "en": "should refund me",
+      "trap": "deve"
+     },
+     {
+      "it": "senza glutine",
+      "en": "gluten-free",
+      "trap": "glutino"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Penso che il ristorante debba rimborsarmi.",
+      "en": "I think the restaurant should refund me.",
+      "phrase": "debba rimborsarmi",
+      "trap": "deve",
+      "ask": "Che cosa pensi?",
+      "askEn": "What do you think?",
+      "answers": [
+       "Penso che il ristorante debba rimborsarmi.",
+       "Che il ristorante debba rimborsarmi."
+      ]
+     },
+     {
+      "it": "Avrei bisogno di un piatto senza glutine.",
+      "en": "I'd need a gluten-free dish.",
+      "phrase": "senza glutine",
+      "trap": "glutino",
+      "ask": "Che cosa chiedi al cameriere?",
+      "askEn": "What do you ask the waiter?",
+      "answers": [
+       "Avrei bisogno di un piatto senza glutine.",
+       "Un piatto senza glutine."
+      ]
+     }
+    ]
+   },
+   "lavoro": {
+    "words": [
+     {
+      "it": "la promozione",
+      "en": "the promotion",
+      "wrong": [
+       "la promuovazione",
+       "il promovimento"
+      ]
+     },
+     {
+      "it": "lo stagista",
+      "en": "the intern",
+      "wrong": [
+       "lo stagiatore",
+       "il stagista"
+      ]
+     },
+     {
+      "it": "le dimissioni",
+      "en": "the resignation",
+      "wrong": [
+       "le dimettioni",
+       "le dimissione"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "cambiare lavoro",
+      "en": "to change jobs",
+      "trap": "cambiato"
+     },
+     {
+      "it": "entro venerdì",
+      "en": "by Friday",
+      "trap": "dentro"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Mi piacerebbe cambiare lavoro entro l'anno.",
+      "en": "I'd like to change jobs within the year.",
+      "phrase": "cambiare lavoro",
+      "trap": "piacerebbero",
+      "ask": "Che cosa ti piacerebbe fare?",
+      "askEn": "What would you like to do?",
+      "answers": [
+       "Mi piacerebbe cambiare lavoro entro l'anno.",
+       "Cambiare lavoro entro l'anno."
+      ]
+     },
+     {
+      "it": "Il capo vuole che io finisca il progetto entro venerdì.",
+      "en": "The boss wants me to finish the project by Friday.",
+      "phrase": "entro venerdì",
+      "trap": "finisco",
+      "ask": "Che cosa vuole il capo?",
+      "askEn": "What does the boss want?",
+      "answers": [
+       "Il capo vuole che io finisca il progetto entro venerdì.",
+       "Vuole che io finisca il progetto entro venerdì."
+      ]
+     }
+    ]
+   }
+  },
+  "B2": {
+   "iscrizione": {
+    "words": [
+     {
+      "it": "l'attestato",
+      "en": "the certificate",
+      "wrong": [
+       "l'attestamento",
+       "l'attestanza"
+      ]
+     },
+     {
+      "it": "il bonifico",
+      "en": "the bank transfer",
+      "wrong": [
+       "il bonificato",
+       "il bonificio"
+      ]
+     },
+     {
+      "it": "il recapito",
+      "en": "the contact details",
+      "wrong": [
+       "il recapitamento",
+       "la recapitata"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "avrei trovato posto",
+      "en": "I would have found a place",
+      "trap": "avrò"
+     },
+     {
+      "it": "mi è stata confermata",
+      "en": "it was confirmed to me",
+      "trap": "confermato"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Se avessi chiamato prima, avrei trovato posto a giugno.",
+      "en": "If I had called earlier, I'd have found a place in June.",
+      "phrase": "avrei trovato posto",
+      "trap": "avrò",
+      "ask": "Che cosa sarebbe successo se avessi chiamato prima?",
+      "askEn": "What would have happened if you had called earlier?",
+      "answers": [
+       "Se avessi chiamato prima, avrei trovato posto a giugno.",
+       "Avrei trovato posto a giugno."
+      ]
+     },
+     {
+      "it": "L'iscrizione mi è stata confermata dall'ente via email.",
+      "en": "My registration was confirmed by the exam body by email.",
+      "phrase": "mi è stata confermata",
+      "trap": "confermato",
+      "ask": "Come ti è stata confermata l'iscrizione?",
+      "askEn": "How was your registration confirmed?",
+      "answers": [
+       "L'iscrizione mi è stata confermata dall'ente via email.",
+       "Mi è stata confermata via email.",
+       "Via email."
+      ]
+     }
+    ]
+   },
+   "dentista": {
+    "words": [
+     {
+      "it": "la devitalizzazione",
+      "en": "the root canal",
+      "wrong": [
+       "la devitalizzatura",
+       "il devitalizzamento"
+      ]
+     },
+     {
+      "it": "l'ascesso",
+      "en": "the abscess",
+      "wrong": [
+       "l'ascessione",
+       "l'ascessura"
+      ]
+     },
+     {
+      "it": "la gengiva",
+      "en": "the gum",
+      "wrong": [
+       "il gengivo",
+       "la gengia"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "è stato devitalizzato",
+      "en": "has had a root canal",
+      "trap": "stata"
+     },
+     {
+      "it": "qualora il dolore persistesse",
+      "en": "should the pain persist",
+      "trap": "persiste"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Il dente è stato devitalizzato e poi ricostruito.",
+      "en": "The tooth had a root canal and was then rebuilt.",
+      "phrase": "è stato devitalizzato",
+      "trap": "stata",
+      "ask": "Che cosa è stato fatto al dente?",
+      "askEn": "What was done to the tooth?",
+      "answers": [
+       "Il dente è stato devitalizzato e poi ricostruito.",
+       "È stato devitalizzato e poi ricostruito."
+      ]
+     },
+     {
+      "it": "Qualora il dolore persistesse, dovrei richiamare lo studio.",
+      "en": "Should the pain persist, I'd have to call the practice again.",
+      "phrase": "il dolore persistesse",
+      "trap": "persiste",
+      "ask": "Che cosa dovresti fare se il dolore persistesse?",
+      "askEn": "What would you have to do if the pain persisted?",
+      "answers": [
+       "Qualora il dolore persistesse, dovrei richiamare lo studio.",
+       "Dovrei richiamare lo studio."
+      ]
+     }
+    ]
+   },
+   "riscaldamento": {
+    "words": [
+     {
+      "it": "il condominio",
+      "en": "the apartment building",
+      "wrong": [
+       "il condominato",
+       "la condominia"
+      ]
+     },
+     {
+      "it": "l'amministratore",
+      "en": "the building manager",
+      "wrong": [
+       "l'amministrante",
+       "l'amministratorio"
+      ]
+     },
+     {
+      "it": "la valvola",
+      "en": "the valve",
+      "wrong": [
+       "il valvolo",
+       "la valvura"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "pur avendo chiamato",
+      "en": "despite having called",
+      "trap": "avuto"
+     },
+     {
+      "it": "è stata sostituita",
+      "en": "was replaced",
+      "trap": "sostituito"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Pur avendo chiamato tre volte, l'amministratore non si faceva vivo.",
+      "en": "Despite my calling three times, the building manager didn't get back to me.",
+      "phrase": "pur avendo chiamato",
+      "trap": "avuto",
+      "ask": "Com'è andata con l'amministratore?",
+      "askEn": "How did it go with the building manager?",
+      "answers": [
+       "Pur avendo chiamato tre volte, l'amministratore non si faceva vivo.",
+       "L'amministratore non si faceva vivo."
+      ]
+     },
+     {
+      "it": "Alla fine la valvola rotta è stata sostituita dall'idraulico.",
+      "en": "In the end the broken valve was replaced by the plumber.",
+      "phrase": "è stata sostituita",
+      "trap": "sostituito",
+      "ask": "Com'è stato risolto il problema?",
+      "askEn": "How was the problem solved?",
+      "answers": [
+       "Alla fine la valvola rotta è stata sostituita dall'idraulico.",
+       "La valvola rotta è stata sostituita dall'idraulico."
+      ]
+     }
+    ]
+   },
+   "comune": {
+    "words": [
+     {
+      "it": "la cittadinanza",
+      "en": "the citizenship",
+      "wrong": [
+       "la cittadinità",
+       "il cittadinanzo"
+      ]
+     },
+     {
+      "it": "il ricorso",
+      "en": "the appeal",
+      "wrong": [
+       "il ricorrimento",
+       "la ricorsa"
+      ]
+     },
+     {
+      "it": "l'autocertificazione",
+      "en": "the self-declaration",
+      "wrong": [
+       "l'autocertificamento",
+       "l'autocertificata"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "benché avessi",
+      "en": "although I had",
+      "trap": "avevo"
+     },
+     {
+      "it": "sarebbe stata chiusa",
+      "en": "would be closed",
+      "trap": "sarà"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Benché avessi tutti i documenti, mi hanno chiesto un'autocertificazione.",
+      "en": "Although I had all the documents, they asked me for a self-declaration.",
+      "phrase": "benché avessi",
+      "trap": "avevo",
+      "ask": "Che cosa ti hanno chiesto in comune?",
+      "askEn": "What did they ask you for at the town hall?",
+      "answers": [
+       "Benché avessi tutti i documenti, mi hanno chiesto un'autocertificazione.",
+       "Mi hanno chiesto un'autocertificazione."
+      ]
+     },
+     {
+      "it": "Mi hanno detto che la pratica sarebbe stata chiusa entro marzo.",
+      "en": "They told me the case would be closed by March.",
+      "phrase": "sarebbe stata chiusa",
+      "trap": "sarà",
+      "ask": "Che cosa ti hanno detto della pratica?",
+      "askEn": "What did they tell you about your case?",
+      "answers": [
+       "Mi hanno detto che la pratica sarebbe stata chiusa entro marzo.",
+       "Che la pratica sarebbe stata chiusa entro marzo."
+      ]
+     }
+    ]
+   },
+   "affitto": {
+    "words": [
+     {
+      "it": "la clausola",
+      "en": "the clause",
+      "wrong": [
+       "il clausolo",
+       "la clausolazione"
+      ]
+     },
+     {
+      "it": "la disdetta",
+      "en": "the notice to quit",
+      "wrong": [
+       "il disdettamento",
+       "la disdizione"
+      ]
+     },
+     {
+      "it": "la morosità",
+      "en": "the arrears",
+      "wrong": [
+       "la morosaggine",
+       "la morosanza"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "me l'avesse detto",
+      "en": "had told me",
+      "trap": "avrebbe"
+     },
+     {
+      "it": "venisse rinnovato",
+      "en": "were renewed",
+      "trap": "viene"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Se il proprietario me l'avesse detto, avrei mandato la disdetta.",
+      "en": "If the landlord had told me, I'd have sent my notice.",
+      "phrase": "me l'avesse detto",
+      "trap": "avrebbe",
+      "ask": "Che cosa avresti fatto se il proprietario te l'avesse detto?",
+      "askEn": "What would you have done if the landlord had told you?",
+      "answers": [
+       "Se il proprietario me l'avesse detto, avrei mandato la disdetta.",
+       "Avrei mandato la disdetta."
+      ]
+     },
+     {
+      "it": "Preferirei che il contratto venisse rinnovato alle stesse condizioni.",
+      "en": "I'd prefer the contract to be renewed on the same terms.",
+      "phrase": "venisse rinnovato",
+      "trap": "viene",
+      "ask": "Che cosa preferiresti?",
+      "askEn": "What would you prefer?",
+      "answers": [
+       "Preferirei che il contratto venisse rinnovato alle stesse condizioni.",
+       "Che il contratto venisse rinnovato alle stesse condizioni."
+      ]
+     }
+    ]
+   },
+   "ristorante": {
+    "words": [
+     {
+      "it": "il disguido",
+      "en": "the mix-up",
+      "wrong": [
+       "il disguidamento",
+       "la disguida"
+      ]
+     },
+     {
+      "it": "la degustazione",
+      "en": "the tasting menu",
+      "wrong": [
+       "il degustamento",
+       "il degustaggio"
+      ]
+     },
+     {
+      "it": "l'intolleranza",
+      "en": "the intolerance",
+      "wrong": [
+       "l'intolleramento",
+       "l'intollerenza"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "avrei prenotato",
+      "en": "I would have booked",
+      "trap": "prenotavo"
+     },
+     {
+      "it": "ci è stato offerto",
+      "en": "we were offered",
+      "trap": "offerta"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Se l'avessi saputo, avrei prenotato un altro locale.",
+      "en": "If I'd known, I'd have booked another place.",
+      "phrase": "avrei prenotato",
+      "trap": "prenotavo",
+      "ask": "Che cosa avresti fatto se l'avessi saputo?",
+      "askEn": "What would you have done if you'd known?",
+      "answers": [
+       "Se l'avessi saputo, avrei prenotato un altro locale.",
+       "Avrei prenotato un altro locale."
+      ]
+     },
+     {
+      "it": "Per scusarsi del disguido, ci è stato offerto il dolce.",
+      "en": "To apologise for the mix-up, we were offered dessert.",
+      "phrase": "ci è stato offerto",
+      "trap": "offerta",
+      "ask": "Che cosa è successo dopo il disguido?",
+      "askEn": "What happened after the mix-up?",
+      "answers": [
+       "Per scusarsi del disguido, ci è stato offerto il dolce.",
+       "Ci è stato offerto il dolce."
+      ]
+     }
+    ]
+   },
+   "lavoro": {
+    "words": [
+     {
+      "it": "la mansione",
+      "en": "the duty",
+      "wrong": [
+       "la mansionatura",
+       "il mansione"
+      ]
+     },
+     {
+      "it": "la retribuzione",
+      "en": "the pay",
+      "wrong": [
+       "la retribuitura",
+       "il retribuimento"
+      ]
+     },
+     {
+      "it": "il telelavoro",
+      "en": "remote work",
+      "wrong": [
+       "il telelavorio",
+       "la telelavorazione"
+      ]
+     }
+    ],
+    "phrases": [
+     {
+      "it": "qualora fosse necessario",
+      "en": "should it be necessary",
+      "trap": "sarebbe"
+     },
+     {
+      "it": "pur lavorando da casa",
+      "en": "although working from home",
+      "trap": "lavorato"
+     }
+    ],
+    "sentences": [
+     {
+      "it": "Qualora fosse necessario, potrei lavorare anche il sabato.",
+      "en": "Should it be necessary, I could also work on Saturdays.",
+      "phrase": "qualora fosse necessario",
+      "trap": "sarebbe",
+      "ask": "Lavoreresti anche il sabato?",
+      "askEn": "Would you also work on Saturdays?",
+      "answers": [
+       "Qualora fosse necessario, potrei lavorare anche il sabato.",
+       "Sì, qualora fosse necessario.",
+       "Potrei lavorare anche il sabato."
+      ]
+     },
+     {
+      "it": "Pur lavorando da casa, rispetto sempre lo stesso orario.",
+      "en": "Although I work from home, I always keep the same hours.",
+      "phrase": "pur lavorando da casa",
+      "trap": "lavorato",
+      "ask": "Come organizzi il telelavoro?",
+      "askEn": "How do you organise remote work?",
+      "answers": [
+       "Pur lavorando da casa, rispetto sempre lo stesso orario.",
+       "Rispetto sempre lo stesso orario."
+      ]
+     }
+    ]
+   }
+  }
+ }
 }

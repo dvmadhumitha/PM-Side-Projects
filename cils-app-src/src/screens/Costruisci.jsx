@@ -30,6 +30,8 @@ import { markDone, useDone } from '../exams/progress.js';
 import { En } from '../shell/english.jsx';
 import { IconCheck, IconClose, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop from '../shell/ToolTop.jsx';
+import TriesChip from './Tries.jsx';
+import WhyChip from './Why.jsx';
 
 const photo = (name) => `${import.meta.env.BASE_URL}img/scenes/${name}.webp`;
 const say = (text) => {
@@ -106,7 +108,9 @@ export function CostruisciDrill({ exam, level, stage, onBack, onForward }) {
 
   return (
     <div className={`im-page pt cos cos-${stage}`}>
-      <ToolTop title={info.title} onBack={onBack} />
+      <ToolTop title={info.title} onBack={onBack}>
+        <TriesChip id={doneId(exam, level, stage)} title={info.title} onRestart={onBack} />
+      </ToolTop>
       <div className="pt-bar" aria-hidden="true">
         <i style={{ width: `${((ended ? round.length : results.length) / round.length) * 100}%` }} />
       </div>
@@ -147,6 +151,42 @@ function Scene({ sit, children }) {
 
 function Mark({ ok }) {
   return <span className={`cos-mark ${ok ? 'ok' : 'no'}`}>{ok ? <IconCheck size={16} /> : <IconClose size={16} />}</span>;
+}
+
+/* Right, nearly, wrong. A missing accent or a free choice is still right, with
+ * a word about it; "nearly" names what to change and leaves the rest alone. */
+const FIX_WORD = { extra: ['una parola di troppo', 'one word too many'], missing: ['manca una parola', 'a word is missing'] };
+
+function Verdict({ check }) {
+  const { result, fixes, notes, model } = check;
+  const fixLine = fixes
+    .map(([mine, theirs, kind]) => (kind === 'extra' || kind === 'missing' ? `${FIX_WORD[kind][0]}: ${mine || theirs}` : `${mine} → ${theirs}`))
+    .join(' · ');
+  const noteLine = notes.map(([it]) => it).join(' · ');
+  const noteEn = notes.map(([, en]) => en).join(' · ');
+
+  if (result === 'wrong') {
+    return (
+      <p className="cos-fix wrong">
+        <Mark ok={false} /> {model}
+      </p>
+    );
+  }
+  return (
+    <div className={`cos-verdict ${result}`}>
+      <p className="cos-fix">
+        <Mark ok={result === 'right'} />
+        <span className="cos-head">{result === 'right' ? 'Giusto' : 'Quasi'}</span>
+      </p>
+      {fixLine && <p className="cos-vline">{fixLine}</p>}
+      {noteLine && (
+        <p className="cos-vnote">
+          {noteLine}
+          <En it={noteLine} en={noteEn} />
+        </p>
+      )}
+    </div>
+  );
 }
 
 /* parole: three forms, one right */
@@ -452,14 +492,10 @@ function SentenceStep({ item, onAnswer, onNext }) {
           lang="it"
           autoCapitalize="sentences"
           spellCheck={false}
-          className={check ? (check.result === 'wrong' ? 'wrong' : 'right') : ''}
+          className={check ? check.result : ''}
         />
-        {check && check.result !== 'right' && (
-          <p className="cos-fix">
-            <Mark ok={check.result !== 'wrong'} />{' '}
-            {check.result === 'accents' ? check.fixes.map(([a, b]) => `${a} → ${b}`).join(' · ') : check.model}
-          </p>
-        )}
+        {check && <Verdict check={check} />}
+        {check && <WhyChip sentence={check.model} english={item.en} />}
         {check ? (
           <button type="button" className="pt-go" onClick={onNext}>
             Avanti

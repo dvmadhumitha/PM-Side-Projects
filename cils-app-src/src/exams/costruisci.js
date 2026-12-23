@@ -101,31 +101,135 @@ export function isRightOrder(answer, item, kind) {
 
 /* ---------- the typed answer ---------- */
 
+/* Three verdicts, not two.
+ *   right   what you wrote is an accepted answer
+ *   near    it is almost that answer: a word out of place, an accent, a slip
+ *           that is worth naming but is not a failure
+ *   wrong   a different sentence
+ * Some questions have no single right answer: "Quando vuoi fare l'esame?" is
+ * true in January and in June. Words that are only a free choice (a month, a
+ * day, a season, a number) never make an answer wrong; they come back as a
+ * note instead. */
+
+const APOSTROPHES = /[’‘`´]/g;
+const PUNCTUATION = /[.,!?;:«»"“”()…–—-]/g;
+const ACCENTS = /[̀-ͯ]/g;
+
 const tidy = (text) =>
-  text
+  String(text || '')
     .toLowerCase()
-    .replace(/[’`´]/g, "'")
-    .replace(/[.,!?;:«»"]/g, ' ')
+    .replace(APOSTROPHES, "'")
+    .replace(PUNCTUATION, ' ')
+    // "L' affitto" is "L'affitto": phone keyboards put a space after the mark.
+    .replace(/'\s+/g, "'")
     .replace(/\s+/g, ' ')
     .trim();
-const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-// right: as written; accents: right but for accents (the fixes come back);
-// wrong: show the model answer.
-export function checkTyped(answer, item) {
-  const typed = tidy(answer);
-  if (!typed) return { result: 'wrong', model: item.answers[0] };
-  for (const accepted of item.answers) {
-    const target = tidy(accepted);
-    if (typed === target) return { result: 'right', model: accepted };
-    if (fold(typed) === fold(target)) {
-      const a = typed.split(' ');
-      const b = target.split(' ');
-      const fixes = a.map((w, i) => (w !== b[i] ? [w, b[i]] : null)).filter(Boolean);
-      return { result: 'accents', model: accepted, fixes };
+const fold = (text) => text.normalize('NFD').replace(ACCENTS, '');
+
+// Words that stand for a free choice. Swapping one for another in the same
+// family changes what you said, not whether it is Italian.
+export const CHOICES = [
+  ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+  ['lunedi', 'martedi', 'mercoledi', 'giovedi', 'venerdi', 'sabato', 'domenica'],
+  ['primavera', 'estate', 'autunno', 'inverno'],
+  ['mattina', 'pomeriggio', 'sera', 'notte'],
+];
+
+const CHOICE_NOTE = {
+  0: ['il mese lo scegli tu', 'the month is yours to pick'],
+  1: ['il giorno lo scegli tu', 'the day is yours to pick'],
+  2: ['la stagione la scegli tu', 'the season is yours to pick'],
+  3: ['il momento lo scegli tu', 'the time of day is yours to pick'],
+};
+
+const isNumber = (word) => /^\d+([.,]\d+)?$/.test(word);
+
+// Both words name the same kind of thing, so either one is a fair answer.
+// Returns the family's index, or -1.
+function sameChoice(a, b) {
+  if (a === b) return -1;
+  // The same word spelt without its accent (venerdi / venerdì) is a slip, not a choice.
+  if (fold(a) === fold(b)) return -1;
+  if (isNumber(a) && isNumber(b)) return 9;
+  for (let i = 0; i < CHOICES.length; i += 1) {
+    const list = CHOICES[i];
+    if (list.includes(fold(a)) && list.includes(fold(b))) return i;
+  }
+  return -1;
+}
+
+// Compare word by word, same length. Returns null when they are too far apart:
+// more than two differences, or fewer than half the words shared — at which
+// point it is a different sentence, not a slip.
+function align(typedWords, targetWords) {
+  if (typedWords.length !== targetWords.length) return null;
+  const swaps = []; // free choices: not mistakes
+  const fixes = []; // real differences, worth showing
+  for (let i = 0; i < typedWords.length; i += 1) {
+    const mine = typedWords[i];
+    const theirs = targetWords[i];
+    if (mine === theirs) continue;
+    const family = sameChoice(mine, theirs);
+    if (family >= 0) {
+      swaps.push(family);
+      continue;
+    }
+    fixes.push([mine, theirs, fold(mine) === fold(theirs) ? 'accent' : 'word']);
+  }
+  if (fixes.length > 2) return null;
+  if (fixes.length * 2 >= typedWords.length) return null;
+  return { swaps, fixes };
+}
+
+// One word too many, or one missing: still a slip. Drop each word of the longer
+// side in turn and see whether the rest lines up exactly.
+function alignOffByOne(typedWords, targetWords) {
+  const longer = typedWords.length > targetWords.length ? typedWords : targetWords;
+  const shorter = longer === typedWords ? targetWords : typedWords;
+  if (longer.length - shorter.length !== 1 || shorter.length < 2) return null;
+  for (let i = 0; i < longer.length; i += 1) {
+    const without = longer.slice(0, i).concat(longer.slice(i + 1));
+    const seen = longer === typedWords ? align(without, shorter) : align(shorter, without);
+    if (seen && !seen.fixes.length) {
+      const extra = longer === typedWords ? [longer[i], '', 'extra'] : ['', longer[i], 'missing'];
+      return { swaps: seen.swaps, fixes: [extra] };
     }
   }
-  return { result: 'wrong', model: item.answers[0] };
+  return null;
+}
+
+function compare(typedWords, targetWords) {
+  return align(typedWords, targetWords) || alignOffByOne(typedWords, targetWords);
+}
+
+export function checkTyped(answer, item) {
+  const typed = tidy(answer);
+  if (!typed) return { result: 'wrong', model: item.answers[0], fixes: [], notes: [] };
+
+  const mine = typed.split(' ');
+  let best = null;
+
+  for (const accepted of item.answers) {
+    const target = tidy(accepted);
+    if (typed === target) return { result: 'right', model: accepted, fixes: [], notes: [] };
+
+    const seen = compare(mine, target.split(' '));
+    if (!seen) continue;
+    const score = seen.fixes.length * 10 + seen.swaps.length;
+    if (!best || score < best.score) best = { ...seen, score, model: accepted };
+  }
+
+  if (!best) return { result: 'wrong', model: item.answers[0], fixes: [], notes: [] };
+
+  const notes = [...new Set(best.swaps)].map((f) => CHOICE_NOTE[f]).filter(Boolean);
+  // Only free choices differ: what you wrote is simply true as well.
+  if (!best.fixes.length) return { result: 'right', model: best.model, fixes: [], notes };
+  // Only an accent is missing: the sentence is right, the spelling is worth a word.
+  if (best.fixes.every(([, , kind]) => kind === 'accent')) {
+    return { result: 'right', model: best.model, fixes: best.fixes, notes };
+  }
+  return { result: 'near', model: best.model, fixes: best.fixes, notes };
 }
 
 // A short line of samples for the stage card on the hub.

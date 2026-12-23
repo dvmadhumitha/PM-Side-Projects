@@ -74,8 +74,57 @@ for (const level of LEVELS) {
       check(z.ask && z.askEn && z.en, `${level} sentence ${z.it}: question and English`);
       for (const a of z.answers) check(checkTyped(a, z).result === 'right', `${level} sentence ${z.it}: accepts "${a}"`);
       const noAccents = z.answers[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (noAccents !== z.answers[0]) check(checkTyped(noAccents, z).result === 'accents', `${level} sentence ${z.it}: accents found`);
+      if (noAccents !== z.answers[0]) {
+        const r = checkTyped(noAccents, z);
+        // A missing accent is still the right sentence, with the spelling noted.
+        check(r.result === 'right' && r.fixes.length > 0, `${level} sentence ${z.it}: a missing accent is right, and named`);
+      }
       check(checkTyped('non lo so', z).result === 'wrong', `${level} sentence ${z.it}: a wrong answer is wrong`);
+    }
+  }
+}
+
+/* The three verdicts. A phone keyboard's stray space, a smart quote or a
+ * bracket must never fail an answer, and a question with no single right
+ * answer ("Quando vuoi fare l'esame?") must accept any month. */
+{
+  const rent = { answers: ["L'affitto costa 600 euro al mese.", 'Costa 600 euro al mese.', '600 euro al mese.'] };
+  const exam = { answers: ["Vorrei fare l'esame a giugno.", "Voglio fare l'esame a giugno.", 'A giugno.'] };
+  const cases = [
+    [rent, "L'affitto costa 600 euro al mese", 'right', 'no full stop'],
+    [rent, "L' affitto costa 600 euro al mese", 'right', 'space after the apostrophe'],
+    [rent, "L\u2018affitto costa 600 euro al mese", 'right', 'left smart quote'],
+    [rent, "L'affitto costa 600 euro al mese\u2014", 'right', 'em dash'],
+    [rent, "L'affitto costa 600 euro al mese...", 'right', 'ellipsis'],
+    [rent, "L'affitto costa 700 euro al mese", 'right', 'a different amount is a free choice'],
+    [rent, "L'affitto costa 600 euro al mese (circa)", 'near', 'one word too many'],
+    [rent, "L'affitto costa 600 euro al anno", 'near', 'one word genuinely wrong'],
+    [rent, 'Il cane mangia la pasta', 'wrong', 'a different sentence'],
+    [exam, "Vorrei fare l'esame a gennaio", 'right', 'any month answers the question'],
+    [exam, "Ho fare l'esame a gennaio", 'near', 'bad grammar, free month'],
+    [exam, 'perche no', 'wrong', 'too few words shared'],
+    [exam, '', 'wrong', 'nothing typed'],
+  ];
+  for (const [item, typed, want, why] of cases) {
+    const got = checkTyped(typed, item).result;
+    if (got !== want) {
+      console.error(`costruisci: "${typed}" judged ${got}, expected ${want} (${why})`);
+      failures += 1;
+    }
+  }
+  // A free choice is reported, never counted as a mistake.
+  const swap = checkTyped("Vorrei fare l'esame a gennaio", exam);
+  if (!swap.notes.length || swap.fixes.length) {
+    console.error('costruisci: a different month should come back as a note, with no fixes');
+    failures += 1;
+  }
+  // Every answer in the data must still accept itself.
+  for (const [, item] of Object.entries({ rent, exam })) {
+    for (const accepted of item.answers) {
+      if (checkTyped(accepted, item).result !== 'right') {
+        console.error(`costruisci: the model answer "${accepted}" is not accepted`);
+        failures += 1;
+      }
     }
   }
 }

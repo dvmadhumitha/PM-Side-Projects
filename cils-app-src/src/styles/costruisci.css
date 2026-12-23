@@ -358,9 +358,61 @@
   background: #eaf2ec;
 }
 
+.im-app .cos-type textarea.near {
+  border-color: var(--gold, #c99a2e);
+  background: #fffdf6;
+}
+
 .im-app .cos-type textarea.wrong {
   border-color: #c93030;
   background: #fdf0f0;
+}
+
+/* Right, nearly, wrong: green, amber, red. Amber is the point \2014 an answer
+   that is almost there is not a failure, so it never shows the red cross. */
+.im-app .cos-verdict {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid;
+}
+
+.im-app .cos-verdict.right {
+  background: #f1f8f3;
+  border-color: #cfe3d6;
+}
+
+.im-app .cos-verdict.near {
+  background: #fdf6e8;
+  border-color: #ecdcb4;
+}
+
+.im-app .cos-verdict .cos-head {
+  font: 700 15px/1.2 var(--font-ui);
+}
+
+.im-app .cos-verdict.right .cos-head {
+  color: var(--green-d, #175840);
+}
+
+.im-app .cos-verdict.near .cos-head {
+  color: #8a6713;
+}
+
+.im-app .cos-verdict.near .cos-mark.no {
+  background: var(--gold, #c99a2e);
+}
+
+.im-app .cos-vline {
+  margin: 6px 0 0;
+  font: 500 15px/1.4 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .cos-vnote {
+  margin: 5px 0 0;
+  font: 400 13px/1.4 var(--font-ui);
+  color: var(--grey, #5d6b62);
 }
 
 .im-app .cos-type .cos-fix {
@@ -420,4 +472,215 @@
 
 .im-app .cos-line-answer.over {
   border-color: var(--green);
+}
+
+
+/* "I tuoi tentativi": the count beside EN, and the sheet it opens. The chip is
+   absent until the exercise has been finished once, so a first visit is bare. */
+.im-app .tr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid #d6e5db;
+  border-radius: 11px;
+  background: var(--green-l, #eaf2ec);
+  color: var(--green-d, #175840);
+  font: 700 13px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .tr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold, #c99a2e);
+}
+
+.im-app .tr-list {
+  margin: 4px 0 0;
+}
+
+.im-app .tr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line, #eae5d7);
+}
+
+.im-app .tr-row:last-child {
+  border-bottom: 0;
+}
+
+.im-app .tr-ring {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.im-app .tr-what {
+  flex: 1;
+  min-width: 0;
+}
+
+.im-app .tr-score {
+  margin: 0;
+  font: 600 15px/1.2 var(--font-ui);
+}
+
+.im-app .tr-when {
+  margin: 2px 0 0;
+  font: 400 12px/1.2 var(--font-ui);
+  color: var(--grey-l, #9aa89f);
+}
+
+.im-app .tr-best {
+  margin-left: 7px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--gold-soft, #f1d9a0);
+  color: var(--gold-ink, #a07a2e);
+  font: 700 10px/1.4 var(--font-ui);
+  vertical-align: 1px;
+}
+
+.im-app .tr-pc {
+  font: 700 14px/1 var(--font-ui);
+  color: var(--green-d, #175840);
+}
+
+.im-app .tr-again {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #cfe0d6;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--green-d, #175840);
+  font: 600 15px/1.2 var(--font-ui);
+  cursor: pointer;
+}
+
+/* "Perché?": the chip appears only after an answer has been judged, so it
+   never hints at what you were about to try. */
+.im-app .wy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #ecdcb4;
+  border-radius: 11px;
+  background: #fdf4e2;
+  color: var(--gold-ink, #a07a2e);
+  font: 700 13px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .wy-sentence {
+  margin: 2px 0 0;
+  font: 600 18px/1.35 var(--font-display);
+}
+
+.im-app .wy-en {
+  margin: 4px 0 0;
+  font: 400 13px/1.45 var(--font-ui);
+  color: var(--grey, #5d6b62);
+}
+
+.im-app .wy-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.im-app .wy-q {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 13px;
+  border: 1px solid #dce9e1;
+  border-radius: 12px;
+  background: var(--green-ll, #f4f9f6);
+  color: var(--green-d, #175840);
+  font: 600 14px/1.35 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .wy-q.on {
+  background: #fff;
+  border-color: #cfe0d6;
+}
+
+.im-app .wy-a {
+  margin-top: 7px;
+  padding: 12px 13px;
+  border: 1px solid var(--line, #eae5d7);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.im-app .wy-a p {
+  margin: 0;
+  font: 500 15px/1.5 var(--font-display);
+}
+
+.im-app .wy-a.mine {
+  margin-top: 12px;
+  border-color: #cfe0d6;
+  background: #f7fcf9;
+}
+
+.im-app .wy-mine-q {
+  font: 700 13px/1.3 var(--font-ui) !important;
+  color: var(--grey, #5d6b62);
+  margin-bottom: 6px !important;
+}
+
+.im-app .wy-err {
+  color: #8c3d1f;
+  font: 500 14px/1.4 var(--font-ui) !important;
+}
+
+.im-app .wy-ask {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.im-app .wy-ask input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong, #e4e0d4);
+  border-radius: 12px;
+  background: #fff;
+  font: 400 14px/1.3 var(--font-ui);
+}
+
+.im-app .wy-ask button {
+  width: 44px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 12px;
+  background: var(--green, #1e6b4f);
+  color: #fff;
+  font: 700 17px/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.im-app .wy-ask button:disabled {
+  background: var(--line-strong, #e4e0d4);
+  color: var(--grey-l, #9aa89f);
+}
+
+.im-app .wy-none {
+  margin: 12px 0 0;
+  font: 400 13px/1.45 var(--font-ui);
+  color: var(--grey, #5d6b62);
 }

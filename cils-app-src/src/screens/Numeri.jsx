@@ -466,7 +466,7 @@ const KIND_NAME = {
 };
 
 
-function Bars({ on }) {
+export function Bars({ on }) {
   return (
     <span className={`sp-bars${on ? ' on' : ''}`} aria-hidden="true">
       <i />

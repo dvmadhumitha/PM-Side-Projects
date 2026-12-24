@@ -5,22 +5,31 @@
  *                     chosen at the start (shown, not changed here)
  *   CostruisciDrill   one stage: a round of items, right and wrong shown at
  *                     once, the reason only when wrong, the score at the end
- *                     with only the items to look at again
+ *                     with only the items to look at again, each with its tense
+ *
+ * The last stage asks for a sentence in a different way at each level
+ * (Board 41): A1 build it, then choose it at another time; A2 build it, then
+ * type it at another time; B1 type it from the English; B2 say it, or type it
+ * where the phone cannot hear. Every answer names its tense.
  *
  * The content and the checks are in exams/costruisci.js.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { speakLine, stopSpeech } from '../app.js';
+import { canListen, listen, speakLine, speechDeaf, stopSpeech } from '../app.js';
 import {
   SITUATIONS,
   STAGES,
   STAGE_BY_ID,
+  TENSE,
+  checkSaid,
   checkTyped,
   doneId,
+  gapOf,
   isRightOrder,
   phraseTiles,
   roundFor,
   sampleFor,
+  sentenceChoices,
   sentenceParts,
   sentenceTiles,
   stagePhoto,
@@ -30,6 +39,8 @@ import { markDone, useDone } from '../exams/progress.js';
 import { En } from '../shell/english.jsx';
 import { IconCheck, IconClose, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop from '../shell/ToolTop.jsx';
+import { Bars } from './Numeri.jsx';
+import { TENSES, forWho } from './Tempi.jsx';
 import TriesChip from './Tries.jsx';
 import WhyChip from './Why.jsx';
 
@@ -38,6 +49,13 @@ const say = (text) => {
   stopSpeech();
   speakLine(text);
 };
+
+// "sono andato/a" as the learner's own ending, in every text of an item.
+const mine = (value) =>
+  typeof value === 'string' ? forWho(value) : Array.isArray(value) ? value.map(mine) : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, mine(v)])) : value;
+
+// The colours of Frasi · Tempi for its five tenses; the congiuntivo and the passive have their own.
+const FAMILY = { ...Object.fromEntries(Object.entries(TENSES).map(([k, t]) => [k, t.color])), congiuntivo: '#9c3d66', passivo: '#5d6b62' };
 
 /* ---------- the hub ---------- */
 
@@ -58,7 +76,7 @@ export function CostruisciHub({ exam, level, label, onOpen, onBack }) {
               <span className="cos-num">{i + 1}</span>
               <span className="cos-stage-text">
                 <b>{stage.title}</b>
-                <span>{sampleFor(exam, level, stage.id)}</span>
+                <span>{forWho(sampleFor(exam, level, stage.id))}</span>
                 {rec && (
                   <span className="cos-line">
                     <i aria-hidden="true">
@@ -82,15 +100,17 @@ export function CostruisciHub({ exam, level, label, onOpen, onBack }) {
 
 export function CostruisciDrill({ exam, level, stage, onBack, onForward }) {
   const info = STAGE_BY_ID[stage];
-  const [round, setRound] = useState(() => roundFor(exam, level, stage));
+  const newRound = () => mine(roundFor(exam, level, stage));
+  const [round, setRound] = useState(newRound);
   const [at, setAt] = useState(0);
-  const [results, setResults] = useState([]); // { item, ok }
+  const [results, setResults] = useState([]); // { item, ok, miss: { it, tense } }
   const [ended, setEnded] = useState(false);
   useEffect(() => () => stopSpeech(), []);
 
   const item = round[at];
-  const record = (ok) => {
-    const next = [...results, { item, ok }];
+  // `miss` is what to look at again: the sentence of the step that went wrong.
+  const record = (ok, miss = { it: item.it, tense: item.tense }) => {
+    const next = [...results, { item, ok, miss }];
     setResults(next);
     if (next.length === round.length) markDone(doneId(exam, level, stage), next.filter((r) => r.ok).length, round.length);
   };
@@ -100,7 +120,7 @@ export function CostruisciDrill({ exam, level, stage, onBack, onForward }) {
     else setAt(at + 1);
   };
   const again = () => {
-    setRound(roundFor(exam, level, stage));
+    setRound(newRound());
     setAt(0);
     setResults([]);
     setEnded(false);
@@ -153,32 +173,68 @@ function Mark({ ok }) {
   return <span className={`cos-mark ${ok ? 'ok' : 'no'}`}>{ok ? <IconCheck size={16} /> : <IconClose size={16} />}</span>;
 }
 
-/* Right, nearly, wrong. A missing accent or a free choice is still right, with
- * a word about it; "nearly" names what to change and leaves the rest alone. */
+/* The tense of a sentence, named: "passato prossimo ho mandato, hanno
+ * confermato", each name in the colour Frasi · Tempi gives it. Short on
+ * purpose: press and hold translates it like any other text. */
+function TenseLine({ tense, verbs = true }) {
+  if (!tense || !tense.length) return null;
+  return (
+    <span className="cos-tense">
+      {tense.map(([k, v], i) => (
+        <span key={i}>
+          {i > 0 && ' · '}
+          <span style={{ color: FAMILY[TENSE[k][2]] }}>{TENSE[k][0]}</span>
+          {verbs && v && <b> {v}</b>}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// A sentence with its verbs in bold.
+function Verbs({ text, tense }) {
+  const forms = (tense || []).flatMap(([, v]) => (v ? v.split(', ') : [])).sort((a, b) => b.length - a.length);
+  if (!forms.length) return text;
+  const escaped = forms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  // Whole words only: «ha» is not the start of «hanno».
+  const parts = text.split(new RegExp(`(?<!\\p{L})(${escaped.join('|')})(?!\\p{L})`, 'iu'));
+  return parts.map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+}
+
+/* Right, nearly, wrong, in as few words as possible: the mark says which.
+ * Right names the tense; nearly names what to change, then the tense; wrong
+ * gives the right sentence with its verbs in bold, then the tense. A missing
+ * accent or a free choice is still right, with a word about it. Perché sits
+ * at the end of the first row. */
 const FIX_WORD = { extra: ['una parola di troppo', 'one word too many'], missing: ['manca una parola', 'a word is missing'] };
 
-function Verdict({ check }) {
+function Verdict({ check, tense, why }) {
   const { result, fixes, notes, model } = check;
   const fixLine = fixes
     .map(([mine, theirs, kind]) => (kind === 'extra' || kind === 'missing' ? `${FIX_WORD[kind][0]}: ${mine || theirs}` : `${mine} → ${theirs}`))
     .join(' · ');
   const noteLine = notes.map(([it]) => it).join(' · ');
   const noteEn = notes.map(([, en]) => en).join(' · ');
-
-  if (result === 'wrong') {
-    return (
-      <p className="cos-fix wrong">
-        <Mark ok={false} /> {model}
-      </p>
-    );
-  }
   return (
     <div className={`cos-verdict ${result}`}>
-      <p className="cos-fix">
+      <div className="cos-vrow">
         <Mark ok={result === 'right'} />
-        <span className="cos-head">{result === 'right' ? 'Giusto' : 'Quasi'}</span>
-      </p>
-      {fixLine && <p className="cos-vline">{fixLine}</p>}
+        <span className="cos-vmain">
+          {result === 'wrong' ? (
+            <span className="cos-model">
+              <Verbs text={model} tense={tense} />
+            </span>
+          ) : result === 'near' ? (
+            <span className="cos-vline">{fixLine}</span>
+          ) : (
+            <TenseLine tense={tense} />
+          )}
+        </span>
+        {why}
+      </div>
+      {result === 'near' && <TenseLine tense={tense} />}
+      {result === 'wrong' && <TenseLine tense={tense} verbs={false} />}
+      {result === 'right' && fixLine && <p className="cos-vline">{fixLine}</p>}
       {noteLine && (
         <p className="cos-vnote">
           {noteLine}
@@ -420,7 +476,7 @@ function TileStep({ item, kind, onAnswer, onNext, header }) {
       kind,
     );
     setState(ok ? 'right' : 'wrong');
-    onAnswer(ok);
+    onAnswer(ok, { it: item.it, tense: item.tense });
     say(item.it);
   };
   return (
@@ -447,55 +503,145 @@ function TileStep({ item, kind, onAnswer, onNext, header }) {
   );
 }
 
-/* intere: build it, then answer a question by typing it */
+/* intere: one support less at each level */
 function SentenceStep({ item, onAnswer, onNext }) {
-  const [part, setPart] = useState('build'); // build, type
+  if (item.mode === 'choose-shift' || item.mode === 'type-shift') return <BuildThenMove item={item} onAnswer={onAnswer} onNext={onNext} />;
+  const prompt = (
+    <span className={`cos-ask cos-prompt${item.en.length > 64 ? ' long' : ''}`} lang="en">
+      {item.en}
+    </span>
+  );
+  const done = (ok) => onAnswer(ok, { it: item.it, tense: item.tense });
+  if (item.mode === 'choose') return <ChooseStep sit={item.sit} prompt={prompt} target={item} onAnswer={done} onNext={onNext} />;
+  if (item.mode === 'say') return <SayStep sit={item.sit} prompt={prompt} target={item} onAnswer={done} onNext={onNext} />;
+  return <TypeStep sit={item.sit} prompt={prompt} target={item} onAnswer={done} onNext={onNext} />;
+}
+
+// A1-A2: build the sentence from tiles, then move it to another time (or person).
+function BuildThenMove({ item, onAnswer, onNext }) {
+  const [part, setPart] = useState('build'); // build, move
   const [built, setBuilt] = useState(null);
-  const [typed, setTyped] = useState('');
-  const [check, setCheck] = useState(null);
+  const { shift } = item;
 
   if (part === 'build') {
+    return <TileStep item={item} kind="intere" header={<Scene sit={item.sit} />} onAnswer={(ok) => setBuilt(ok)} onNext={() => setPart('move')} />;
+  }
+  const prompt = (
+    <span className="cos-ask">
+      <small className="cos-from">{item.it}</small>
+      {shift.ask}
+      <En it={shift.ask} en={shift.askEn} />
+    </span>
+  );
+  // What to look at again: the sentence of the step that went wrong.
+  const done = (ok) => onAnswer(Boolean(built) && ok, built ? { it: shift.it, tense: shift.tense } : { it: item.it, tense: item.tense });
+  return item.mode === 'choose-shift' ? (
+    <ChooseStep sit={item.sit} prompt={prompt} target={shift} onAnswer={done} onNext={onNext} />
+  ) : (
+    <TypeStep sit={item.sit} prompt={prompt} target={shift} onAnswer={done} onNext={onNext} />
+  );
+}
+
+// Three sentences, one right. Where they differ in one place, the sentence
+// is shown once with a gap and the choices are only the words that differ;
+// once you pick, the gap takes the right words. Right and wrong show at once
+// (green with a check, red with a cross, the rest faded), then the tense.
+function ChooseStep({ sit, prompt, target, onAnswer, onNext }) {
+  const choices = useMemo(() => sentenceChoices(target), [target]);
+  const gap = useMemo(() => gapOf(choices), [choices]);
+  const [picked, setPicked] = useState(null);
+  const pick = (c) => {
+    if (picked) return;
+    setPicked(c);
+    onAnswer(c === target.it);
+    say(target.it);
+  };
+  const stateOf = (c) => (!picked ? '' : c === target.it ? 'right' : c === picked ? 'wrong' : 'faded');
+  const marks = (state) => (state === 'right' ? <Mark ok /> : state === 'wrong' ? <Mark ok={false} /> : null);
+  const next = picked && (
+    <button type="button" className="pt-go" onClick={onNext}>
+      Avanti
+    </button>
+  );
+
+  if (gap) {
+    const right = gap.spans[choices.indexOf(target.it)];
     return (
-      <TileStep
-        item={item}
-        kind="intere"
-        header={<Scene sit={item.sit} />}
-        onAnswer={(ok) => setBuilt(ok)}
-        onNext={() => setPart('type')}
-      />
+      <>
+        <Scene sit={sit}>{prompt}</Scene>
+        <p className="cos-cloze" lang="it">
+          {gap.before}
+          {gap.before && ' '}
+          <span className={`cos-gap${picked ? ' on' : ''}`}>{picked ? right : '\u00a0'}</span>
+          {gap.after && !/^[.?!]$/.test(gap.after) && ' '}
+          {gap.after}
+          {picked && <TenseLine tense={target.tense} verbs={false} />}
+        </p>
+        <div className="cos-picks">
+          {choices.map((c, i) => {
+            const state = stateOf(c);
+            return (
+              <button key={c} type="button" className={`cos-pick ${state}`} onClick={() => pick(c)} disabled={Boolean(picked)}>
+                <span>{gap.spans[i]}</span>
+                {marks(state)}
+              </button>
+            );
+          })}
+        </div>
+        {next}
+      </>
     );
   }
+  return (
+    <>
+      <Scene sit={sit}>{prompt}</Scene>
+      <div className="cos-options cos-long">
+        {choices.map((c) => {
+          const state = stateOf(c);
+          return (
+            <button key={c} type="button" className={`cos-option ${state}`} onClick={() => pick(c)} disabled={Boolean(picked)}>
+              <span>
+                {state === 'right' ? <Verbs text={c} tense={target.tense} /> : c}
+                {state === 'right' && <TenseLine tense={target.tense} verbs={false} />}
+              </span>
+              {marks(state)}
+            </button>
+          );
+        })}
+      </div>
+      {next}
+    </>
+  );
+}
 
+// Typed: what you wrote, then right, nearly or wrong, and the tense.
+function TypeStep({ sit, prompt, target, onAnswer, onNext }) {
+  const [typed, setTyped] = useState('');
+  const [check, setCheck] = useState(null);
   const submit = (e) => {
     e.preventDefault();
     if (check || !typed.trim()) return;
-    const result = checkTyped(typed, item);
+    const result = checkTyped(typed, target);
     setCheck(result);
-    onAnswer(Boolean(built) && result.result !== 'wrong');
+    onAnswer(result.result !== 'wrong');
     say(result.model);
   };
   return (
     <>
-      <Scene sit={item.sit}>
-        <span className="cos-ask">
-          {item.ask}
-          <En it={item.ask} en={item.askEn} />
-        </span>
-      </Scene>
+      <Scene sit={sit}>{prompt}</Scene>
       <form className="pt-answer cos-type" onSubmit={submit}>
         <textarea
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           readOnly={Boolean(check)}
           rows={2}
-          aria-label={item.ask}
+          aria-label={target.ask || target.en}
           lang="it"
           autoCapitalize="sentences"
           spellCheck={false}
           className={check ? check.result : ''}
         />
-        {check && <Verdict check={check} />}
-        {check && <WhyChip sentence={check.model} english={item.en} />}
+        {check && <Verdict check={check} tense={target.tense} why={<WhyChip sentence={check.model} english={target.en} />} />}
         {check ? (
           <button type="button" className="pt-go" onClick={onNext}>
             Avanti
@@ -506,6 +652,134 @@ function SentenceStep({ item, onAnswer, onNext }) {
           </button>
         )}
       </form>
+    </>
+  );
+}
+
+/* Said (B2): the microphone listens until you tap again, then the words it
+ * heard are checked like typed ones. Scrivi types instead. Where the phone
+ * hears nothing (Apple's engine in the home-screen app), it says so once and
+ * the step becomes typed, as in Di' i numeri. */
+function SayStep({ sit, prompt, target, onAnswer, onNext }) {
+  const [deaf, setDeaf] = useState(() => !canListen());
+  const [typing, setTyping] = useState(deaf);
+  const [hearing, setHearing] = useState(false);
+  const [said, setSaid] = useState('');
+  const [typed, setTyped] = useState('');
+  const [check, setCheck] = useState(null);
+  const session = useRef(null);
+
+  // Nothing may outlive the step: the microphone above all.
+  useEffect(
+    () => () => {
+      if (session.current) session.current.stop();
+      session.current = null;
+      stopSpeech();
+    },
+    [],
+  );
+
+  const judge = (text, spoken) => {
+    const result = spoken ? checkSaid(text, target) : checkTyped(text, target);
+    setCheck(result);
+    onAnswer(result.result !== 'wrong');
+    say(result.model);
+  };
+
+  const hear = () => {
+    if (hearing) return;
+    setSaid('');
+    setHearing(true);
+    session.current = listen({
+      lang: 'it-IT',
+      onUpdate: (text) => setSaid(text),
+      onEnd: (text) => {
+        session.current = null;
+        setHearing(false);
+        // The watchdog in app.js gives up on phones that never hear a word.
+        if (speechDeaf()) {
+          setDeaf(true);
+          setTyping(true);
+          return;
+        }
+        if (text) {
+          setSaid(text);
+          judge(text, true);
+        }
+      },
+    });
+    if (session.current) session.current.start();
+    else {
+      setHearing(false);
+      setDeaf(true);
+      setTyping(true);
+    }
+  };
+  // Tapping again stops listening; what was heard is checked when it ends.
+  const stop = () => session.current && session.current.stop();
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (check || !typed.trim()) return;
+    judge(typed, false);
+  };
+
+  if (check) {
+    return (
+      <>
+        <Scene sit={sit}>{prompt}</Scene>
+        <div className="pt-answer cos-type">
+          <textarea value={typing ? typed : said} readOnly rows={2} lang="it" aria-label={target.en} className={check.result} />
+          <Verdict check={check} tense={target.tense} why={<WhyChip sentence={check.model} english={target.en} />} />
+          <button type="button" className="pt-go" onClick={onNext}>
+            Avanti
+          </button>
+        </div>
+      </>
+    );
+  }
+  if (typing) {
+    return (
+      <>
+        <Scene sit={sit}>{prompt}</Scene>
+        <form className="pt-answer cos-type" onSubmit={submit}>
+          {deaf && (
+            <p className="sp-deaf">
+              Non riesco a sentirti su questo telefono.
+              <En it="Non riesco a sentirti su questo telefono." en="I can't hear you on this phone. Write it instead." />
+            </p>
+          )}
+          <textarea
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            rows={2}
+            aria-label={target.en}
+            lang="it"
+            autoCapitalize="sentences"
+            spellCheck={false}
+          />
+          <button type="submit" className="pt-go" disabled={!typed.trim()}>
+            Controlla
+          </button>
+        </form>
+      </>
+    );
+  }
+  return (
+    <>
+      <Scene sit={sit}>{prompt}</Scene>
+      <div className="sp-mic cos-mic">
+        <Bars on={hearing} />
+        {said && <p className="sp-said">{said}</p>}
+      </div>
+      <div className="sp-after cos-say-after">
+        <button type="button" className={`pt-go sp-go${hearing ? ' live' : ''}`} onClick={hearing ? stop : hear}>
+          {hearing ? 'Ti ascolto…' : 'Parla'}
+        </button>
+        <button type="button" className="tr-again" onClick={() => setTyping(true)} disabled={hearing}>
+          Scrivi
+        </button>
+      </div>
     </>
   );
 }
@@ -522,8 +796,11 @@ function End({ results, onAgain, onForward }) {
       <ul className="pt-misses">
         {misses.map((r, i) => (
           <li key={i}>
-            <button type="button" onClick={() => say(r.item.it)}>
-              <b className="cos-miss">{r.item.it}</b>
+            <button type="button" onClick={() => say(r.miss.it)}>
+              <b className="cos-miss">
+                <Verbs text={r.miss.it} tense={r.miss.tense} />
+                <TenseLine tense={r.miss.tense} verbs={false} />
+              </b>
               <IconSpeaker size={18} />
             </button>
           </li>

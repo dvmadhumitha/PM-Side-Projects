@@ -2,16 +2,22 @@
  * Costruisci: from words to phrases to whole sentences (Parole tab).
  *
  * The content (src/data/costruisci.json) is written per level: the level sets
- * the grammar and the length. The exam chosen at the start picks the
- * situations: each exam has five, three shared by all (signing up for the
- * exam, the dentist, the heating) and two of its own. Nothing here touches
- * the DOM, so the tests read this file in Node.
+ * the length, and every phrase and sentence carries its tenses. The exam
+ * chosen at the start picks the situations (five each: the three shared ones,
+ * signing up for the exam, the dentist and the heating, and two of its own)
+ * and, through GRAMMAR below, which of those tenses it asks for. Nothing here
+ * touches the DOM, so the tests read this file in Node.
  *
  *   parole   choose the right form of a word (the article at A1-A2, the real
  *            word among made-up ones at B1-B2)
  *   frasi    tap the words of a phrase in order; one tile is a trap
- *   intere   the phrase is one solid tile inside a sentence, with one trap;
- *            then answer a question by typing the sentence
+ *   intere   one support less at each level (Board 41):
+ *              A1  build the sentence with tiles, then choose it at another
+ *                  time or for another person
+ *              A2  build it, then type it at another time
+ *              B1  type it from the English
+ *              B2  say it from the English (typed where the phone cannot hear)
+ *            A form the exam only asks you to recognise comes as a choice.
  */
 import data from '../data/costruisci.json' with { type: 'json' };
 
@@ -24,17 +30,125 @@ export const STAGE_BY_ID = Object.fromEntries(STAGES.map((s) => [s.id, s]));
 export const SITUATIONS = data.situations;
 
 const LEVELS = Object.keys(data.levels);
+const levelOf = (level) => (LEVELS.includes(level) ? level : 'A2');
+
+/* ---------- the tenses ---------- */
+
+/* Each tense once: its name, in Italian and English, and the family whose
+ * colour it takes on screen (the five of Frasi · Tempi, plus two). */
+export const TENSE = {
+  pres: ['presente', 'present', 'presente'],
+  impv: ['imperativo', 'imperative', 'presente'],
+  ger: ['gerundio', 'gerund', 'presente'],
+  pp: ['passato prossimo', 'present perfect', 'passato'],
+  trap: ['trapassato prossimo', 'past perfect', 'passato'],
+  gerp: ['gerundio passato', 'past gerund', 'passato'],
+  imp: ['imperfetto', 'imperfect', 'imperfetto'],
+  fut: ['futuro', 'future', 'futuro'],
+  cond: ['condizionale', 'conditional', 'condizionale'],
+  condp: ['condizionale passato', 'past conditional', 'condizionale'],
+  cong: ['congiuntivo presente', 'present subjunctive', 'congiuntivo'],
+  conge: ['congiuntivo presente', 'present subjunctive', 'congiuntivo'],
+  congp: ['congiuntivo passato', 'perfect subjunctive', 'congiuntivo'],
+  congi: ['congiuntivo imperfetto', 'imperfect subjunctive', 'congiuntivo'],
+  congt: ['congiuntivo trapassato', 'pluperfect subjunctive', 'congiuntivo'],
+  pass: ['forma passiva', 'passive', 'passivo'],
+};
+
+// From the first tenses a learner meets to the last: a sentence is "about" its latest one.
+const ORDER = ['pres', 'impv', 'pp', 'imp', 'fut', 'cond', 'ger', 'trap', 'conge', 'cong', 'condp', 'congp', 'congi', 'gerp', 'congt', 'pass'];
+export const featured = (tense) => (tense || []).reduce((best, [k]) => (ORDER.indexOf(k) > ORDER.indexOf(best) ? k : best), 'pres');
+
+/* What each exam asks for, level by level: `make` you produce (type, say, or
+ * build from tiles), `know` you only recognise, so it comes as a choice.
+ *   CILS   Centro CILS, Università per Stranieri di Siena, the «Contenuti» of
+ *          each level: A1 «riconoscimento della forma di cortesia vorrei»;
+ *          UNO-B1 has neither futuro nor congiuntivo; DUE-B2 «forma passiva
+ *          (solo riconoscimento)» and no congiuntivo trapassato.
+ *   CELI   CVCL, Università per Stranieri di Perugia, «Descrizione delle
+ *          competenze richieste»: Impatto (A1) the present of indicativo,
+ *          imperativo and infinito; CELI 1 presente, passato prossimo, futuro
+ *          and the formulaic condizionale; CELI 2 adds imperfetto, no
+ *          congiuntivo; CELI 3 the passive, the congiuntivo, periodo ipotetico.
+ *   PLIDA  Società Dante Alighieri: the Sillabo (A1 present actions and plans,
+ *          no past; A2 past events and plans) and the Quaderni delle
+ *          specifiche: B1 «congiuntivo presente del verbo essere in costruzioni
+ *          di alta frequenza come penso/spero/credo/(mi) sembra che» (conge
+ *          here), trapassato, futuro, periodo ipotetico of the first type; B2
+ *          congiuntivo presente, passato, imperfetto, trapassato, gerundio
+ *          presente e passato. The passive is not on its B2 list, so it is a
+ *          choice there. */
+export const GRAMMAR = {
+  cils: {
+    A1: { make: ['pres', 'pp', 'impv'], know: ['cond'] },
+    A2: { make: ['pres', 'pp', 'imp', 'impv'], know: ['cond'] },
+    B1: { make: ['pres', 'pp', 'imp', 'impv', 'cond'], know: [] },
+    B2: { make: ['pres', 'pp', 'imp', 'trap', 'fut', 'cond', 'condp', 'cong', 'congi', 'impv'], know: ['pass'] },
+  },
+  celi: {
+    A1: { make: ['pres', 'impv'], know: [] },
+    A2: { make: ['pres', 'pp', 'fut', 'cond', 'impv'], know: [] },
+    B1: { make: ['pres', 'pp', 'imp', 'fut', 'cond', 'impv'], know: [] },
+    B2: { make: ['pres', 'pp', 'imp', 'trap', 'fut', 'cond', 'condp', 'cong', 'congp', 'congi', 'congt', 'impv', 'pass', 'ger'], know: [] },
+  },
+  plida: {
+    A1: { make: ['pres', 'impv'], know: [] },
+    A2: { make: ['pres', 'pp', 'imp', 'fut', 'cond', 'impv'], know: [] },
+    B1: { make: ['pres', 'pp', 'imp', 'trap', 'fut', 'cond', 'impv', 'conge'], know: [] },
+    B2: { make: ['pres', 'pp', 'imp', 'trap', 'fut', 'cond', 'condp', 'cong', 'congp', 'congi', 'congt', 'impv', 'ger', 'gerp'], know: ['pass'] },
+  },
+};
+
+export const grammarFor = (exam, level) => (GRAMMAR[exam] || GRAMMAR.cils)[levelOf(level)];
+
+// Every tense of it is on the list. The congiuntivo of essere after penso
+// che & co. is one case of the congiuntivo, so a list with that has this too.
+export const fits = (tense, list) => (tense || []).every(([k]) => list.includes(k) || (k === 'conge' && list.includes('cong')));
+
+/* ---------- the pools ---------- */
 
 // The situations for an exam, in order: the three shared ones, then its own.
 export function situationsFor(exam) {
   return data.exams[exam] || data.exams.cils;
 }
 
+// How the last stage asks for a sentence at this level, for this exam.
+export function modeFor(item, exam, level) {
+  const lv = levelOf(level);
+  const { make, know } = grammarFor(exam, lv);
+  if (lv === 'A1') return 'choose-shift';
+  if (lv === 'A2') return 'type-shift';
+  if (fits(item.tense, make)) return lv === 'B1' ? 'type' : 'say';
+  return item.wrong && fits(item.tense, [...make, ...know]) ? 'choose' : null;
+}
+
+// The ways a sentence can move at A1 (chosen, so a form only recognised will
+// do) or at A2 (typed, so it must be one the exam asks you to produce).
+function shiftsFor(item, exam, level) {
+  const { make, know } = grammarFor(exam, level);
+  const list = level === 'A1' ? [...make, ...know] : make;
+  return (item.shifts || []).filter((sh) => fits(sh.tense, list));
+}
+
 // Every item of one stage for an exam and level, each tagged with its situation.
+// Phrases and sentences whose tenses the exam does not ask for are left out.
 export function poolFor(exam, level, stage) {
-  const lv = data.levels[LEVELS.includes(level) ? level : 'A2'];
+  const lv = levelOf(level);
+  const levelData = data.levels[lv];
   const key = stage === 'parole' ? 'words' : stage === 'frasi' ? 'phrases' : 'sentences';
-  return situationsFor(exam).flatMap((sit) => (lv[sit]?.[key] || []).map((item) => ({ ...item, sit })));
+  const { make } = grammarFor(exam, lv);
+  const items = situationsFor(exam).flatMap((sit) => (levelData[sit]?.[key] || []).map((item) => ({ ...item, sit })));
+  if (stage === 'parole') return items;
+  if (stage === 'frasi') return items.filter((p) => fits(p.tense, make));
+  return items.flatMap((item) => {
+    if (lv === 'A1' || lv === 'A2') {
+      // The sentence itself is built from tiles, so the exam must ask for its tense.
+      const shifts = fits(item.tense, make) ? shiftsFor(item, exam, lv) : [];
+      return shifts.length ? [{ ...item, shifts, mode: modeFor(item, exam, lv) }] : [];
+    }
+    const mode = modeFor(item, exam, lv);
+    return mode ? [{ ...item, mode }] : [];
+  });
 }
 
 export function shuffle(list, random = Math.random) {
@@ -46,15 +160,97 @@ export function shuffle(list, random = Math.random) {
   return out;
 }
 
-// One round: a few items from the pool, no situation twice in a row where it can be helped.
+// The tense a sentence practises in the last stage: the one it moves to at
+// A1-A2, its own latest one at B1-B2.
+export const practised = (item) => featured(item.shift ? item.shift.tense : item.tense);
+
+/* One round: a few items from the pool. In the last stage the round mixes
+ * tenses: it draws as many different tenses as it can (at random, so none is
+ * favoured) and finds a sentence for each, from a situation the round has not
+ * had where possible; at A1-A2 each sentence moves to one of its shifts; at
+ * most one sentence is a choice; and no situation comes twice in a row. */
 export function roundFor(exam, level, stage, random = Math.random) {
   const size = STAGE_BY_ID[stage].round;
-  return shuffle(poolFor(exam, level, stage), random).slice(0, size);
+  const pool = poolFor(exam, level, stage);
+  if (stage !== 'intere') return shuffle(pool, random).slice(0, size);
+
+  // Every way a sentence can come: each of its shifts at A1-A2, itself at B1-B2.
+  const options = shuffle(pool, random).flatMap((item) => (item.shifts ? shuffle(item.shifts, random).map((shift) => ({ ...item, shift })) : [item]));
+  const tenses = shuffle([...new Set(options.map(practised))], random);
+  let out = null;
+  for (let k = Math.min(size, tenses.length); k > 0 && !out; k -= 1) {
+    for (let attempt = 0; attempt < 6 && !out; attempt += 1) {
+      out = sentencesFor((attempt ? shuffle(tenses, random) : tenses).slice(0, k), options);
+    }
+  }
+  out = out || [];
+  // Fewer tenses than places: fill up with what is left, new situations first.
+  for (const newSit of [true, false]) {
+    for (const o of options) {
+      if (out.length >= size) break;
+      const clash = out.some((x) => x.it === o.it) || (o.mode === 'choose' && out.some((x) => x.mode === 'choose'));
+      if (!clash && !(newSit && out.some((x) => x.sit === o.sit))) out.push(o);
+    }
+  }
+  return spread(out);
+}
+
+// One sentence for each tense, no sentence twice, one choice at most, new
+// situations tried first; null when the tenses cannot all be had.
+function sentencesFor(tenses, options) {
+  const order = [...tenses].sort((a, b) => options.filter((o) => practised(o) === a).length - options.filter((o) => practised(o) === b).length);
+  const out = [];
+  const fill = (i) => {
+    if (i === order.length) return true;
+    const open = options.filter((o) => practised(o) === order[i] && !out.some((x) => x.it === o.it) && !(o.mode === 'choose' && out.some((x) => x.mode === 'choose')));
+    const fresh = (o) => (out.some((x) => x.sit === o.sit) ? 1 : 0);
+    for (const o of [...open].sort((a, b) => fresh(a) - fresh(b))) {
+      out.push(o);
+      if (fill(i + 1)) return true;
+      out.pop();
+    }
+    return false;
+  };
+  return fill(0) ? out : null;
+}
+
+// The same items in the first order that never has one situation twice in a
+// row, or as they were when no order can avoid it.
+function spread(list) {
+  const apart = (order) => order.every((item, i) => i === 0 || item.sit !== order[i - 1].sit);
+  const orders = (rest) => (rest.length <= 1 ? [rest] : rest.flatMap((item, i) => orders([...rest.slice(0, i), ...rest.slice(i + 1)]).map((o) => [item, ...o])));
+  return orders(list).find(apart) || list;
 }
 
 // The three choices of a word, in a random order.
 export function wordChoices(item, random = Math.random) {
   return shuffle([item.it, ...item.wrong], random);
+}
+
+// The three sentences of a choice: the right one and its two wrong ones.
+export function sentenceChoices(item, random = Math.random) {
+  return shuffle([item.it, ...item.wrong], random);
+}
+
+/* Three sentences that differ in one place read as one sentence with a gap:
+ * "Ieri ___ in comune." with «vado», «sono andata», «ho andato». Returns the
+ * words before and after the gap and each sentence's own words for it, or
+ * null when they differ in more than a few words or in more than one place. */
+export function gapOf(sentences, most = 4) {
+  const toks = sentences.map((s) => s.split(' '));
+  let pre = 0;
+  while (toks.every((t) => pre < t.length && t[pre] === toks[0][pre])) pre += 1;
+  let suf = 0;
+  while (toks.every((t) => suf < t.length - pre && t[t.length - 1 - suf] === toks[0][toks[0].length - 1 - suf])) suf += 1;
+  const spans = toks.map((t) => t.slice(pre, t.length - suf).join(' '));
+  if (spans.some((s) => !s || s.split(' ').length > most) || new Set(spans).size !== sentences.length) return null;
+  let after = toks[0].slice(toks[0].length - suf).join(' ');
+  // A full stop the three share belongs to the sentence, not to the choices.
+  const end = spans[0].slice(-1);
+  if (!after && /[.?!]/.test(end) && spans.every((s) => s.endsWith(end))) {
+    return { before: toks[0].slice(0, pre).join(' '), after: end, spans: spans.map((s) => s.slice(0, -1)) };
+  }
+  return { before: toks[0].slice(0, pre).join(' '), after, spans };
 }
 
 // Words without the punctuation around them; apostrophes stay ("l'esame").
@@ -232,13 +428,12 @@ export function checkTyped(answer, item) {
   return { result: 'near', model: best.model, fixes: best.fixes, notes };
 }
 
-// A short line of samples for the stage card on the hub.
+// A short line of samples for the stage card on the hub: the exam's own situation.
 export function sampleFor(exam, level, stage) {
   const own = situationsFor(exam)[3];
-  const lv = data.levels[LEVELS.includes(level) ? level : 'A2'][own];
-  if (stage === 'parole') return lv.words.map((w) => w.it).join(' · ');
-  if (stage === 'frasi') return lv.phrases.map((p) => p.it).join(' · ');
-  return lv.sentences[0].it;
+  const mine = poolFor(exam, level, stage).filter((item) => item.sit === own);
+  if (stage === 'intere') return mine[0]?.it || '';
+  return mine.map((item) => item.it).join(' · ');
 }
 
 // The photo of each stage card: the exam's own situation, signing up, the heating.
@@ -250,3 +445,16 @@ export function stagePhoto(exam, stage) {
 
 // The record in lv_done (exams/progress.js) for one stage at one exam and level.
 export const doneId = (exam, level, stage) => `cos-${exam}-${level}-${stage}`;
+
+/* ---------- the spoken answer ---------- */
+
+/* What the microphone heard, checked like a typed answer. Phones write small
+ * numbers as digits ("3 volte"), so digits become words on both sides first. */
+const NUMBER_WORDS = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove', 'venti'];
+const spell = (text) => String(text || '').replace(/\b\d{1,2}\b/g, (n) => NUMBER_WORDS[Number(n)] || n);
+// Some engines drop the apostrophe of an elided word: "dall amministratore".
+const ELIDED = /\b(l|un|dell|dall|all|nell|sull|quell|c|d)\s+(?=[aeiouàèéìòù])/gi;
+
+export function checkSaid(heard, item) {
+  return checkTyped(spell(heard).replace(ELIDED, "$1'"), { ...item, answers: item.answers.map(spell) });
+}

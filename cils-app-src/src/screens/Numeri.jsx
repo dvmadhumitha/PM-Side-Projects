@@ -9,11 +9,14 @@
  *
  * Replaces the long reference page (QuickReference in app.js), whose drill it keeps.
  */
-import { useEffect, useState } from 'react';
-import { isSpeechSupported, recordAttempt, speakLine, stopSpeech } from '../app.js';
+import { useEffect, useRef, useState } from 'react';
+import { canListen, isSpeechSupported, listen, recordAttempt, speakLine, speechDeaf, stopSpeech } from '../app.js';
 import { En } from '../shell/english.jsx';
+import { KINDS, MONTHS, MONTHS_EN, ROUND, hintAt, makeItem, numberWords, rnd, saidIt, tidy, two } from '../exams/numbers.js';
 import { IconCheck, IconChevron, IconClock, IconClose, IconPlay, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop, { Segments } from '../shell/ToolTop.jsx';
+
+export { numberWords } from '../exams/numbers.js';
 
 const img = (path) => `${import.meta.env.BASE_URL}img/${path}`;
 
@@ -25,94 +28,6 @@ const say = (text) => {
 
 /* ---------- Italian number words ---------- */
 
-const UNITS = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove'];
-const TENS = ['', '', 'venti', 'trenta', 'quaranta', 'cinquanta', 'sessanta', 'settanta', 'ottanta', 'novanta'];
-
-function under100(n) {
-  if (n < 20) return UNITS[n];
-  const tens = TENS[Math.floor(n / 10)];
-  const unit = n % 10;
-  if (!unit) return tens;
-  // ventuno, ventotto: the tens lose their last vowel before uno and otto
-  return (unit === 1 || unit === 8 ? tens.slice(0, -1) : tens) + UNITS[unit];
-}
-
-function under1000(n) {
-  const hundreds = Math.floor(n / 100);
-  const rest = n % 100;
-  const head = hundreds === 0 ? '' : hundreds === 1 ? 'cento' : `${UNITS[hundreds]}cento`;
-  if (!rest) return head || 'zero';
-  const tail = under100(rest);
-  // centotto, centottanta
-  return (head && tail.startsWith('o') ? head.slice(0, -1) : head) + tail;
-}
-
-export function numberWords(n) {
-  let words;
-  if (n < 1000) words = under1000(n);
-  else {
-    const thousands = Math.floor(n / 1000);
-    const rest = n % 1000;
-    words = (thousands === 1 ? 'mille' : `${under1000(thousands)}mila`) + (rest ? under1000(rest) : '');
-  }
-  // ventitré, centotré: a compound that ends in tre takes the accent
-  return words.length > 3 && words.endsWith('tre') ? `${words.slice(0, -3)}tré` : words;
-}
-
-const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-const price = (euro, cents) => `${euro === 1 ? 'un' : numberWords(euro)} euro${cents ? ` e ${numberWords(cents)}` : ''}`;
-const hour = (h, m) => `${h === 1 ? 'l’una' : `le ${numberWords(h)}`}${m ? ` e ${numberWords(m)}` : ''}`;
-const date = (d, m) => `${d === 1 ? 'il primo' : d === 8 || d === 11 ? `l’${numberWords(d)}` : `il ${numberWords(d)}`} ${MONTHS[m]}`;
-
-/* ---------- the drill: a round of 8 ---------- */
-
-const KINDS = [
-  { id: 'numeri', label: 'Numeri' },
-  { id: 'prezzi', label: 'Prezzi' },
-  { id: 'ore', label: 'Ore' },
-  { id: 'date', label: 'Date' },
-];
-const ROUND = 8;
-const rnd = (n) => Math.floor(Math.random() * n);
-const two = (n) => String(n).padStart(2, '0');
-
-function makeItem(kind) {
-  if (kind === 'prezzi') {
-    const euro = 1 + rnd(99);
-    const cents = [0, 20, 50, 90, 25, 75][rnd(6)];
-    return { show: `€ ${euro},${two(cents)}`, words: price(euro, cents), accept: [`${euro},${two(cents)}`, `${euro}.${two(cents)}`, cents ? null : String(euro)].filter(Boolean) };
-  }
-  if (kind === 'ore') {
-    const h = 6 + rnd(18);
-    const m = [0, 15, 30, 45, 10, 20, 40, 50][rnd(8)];
-    return { show: `${h}:${two(m)}`, words: hour(h, m), accept: [`${h}:${two(m)}`, `${h}.${two(m)}`, `${h},${two(m)}`, `${h}${two(m)}`] };
-  }
-  if (kind === 'date') {
-    const d = 1 + rnd(28);
-    const m = rnd(12);
-    return {
-      show: `${d} ${MONTHS[m]}`,
-      words: date(d, m),
-      accept: [`${d} ${MONTHS[m]}`, `${d}/${m + 1}`, `${d}-${m + 1}`, `${d}/${two(m + 1)}`, `${d}-${two(m + 1)}`, `${d}.${m + 1}`],
-    };
-  }
-  const pool = [rnd(20), 20 + rnd(80), 100 + rnd(900), 1000 + rnd(900)];
-  const n = pool[rnd(pool.length)];
-  return { show: String(n), words: numberWords(n), accept: [String(n)] };
-}
-
-// "€ 12,50 euro" and "12,50" are the same answer; so are "06:15" and "6:15".
-const tidy = (t) =>
-  t
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .replace(/^€\s*/, '')
-    .replace(/euro/g, '')
-    .trim()
-    .replace(/^0+(?=\d)/, '');
 
 export function NumeriDrill({ mode, onBack }) {
   const listen = mode !== 'leggi';
@@ -385,11 +300,20 @@ export const TOPICS = [
 ];
 export const TOPIC_BY_ID = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 
-function Mark({ mark }) {
-  if (mark === 'clock') return <IconClock size={26} />;
+/* `live` draws the mark once as the hub opens: the clock's hands settle, the
+ * colours arrive one after another, the rest fade up. One pass, then still —
+ * and nothing at all when the phone asks for less movement. */
+function Mark({ mark, live = false }) {
+  const on = live ? ' pt-live' : '';
+  if (mark === 'clock')
+    return (
+      <span className={`pt-clock${on}`} aria-hidden="true">
+        <IconClock size={26} />
+      </span>
+    );
   if (mark === 'dots')
     return (
-      <span className="pt-dots" aria-hidden="true">
+      <span className={`pt-dots${on}`} aria-hidden="true">
         <i style={{ background: '#c8423b' }} />
         <i style={{ background: '#e9b824' }} />
         <i style={{ background: '#2f8a4e' }} />
@@ -403,7 +327,7 @@ function Mark({ mark }) {
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
       </svg>
     );
-  return <span className="pt-glyph">{mark}</span>;
+  return <span className={`pt-glyph${on}`}>{mark}</span>;
 }
 
 // A word you can tap to hear, with its English underneath while EN is on.
@@ -521,43 +445,294 @@ export function NumeriTopic({ id, onBack }) {
   );
 }
 
+/* ---------- Di' i numeri: say it, and I listen ---------- */
+
+/* A number fills the screen, you say it, the app listens. Stuck? The hint
+ * opens in three steps — how many words, then the first word, then the whole
+ * thing — so it never simply hands over the answer. At the end, not one score
+ * but which kind of number tripped you up.
+ *
+ * Where listening does not work (an iPhone web app: see app.js on WebKit bug
+ * 321436) the same drill is typed instead, hints and all, and still counts. */
+
+const SPEAK_ROUND = 10;
+const HINT_STEPS = 3;
+
+const KIND_NAME = {
+  numeri: ['Numeri', 'Numbers'],
+  prezzi: ['Prezzi', 'Prices'],
+  ore: ['Ore', 'Times'],
+  date: ['Date', 'Dates'],
+};
+
+
+function Bars({ on }) {
+  return (
+    <span className={`sp-bars${on ? ' on' : ''}`} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  );
+}
+
+export function SpeakNumbers({ onBack }) {
+  const canHear = canListen();
+  const [typing, setTyping] = useState(!canHear);
+  const [round, setRound] = useState(() => Array.from({ length: SPEAK_ROUND }, () => makeItem(KINDS[rnd(KINDS.length)].id)));
+  const [at, setAt] = useState(0);
+  const [hint, setHint] = useState(0);
+  const [hearing, setHearing] = useState(false);
+  const [said, setSaid] = useState('');
+  const [typed, setTyped] = useState('');
+  const [marks, setMarks] = useState([]); // { kind, ok, hints }
+  const session = useRef(null);
+
+  const item = round[at];
+  const over = at >= round.length;
+
+  // Nothing may outlive the screen: the microphone above all.
+  useEffect(
+    () => () => {
+      if (session.current) session.current.stop();
+      stopSpeech();
+    },
+    [],
+  );
+
+  const settle = (ok) => {
+    if (session.current) {
+      session.current.stop();
+      session.current = null;
+    }
+    setHearing(false);
+    setMarks((m) => [...m, { kind: item.kind, ok, hints: hint }]);
+    recordAttempt(ok);
+  };
+
+  const hear = () => {
+    if (hearing || !canHear) return;
+    setSaid('');
+    setHearing(true);
+    session.current = listen({
+      lang: 'it-IT',
+      onUpdate: (text) => setSaid(text),
+      onEnd: (text) => {
+        session.current = null;
+        setHearing(false);
+        // The watchdog in app.js gives up on devices that never hear anything.
+        if (speechDeaf()) {
+          setTyping(true);
+          return;
+        }
+        if (text) settle(saidIt(text, item));
+      },
+    });
+    if (session.current) session.current.start();
+    else setTyping(true);
+  };
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (!typed.trim()) return;
+    settle(saidIt(typed, item));
+  };
+
+  const next = () => {
+    setSaid('');
+    setTyped('');
+    setHint(0);
+    setAt((n) => n + 1);
+  };
+
+  const again = (only) => {
+    const pool = only ? round.filter((_, i) => marks[i] && !marks[i].ok) : null;
+    setRound(pool && pool.length ? pool : Array.from({ length: SPEAK_ROUND }, () => makeItem(KINDS[rnd(KINDS.length)].id)));
+    setMarks([]);
+    setAt(0);
+    setHint(0);
+    setSaid('');
+    setTyped('');
+  };
+
+  if (over) {
+    const right = marks.filter((m) => m.ok).length;
+    const byKind = KINDS.map((k) => {
+      const mine = marks.filter((m) => m.kind === k.id);
+      return { ...k, done: mine.length, ok: mine.filter((m) => m.ok).length };
+    }).filter((k) => k.done);
+    const hard = byKind.filter((k) => k.ok < k.done);
+    return (
+      <div className="im-page pt sp">
+        <ToolTop title="Di’ i numeri" onBack={onBack} />
+        <p className="sp-score">
+          {right} su {marks.length}
+        </p>
+        <p className="pt-sub">
+          Hai detto bene {right} numeri su {marks.length}
+          <En it="numeri detti bene" en={`You said ${right} of ${marks.length} right`} />
+        </p>
+        <div className="sp-card">
+          <p className="sp-card-t">{hard.length ? 'Da ripassare' : 'Tutto bene'}</p>
+          {byKind.map((k) => (
+            <p className="sp-line" key={k.id}>
+              <span>{KIND_NAME[k.id][0]}</span>
+              <b className={k.ok === k.done ? 'ok' : 'no'}>
+                {k.ok} su {k.done}
+              </b>
+            </p>
+          ))}
+        </div>
+        <div className="sp-foot">
+          {hard.length > 0 && (
+            <button type="button" className="pt-go sp-go" onClick={() => again(true)}>
+              Riprova i difficili
+            </button>
+          )}
+          <button type="button" className="tr-again" onClick={() => again(false)}>
+            Ricomincia da capo
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const answered = marks.length > at;
+  const mark = answered ? marks[at] : null;
+  const tip = hint ? hintAt(hint, item) : null;
+
+  return (
+    <div className="im-page pt sp">
+      <ToolTop title="Di’ i numeri" onBack={onBack} />
+      <div className="sp-bar">
+        <i style={{ width: `${(at / round.length) * 100}%` }} />
+      </div>
+
+      <p className="sp-show" lang="it">
+        {item.show}
+      </p>
+      {!answered && !typing && <p className="pt-sub sp-mid">Dillo ad alta voce</p>}
+
+      {tip && !answered && (
+        <div className="sp-hint">
+          <span className="sp-hint-k">
+            Aiuto · {hint} di {HINT_STEPS}
+          </span>
+          <p>
+            {tip[0]}
+            <En it={tip[0]} en={tip[1]} />
+          </p>
+        </div>
+      )}
+
+      {typing ? (
+        <form className="sp-type" onSubmit={submit}>
+          {!canHear && (
+            <p className="sp-deaf">
+              Non riesco a sentirti su questo telefono.
+              <En it="Non riesco a sentirti su questo telefono." en="I can't hear you on this phone. Write it instead." />
+            </p>
+          )}
+          <input value={typed} onChange={(e) => setTyped(e.target.value)} readOnly={answered} lang="it" aria-label={item.show} placeholder="scrivilo" />
+        </form>
+      ) : (
+        <div className="sp-mic">
+          <Bars on={hearing} />
+          {said && <p className="sp-said">{said}</p>}
+        </div>
+      )}
+
+      {answered ? (
+        <div className="sp-after">
+          <p className={`sp-verdict ${mark.ok ? 'ok' : 'no'}`}>
+            {mark.ok ? <IconCheck size={18} /> : <IconClose size={18} />}
+            <b>{item.words}</b>
+          </p>
+          <button type="button" className="pt-go sp-go" onClick={next}>
+            Avanti
+          </button>
+        </div>
+      ) : (
+        <div className="sp-after">
+          {typing ? (
+            <button type="button" className="pt-go sp-go" onClick={submit} disabled={!typed.trim()}>
+              Controlla
+            </button>
+          ) : (
+            <button type="button" className={`pt-go sp-go${hearing ? ' live' : ''}`} onClick={hearing ? () => settle(saidIt(said, item)) : hear}>
+              {hearing ? 'Ti ascolto…' : 'Parla'}
+            </button>
+          )}
+          <button type="button" className="tr-again" onClick={() => setHint((h) => Math.min(HINT_STEPS, h + 1))} disabled={hint >= HINT_STEPS}>
+            Aiuto
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------- the hub ---------- */
 
+/* The section outgrew its name: it holds the alphabet, the colours and the
+ * days as much as the numbers. "Basi" covers all of it. */
 const DRILLS = [
-  { id: 'ascolta', title: 'Ascolta e scrivi', sub: 'Numeri, prezzi, ore e date', photo: img('scenes/supermercato.webp') },
-  { id: 'leggi', title: 'Leggi e di’', sub: 'Dici il numero, poi lo ascolti', photo: img('scenes/stazione.webp') },
+  { id: 'ascolta', title: 'Ascolta e scrivi', en: 'Listen and write', sub: 'Numeri, prezzi, ore e date', photo: img('scenes/supermercato.webp') },
+  { id: 'leggi', title: 'Leggi e di’', en: 'Read it aloud', sub: 'Dici il numero, poi lo ascolti', photo: img('scenes/stazione.webp') },
+  { id: 'parla', title: 'Di’ i numeri', en: 'Say the numbers', sub: 'Lo dici tu, io ascolto', photo: img('scenes/telefono.webp'), fresh: true },
+];
+
+const VIEWS = [
+  { id: 'impara', label: 'Impara' },
+  { id: 'esercitati', label: 'Esercitati' },
 ];
 
 export default function NumeriHome({ onGo, onBack }) {
+  const [view, setView] = useState('impara');
   return (
     <div className="im-page pt">
-      <ToolTop title="Numeri" onBack={onBack} />
-      <ul className="pv-rows pt-drills">
-        {DRILLS.map((d) => (
-          <li key={d.id}>
-            <button type="button" className="pv-row" onClick={() => onGo(`ref-${d.id}`)}>
-              <img src={d.photo} alt="" />
-              <span className="pv-t">
-                <b>{d.title}</b>
-                <small>{d.sub}</small>
+      <ToolTop title="Basi" onBack={onBack} />
+      <p className="pt-sub">
+        Le basi
+        <En it="Le basi" en="The basics" />
+      </p>
+      <Segments items={VIEWS} value={view} onChange={setView} label="Che cosa" />
+      {view === 'impara' ? (
+        <div className="pt-topics">
+          {TOPICS.map((t, i) => (
+            <button key={t.id} type="button" className="pt-topic" onClick={() => onGo(`ref-${t.id}`)}>
+              <span className="pt-topic-mark" style={{ '--d': `${0.05 * i}s` }}>
+                <Mark mark={t.mark} live />
               </span>
-              <span className="pv-go" aria-hidden="true">
-                <IconChevron size={20} />
-              </span>
+              <b>{t.title}</b>
             </button>
-          </li>
-        ))}
-      </ul>
-      <div className="pt-topics">
-        {TOPICS.map((t) => (
-          <button key={t.id} type="button" className="pt-topic" onClick={() => onGo(`ref-${t.id}`)}>
-            <span className="pt-topic-mark">
-              <Mark mark={t.mark} />
-            </span>
-            <b>{t.title}</b>
-          </button>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <ul className="pv-rows pt-drills">
+          {DRILLS.map((d) => (
+            <li key={d.id}>
+              <button type="button" className="pv-row" onClick={() => onGo(`ref-${d.id}`)}>
+                <img src={d.photo} alt="" />
+                <span className="pv-t">
+                  <b>
+                    {d.title}
+                    {d.fresh && <span className="pt-new">nuovo</span>}
+                  </b>
+                  <small>{d.sub}</small>
+                  <En it={d.title} en={d.en} />
+                </span>
+                <span className="pv-go" aria-hidden="true">
+                  <IconChevron size={20} />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

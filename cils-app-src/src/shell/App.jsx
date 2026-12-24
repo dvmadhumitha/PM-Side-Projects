@@ -56,7 +56,7 @@ import ListeningPractice from '../screens/ListeningPractice.jsx';
 import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import { TenseCompare, tenseSituation } from '../screens/Tempi.jsx';
 import { Dizionario, Scopri, VisivoHome, VisivoRoom } from '../screens/ParoleTools.jsx';
-import NumeriHome, { NumeriDrill, NumeriTopic, TOPIC_BY_ID } from '../screens/Numeri.jsx';
+import NumeriHome, { NumeriDrill, NumeriTopic, SpeakNumbers, TOPIC_BY_ID } from '../screens/Numeri.jsx';
 import Reading from '../screens/Reading.jsx';
 import { EXAMINER_GROUP_BY_ID, ExaminerGroup, ExaminerHome, OraleHub, OraleTop } from '../screens/Orale.jsx';
 import { VitaHome } from '../screens/Vita.jsx';

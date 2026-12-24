@@ -112,10 +112,10 @@ export const PAROLE = [
   },
   {
     id: 'ref',
-    title: 'Numeri',
-    en: 'Numbers & dates',
+    title: 'Basi',
+    en: 'The basics',
     photo: PHOTOS.supermercato,
-    blurb: 'Numeri, prezzi, ore e date da ascoltare, più l’alfabeto.',
+    blurb: 'Numeri, ore e date, i giorni, i mesi, i colori e l’alfabeto.',
     group: 'impara',
   },
   {

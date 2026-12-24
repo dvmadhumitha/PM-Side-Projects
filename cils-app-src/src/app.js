@@ -214,9 +214,33 @@ function M() {
   (ge++, k() && window.speechSynthesis.cancel());
 }
 /* Set when speech recognition fails for good on this device: the microphone was
- * refused, or the browser exposes the API but can't run it (iOS home-screen web
- * apps have had this). The speaking screens then offer typing instead. */
+ * refused, or the browser exposes the API but can't run it. The speaking
+ * screens then offer typing instead.
+ *
+ * iOS is the reason this is not simply an error handler. In Safari and in a
+ * home-screen web app, WebKit says it has speech recognition, opens the
+ * microphone, and then never delivers a word: no result, no error, nothing to
+ * catch (WebKit bug 321436, open at the time of writing). Playing audio just
+ * before listening — which every speaking screen does, since the examiner
+ * speaks first — is itself a reported trigger. So on Apple's engine, and only
+ * there, a session that hears nothing at all within DEAF_MS is taken as proof
+ * that listening does not work on this device, and the screens switch to
+ * typing. The real microphone on an iPhone needs the native app, where the
+ * bridge in cils-mobile hands the job to the system recogniser. */
 var recognitionBroken = !1;
+var DEAF_MS = 8e3;
+// Apple's engine, with no native bridge underneath it.
+function appleWeb() {
+  if (typeof navigator > `u` || typeof document > `u`) return !1;
+  if (document.documentElement.classList.contains(`native-app`)) return !1;
+  var ua = navigator.userAgent || ``;
+  var ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+  return ios || safari;
+}
+function speechDeaf() {
+  return recognitionBroken;
+}
 function ye() {
   return !recognitionBroken && typeof window < `u` && (`SpeechRecognition` in window || `webkitSpeechRecognition` in window);
 }
@@ -240,6 +264,12 @@ function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
     quiet = 0,
     route = ``,
     rec = null;
+  let deaf = null;
+  let everHeard = !1;
+  let disarm = () => {
+    deaf && clearTimeout(deaf);
+    deaf = null;
+  };
   let open = () => {
     let i = new r();
     ((i.lang = e), (i.continuous = !0), (i.interimResults = !0));
@@ -250,7 +280,7 @@ function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
       for (let k = ev.resultIndex; k < ev.results.length; k++) {
         let text = ev.results[k][0].transcript.trim();
         if (!text) continue;
-        got = !0;
+        ((got = !0), (everHeard = !0), disarm());
         if (!ev.results[k].isFinal) now += (now ? ` ` : ``) + text;
         else {
           if (growing && last && text.toLowerCase().startsWith(last.toLowerCase())) heard = heard.slice(0, heard.length - last.length - 1);
@@ -285,15 +315,32 @@ function be({ lang: e = `it-IT`, onUpdate: t, onEnd: n } = {}) {
   };
   return {
     start: () => {
-      ((heard = ``), (live = ``), (quiet = 0), (wanted = !0), (since = Date.now()), (route = location.hash), (rec = open()));
+      // Let go of the speaker before taking the microphone: on iOS the two
+      // share one audio session, and listening after speaking is what breaks.
+      M();
+      ((heard = ``), (live = ``), (quiet = 0), (wanted = !0), (everHeard = !1), (since = Date.now()), (route = location.hash), (rec = open()));
       try {
         rec.start();
       } catch {
         wanted = !1;
       }
+      (disarm(),
+        appleWeb() &&
+          (deaf = setTimeout(() => {
+            everHeard ||
+              !wanted ||
+              ((recognitionBroken = !0),
+              (wanted = !1),
+              (() => {
+                try {
+                  rec && rec.stop();
+                } catch {}
+              })(),
+              n && n(``));
+          }, DEAF_MS)));
     },
     stop: () => {
-      wanted = !1;
+      ((wanted = !1), disarm());
       try {
         rec && rec.stop();
       } catch {}
@@ -14382,6 +14429,10 @@ export {
   da as getVisitor,
   // speech and progress, for screens rewritten in src/screens/
   k as isSpeechSupported,
+  // listening, as opposed to speaking: ye asks whether this device can, be does it
+  ye as canListen,
+  be as listen,
+  speechDeaf,
   j as speakLine,
   A as pause,
   _e as getSpeechToken,

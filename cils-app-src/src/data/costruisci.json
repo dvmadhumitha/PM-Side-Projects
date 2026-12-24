@@ -102,29 +102,141 @@
     ],
     "sentences": [
      {
-      "it": "Vorrei fare l'esame a giugno.",
-      "en": "I'd like to take the exam in June.",
-      "phrase": "fare l'esame",
-      "trap": "faccio",
-      "ask": "Quando vuoi fare l'esame?",
-      "askEn": "When do you want to take the exam?",
-      "answers": [
-       "Vorrei fare l'esame a giugno.",
-       "Voglio fare l'esame a giugno.",
-       "A giugno."
+      "it": "Oggi pago la tassa d'esame.",
+      "en": "Today I'm paying the exam fee.",
+      "tense": [
+       [
+        "pres",
+        "pago"
+       ]
+      ],
+      "phrase": "la tassa d'esame",
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri ho pagato la tassa d'esame.",
+        "en": "Yesterday I paid the exam fee.",
+        "tense": [
+         [
+          "pp",
+          "ho pagato"
+         ]
+        ],
+        "wrong": [
+         "Ieri pago la tassa d'esame.",
+         "Ieri sono pagato/a la tassa d'esame."
+        ]
+       },
+       {
+        "ask": "E Sara?",
+        "askEn": "And Sara?",
+        "it": "Anche Sara paga la tassa d'esame.",
+        "en": "Sara is paying the exam fee too.",
+        "tense": [
+         [
+          "pres",
+          "paga"
+         ]
+        ],
+        "wrong": [
+         "Anche Sara pago la tassa d'esame.",
+         "Anche Sara pagano la tassa d'esame."
+        ]
+       }
       ]
      },
      {
-      "it": "La segreteria è aperta il lunedì.",
-      "en": "The office is open on Mondays.",
-      "phrase": "il lunedì",
-      "trap": "e",
-      "ask": "Quando è aperta la segreteria?",
-      "askEn": "When is the office open?",
-      "answers": [
-       "La segreteria è aperta il lunedì.",
-       "È aperta il lunedì.",
-       "Il lunedì."
+      "it": "L'esame è a giugno.",
+      "en": "The exam is in June.",
+      "tense": [
+       [
+        "pres",
+        "è"
+       ]
+      ],
+      "phrase": "a giugno",
+      "trap": "in",
+      "shifts": [
+       {
+        "ask": "E l'anno scorso?",
+        "askEn": "And last year?",
+        "it": "L'anno scorso l'esame è stato a giugno.",
+        "en": "Last year the exam was in June.",
+        "tense": [
+         [
+          "pp",
+          "è stato"
+         ]
+        ],
+        "wrong": [
+         "L'anno scorso l'esame è a giugno.",
+         "L'anno scorso l'esame ha stato a giugno."
+        ]
+       },
+       {
+        "ask": "E gli esami orali?",
+        "askEn": "And the oral exams?",
+        "it": "Anche gli esami orali sono a giugno.",
+        "en": "The oral exams are in June too.",
+        "tense": [
+         [
+          "pres",
+          "sono"
+         ]
+        ],
+        "wrong": [
+         "Anche gli esami orali è a giugno.",
+         "Anche gli esami orali siamo a giugno."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Compilo il modulo online.",
+      "en": "I'm filling in the form online.",
+      "tense": [
+       [
+        "pres",
+        "compilo"
+       ]
+      ],
+      "phrase": "il modulo",
+      "trap": "la",
+      "shifts": [
+       {
+        "ask": "E stamattina?",
+        "askEn": "And this morning?",
+        "it": "Stamattina ho compilato il modulo online.",
+        "en": "This morning I filled in the form online.",
+        "tense": [
+         [
+          "pp",
+          "ho compilato"
+         ]
+        ],
+        "wrong": [
+         "Stamattina compilo il modulo online.",
+         "Stamattina sono compilato/a il modulo online."
+        ]
+       },
+       {
+        "ask": "E voi?",
+        "askEn": "And you two?",
+        "it": "Anche noi compiliamo il modulo online.",
+        "en": "We're filling in the form online too.",
+        "tense": [
+         [
+          "pres",
+          "compiliamo"
+         ]
+        ],
+        "wrong": [
+         "Anche noi compilate il modulo online.",
+         "Anche noi compilano il modulo online."
+        ]
+       }
       ]
      }
     ]
@@ -160,7 +272,13 @@
      {
       "it": "ho mal di denti",
       "en": "I have toothache",
-      "trap": "hai"
+      "trap": "hai",
+      "tense": [
+       [
+        "pres",
+        "ho"
+       ]
+      ]
      },
      {
       "it": "un appuntamento",
@@ -172,26 +290,123 @@
      {
       "it": "Ho mal di denti da due giorni.",
       "en": "I've had toothache for two days.",
+      "tense": [
+       [
+        "pres",
+        "ho"
+       ]
+      ],
       "phrase": "mal di denti",
       "trap": "dai",
-      "ask": "Da quanto tempo hai mal di denti?",
-      "askEn": "How long have you had toothache?",
-      "answers": [
-       "Ho mal di denti da due giorni.",
-       "Da due giorni."
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri ho avuto mal di denti.",
+        "en": "Yesterday I had toothache.",
+        "tense": [
+         [
+          "pp",
+          "ho avuto"
+         ]
+        ],
+        "wrong": [
+         "Ieri ho mal di denti.",
+         "Ieri sono avuto/a mal di denti."
+        ]
+       },
+       {
+        "ask": "E il bambino?",
+        "askEn": "And the child?",
+        "it": "Anche il bambino ha mal di denti.",
+        "en": "The child has toothache too.",
+        "tense": [
+         [
+          "pres",
+          "ha"
+         ]
+        ],
+        "wrong": [
+         "Anche il bambino ho mal di denti.",
+         "Anche il bambino hanno mal di denti."
+        ]
+       }
       ]
      },
      {
-      "it": "Vorrei un appuntamento per domani.",
-      "en": "I'd like an appointment for tomorrow.",
-      "phrase": "un appuntamento",
-      "trap": "uno",
-      "ask": "Quando vuoi l'appuntamento?",
-      "askEn": "When do you want the appointment?",
-      "answers": [
-       "Vorrei un appuntamento per domani.",
-       "Per domani.",
-       "Domani."
+      "it": "Chiamo lo studio del dentista.",
+      "en": "I'm calling the dentist's surgery.",
+      "tense": [
+       [
+        "pres",
+        "chiamo"
+       ]
+      ],
+      "phrase": "lo studio",
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E stamattina?",
+        "askEn": "And this morning?",
+        "it": "Stamattina ho chiamato lo studio del dentista.",
+        "en": "This morning I called the dentist's surgery.",
+        "tense": [
+         [
+          "pp",
+          "ho chiamato"
+         ]
+        ],
+        "wrong": [
+         "Stamattina chiamo lo studio del dentista.",
+         "Stamattina sono chiamato/a lo studio del dentista."
+        ]
+       },
+       {
+        "ask": "E la tua amica?",
+        "askEn": "And your friend?",
+        "it": "Anche la mia amica chiama lo studio del dentista.",
+        "en": "My friend is calling the dentist's surgery too.",
+        "tense": [
+         [
+          "pres",
+          "chiama"
+         ]
+        ],
+        "wrong": [
+         "Anche la mia amica chiamo lo studio del dentista.",
+         "Anche la mia amica chiamano lo studio del dentista."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Apri la bocca, per favore.",
+      "en": "Open your mouth, please.",
+      "tense": [
+       [
+        "impv",
+        "apri"
+       ]
+      ],
+      "phrase": "la bocca",
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E ai bambini?",
+        "askEn": "And to the children?",
+        "it": "Aprite la bocca, per favore.",
+        "en": "Open your mouths, please.",
+        "tense": [
+         [
+          "impv",
+          "aprite"
+         ]
+        ],
+        "wrong": [
+         "Apri la bocca, per favore.",
+         "Aprono la bocca, per favore."
+        ]
+       }
       ]
      }
     ]
@@ -227,7 +442,13 @@
      {
       "it": "fa freddo",
       "en": "it's cold",
-      "trap": "fai"
+      "trap": "fai",
+      "tense": [
+       [
+        "pres",
+        "fa"
+       ]
+      ]
      },
      {
       "it": "chiamare l'idraulico",
@@ -238,27 +459,140 @@
     "sentences": [
      {
       "it": "Il termosifone non funziona.",
-      "en": "The radiator doesn't work.",
-      "phrase": "non funziona",
-      "trap": "funzione",
-      "ask": "Che problema c'è in casa?",
-      "askEn": "What's the problem at home?",
-      "answers": [
-       "Il termosifone non funziona.",
-       "Il riscaldamento non funziona."
+      "en": "The radiator isn't working.",
+      "tense": [
+       [
+        "pres",
+        "funziona"
+       ]
+      ],
+      "phrase": "il termosifone",
+      "trap": "lo",
+      "shifts": [
+       {
+        "ask": "E ieri sera?",
+        "askEn": "And last night?",
+        "it": "Ieri sera il termosifone non ha funzionato.",
+        "en": "Last night the radiator didn't work.",
+        "tense": [
+         [
+          "pp",
+          "ha funzionato"
+         ]
+        ],
+        "wrong": [
+         "Ieri sera il termosifone non funziona.",
+         "Ieri sera il termosifone non è funzionato."
+        ]
+       },
+       {
+        "ask": "E i termosifoni in camera?",
+        "askEn": "And the radiators in the bedroom?",
+        "it": "I termosifoni in camera non funzionano.",
+        "en": "The radiators in the bedroom aren't working.",
+        "tense": [
+         [
+          "pres",
+          "funzionano"
+         ]
+        ],
+        "wrong": [
+         "I termosifoni in camera non funziona.",
+         "I termosifoni in camera non funzioniamo."
+        ]
+       }
       ]
      },
      {
       "it": "Oggi in casa fa freddo.",
-      "en": "It's cold at home today.",
+      "en": "It's cold in the house today.",
+      "tense": [
+       [
+        "pres",
+        "fa"
+       ]
+      ],
       "phrase": "fa freddo",
       "trap": "fai",
-      "ask": "Com'è la casa oggi?",
-      "askEn": "What's the house like today?",
-      "answers": [
-       "Oggi in casa fa freddo.",
-       "In casa fa freddo.",
-       "Fa freddo."
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri in casa ha fatto freddo.",
+        "en": "Yesterday it was cold in the house.",
+        "tense": [
+         [
+          "pp",
+          "ha fatto"
+         ]
+        ],
+        "wrong": [
+         "Ieri in casa fa freddo.",
+         "Ieri in casa è fatto freddo."
+        ]
+       },
+       {
+        "ask": "E in ufficio?",
+        "askEn": "And at the office?",
+        "it": "Anche in ufficio fa freddo.",
+        "en": "It's cold at the office too.",
+        "tense": [
+         [
+          "pres",
+          "fa"
+         ]
+        ],
+        "wrong": [
+         "Anche in ufficio fai freddo.",
+         "Anche in ufficio fanno freddo."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Domani chiamo l'idraulico.",
+      "en": "Tomorrow I'm calling the plumber.",
+      "tense": [
+       [
+        "pres",
+        "chiamo"
+       ]
+      ],
+      "phrase": "chiamo l'idraulico",
+      "trap": "chiama",
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri ho chiamato l'idraulico.",
+        "en": "Yesterday I called the plumber.",
+        "tense": [
+         [
+          "pp",
+          "ho chiamato"
+         ]
+        ],
+        "wrong": [
+         "Ieri chiamo l'idraulico.",
+         "Ieri sono chiamato/a l'idraulico."
+        ]
+       },
+       {
+        "ask": "E il tuo vicino?",
+        "askEn": "And your neighbour?",
+        "it": "Domani anche il mio vicino chiama l'idraulico.",
+        "en": "Tomorrow my neighbour is calling the plumber too.",
+        "tense": [
+         [
+          "pres",
+          "chiama"
+         ]
+        ],
+        "wrong": [
+         "Domani anche il mio vicino chiamo l'idraulico.",
+         "Domani anche il mio vicino chiamano l'idraulico."
+        ]
+       }
       ]
      }
     ]
@@ -306,26 +640,139 @@
      {
       "it": "Oggi vado in comune.",
       "en": "Today I'm going to the town hall.",
+      "tense": [
+       [
+        "pres",
+        "vado"
+       ]
+      ],
       "phrase": "in comune",
-      "trap": "andare",
-      "ask": "Dove vai oggi?",
-      "askEn": "Where are you going today?",
-      "answers": [
-       "Oggi vado in comune.",
-       "Vado in comune.",
-       "In comune."
+      "trap": "al",
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri sono andato/a in comune.",
+        "en": "Yesterday I went to the town hall.",
+        "tense": [
+         [
+          "pp",
+          "sono andato/a"
+         ]
+        ],
+        "wrong": [
+         "Ieri vado in comune.",
+         "Ieri ho andato in comune."
+        ]
+       },
+       {
+        "ask": "E Marco?",
+        "askEn": "And Marco?",
+        "it": "Anche Marco va in comune.",
+        "en": "Marco is going to the town hall too.",
+        "tense": [
+         [
+          "pres",
+          "va"
+         ]
+        ],
+        "wrong": [
+         "Anche Marco vado in comune.",
+         "Anche Marco vanno in comune."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Faccio la fila allo sportello.",
+      "en": "I'm queuing at the counter.",
+      "tense": [
+       [
+        "pres",
+        "faccio"
+       ]
+      ],
+      "phrase": "la fila",
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E stamattina?",
+        "askEn": "And this morning?",
+        "it": "Stamattina ho fatto la fila allo sportello.",
+        "en": "This morning I queued at the counter.",
+        "tense": [
+         [
+          "pp",
+          "ho fatto"
+         ]
+        ],
+        "wrong": [
+         "Stamattina faccio la fila allo sportello.",
+         "Stamattina sono fatto/a la fila allo sportello."
+        ]
+       },
+       {
+        "ask": "E le altre persone?",
+        "askEn": "And the other people?",
+        "it": "Anche le altre persone fanno la fila allo sportello.",
+        "en": "The other people are queuing at the counter too.",
+        "tense": [
+         [
+          "pres",
+          "fanno"
+         ]
+        ],
+        "wrong": [
+         "Anche le altre persone fa la fila allo sportello.",
+         "Anche le altre persone facciamo la fila allo sportello."
+        ]
+       }
       ]
      },
      {
       "it": "Ho bisogno del permesso di soggiorno.",
-      "en": "I need the residence permit.",
+      "en": "I need my residence permit.",
+      "tense": [
+       [
+        "pres",
+        "ho"
+       ]
+      ],
       "phrase": "permesso di soggiorno",
-      "trap": "dal",
-      "ask": "Di che cosa hai bisogno?",
-      "askEn": "What do you need?",
-      "answers": [
-       "Ho bisogno del permesso di soggiorno.",
-       "Del permesso di soggiorno."
+      "trap": "permessi",
+      "shifts": [
+       {
+        "ask": "E l'anno scorso?",
+        "askEn": "And last year?",
+        "it": "L'anno scorso ho avuto bisogno del permesso di soggiorno.",
+        "en": "Last year I needed my residence permit.",
+        "tense": [
+         [
+          "pp",
+          "ho avuto"
+         ]
+        ],
+        "wrong": [
+         "L'anno scorso ho bisogno del permesso di soggiorno.",
+         "L'anno scorso sono avuto/a bisogno del permesso di soggiorno."
+        ]
+       },
+       {
+        "ask": "E il tuo collega?",
+        "askEn": "And your colleague?",
+        "it": "Anche il mio collega ha bisogno del permesso di soggiorno.",
+        "en": "My colleague needs his residence permit too.",
+        "tense": [
+         [
+          "pres",
+          "ha"
+         ]
+        ],
+        "wrong": [
+         "Anche il mio collega ho bisogno del permesso di soggiorno.",
+         "Anche il mio collega hanno bisogno del permesso di soggiorno."
+        ]
+       }
       ]
      }
     ]
@@ -372,27 +819,140 @@
     "sentences": [
      {
       "it": "Cerco una casa in centro.",
-      "en": "I'm looking for a house in the centre.",
+      "en": "I'm looking for a flat in the centre.",
+      "tense": [
+       [
+        "pres",
+        "cerco"
+       ]
+      ],
       "phrase": "una casa",
-      "trap": "un",
-      "ask": "Che cosa cerchi?",
-      "askEn": "What are you looking for?",
-      "answers": [
-       "Cerco una casa in centro.",
-       "Una casa in centro."
+      "trap": "uno",
+      "shifts": [
+       {
+        "ask": "E l'anno scorso?",
+        "askEn": "And last year?",
+        "it": "L'anno scorso ho cercato una casa in centro.",
+        "en": "Last year I looked for a flat in the centre.",
+        "tense": [
+         [
+          "pp",
+          "ho cercato"
+         ]
+        ],
+        "wrong": [
+         "L'anno scorso cerco una casa in centro.",
+         "L'anno scorso sono cercato/a una casa in centro."
+        ]
+       },
+       {
+        "ask": "E i tuoi amici?",
+        "askEn": "And your friends?",
+        "it": "Anche i miei amici cercano una casa in centro.",
+        "en": "My friends are looking for a flat in the centre too.",
+        "tense": [
+         [
+          "pres",
+          "cercano"
+         ]
+        ],
+        "wrong": [
+         "Anche i miei amici cerca una casa in centro.",
+         "Anche i miei amici cerchiamo una casa in centro."
+        ]
+       }
       ]
      },
      {
       "it": "L'affitto costa 600 euro al mese.",
       "en": "The rent is 600 euros a month.",
+      "tense": [
+       [
+        "pres",
+        "costa"
+       ]
+      ],
       "phrase": "al mese",
-      "trap": "costo",
-      "ask": "Quanto costa l'affitto?",
-      "askEn": "How much is the rent?",
-      "answers": [
-       "L'affitto costa 600 euro al mese.",
-       "Costa 600 euro al mese.",
-       "600 euro al mese."
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E l'anno scorso?",
+        "askEn": "And last year?",
+        "it": "L'anno scorso l'affitto è costato 600 euro al mese.",
+        "en": "Last year the rent was 600 euros a month.",
+        "tense": [
+         [
+          "pp",
+          "è costato"
+         ]
+        ],
+        "wrong": [
+         "L'anno scorso l'affitto costa 600 euro al mese.",
+         "L'anno scorso l'affitto ha costato 600 euro al mese."
+        ]
+       },
+       {
+        "ask": "E le bollette?",
+        "askEn": "And the bills?",
+        "it": "Le bollette costano 80 euro al mese.",
+        "en": "The bills are 80 euros a month.",
+        "tense": [
+         [
+          "pres",
+          "costano"
+         ]
+        ],
+        "wrong": [
+         "Le bollette costa 80 euro al mese.",
+         "Le bollette costiamo 80 euro al mese."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Pago l'affitto il primo del mese.",
+      "en": "I pay the rent on the first of the month.",
+      "tense": [
+       [
+        "pres",
+        "pago"
+       ]
+      ],
+      "phrase": "il primo del mese",
+      "trap": "dal",
+      "shifts": [
+       {
+        "ask": "E a novembre?",
+        "askEn": "And in November?",
+        "it": "A novembre ho pagato l'affitto il primo del mese.",
+        "en": "In November I paid the rent on the first of the month.",
+        "tense": [
+         [
+          "pp",
+          "ho pagato"
+         ]
+        ],
+        "wrong": [
+         "A novembre pago l'affitto il primo del mese.",
+         "A novembre sono pagato/a l'affitto il primo del mese."
+        ]
+       },
+       {
+        "ask": "E la tua coinquilina?",
+        "askEn": "And your flatmate?",
+        "it": "Anche la mia coinquilina paga l'affitto il primo del mese.",
+        "en": "My flatmate pays the rent on the first of the month too.",
+        "tense": [
+         [
+          "pres",
+          "paga"
+         ]
+        ],
+        "wrong": [
+         "Anche la mia coinquilina pago l'affitto il primo del mese.",
+         "Anche la mia coinquilina pagano l'affitto il primo del mese."
+        ]
+       }
       ]
      }
     ]
@@ -438,28 +998,141 @@
     ],
     "sentences": [
      {
-      "it": "Vorrei un tavolo per due.",
-      "en": "I'd like a table for two.",
-      "phrase": "un tavolo per due",
-      "trap": "prenoto",
-      "ask": "Che cosa chiedi al cameriere?",
-      "askEn": "What do you ask the waiter?",
-      "answers": [
-       "Vorrei un tavolo per due.",
-       "Un tavolo per due, per favore."
+      "it": "Prendo la pizza margherita.",
+      "en": "I'll have the margherita pizza.",
+      "tense": [
+       [
+        "pres",
+        "prendo"
+       ]
+      ],
+      "phrase": "la pizza margherita",
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E i bambini?",
+        "askEn": "And the children?",
+        "it": "I bambini prendono la pizza margherita.",
+        "en": "The children are having the margherita pizza.",
+        "tense": [
+         [
+          "pres",
+          "prendono"
+         ]
+        ],
+        "wrong": [
+         "I bambini prende la pizza margherita.",
+         "I bambini prendiamo la pizza margherita."
+        ]
+       },
+       {
+        "ask": "E ieri sera?",
+        "askEn": "And last night?",
+        "it": "Ieri sera ho preso la pizza margherita.",
+        "en": "Last night I had the margherita pizza.",
+        "tense": [
+         [
+          "pp",
+          "ho preso"
+         ]
+        ],
+        "wrong": [
+         "Ieri sera prendo la pizza margherita.",
+         "Ieri sera sono preso/a la pizza margherita."
+        ]
+       }
       ]
      },
      {
-      "it": "Io prendo la pizza margherita.",
-      "en": "I'll have the margherita pizza.",
-      "phrase": "la pizza margherita",
-      "trap": "prende",
-      "ask": "Che cosa prendi?",
-      "askEn": "What will you have?",
-      "answers": [
-       "Io prendo la pizza margherita.",
-       "Prendo la pizza margherita.",
-       "La pizza margherita."
+      "it": "Cerchiamo un tavolo per due.",
+      "en": "We're looking for a table for two.",
+      "tense": [
+       [
+        "pres",
+        "cerchiamo"
+       ]
+      ],
+      "phrase": "un tavolo per due",
+      "trap": "uno",
+      "shifts": [
+       {
+        "ask": "E i tuoi amici?",
+        "askEn": "And your friends?",
+        "it": "Anche i miei amici cercano un tavolo per due.",
+        "en": "My friends are looking for a table for two too.",
+        "tense": [
+         [
+          "pres",
+          "cercano"
+         ]
+        ],
+        "wrong": [
+         "Anche i miei amici cerca un tavolo per due.",
+         "Anche i miei amici cerco un tavolo per due."
+        ]
+       },
+       {
+        "ask": "E sabato scorso?",
+        "askEn": "And last Saturday?",
+        "it": "Sabato scorso abbiamo cercato un tavolo per due.",
+        "en": "Last Saturday we looked for a table for two.",
+        "tense": [
+         [
+          "pp",
+          "abbiamo cercato"
+         ]
+        ],
+        "wrong": [
+         "Sabato scorso cerchiamo un tavolo per due.",
+         "Sabato scorso siamo cercati un tavolo per due."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Chiedo il conto al cameriere.",
+      "en": "I ask the waiter for the bill.",
+      "tense": [
+       [
+        "pres",
+        "chiedo"
+       ]
+      ],
+      "phrase": "il conto",
+      "trap": "la",
+      "shifts": [
+       {
+        "ask": "E Luca?",
+        "askEn": "And Luca?",
+        "it": "Anche Luca chiede il conto al cameriere.",
+        "en": "Luca asks the waiter for the bill too.",
+        "tense": [
+         [
+          "pres",
+          "chiede"
+         ]
+        ],
+        "wrong": [
+         "Anche Luca chiedo il conto al cameriere.",
+         "Anche Luca chiedono il conto al cameriere."
+        ]
+       },
+       {
+        "ask": "E poco fa?",
+        "askEn": "And a moment ago?",
+        "it": "Poco fa ho chiesto il conto al cameriere.",
+        "en": "A moment ago I asked the waiter for the bill.",
+        "tense": [
+         [
+          "pp",
+          "ho chiesto"
+         ]
+        ],
+        "wrong": [
+         "Poco fa chiedo il conto al cameriere.",
+         "Poco fa sono chiesto/a il conto al cameriere."
+        ]
+       }
       ]
      }
     ]
@@ -495,7 +1168,13 @@
      {
       "it": "lavoro in ufficio",
       "en": "I work in an office",
-      "trap": "nel"
+      "trap": "nel",
+      "tense": [
+       [
+        "pres",
+        "lavoro"
+       ]
+      ]
      },
      {
       "it": "dalle nove alle cinque",
@@ -507,27 +1186,123 @@
      {
       "it": "Lavoro in ufficio dalle nove alle cinque.",
       "en": "I work in an office from nine to five.",
+      "tense": [
+       [
+        "pres",
+        "lavoro"
+       ]
+      ],
       "phrase": "dalle nove alle cinque",
-      "trap": "lavorare",
-      "ask": "Qual è il tuo orario di lavoro?",
-      "askEn": "What are your working hours?",
-      "answers": [
-       "Lavoro in ufficio dalle nove alle cinque.",
-       "Lavoro dalle nove alle cinque.",
-       "Dalle nove alle cinque."
+      "trap": "dai",
+      "shifts": [
+       {
+        "ask": "E tuo fratello?",
+        "askEn": "And your brother?",
+        "it": "Anche mio fratello lavora in ufficio dalle nove alle cinque.",
+        "en": "My brother works in an office from nine to five too.",
+        "tense": [
+         [
+          "pres",
+          "lavora"
+         ]
+        ],
+        "wrong": [
+         "Anche mio fratello lavoro in ufficio dalle nove alle cinque.",
+         "Anche mio fratello lavorano in ufficio dalle nove alle cinque."
+        ]
+       },
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri ho lavorato in ufficio dalle nove alle cinque.",
+        "en": "Yesterday I worked in the office from nine to five.",
+        "tense": [
+         [
+          "pp",
+          "ho lavorato"
+         ]
+        ],
+        "wrong": [
+         "Ieri lavoro in ufficio dalle nove alle cinque.",
+         "Ieri sono lavorato/a in ufficio dalle nove alle cinque."
+        ]
+       }
       ]
      },
      {
       "it": "Il mio collega è molto gentile.",
       "en": "My colleague is very kind.",
+      "tense": [
+       [
+        "pres",
+        "è"
+       ]
+      ],
       "phrase": "molto gentile",
-      "trap": "e",
-      "ask": "Com'è il tuo collega?",
-      "askEn": "What's your colleague like?",
-      "answers": [
-       "Il mio collega è molto gentile.",
-       "È molto gentile.",
-       "Molto gentile."
+      "trap": "gentila",
+      "shifts": [
+       {
+        "ask": "E le tue colleghe?",
+        "askEn": "And your colleagues?",
+        "it": "Anche le mie colleghe sono molto gentili.",
+        "en": "My colleagues are very kind too.",
+        "tense": [
+         [
+          "pres",
+          "sono"
+         ]
+        ],
+        "wrong": [
+         "Anche le mie colleghe è molto gentili.",
+         "Anche le mie colleghe sono molto gentile."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Il lunedì comincio alle otto.",
+      "en": "On Mondays I start at eight.",
+      "tense": [
+       [
+        "pres",
+        "comincio"
+       ]
+      ],
+      "phrase": "alle otto",
+      "trap": "a",
+      "shifts": [
+       {
+        "ask": "E i tuoi colleghi?",
+        "askEn": "And your colleagues?",
+        "it": "Il lunedì anche i miei colleghi cominciano alle otto.",
+        "en": "On Mondays my colleagues start at eight too.",
+        "tense": [
+         [
+          "pres",
+          "cominciano"
+         ]
+        ],
+        "wrong": [
+         "Il lunedì anche i miei colleghi comincia alle otto.",
+         "Il lunedì anche i miei colleghi cominciamo alle otto."
+        ]
+       },
+       {
+        "ask": "E lunedì scorso?",
+        "askEn": "And last Monday?",
+        "it": "Lunedì scorso ho cominciato alle otto.",
+        "en": "Last Monday I started at eight.",
+        "tense": [
+         [
+          "pp",
+          "ho cominciato"
+         ]
+        ],
+        "wrong": [
+         "Lunedì scorso comincio alle otto.",
+         "Lunedì scorso sono cominciato/a alle otto."
+        ]
+       }
       ]
      }
     ]
@@ -570,34 +1345,164 @@
      {
       "it": "ho pagato la tassa",
       "en": "I paid the fee",
-      "trap": "pagata"
+      "trap": "pagata",
+      "tense": [
+       [
+        "pp",
+        "ho pagato"
+       ]
+      ]
+     },
+     {
+      "it": "mi iscriverò a giugno",
+      "en": "I'll register in June",
+      "trap": "iscrivo",
+      "tense": [
+       [
+        "fut",
+        "iscriverò"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Ieri ho chiamato l'università per iscrivermi all'esame.",
       "en": "Yesterday I called the university to register for the exam.",
+      "tense": [
+       [
+        "pp",
+        "ho chiamato"
+       ]
+      ],
       "phrase": "iscrivermi all'esame",
-      "trap": "chiamata",
-      "ask": "Perché hai chiamato l'università?",
-      "askEn": "Why did you call the university?",
-      "answers": [
-       "Ieri ho chiamato l'università per iscrivermi all'esame.",
-       "Ho chiamato l'università per iscrivermi all'esame.",
-       "Per iscrivermi all'esame."
+      "trap": "al",
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi chiamo l'università per iscrivermi all'esame.",
+        "en": "Today I'm calling the university to register for the exam.",
+        "tense": [
+         [
+          "pres",
+          "chiamo"
+         ]
+        ],
+        "answers": [
+         "Oggi chiamo l'università per iscrivermi all'esame.",
+         "Chiamo l'università per iscrivermi all'esame."
+        ]
+       },
+       {
+        "ask": "E domani?",
+        "askEn": "And tomorrow?",
+        "it": "Domani chiamerò l'università per iscrivermi all'esame.",
+        "en": "Tomorrow I'll call the university to register for the exam.",
+        "tense": [
+         [
+          "fut",
+          "chiamerò"
+         ]
+        ],
+        "answers": [
+         "Domani chiamerò l'università per iscrivermi all'esame.",
+         "Chiamerò l'università per iscrivermi all'esame."
+        ]
+       }
       ]
      },
      {
       "it": "La segreteria mi ha mandato una mail di conferma.",
       "en": "The office sent me a confirmation email.",
+      "tense": [
+       [
+        "pp",
+        "ha mandato"
+       ]
+      ],
       "phrase": "una mail di conferma",
-      "trap": "mandata",
-      "ask": "Come ti hanno confermato l'iscrizione?",
-      "askEn": "How did they confirm your registration?",
-      "answers": [
-       "La segreteria mi ha mandato una mail di conferma.",
-       "Mi hanno mandato una mail di conferma.",
-       "Con una mail di conferma."
+      "trap": "un",
+      "shifts": [
+       {
+        "ask": "E di solito?",
+        "askEn": "And usually?",
+        "it": "Di solito la segreteria mi manda una mail di conferma.",
+        "en": "The office usually sends me a confirmation email.",
+        "tense": [
+         [
+          "pres",
+          "manda"
+         ]
+        ],
+        "answers": [
+         "Di solito la segreteria mi manda una mail di conferma.",
+         "La segreteria di solito mi manda una mail di conferma.",
+         "La segreteria mi manda una mail di conferma."
+        ]
+       },
+       {
+        "ask": "E la prossima volta?",
+        "askEn": "And next time?",
+        "it": "La prossima volta la segreteria mi manderà una mail di conferma.",
+        "en": "Next time the office will send me a confirmation email.",
+        "tense": [
+         [
+          "fut",
+          "manderà"
+         ]
+        ],
+        "answers": [
+         "La prossima volta la segreteria mi manderà una mail di conferma.",
+         "La segreteria mi manderà una mail di conferma."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Prima dell'esame studiavo ogni sera.",
+      "en": "Before the exam I used to study every evening.",
+      "tense": [
+       [
+        "imp",
+        "studiavo"
+       ]
+      ],
+      "phrase": "ogni sera",
+      "trap": "tutti",
+      "shifts": [
+       {
+        "ask": "E adesso?",
+        "askEn": "And now?",
+        "it": "Adesso studio ogni sera.",
+        "en": "Now I study every evening.",
+        "tense": [
+         [
+          "pres",
+          "studio"
+         ]
+        ],
+        "answers": [
+         "Adesso studio ogni sera.",
+         "Studio ogni sera."
+        ]
+       },
+       {
+        "ask": "E ieri sera?",
+        "askEn": "And last night?",
+        "it": "Ieri sera ho studiato.",
+        "en": "Last night I studied.",
+        "tense": [
+         [
+          "pp",
+          "ho studiato"
+         ]
+        ],
+        "answers": [
+         "Ieri sera ho studiato.",
+         "Ho studiato ieri sera."
+        ]
+       }
       ]
      }
     ]
@@ -633,38 +1538,176 @@
      {
       "it": "mi faceva male un dente",
       "en": "a tooth was hurting",
-      "trap": "facevo"
+      "trap": "facevo",
+      "tense": [
+       [
+        "imp",
+        "faceva"
+       ]
+      ]
      },
      {
       "it": "ho preso un appuntamento",
       "en": "I made an appointment",
-      "trap": "presa"
+      "trap": "presa",
+      "tense": [
+       [
+        "pp",
+        "ho preso"
+       ]
+      ]
+     },
+     {
+      "it": "tornerò tra una settimana",
+      "en": "I'll come back in a week",
+      "trap": "tornarò",
+      "tense": [
+       [
+        "fut",
+        "tornerò"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Da giorni mi faceva male un dente.",
       "en": "A tooth had been hurting for days.",
+      "tense": [
+       [
+        "imp",
+        "faceva"
+       ]
+      ],
       "phrase": "mi faceva male",
       "trap": "facevo",
-      "ask": "Che cosa avevi?",
-      "askEn": "What was wrong?",
-      "answers": [
-       "Da giorni mi faceva male un dente.",
-       "Mi faceva male un dente."
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi mi fa ancora male un dente.",
+        "en": "Today a tooth still hurts.",
+        "tense": [
+         [
+          "pres",
+          "fa"
+         ]
+        ],
+        "answers": [
+         "Oggi mi fa ancora male un dente.",
+         "Oggi mi fa male un dente.",
+         "Mi fa ancora male un dente."
+        ]
+       },
+       {
+        "ask": "E ieri sera?",
+        "askEn": "And last night?",
+        "it": "Ieri sera mi ha fatto male un dente.",
+        "en": "Last night a tooth hurt.",
+        "tense": [
+         [
+          "pp",
+          "ha fatto"
+         ]
+        ],
+        "answers": [
+         "Ieri sera mi ha fatto male un dente.",
+         "Mi ha fatto male un dente ieri sera."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Ho preso un appuntamento con il dentista.",
+      "en": "I made an appointment with the dentist.",
+      "tense": [
+       [
+        "pp",
+        "ho preso"
+       ]
+      ],
+      "phrase": "un appuntamento",
+      "trap": "uno",
+      "shifts": [
+       {
+        "ask": "E ogni anno?",
+        "askEn": "And every year?",
+        "it": "Ogni anno prendo un appuntamento con il dentista.",
+        "en": "Every year I make an appointment with the dentist.",
+        "tense": [
+         [
+          "pres",
+          "prendo"
+         ]
+        ],
+        "answers": [
+         "Ogni anno prendo un appuntamento con il dentista.",
+         "Prendo un appuntamento con il dentista ogni anno."
+        ]
+       },
+       {
+        "ask": "E la settimana prossima?",
+        "askEn": "And next week?",
+        "it": "La settimana prossima prenderò un appuntamento con il dentista.",
+        "en": "Next week I'll make an appointment with the dentist.",
+        "tense": [
+         [
+          "fut",
+          "prenderò"
+         ]
+        ],
+        "answers": [
+         "La settimana prossima prenderò un appuntamento con il dentista.",
+         "Prenderò un appuntamento con il dentista la settimana prossima."
+        ]
+       }
       ]
      },
      {
       "it": "Il dentista mi ha curato la carie.",
       "en": "The dentist treated my cavity.",
+      "tense": [
+       [
+        "pp",
+        "ha curato"
+       ]
+      ],
       "phrase": "la carie",
-      "trap": "curata",
-      "ask": "Che cosa ha fatto il dentista?",
-      "askEn": "What did the dentist do?",
-      "answers": [
-       "Il dentista mi ha curato la carie.",
-       "Mi ha curato la carie.",
-       "Mi ha fatto un'otturazione."
+      "trap": "lo",
+      "shifts": [
+       {
+        "ask": "E adesso?",
+        "askEn": "And now?",
+        "it": "Adesso il dentista mi cura la carie.",
+        "en": "Now the dentist is treating my cavity.",
+        "tense": [
+         [
+          "pres",
+          "cura"
+         ]
+        ],
+        "answers": [
+         "Adesso il dentista mi cura la carie.",
+         "Il dentista adesso mi cura la carie.",
+         "Il dentista mi cura la carie."
+        ]
+       },
+       {
+        "ask": "E domani?",
+        "askEn": "And tomorrow?",
+        "it": "Domani il dentista mi curerà la carie.",
+        "en": "Tomorrow the dentist will treat my cavity.",
+        "tense": [
+         [
+          "fut",
+          "curerà"
+         ]
+        ],
+        "answers": [
+         "Domani il dentista mi curerà la carie.",
+         "Il dentista mi curerà la carie domani."
+        ]
+       }
       ]
      }
     ]
@@ -700,38 +1743,172 @@
      {
       "it": "il tubo perdeva acqua",
       "en": "the pipe was leaking water",
-      "trap": "perso"
+      "trap": "perso",
+      "tense": [
+       [
+        "imp",
+        "perdeva"
+       ]
+      ]
      },
      {
       "it": "è venuto l'idraulico",
       "en": "the plumber came",
-      "trap": "venuta"
+      "trap": "venuta",
+      "tense": [
+       [
+        "pp",
+        "è venuto"
+       ]
+      ]
+     },
+     {
+      "it": "chiamerò il tecnico",
+      "en": "I'll call the technician",
+      "trap": "chiamato",
+      "tense": [
+       [
+        "fut",
+        "chiamerò"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Sabato il tubo del termosifone perdeva acqua.",
       "en": "On Saturday the radiator pipe was leaking water.",
+      "tense": [
+       [
+        "imp",
+        "perdeva"
+       ]
+      ],
       "phrase": "il tubo del termosifone",
-      "trap": "perso",
-      "ask": "Che problema avevi in casa sabato?",
-      "askEn": "What was the problem at home on Saturday?",
-      "answers": [
-       "Sabato il tubo del termosifone perdeva acqua.",
-       "Il tubo del termosifone perdeva acqua."
+      "trap": "dal",
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi il tubo del termosifone perde acqua.",
+        "en": "Today the radiator pipe is leaking water.",
+        "tense": [
+         [
+          "pres",
+          "perde"
+         ]
+        ],
+        "answers": [
+         "Oggi il tubo del termosifone perde acqua.",
+         "Il tubo del termosifone perde acqua."
+        ]
+       },
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri il tubo del termosifone ha perso acqua.",
+        "en": "Yesterday the radiator pipe leaked water.",
+        "tense": [
+         [
+          "pp",
+          "ha perso"
+         ]
+        ],
+        "answers": [
+         "Ieri il tubo del termosifone ha perso acqua."
+        ]
+       }
       ]
      },
      {
       "it": "Lunedì è venuto l'idraulico e ha cambiato il tubo.",
       "en": "On Monday the plumber came and changed the pipe.",
-      "phrase": "ha cambiato il tubo",
+      "tense": [
+       [
+        "pp",
+        "è venuto, ha cambiato"
+       ]
+      ],
+      "phrase": "è venuto l'idraulico",
       "trap": "venuta",
-      "ask": "Chi ha riparato il tubo?",
-      "askEn": "Who fixed the pipe?",
-      "answers": [
-       "Lunedì è venuto l'idraulico e ha cambiato il tubo.",
-       "È venuto l'idraulico e ha cambiato il tubo.",
-       "L'idraulico."
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi viene l'idraulico e cambia il tubo.",
+        "en": "Today the plumber is coming to change the pipe.",
+        "tense": [
+         [
+          "pres",
+          "viene, cambia"
+         ]
+        ],
+        "answers": [
+         "Oggi viene l'idraulico e cambia il tubo.",
+         "Oggi l'idraulico viene e cambia il tubo."
+        ]
+       },
+       {
+        "ask": "E la settimana prossima?",
+        "askEn": "And next week?",
+        "it": "La settimana prossima verrà l'idraulico e cambierà il tubo.",
+        "en": "Next week the plumber will come and change the pipe.",
+        "tense": [
+         [
+          "fut",
+          "verrà, cambierà"
+         ]
+        ],
+        "answers": [
+         "La settimana prossima verrà l'idraulico e cambierà il tubo.",
+         "La settimana prossima l'idraulico verrà e cambierà il tubo."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Domani chiamerò il tecnico della caldaia.",
+      "en": "Tomorrow I'll call the boiler technician.",
+      "tense": [
+       [
+        "fut",
+        "chiamerò"
+       ]
+      ],
+      "phrase": "il tecnico della caldaia",
+      "trap": "dalla",
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri ho chiamato il tecnico della caldaia.",
+        "en": "Yesterday I called the boiler technician.",
+        "tense": [
+         [
+          "pp",
+          "ho chiamato"
+         ]
+        ],
+        "answers": [
+         "Ieri ho chiamato il tecnico della caldaia."
+        ]
+       },
+       {
+        "ask": "E ogni inverno?",
+        "askEn": "And every winter?",
+        "it": "Ogni inverno chiamo il tecnico della caldaia.",
+        "en": "Every winter I call the boiler technician.",
+        "tense": [
+         [
+          "pres",
+          "chiamo"
+         ]
+        ],
+        "answers": [
+         "Ogni inverno chiamo il tecnico della caldaia.",
+         "Chiamo il tecnico della caldaia ogni inverno."
+        ]
+       }
       ]
      }
     ]
@@ -773,31 +1950,141 @@
       "it": "rinnovare il permesso",
       "en": "to renew the permit",
       "trap": "lo"
+     },
+     {
+      "it": "c'era molta gente",
+      "en": "there were a lot of people",
+      "trap": "erano",
+      "tense": [
+       [
+        "imp",
+        "c'era"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Stamattina ho fatto la fila allo sportello.",
       "en": "This morning I queued at the counter.",
-      "phrase": "allo sportello",
-      "trap": "al",
-      "ask": "Che cosa hai fatto stamattina?",
-      "askEn": "What did you do this morning?",
-      "answers": [
-       "Stamattina ho fatto la fila allo sportello.",
-       "Ho fatto la fila allo sportello."
+      "tense": [
+       [
+        "pp",
+        "ho fatto"
+       ]
+      ],
+      "phrase": "la fila",
+      "trap": "il",
+      "shifts": [
+       {
+        "ask": "E ogni mese?",
+        "askEn": "And every month?",
+        "it": "Ogni mese faccio la fila allo sportello.",
+        "en": "Every month I queue at the counter.",
+        "tense": [
+         [
+          "pres",
+          "faccio"
+         ]
+        ],
+        "answers": [
+         "Ogni mese faccio la fila allo sportello.",
+         "Faccio la fila allo sportello ogni mese."
+        ]
+       },
+       {
+        "ask": "E l'anno scorso, ogni mese?",
+        "askEn": "And last year, every month?",
+        "it": "L'anno scorso facevo la fila allo sportello ogni mese.",
+        "en": "Last year I used to queue at the counter every month.",
+        "tense": [
+         [
+          "imp",
+          "facevo"
+         ]
+        ],
+        "answers": [
+         "L'anno scorso facevo la fila allo sportello ogni mese.",
+         "L'anno scorso facevo la fila allo sportello.",
+         "L'anno scorso ogni mese facevo la fila allo sportello."
+        ]
+       }
       ]
      },
      {
       "it": "Ho chiesto di rinnovare il permesso di soggiorno.",
       "en": "I asked to renew my residence permit.",
+      "tense": [
+       [
+        "pp",
+        "ho chiesto"
+       ]
+      ],
       "phrase": "rinnovare il permesso",
-      "trap": "chiedo",
-      "ask": "Che cosa hai chiesto in comune?",
-      "askEn": "What did you ask for at the town hall?",
-      "answers": [
-       "Ho chiesto di rinnovare il permesso di soggiorno.",
-       "Di rinnovare il permesso di soggiorno."
+      "trap": "rinnovato",
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi chiedo di rinnovare il permesso di soggiorno.",
+        "en": "Today I'm asking to renew my residence permit.",
+        "tense": [
+         [
+          "pres",
+          "chiedo"
+         ]
+        ],
+        "answers": [
+         "Oggi chiedo di rinnovare il permesso di soggiorno.",
+         "Chiedo di rinnovare il permesso di soggiorno."
+        ]
+       },
+       {
+        "ask": "E l'anno prossimo?",
+        "askEn": "And next year?",
+        "it": "L'anno prossimo chiederò di rinnovare il permesso di soggiorno.",
+        "en": "Next year I'll ask to renew my residence permit.",
+        "tense": [
+         [
+          "fut",
+          "chiederò"
+         ]
+        ],
+        "answers": [
+         "L'anno prossimo chiederò di rinnovare il permesso di soggiorno."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Allo sportello c'era molta gente.",
+      "en": "There were a lot of people at the counter.",
+      "tense": [
+       [
+        "imp",
+        "c'era"
+       ]
+      ],
+      "phrase": "molta gente",
+      "trap": "molte",
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi allo sportello c'è molta gente.",
+        "en": "Today there are a lot of people at the counter.",
+        "tense": [
+         [
+          "pres",
+          "c'è"
+         ]
+        ],
+        "answers": [
+         "Oggi allo sportello c'è molta gente.",
+         "Allo sportello oggi c'è molta gente.",
+         "Oggi c'è molta gente allo sportello."
+        ]
+       }
       ]
      }
     ]
@@ -833,38 +2120,160 @@
      {
       "it": "ho firmato il contratto",
       "en": "I signed the contract",
-      "trap": "firmata"
+      "trap": "firmata",
+      "tense": [
+       [
+        "pp",
+        "ho firmato"
+       ]
+      ]
      },
      {
       "it": "le spese sono incluse",
       "en": "the costs are included",
-      "trap": "incluso"
+      "trap": "incluso",
+      "tense": [
+       [
+        "pres",
+        "sono"
+       ]
+      ]
+     },
+     {
+      "it": "pagavo troppo",
+      "en": "I used to pay too much",
+      "trap": "pagato",
+      "tense": [
+       [
+        "imp",
+        "pagavo"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "La settimana scorsa ho firmato il contratto d'affitto.",
       "en": "Last week I signed the rental contract.",
-      "phrase": "ho firmato il contratto",
-      "trap": "firmata",
-      "ask": "Che cosa hai fatto la settimana scorsa?",
-      "askEn": "What did you do last week?",
-      "answers": [
-       "La settimana scorsa ho firmato il contratto d'affitto.",
-       "Ho firmato il contratto d'affitto."
+      "tense": [
+       [
+        "pp",
+        "ho firmato"
+       ]
+      ],
+      "phrase": "il contratto d'affitto",
+      "trap": "lo",
+      "shifts": [
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi firmo il contratto d'affitto.",
+        "en": "Today I'm signing the rental contract.",
+        "tense": [
+         [
+          "pres",
+          "firmo"
+         ]
+        ],
+        "answers": [
+         "Oggi firmo il contratto d'affitto.",
+         "Firmo il contratto d'affitto oggi."
+        ]
+       },
+       {
+        "ask": "E il mese prossimo?",
+        "askEn": "And next month?",
+        "it": "Il mese prossimo firmerò il contratto d'affitto.",
+        "en": "Next month I'll sign the rental contract.",
+        "tense": [
+         [
+          "fut",
+          "firmerò"
+         ]
+        ],
+        "answers": [
+         "Il mese prossimo firmerò il contratto d'affitto."
+        ]
+       }
       ]
      },
      {
       "it": "Il proprietario mi ha detto che le spese sono incluse.",
-      "en": "The landlord told me the costs are included.",
+      "en": "The landlord told me the bills are included.",
+      "tense": [
+       [
+        "pp",
+        "ha detto"
+       ],
+       [
+        "pres",
+        "sono"
+       ]
+      ],
       "phrase": "le spese sono incluse",
-      "trap": "detta",
-      "ask": "Che cosa ti ha detto il proprietario?",
-      "askEn": "What did the landlord tell you?",
-      "answers": [
-       "Il proprietario mi ha detto che le spese sono incluse.",
-       "Mi ha detto che le spese sono incluse.",
-       "Le spese sono incluse."
+      "trap": "incluso",
+      "shifts": [
+       {
+        "ask": "E adesso?",
+        "askEn": "And now?",
+        "it": "Adesso il proprietario mi dice che le spese sono incluse.",
+        "en": "Now the landlord tells me the bills are included.",
+        "tense": [
+         [
+          "pres",
+          "dice, sono"
+         ]
+        ],
+        "answers": [
+         "Adesso il proprietario mi dice che le spese sono incluse.",
+         "Il proprietario mi dice che le spese sono incluse."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Prima pagavo un affitto troppo alto.",
+      "en": "I used to pay too high a rent.",
+      "tense": [
+       [
+        "imp",
+        "pagavo"
+       ]
+      ],
+      "phrase": "un affitto troppo alto",
+      "trap": "alta",
+      "shifts": [
+       {
+        "ask": "E adesso?",
+        "askEn": "And now?",
+        "it": "Adesso pago un affitto troppo alto.",
+        "en": "Now I pay too high a rent.",
+        "tense": [
+         [
+          "pres",
+          "pago"
+         ]
+        ],
+        "answers": [
+         "Adesso pago un affitto troppo alto.",
+         "Pago un affitto troppo alto."
+        ]
+       },
+       {
+        "ask": "E l'anno scorso?",
+        "askEn": "And last year?",
+        "it": "L'anno scorso ho pagato un affitto troppo alto.",
+        "en": "Last year I paid too high a rent.",
+        "tense": [
+         [
+          "pp",
+          "ho pagato"
+         ]
+        ],
+        "answers": [
+         "L'anno scorso ho pagato un affitto troppo alto."
+        ]
+       }
       ]
      }
     ]
@@ -906,31 +2315,153 @@
       "it": "con degli amici",
       "en": "with some friends",
       "trap": "dei"
+     },
+     {
+      "it": "vorrei il menù",
+      "en": "I'd like the menu",
+      "trap": "voglio",
+      "tense": [
+       [
+        "cond",
+        "vorrei"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Vorrei prenotare un tavolo per due per stasera.",
       "en": "I'd like to book a table for two for tonight.",
-      "phrase": "un tavolo per due",
-      "trap": "prenoto",
-      "ask": "Che cosa dici al telefono al ristorante?",
-      "askEn": "What do you say on the phone to the restaurant?",
-      "answers": [
-       "Vorrei prenotare un tavolo per due per stasera.",
-       "Un tavolo per due per stasera."
+      "tense": [
+       [
+        "cond",
+        "vorrei"
+       ]
+      ],
+      "phrase": "prenotare un tavolo",
+      "trap": "prenotato",
+      "shifts": [
+       {
+        "ask": "E ieri?",
+        "askEn": "And yesterday?",
+        "it": "Ieri ho prenotato un tavolo per due.",
+        "en": "Yesterday I booked a table for two.",
+        "tense": [
+         [
+          "pp",
+          "ho prenotato"
+         ]
+        ],
+        "answers": [
+         "Ieri ho prenotato un tavolo per due."
+        ]
+       },
+       {
+        "ask": "E per sabato?",
+        "askEn": "And for Saturday?",
+        "it": "Per sabato prenoterò un tavolo per due.",
+        "en": "For Saturday I'll book a table for two.",
+        "tense": [
+         [
+          "fut",
+          "prenoterò"
+         ]
+        ],
+        "answers": [
+         "Per sabato prenoterò un tavolo per due.",
+         "Prenoterò un tavolo per due per sabato."
+        ]
+       }
       ]
      },
      {
       "it": "Ieri sera ho mangiato al ristorante con degli amici.",
       "en": "Last night I ate at a restaurant with some friends.",
+      "tense": [
+       [
+        "pp",
+        "ho mangiato"
+       ]
+      ],
       "phrase": "con degli amici",
-      "trap": "mangiata",
-      "ask": "Che cosa hai fatto ieri sera?",
-      "askEn": "What did you do last night?",
-      "answers": [
-       "Ieri sera ho mangiato al ristorante con degli amici.",
-       "Ho mangiato al ristorante con degli amici."
+      "trap": "dei",
+      "shifts": [
+       {
+        "ask": "E sabato?",
+        "askEn": "And on Saturday?",
+        "it": "Sabato mangerò al ristorante con degli amici.",
+        "en": "On Saturday I'll eat at a restaurant with some friends.",
+        "tense": [
+         [
+          "fut",
+          "mangerò"
+         ]
+        ],
+        "answers": [
+         "Sabato mangerò al ristorante con degli amici."
+        ]
+       },
+       {
+        "ask": "E ogni venerdì?",
+        "askEn": "And every Friday?",
+        "it": "Ogni venerdì mangio al ristorante con degli amici.",
+        "en": "Every Friday I eat at a restaurant with some friends.",
+        "tense": [
+         [
+          "pres",
+          "mangio"
+         ]
+        ],
+        "answers": [
+         "Ogni venerdì mangio al ristorante con degli amici."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Il cameriere ci porterà il menù.",
+      "en": "The waiter will bring us the menu.",
+      "tense": [
+       [
+        "fut",
+        "porterà"
+       ]
+      ],
+      "phrase": "il menù",
+      "trap": "la",
+      "shifts": [
+       {
+        "ask": "E prima?",
+        "askEn": "And earlier?",
+        "it": "Prima il cameriere ci ha portato il menù.",
+        "en": "Earlier the waiter brought us the menu.",
+        "tense": [
+         [
+          "pp",
+          "ha portato"
+         ]
+        ],
+        "answers": [
+         "Prima il cameriere ci ha portato il menù.",
+         "Il cameriere ci ha portato il menù."
+        ]
+       },
+       {
+        "ask": "E adesso?",
+        "askEn": "And now?",
+        "it": "Adesso il cameriere ci porta il menù.",
+        "en": "Now the waiter is bringing us the menu.",
+        "tense": [
+         [
+          "pres",
+          "porta"
+         ]
+        ],
+        "answers": [
+         "Adesso il cameriere ci porta il menù.",
+         "Il cameriere ci porta il menù."
+        ]
+       }
       ]
      }
     ]
@@ -971,34 +2502,157 @@
      {
       "it": "ho chiesto le ferie",
       "en": "I asked for holidays",
-      "trap": "chieste"
+      "trap": "chieste",
+      "tense": [
+       [
+        "pp",
+        "ho chiesto"
+       ]
+      ]
+     },
+     {
+      "it": "comincerò lunedì",
+      "en": "I'll start on Monday",
+      "trap": "cominciato",
+      "tense": [
+       [
+        "fut",
+        "comincerò"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Questa mattina avevo una riunione importante.",
+      "it": "Questa mattina ho avuto una riunione importante.",
       "en": "This morning I had an important meeting.",
+      "tense": [
+       [
+        "pp",
+        "ho avuto"
+       ]
+      ],
       "phrase": "una riunione importante",
-      "trap": "uno",
-      "ask": "Che cosa avevi questa mattina?",
-      "askEn": "What did you have this morning?",
-      "answers": [
-       "Questa mattina avevo una riunione importante.",
-       "Avevo una riunione importante.",
-       "Una riunione importante."
+      "trap": "importanta",
+      "shifts": [
+       {
+        "ask": "E domani?",
+        "askEn": "And tomorrow?",
+        "it": "Domani avrò una riunione importante.",
+        "en": "Tomorrow I'll have an important meeting.",
+        "tense": [
+         [
+          "fut",
+          "avrò"
+         ]
+        ],
+        "answers": [
+         "Domani avrò una riunione importante."
+        ]
+       },
+       {
+        "ask": "E ogni lunedì?",
+        "askEn": "And every Monday?",
+        "it": "Ogni lunedì ho una riunione importante.",
+        "en": "Every Monday I have an important meeting.",
+        "tense": [
+         [
+          "pres",
+          "ho"
+         ]
+        ],
+        "answers": [
+         "Ogni lunedì ho una riunione importante."
+        ]
+       }
       ]
      },
      {
       "it": "Ho chiesto due settimane di ferie ad agosto.",
       "en": "I asked for two weeks' holiday in August.",
+      "tense": [
+       [
+        "pp",
+        "ho chiesto"
+       ]
+      ],
       "phrase": "due settimane di ferie",
-      "trap": "chiesta",
-      "ask": "Quando vai in ferie?",
-      "askEn": "When are you going on holiday?",
-      "answers": [
-       "Ho chiesto due settimane di ferie ad agosto.",
-       "Ad agosto.",
-       "Vado in ferie ad agosto."
+      "trap": "feria",
+      "shifts": [
+       {
+        "ask": "E l'anno prossimo?",
+        "askEn": "And next year?",
+        "it": "L'anno prossimo chiederò due settimane di ferie ad agosto.",
+        "en": "Next year I'll ask for two weeks' holiday in August.",
+        "tense": [
+         [
+          "fut",
+          "chiederò"
+         ]
+        ],
+        "answers": [
+         "L'anno prossimo chiederò due settimane di ferie ad agosto."
+        ]
+       },
+       {
+        "ask": "E ogni anno?",
+        "askEn": "And every year?",
+        "it": "Ogni anno chiedo due settimane di ferie ad agosto.",
+        "en": "Every year I ask for two weeks' holiday in August.",
+        "tense": [
+         [
+          "pres",
+          "chiedo"
+         ]
+        ],
+        "answers": [
+         "Ogni anno chiedo due settimane di ferie ad agosto."
+        ]
+       }
+      ]
+     },
+     {
+      "it": "Lunedì comincerò un nuovo progetto.",
+      "en": "On Monday I'll start a new project.",
+      "tense": [
+       [
+        "fut",
+        "comincerò"
+       ]
+      ],
+      "phrase": "un nuovo progetto",
+      "trap": "nuova",
+      "shifts": [
+       {
+        "ask": "E la settimana scorsa?",
+        "askEn": "And last week?",
+        "it": "La settimana scorsa ho cominciato un nuovo progetto.",
+        "en": "Last week I started a new project.",
+        "tense": [
+         [
+          "pp",
+          "ho cominciato"
+         ]
+        ],
+        "answers": [
+         "La settimana scorsa ho cominciato un nuovo progetto."
+        ]
+       },
+       {
+        "ask": "E oggi?",
+        "askEn": "And today?",
+        "it": "Oggi comincio un nuovo progetto.",
+        "en": "Today I'm starting a new project.",
+        "tense": [
+         [
+          "pres",
+          "comincio"
+         ]
+        ],
+        "answers": [
+         "Oggi comincio un nuovo progetto."
+        ]
+       }
       ]
      }
     ]
@@ -1041,33 +2695,94 @@
      {
       "it": "me l'hanno confermato",
       "en": "they confirmed it to me",
-      "trap": "mi"
+      "trap": "mi",
+      "tense": [
+       [
+        "pp",
+        "hanno confermato"
+       ]
+      ]
+     },
+     {
+      "it": "avevo già pagato",
+      "en": "I had already paid",
+      "trap": "pagata",
+      "tense": [
+       [
+        "trap",
+        "avevo già pagato"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Vorrei sapere se ci sono ancora posti per la sessione di giugno.",
       "en": "I'd like to know if there are still places for the June session.",
-      "phrase": "la sessione di giugno",
-      "trap": "ce",
-      "ask": "Che cosa chiedi alla segreteria?",
-      "askEn": "What do you ask the office?",
+      "tense": [
+       [
+        "cond",
+        "vorrei"
+       ],
+       [
+        "pres",
+        "ci sono"
+       ]
+      ],
       "answers": [
        "Vorrei sapere se ci sono ancora posti per la sessione di giugno.",
-       "Se ci sono ancora posti per la sessione di giugno."
+       "Vorrei sapere se ci sono ancora posti nella sessione di giugno."
       ]
      },
      {
       "it": "Ho mandato i documenti e me l'hanno confermato subito.",
       "en": "I sent the documents and they confirmed it straight away.",
-      "phrase": "me l'hanno confermato",
-      "trap": "mi",
-      "ask": "L'università ha confermato la tua iscrizione?",
-      "askEn": "Did the university confirm your registration?",
+      "tense": [
+       [
+        "pp",
+        "ho mandato, hanno confermato"
+       ]
+      ],
       "answers": [
        "Ho mandato i documenti e me l'hanno confermato subito.",
-       "Sì, me l'hanno confermato subito.",
-       "Sì, me l'hanno confermata subito."
+       "Ho inviato i documenti e me l'hanno confermato subito.",
+       "Ho mandato i documenti e me lo hanno confermato subito."
+      ]
+     },
+     {
+      "it": "Ti manderò la ricevuta appena la ricevo.",
+      "en": "I'll send you the receipt as soon as I get it.",
+      "tense": [
+       [
+        "fut",
+        "manderò"
+       ],
+       [
+        "pres",
+        "ricevo"
+       ]
+      ],
+      "answers": [
+       "Ti manderò la ricevuta appena la ricevo.",
+       "Ti invierò la ricevuta appena la ricevo.",
+       "Ti manderò la ricevuta appena la riceverò."
+      ]
+     },
+     {
+      "it": "Quando hanno chiuso le iscrizioni, avevo già pagato la tassa.",
+      "en": "When registration closed, I had already paid the fee.",
+      "tense": [
+       [
+        "pp",
+        "hanno chiuso"
+       ],
+       [
+        "trap",
+        "avevo già pagato"
+       ]
+      ],
+      "answers": [
+       "Quando hanno chiuso le iscrizioni, avevo già pagato la tassa."
       ]
      }
     ]
@@ -1101,39 +2816,99 @@
     ],
     "phrases": [
      {
-      "it": "prima che peggiori",
-      "en": "before it gets worse",
-      "trap": "peggiora"
-     },
-     {
       "it": "fare una radiografia",
       "en": "to have an X-ray",
       "trap": "fatto"
+     },
+     {
+      "it": "mi faceva male da giorni",
+      "en": "it had been hurting for days",
+      "trap": "facevo",
+      "tense": [
+       [
+        "imp",
+        "faceva"
+       ]
+      ]
+     },
+     {
+      "it": "penso che sia una carie",
+      "en": "I think it's a cavity",
+      "trap": "è",
+      "tense": [
+       [
+        "pres",
+        "penso"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Il dentista pensa che la carie sia profonda.",
-      "en": "The dentist thinks the cavity is deep.",
-      "phrase": "la carie",
-      "trap": "è",
-      "ask": "Che cosa pensa il dentista?",
-      "askEn": "What does the dentist think?",
+      "it": "Il dentista dice che la carie è profonda.",
+      "en": "The dentist says the cavity is deep.",
+      "tense": [
+       [
+        "pres",
+        "dice, è"
+       ]
+      ],
       "answers": [
-       "Il dentista pensa che la carie sia profonda.",
-       "Pensa che la carie sia profonda."
+       "Il dentista dice che la carie è profonda."
       ]
      },
      {
-      "it": "Mi ha consigliato di curarla prima che peggiori.",
-      "en": "They advised me to treat it before it gets worse.",
-      "phrase": "prima che peggiori",
-      "trap": "peggiora",
-      "ask": "Che cosa ti ha consigliato il dentista?",
-      "askEn": "What did the dentist advise you?",
+      "it": "Mi faceva male da una settimana, così ho chiamato lo studio.",
+      "en": "It had been hurting for a week, so I called the surgery.",
+      "tense": [
+       [
+        "imp",
+        "faceva"
+       ],
+       [
+        "pp",
+        "ho chiamato"
+       ]
+      ],
       "answers": [
-       "Mi ha consigliato di curarla prima che peggiori.",
-       "Di curarla prima che peggiori."
+       "Mi faceva male da una settimana, così ho chiamato lo studio.",
+       "Mi faceva male da una settimana e ho chiamato lo studio.",
+       "Mi faceva male da una settimana, quindi ho chiamato lo studio."
+      ]
+     },
+     {
+      "it": "Lunedì il dentista mi curerà la carie.",
+      "en": "On Monday the dentist will treat my cavity.",
+      "tense": [
+       [
+        "fut",
+        "curerà"
+       ]
+      ],
+      "answers": [
+       "Lunedì il dentista mi curerà la carie.",
+       "Il dentista mi curerà la carie lunedì."
+      ]
+     },
+     {
+      "it": "Il dentista pensa che la carie sia profonda.",
+      "en": "The dentist thinks the cavity is deep.",
+      "tense": [
+       [
+        "pres",
+        "pensa"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ],
+      "answers": [
+       "Il dentista pensa che la carie sia profonda."
       ]
      }
     ]
@@ -1173,34 +2948,89 @@
      },
      {
       "it": "verrà domani mattina",
-      "en": "will come tomorrow morning",
-      "trap": "venirà"
+      "en": "he'll come tomorrow morning",
+      "trap": "venirà",
+      "tense": [
+       [
+        "fut",
+        "verrà"
+       ]
+      ]
+     },
+     {
+      "it": "potrebbe mandare un tecnico",
+      "en": "could send a technician",
+      "trap": "può",
+      "tense": [
+       [
+        "cond",
+        "potrebbe"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Potrebbe mandare un idraulico appena possibile?",
       "en": "Could you send a plumber as soon as possible?",
-      "phrase": "appena possibile",
-      "trap": "mandato",
-      "ask": "Che cosa chiedi all'amministratore?",
-      "askEn": "What do you ask the building manager?",
+      "tense": [
+       [
+        "cond",
+        "potrebbe"
+       ]
+      ],
       "answers": [
        "Potrebbe mandare un idraulico appena possibile?",
-       "Potrebbe mandare un idraulico?"
+       "Può mandare un idraulico appena possibile?"
+      ]
+     },
+     {
+      "it": "Ieri il riscaldamento non funzionava e in casa c'erano quindici gradi.",
+      "en": "Yesterday the heating wasn't working and it was fifteen degrees in the house.",
+      "tense": [
+       [
+        "imp",
+        "funzionava, c'erano"
+       ]
+      ],
+      "answers": [
+       "Ieri il riscaldamento non funzionava e in casa c'erano quindici gradi.",
+       "Ieri il riscaldamento non funzionava e c'erano quindici gradi in casa."
       ]
      },
      {
       "it": "L'idraulico ha detto che verrà domani mattina.",
-      "en": "The plumber said they'll come tomorrow morning.",
-      "phrase": "verrà domani mattina",
-      "trap": "venirà",
-      "ask": "Quando verrà l'idraulico?",
-      "askEn": "When will the plumber come?",
+      "en": "The plumber said he'll come tomorrow morning.",
+      "tense": [
+       [
+        "pp",
+        "ha detto"
+       ],
+       [
+        "fut",
+        "verrà"
+       ]
+      ],
       "answers": [
-       "L'idraulico ha detto che verrà domani mattina.",
-       "Verrà domani mattina.",
-       "Domani mattina."
+       "L'idraulico ha detto che verrà domani mattina."
+      ]
+     },
+     {
+      "it": "Se domani fa ancora freddo, chiamerò l'amministratore.",
+      "en": "If it's still cold tomorrow, I'll call the building manager.",
+      "tense": [
+       [
+        "pres",
+        "fa"
+       ],
+       [
+        "fut",
+        "chiamerò"
+       ]
+      ],
+      "answers": [
+       "Se domani fa ancora freddo, chiamerò l'amministratore.",
+       "Se domani fa ancora freddo, chiamo l'amministratore."
       ]
      }
     ]
@@ -1234,41 +3064,101 @@
     ],
     "phrases": [
      {
-      "it": "ci vorranno due mesi",
-      "en": "it'll take two months",
-      "trap": "vorrà"
-     },
-     {
       "it": "mi hanno detto di tornare",
       "en": "they told me to come back",
-      "trap": "a"
+      "trap": "a",
+      "tense": [
+       [
+        "pp",
+        "hanno detto"
+       ]
+      ]
+     },
+     {
+      "it": "ci vorranno due mesi",
+      "en": "it will take two months",
+      "trap": "vorrà",
+      "tense": [
+       [
+        "fut",
+        "vorranno"
+       ]
+      ]
+     },
+     {
+      "it": "c'era una lunga fila",
+      "en": "there was a long queue",
+      "trap": "erano",
+      "tense": [
+       [
+        "imp",
+        "c'era"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Per il rinnovo del permesso ci vorranno almeno due mesi.",
-      "en": "Renewing the permit will take at least two months.",
-      "phrase": "ci vorranno",
-      "trap": "vorrà",
-      "ask": "Quanto tempo ci vuole per il rinnovo?",
-      "askEn": "How long does the renewal take?",
+      "it": "In questura mi hanno detto di tornare con le foto.",
+      "en": "At the police headquarters they told me to come back with the photos.",
+      "tense": [
+       [
+        "pp",
+        "hanno detto"
+       ]
+      ],
       "answers": [
-       "Per il rinnovo del permesso ci vorranno almeno due mesi.",
-       "Ci vorranno almeno due mesi.",
-       "Almeno due mesi."
+       "In questura mi hanno detto di tornare con le foto."
       ]
      },
      {
-      "it": "In questura mi hanno detto di tornare con le foto.",
-      "en": "At the police headquarters they told me to come back with the photos.",
-      "phrase": "di tornare",
-      "trap": "a",
-      "ask": "Che cosa ti hanno detto in questura?",
-      "askEn": "What did they tell you at the police headquarters?",
+      "it": "Mentre aspettavo il mio turno, ho compilato il modulo.",
+      "en": "While I was waiting for my turn, I filled in the form.",
+      "tense": [
+       [
+        "imp",
+        "aspettavo"
+       ],
+       [
+        "pp",
+        "ho compilato"
+       ]
+      ],
       "answers": [
-       "In questura mi hanno detto di tornare con le foto.",
-       "Mi hanno detto di tornare con le foto.",
-       "Di tornare con le foto."
+       "Mentre aspettavo il mio turno, ho compilato il modulo.",
+       "Mentre aspettavo il turno, ho compilato il modulo."
+      ]
+     },
+     {
+      "it": "Scusi, mi potrebbe dire dov'è l'ufficio anagrafe?",
+      "en": "Excuse me, could you tell me where the registry office is?",
+      "tense": [
+       [
+        "impv",
+        "scusi"
+       ],
+       [
+        "cond",
+        "potrebbe"
+       ]
+      ],
+      "answers": [
+       "Scusi, mi potrebbe dire dov'è l'ufficio anagrafe?",
+       "Scusi, potrebbe dirmi dov'è l'ufficio anagrafe?",
+       "Mi scusi, mi potrebbe dire dov'è l'ufficio anagrafe?"
+      ]
+     },
+     {
+      "it": "Compili questo modulo e torni allo sportello.",
+      "en": "Fill in this form and come back to the counter.",
+      "tense": [
+       [
+        "impv",
+        "compili, torni"
+       ]
+      ],
+      "answers": [
+       "Compili questo modulo e torni allo sportello."
       ]
      }
     ]
@@ -1307,35 +3197,85 @@
       "trap": "preavvisi"
      },
      {
-      "it": "me la restituisca",
-      "en": "give it back to me",
-      "trap": "mi"
+      "it": "mi restituirà la caparra",
+      "en": "will give me back the deposit",
+      "trap": "restituisce",
+      "tense": [
+       [
+        "fut",
+        "restituirà"
+       ]
+      ]
+     },
+     {
+      "it": "vorrei disdire il contratto",
+      "en": "I'd like to end the contract",
+      "trap": "voglio",
+      "tense": [
+       [
+        "cond",
+        "vorrei"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Se cambio casa, darò tre mesi di preavviso.",
-      "en": "If I move house, I'll give three months' notice.",
-      "phrase": "tre mesi di preavviso",
-      "trap": "darrò",
-      "ask": "Quanto preavviso darai?",
-      "askEn": "How much notice will you give?",
+      "it": "Se cambio casa, devo dare tre mesi di preavviso.",
+      "en": "If I move house, I have to give three months' notice.",
+      "tense": [
+       [
+        "pres",
+        "cambio, devo"
+       ]
+      ],
       "answers": [
-       "Se cambio casa, darò tre mesi di preavviso.",
-       "Darò tre mesi di preavviso.",
-       "Tre mesi di preavviso."
+       "Se cambio casa, devo dare tre mesi di preavviso."
       ]
      },
      {
-      "it": "Spero che il proprietario mi restituisca la caparra.",
-      "en": "I hope the landlord gives me back the deposit.",
-      "phrase": "la caparra",
-      "trap": "restituisce",
-      "ask": "Che cosa speri?",
-      "askEn": "What do you hope?",
+      "it": "Quando abitavo in centro, pagavo molto di più.",
+      "en": "When I lived in the centre, I paid much more.",
+      "tense": [
+       [
+        "imp",
+        "abitavo, pagavo"
+       ]
+      ],
       "answers": [
-       "Spero che il proprietario mi restituisca la caparra.",
-       "Che il proprietario mi restituisca la caparra."
+       "Quando abitavo in centro, pagavo molto di più.",
+       "Quando vivevo in centro, pagavo molto di più."
+      ]
+     },
+     {
+      "it": "Il proprietario mi restituirà la caparra a fine mese.",
+      "en": "The landlord will give me back the deposit at the end of the month.",
+      "tense": [
+       [
+        "fut",
+        "restituirà"
+       ]
+      ],
+      "answers": [
+       "Il proprietario mi restituirà la caparra a fine mese.",
+       "Il proprietario mi ridarà la caparra a fine mese."
+      ]
+     },
+     {
+      "it": "Spero che il nuovo appartamento sia più luminoso.",
+      "en": "I hope the new flat is brighter.",
+      "tense": [
+       [
+        "pres",
+        "spero"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ],
+      "answers": [
+       "Spero che il nuovo appartamento sia più luminoso."
       ]
      }
     ]
@@ -1369,39 +3309,97 @@
     ],
     "phrases": [
      {
-      "it": "debba rimborsarmi",
-      "en": "should refund me",
-      "trap": "deve"
-     },
-     {
       "it": "senza glutine",
       "en": "gluten-free",
       "trap": "glutino"
+     },
+     {
+      "it": "avrei bisogno di",
+      "en": "I would need",
+      "trap": "avrò",
+      "tense": [
+       [
+        "cond",
+        "avrei"
+       ]
+      ]
+     },
+     {
+      "it": "spero che sia buono",
+      "en": "I hope it's good",
+      "trap": "è",
+      "tense": [
+       [
+        "pres",
+        "spero"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Penso che il ristorante debba rimborsarmi.",
-      "en": "I think the restaurant should refund me.",
-      "phrase": "debba rimborsarmi",
-      "trap": "deve",
-      "ask": "Che cosa pensi?",
-      "askEn": "What do you think?",
+      "it": "Avrei bisogno di un piatto senza glutine.",
+      "en": "I'd need a gluten-free dish.",
+      "tense": [
+       [
+        "cond",
+        "avrei"
+       ]
+      ],
       "answers": [
-       "Penso che il ristorante debba rimborsarmi.",
-       "Che il ristorante debba rimborsarmi."
+       "Avrei bisogno di un piatto senza glutine."
       ]
      },
      {
-      "it": "Avrei bisogno di un piatto senza glutine.",
-      "en": "I'd need a gluten-free dish.",
-      "phrase": "senza glutine",
-      "trap": "glutino",
-      "ask": "Che cosa chiedi al cameriere?",
-      "askEn": "What do you ask the waiter?",
+      "it": "Il piatto era freddo, così l'ho rimandato in cucina.",
+      "en": "The dish was cold, so I sent it back to the kitchen.",
+      "tense": [
+       [
+        "imp",
+        "era"
+       ],
+       [
+        "pp",
+        "l'ho rimandato"
+       ]
+      ],
       "answers": [
-       "Avrei bisogno di un piatto senza glutine.",
-       "Un piatto senza glutine."
+       "Il piatto era freddo, così l'ho rimandato in cucina.",
+       "Il piatto era freddo, quindi l'ho rimandato in cucina."
+      ]
+     },
+     {
+      "it": "Domani scriverò una recensione sul sito del ristorante.",
+      "en": "Tomorrow I'll write a review on the restaurant's website.",
+      "tense": [
+       [
+        "fut",
+        "scriverò"
+       ]
+      ],
+      "answers": [
+       "Domani scriverò una recensione sul sito del ristorante."
+      ]
+     },
+     {
+      "it": "Mi sembra che il conto non sia giusto.",
+      "en": "I think the bill isn't right.",
+      "tense": [
+       [
+        "pres",
+        "sembra"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ],
+      "answers": [
+       "Mi sembra che il conto non sia giusto."
       ]
      }
     ]
@@ -1443,31 +3441,78 @@
       "it": "entro venerdì",
       "en": "by Friday",
       "trap": "dentro"
+     },
+     {
+      "it": "mi piacerebbe lavorare da casa",
+      "en": "I'd like to work from home",
+      "trap": "piacerei",
+      "tense": [
+       [
+        "cond",
+        "piacerebbe"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Mi piacerebbe cambiare lavoro entro l'anno.",
       "en": "I'd like to change jobs within the year.",
-      "phrase": "cambiare lavoro",
-      "trap": "piacerebbero",
-      "ask": "Che cosa ti piacerebbe fare?",
-      "askEn": "What would you like to do?",
+      "tense": [
+       [
+        "cond",
+        "piacerebbe"
+       ]
+      ],
       "answers": [
-       "Mi piacerebbe cambiare lavoro entro l'anno.",
-       "Cambiare lavoro entro l'anno."
+       "Mi piacerebbe cambiare lavoro entro l'anno."
       ]
      },
      {
-      "it": "Il capo vuole che io finisca il progetto entro venerdì.",
-      "en": "The boss wants me to finish the project by Friday.",
-      "phrase": "entro venerdì",
-      "trap": "finisco",
-      "ask": "Che cosa vuole il capo?",
-      "askEn": "What does the boss want?",
+      "it": "Prima lavoravo in un negozio, poi ho trovato un posto in ufficio.",
+      "en": "I used to work in a shop, then I found a job in an office.",
+      "tense": [
+       [
+        "imp",
+        "lavoravo"
+       ],
+       [
+        "pp",
+        "ho trovato"
+       ]
+      ],
       "answers": [
-       "Il capo vuole che io finisca il progetto entro venerdì.",
-       "Vuole che io finisca il progetto entro venerdì."
+       "Prima lavoravo in un negozio, poi ho trovato un posto in ufficio."
+      ]
+     },
+     {
+      "it": "Il capo mi ha detto che finirò il progetto entro venerdì.",
+      "en": "My boss told me I'll finish the project by Friday.",
+      "tense": [
+       [
+        "pp",
+        "ha detto"
+       ],
+       [
+        "fut",
+        "finirò"
+       ]
+      ],
+      "answers": [
+       "Il capo mi ha detto che finirò il progetto entro venerdì."
+      ]
+     },
+     {
+      "it": "Mi dia il modulo per le ferie, per favore.",
+      "en": "Please give me the holiday request form.",
+      "tense": [
+       [
+        "impv",
+        "dia"
+       ]
+      ],
+      "answers": [
+       "Mi dia il modulo per le ferie, per favore."
       ]
      }
     ]
@@ -1504,39 +3549,106 @@
     "phrases": [
      {
       "it": "avrei trovato posto",
-      "en": "I would have found a place",
-      "trap": "avrò"
+      "en": "I'd have found a place",
+      "trap": "avrò",
+      "tense": [
+       [
+        "condp",
+        "avrei trovato"
+       ]
+      ]
      },
      {
       "it": "mi è stata confermata",
       "en": "it was confirmed to me",
-      "trap": "confermato"
+      "trap": "confermato",
+      "tense": [
+       [
+        "pass",
+        "è stata confermata"
+       ]
+      ]
+     },
+     {
+      "it": "se avessi più tempo",
+      "en": "if I had more time",
+      "trap": "avrei",
+      "tense": [
+       [
+        "congi",
+        "avessi"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Se avessi chiamato prima, avrei trovato posto a giugno.",
-      "en": "If I had called earlier, I'd have found a place in June.",
-      "phrase": "avrei trovato posto",
-      "trap": "avrò",
-      "ask": "Che cosa sarebbe successo se avessi chiamato prima?",
-      "askEn": "What would have happened if you had called earlier?",
+      "it": "Se avessi più tempo, mi iscriverei alla sessione di giugno.",
+      "en": "If I had more time, I'd register for the June session.",
+      "tense": [
+       [
+        "congi",
+        "avessi"
+       ],
+       [
+        "cond",
+        "iscriverei"
+       ]
+      ],
       "answers": [
-       "Se avessi chiamato prima, avrei trovato posto a giugno.",
-       "Avrei trovato posto a giugno."
+       "Se avessi più tempo, mi iscriverei alla sessione di giugno."
       ]
      },
      {
       "it": "L'iscrizione mi è stata confermata dall'ente via email.",
-      "en": "My registration was confirmed by the exam body by email.",
-      "phrase": "mi è stata confermata",
-      "trap": "confermato",
-      "ask": "Come ti è stata confermata l'iscrizione?",
-      "askEn": "How was your registration confirmed?",
+      "en": "My registration was confirmed by the exam board by email.",
+      "tense": [
+       [
+        "pass",
+        "è stata confermata"
+       ]
+      ],
       "answers": [
-       "L'iscrizione mi è stata confermata dall'ente via email.",
-       "Mi è stata confermata via email.",
-       "Via email."
+       "L'iscrizione mi è stata confermata dall'ente via email."
+      ],
+      "wrong": [
+       "L'iscrizione mi è stato confermato dall'ente via email.",
+       "L'iscrizione mi ha stata confermata dall'ente via email."
+      ]
+     },
+     {
+      "it": "Se avessi chiamato prima, avrei trovato posto a giugno.",
+      "en": "If I'd called earlier, I'd have found a place in June.",
+      "tense": [
+       [
+        "congt",
+        "avessi chiamato"
+       ],
+       [
+        "condp",
+        "avrei trovato"
+       ]
+      ],
+      "answers": [
+       "Se avessi chiamato prima, avrei trovato posto a giugno."
+      ]
+     },
+     {
+      "it": "Benché la scadenza fosse vicina, sono riuscito/a a iscrivermi.",
+      "en": "Although the deadline was close, I managed to register.",
+      "tense": [
+       [
+        "congi",
+        "fosse"
+       ],
+       [
+        "pp",
+        "sono riuscito/a"
+       ]
+      ],
+      "answers": [
+       "Benché la scadenza fosse vicina, sono riuscito/a a iscrivermi.",
+       "Sebbene la scadenza fosse vicina, sono riuscito/a a iscrivermi."
       ]
      }
     ]
@@ -1571,38 +3683,111 @@
     "phrases": [
      {
       "it": "è stato devitalizzato",
-      "en": "has had a root canal",
-      "trap": "stata"
+      "en": "it had a root canal",
+      "trap": "stata",
+      "tense": [
+       [
+        "pass",
+        "è stato devitalizzato"
+       ]
+      ]
      },
      {
       "it": "qualora il dolore persistesse",
       "en": "should the pain persist",
-      "trap": "persiste"
+      "trap": "persiste",
+      "tense": [
+       [
+        "congi",
+        "persistesse"
+       ]
+      ]
+     },
+     {
+      "it": "vuole che io torni",
+      "en": "wants me to come back",
+      "trap": "torno",
+      "tense": [
+       [
+        "pres",
+        "vuole"
+       ],
+       [
+        "cong",
+        "torni"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Il dente è stato devitalizzato e poi ricostruito.",
-      "en": "The tooth had a root canal and was then rebuilt.",
-      "phrase": "è stato devitalizzato",
-      "trap": "stata",
-      "ask": "Che cosa è stato fatto al dente?",
-      "askEn": "What was done to the tooth?",
+      "it": "Qualora il dolore persistesse, dovrei richiamare lo studio.",
+      "en": "Should the pain persist, I'd have to call the surgery again.",
+      "tense": [
+       [
+        "congi",
+        "persistesse"
+       ],
+       [
+        "cond",
+        "dovrei"
+       ]
+      ],
       "answers": [
-       "Il dente è stato devitalizzato e poi ricostruito.",
-       "È stato devitalizzato e poi ricostruito."
+       "Qualora il dolore persistesse, dovrei richiamare lo studio.",
+       "Se il dolore persistesse, dovrei richiamare lo studio."
       ]
      },
      {
-      "it": "Qualora il dolore persistesse, dovrei richiamare lo studio.",
-      "en": "Should the pain persist, I'd have to call the practice again.",
-      "phrase": "il dolore persistesse",
-      "trap": "persiste",
-      "ask": "Che cosa dovresti fare se il dolore persistesse?",
-      "askEn": "What would you have to do if the pain persisted?",
+      "it": "Il dente è stato devitalizzato e poi ricostruito.",
+      "en": "The tooth had a root canal and was then rebuilt.",
+      "tense": [
+       [
+        "pass",
+        "è stato devitalizzato"
+       ]
+      ],
       "answers": [
-       "Qualora il dolore persistesse, dovrei richiamare lo studio.",
-       "Dovrei richiamare lo studio."
+       "Il dente è stato devitalizzato e poi ricostruito."
+      ],
+      "wrong": [
+       "Il dente è stata devitalizzata e poi ricostruito.",
+       "Il dente ha stato devitalizzato e poi ricostruito."
+      ]
+     },
+     {
+      "it": "Il dentista vuole che io torni tra due settimane.",
+      "en": "The dentist wants me to come back in two weeks.",
+      "tense": [
+       [
+        "pres",
+        "vuole"
+       ],
+       [
+        "cong",
+        "torni"
+       ]
+      ],
+      "answers": [
+       "Il dentista vuole che io torni tra due settimane.",
+       "Il dentista vuole che torni tra due settimane."
+      ]
+     },
+     {
+      "it": "Se mi avessero fatto una radiografia, avrebbero visto l'ascesso.",
+      "en": "If they'd done an X-ray, they'd have seen the abscess.",
+      "tense": [
+       [
+        "congt",
+        "avessero fatto"
+       ],
+       [
+        "condp",
+        "avrebbero visto"
+       ]
+      ],
+      "answers": [
+       "Se mi avessero fatto una radiografia, avrebbero visto l'ascesso."
       ]
      }
     ]
@@ -1637,38 +3822,117 @@
     "phrases": [
      {
       "it": "pur avendo chiamato",
-      "en": "despite having called",
-      "trap": "avuto"
+      "en": "even though I had called",
+      "trap": "avuto",
+      "tense": [
+       [
+        "gerp",
+        "avendo chiamato"
+       ]
+      ]
      },
      {
       "it": "è stata sostituita",
-      "en": "was replaced",
-      "trap": "sostituito"
+      "en": "it was replaced",
+      "trap": "sostituito",
+      "tense": [
+       [
+        "pass",
+        "è stata sostituita"
+       ]
+      ]
+     },
+     {
+      "it": "se funzionasse",
+      "en": "if it worked",
+      "trap": "funzionerebbe",
+      "tense": [
+       [
+        "congi",
+        "funzionasse"
+       ]
+      ]
+     },
+     {
+      "it": "avevo già chiamato",
+      "en": "I had already called",
+      "trap": "chiamata",
+      "tense": [
+       [
+        "trap",
+        "avevo già chiamato"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Pur avendo chiamato tre volte, l'amministratore non si faceva vivo.",
-      "en": "Despite my calling three times, the building manager didn't get back to me.",
-      "phrase": "pur avendo chiamato",
-      "trap": "avuto",
-      "ask": "Com'è andata con l'amministratore?",
-      "askEn": "How did it go with the building manager?",
+      "it": "Se il riscaldamento funzionasse, non avrei bisogno della stufa.",
+      "en": "If the heating worked, I wouldn't need the heater.",
+      "tense": [
+       [
+        "congi",
+        "funzionasse"
+       ],
+       [
+        "cond",
+        "avrei"
+       ]
+      ],
       "answers": [
-       "Pur avendo chiamato tre volte, l'amministratore non si faceva vivo.",
-       "L'amministratore non si faceva vivo."
+       "Se il riscaldamento funzionasse, non avrei bisogno della stufa."
       ]
      },
      {
       "it": "Alla fine la valvola rotta è stata sostituita dall'idraulico.",
       "en": "In the end the broken valve was replaced by the plumber.",
-      "phrase": "è stata sostituita",
-      "trap": "sostituito",
-      "ask": "Com'è stato risolto il problema?",
-      "askEn": "How was the problem solved?",
+      "tense": [
+       [
+        "pass",
+        "è stata sostituita"
+       ]
+      ],
       "answers": [
-       "Alla fine la valvola rotta è stata sostituita dall'idraulico.",
-       "La valvola rotta è stata sostituita dall'idraulico."
+       "Alla fine la valvola rotta è stata sostituita dall'idraulico."
+      ],
+      "wrong": [
+       "Alla fine la valvola rotta è stato sostituito dall'idraulico.",
+       "Alla fine la valvola rotta ha stata sostituita dall'idraulico."
+      ]
+     },
+     {
+      "it": "Pur avendo chiamato tre volte, non ho ricevuto risposta dall'amministratore.",
+      "en": "Even though I'd called three times, I didn't get an answer from the building manager.",
+      "tense": [
+       [
+        "gerp",
+        "avendo chiamato"
+       ],
+       [
+        "pp",
+        "ho ricevuto"
+       ]
+      ],
+      "answers": [
+       "Pur avendo chiamato tre volte, non ho ricevuto risposta dall'amministratore.",
+       "Pur avendo chiamato tre volte, non ho avuto risposta dall'amministratore."
+      ]
+     },
+     {
+      "it": "Avevo già chiamato l'amministratore quando è arrivato il tecnico.",
+      "en": "I had already called the building manager when the technician arrived.",
+      "tense": [
+       [
+        "trap",
+        "avevo già chiamato"
+       ],
+       [
+        "pp",
+        "è arrivato"
+       ]
+      ],
+      "answers": [
+       "Avevo già chiamato l'amministratore quando è arrivato il tecnico."
       ]
      }
     ]
@@ -1704,37 +3968,113 @@
      {
       "it": "benché avessi",
       "en": "although I had",
-      "trap": "avevo"
+      "trap": "avevo",
+      "tense": [
+       [
+        "congi",
+        "avessi"
+       ]
+      ]
      },
      {
-      "it": "sarebbe stata chiusa",
-      "en": "would be closed",
-      "trap": "sarà"
+      "it": "non dovrei rinnovarlo",
+      "en": "I wouldn't have to renew it",
+      "trap": "devo",
+      "tense": [
+       [
+        "cond",
+        "dovrei"
+       ]
+      ]
+     },
+     {
+      "it": "credo che sia chiuso",
+      "en": "I think it's closed",
+      "trap": "è",
+      "tense": [
+       [
+        "pres",
+        "credo"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Benché avessi tutti i documenti, mi hanno chiesto un'autocertificazione.",
       "en": "Although I had all the documents, they asked me for a self-declaration.",
-      "phrase": "benché avessi",
-      "trap": "avevo",
-      "ask": "Che cosa ti hanno chiesto in comune?",
-      "askEn": "What did they ask you for at the town hall?",
+      "tense": [
+       [
+        "congi",
+        "avessi"
+       ],
+       [
+        "pp",
+        "hanno chiesto"
+       ]
+      ],
       "answers": [
        "Benché avessi tutti i documenti, mi hanno chiesto un'autocertificazione.",
-       "Mi hanno chiesto un'autocertificazione."
+       "Sebbene avessi tutti i documenti, mi hanno chiesto un'autocertificazione."
       ]
      },
      {
       "it": "Mi hanno detto che la pratica sarebbe stata chiusa entro marzo.",
       "en": "They told me the case would be closed by March.",
-      "phrase": "sarebbe stata chiusa",
-      "trap": "sarà",
-      "ask": "Che cosa ti hanno detto della pratica?",
-      "askEn": "What did they tell you about your case?",
+      "tense": [
+       [
+        "pp",
+        "hanno detto"
+       ],
+       [
+        "pass",
+        "sarebbe stata chiusa"
+       ]
+      ],
       "answers": [
-       "Mi hanno detto che la pratica sarebbe stata chiusa entro marzo.",
-       "Che la pratica sarebbe stata chiusa entro marzo."
+       "Mi hanno detto che la pratica sarebbe stata chiusa entro marzo."
+      ],
+      "wrong": [
+       "Mi hanno detto che la pratica sarebbe stato chiuso entro marzo.",
+       "Mi hanno detto che la pratica avrebbe stata chiusa entro marzo."
+      ]
+     },
+     {
+      "it": "Se avessi la cittadinanza, non dovrei rinnovare il permesso.",
+      "en": "If I had citizenship, I wouldn't have to renew my permit.",
+      "tense": [
+       [
+        "congi",
+        "avessi"
+       ],
+       [
+        "cond",
+        "dovrei"
+       ]
+      ],
+      "answers": [
+       "Se avessi la cittadinanza, non dovrei rinnovare il permesso."
+      ]
+     },
+     {
+      "it": "Credo che l'ufficio sia chiuso il sabato.",
+      "en": "I think the office is closed on Saturdays.",
+      "tense": [
+       [
+        "pres",
+        "credo"
+       ],
+       [
+        "conge",
+        "sia"
+       ]
+      ],
+      "answers": [
+       "Credo che l'ufficio sia chiuso il sabato."
       ]
      }
     ]
@@ -1770,37 +4110,105 @@
      {
       "it": "me l'avesse detto",
       "en": "had told me",
-      "trap": "avrebbe"
+      "trap": "avrebbe",
+      "tense": [
+       [
+        "congt",
+        "avesse detto"
+       ]
+      ]
      },
      {
-      "it": "venisse rinnovato",
-      "en": "were renewed",
-      "trap": "viene"
+      "it": "rinnoverei il contratto",
+      "en": "I'd renew the contract",
+      "trap": "rinnoverò",
+      "tense": [
+       [
+        "cond",
+        "rinnoverei"
+       ]
+      ]
+     },
+     {
+      "it": "avrei preferito",
+      "en": "I'd have preferred",
+      "trap": "preferirei",
+      "tense": [
+       [
+        "condp",
+        "avrei preferito"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
-      "it": "Se il proprietario me l'avesse detto, avrei mandato la disdetta.",
-      "en": "If the landlord had told me, I'd have sent my notice.",
-      "phrase": "me l'avesse detto",
-      "trap": "avrebbe",
-      "ask": "Che cosa avresti fatto se il proprietario te l'avesse detto?",
-      "askEn": "What would you have done if the landlord had told you?",
+      "it": "Se il proprietario me lo chiedesse, rinnoverei il contratto.",
+      "en": "If the landlord asked me, I'd renew the contract.",
+      "tense": [
+       [
+        "congi",
+        "chiedesse"
+       ],
+       [
+        "cond",
+        "rinnoverei"
+       ]
+      ],
       "answers": [
-       "Se il proprietario me l'avesse detto, avrei mandato la disdetta.",
-       "Avrei mandato la disdetta."
+       "Se il proprietario me lo chiedesse, rinnoverei il contratto."
       ]
      },
      {
       "it": "Preferirei che il contratto venisse rinnovato alle stesse condizioni.",
       "en": "I'd prefer the contract to be renewed on the same terms.",
-      "phrase": "venisse rinnovato",
-      "trap": "viene",
-      "ask": "Che cosa preferiresti?",
-      "askEn": "What would you prefer?",
+      "tense": [
+       [
+        "cond",
+        "preferirei"
+       ],
+       [
+        "pass",
+        "venisse rinnovato"
+       ]
+      ],
       "answers": [
-       "Preferirei che il contratto venisse rinnovato alle stesse condizioni.",
-       "Che il contratto venisse rinnovato alle stesse condizioni."
+       "Preferirei che il contratto venisse rinnovato alle stesse condizioni."
+      ],
+      "wrong": [
+       "Preferirei che il contratto venissero rinnovati alle stesse condizioni.",
+       "Preferirei che il contratto viene rinnovato alle stesse condizioni."
+      ]
+     },
+     {
+      "it": "Se il proprietario me l'avesse detto, avrei mandato la disdetta.",
+      "en": "If the landlord had told me, I'd have sent the notice.",
+      "tense": [
+       [
+        "congt",
+        "avesse detto"
+       ],
+       [
+        "condp",
+        "avrei mandato"
+       ]
+      ],
+      "answers": [
+       "Se il proprietario me l'avesse detto, avrei mandato la disdetta."
+      ]
+     },
+     {
+      "it": "Avrei preferito un appartamento con il balcone.",
+      "en": "I'd have preferred a flat with a balcony.",
+      "tense": [
+       [
+        "condp",
+        "avrei preferito"
+       ]
+      ],
+      "answers": [
+       "Avrei preferito un appartamento con il balcone.",
+       "Avrei preferito un appartamento col balcone."
       ]
      }
     ]
@@ -1835,38 +4243,109 @@
     "phrases": [
      {
       "it": "avrei prenotato",
-      "en": "I would have booked",
-      "trap": "prenotavo"
+      "en": "I'd have booked",
+      "trap": "prenotavo",
+      "tense": [
+       [
+        "condp",
+        "avrei prenotato"
+       ]
+      ]
      },
      {
       "it": "ci è stato offerto",
-      "en": "we were offered",
-      "trap": "offerta"
+      "en": "we were given",
+      "trap": "offerta",
+      "tense": [
+       [
+        "pass",
+        "è stato offerto"
+       ]
+      ]
+     },
+     {
+      "it": "vorrei che portasse",
+      "en": "I'd like him to bring",
+      "trap": "porta",
+      "tense": [
+       [
+        "cond",
+        "vorrei"
+       ],
+       [
+        "congi",
+        "portasse"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Se l'avessi saputo, avrei prenotato un altro locale.",
       "en": "If I'd known, I'd have booked another place.",
-      "phrase": "avrei prenotato",
-      "trap": "prenotavo",
-      "ask": "Che cosa avresti fatto se l'avessi saputo?",
-      "askEn": "What would you have done if you'd known?",
+      "tense": [
+       [
+        "congt",
+        "avessi saputo"
+       ],
+       [
+        "condp",
+        "avrei prenotato"
+       ]
+      ],
       "answers": [
-       "Se l'avessi saputo, avrei prenotato un altro locale.",
-       "Avrei prenotato un altro locale."
+       "Se l'avessi saputo, avrei prenotato un altro locale."
       ]
      },
      {
-      "it": "Per scusarsi del disguido, ci è stato offerto il dolce.",
-      "en": "To apologise for the mix-up, we were offered dessert.",
-      "phrase": "ci è stato offerto",
-      "trap": "offerta",
-      "ask": "Che cosa è successo dopo il disguido?",
-      "askEn": "What happened after the mix-up?",
+      "it": "Per il disguido, ci è stato offerto il dolce.",
+      "en": "Because of the mix-up, we were offered dessert.",
+      "tense": [
+       [
+        "pass",
+        "è stato offerto"
+       ]
+      ],
       "answers": [
-       "Per scusarsi del disguido, ci è stato offerto il dolce.",
-       "Ci è stato offerto il dolce."
+       "Per il disguido, ci è stato offerto il dolce."
+      ],
+      "wrong": [
+       "Per il disguido, ci è stata offerta il dolce.",
+       "Per il disguido, ci ha stato offerto il dolce."
+      ]
+     },
+     {
+      "it": "Vorrei che il cameriere ci portasse il conto.",
+      "en": "I'd like the waiter to bring us the bill.",
+      "tense": [
+       [
+        "cond",
+        "vorrei"
+       ],
+       [
+        "congi",
+        "portasse"
+       ]
+      ],
+      "answers": [
+       "Vorrei che il cameriere ci portasse il conto."
+      ]
+     },
+     {
+      "it": "Pensavo che il menù fosse più vario.",
+      "en": "I thought the menu was more varied.",
+      "tense": [
+       [
+        "imp",
+        "pensavo"
+       ],
+       [
+        "congi",
+        "fosse"
+       ]
+      ],
+      "answers": [
+       "Pensavo che il menù fosse più vario."
       ]
      }
     ]
@@ -1902,38 +4381,105 @@
      {
       "it": "qualora fosse necessario",
       "en": "should it be necessary",
-      "trap": "sarebbe"
+      "trap": "sarebbe",
+      "tense": [
+       [
+        "congi",
+        "fosse"
+       ]
+      ]
      },
      {
       "it": "pur lavorando da casa",
-      "en": "although working from home",
-      "trap": "lavorato"
+      "en": "even though I work from home",
+      "trap": "lavorato",
+      "tense": [
+       [
+        "ger",
+        "lavorando"
+       ]
+      ]
+     },
+     {
+      "it": "è stato approvato",
+      "en": "it was approved",
+      "trap": "approvata",
+      "tense": [
+       [
+        "pass",
+        "è stato approvato"
+       ]
+      ]
      }
     ],
     "sentences": [
      {
       "it": "Qualora fosse necessario, potrei lavorare anche il sabato.",
       "en": "Should it be necessary, I could also work on Saturdays.",
-      "phrase": "qualora fosse necessario",
-      "trap": "sarebbe",
-      "ask": "Lavoreresti anche il sabato?",
-      "askEn": "Would you also work on Saturdays?",
+      "tense": [
+       [
+        "congi",
+        "fosse"
+       ],
+       [
+        "cond",
+        "potrei"
+       ]
+      ],
       "answers": [
        "Qualora fosse necessario, potrei lavorare anche il sabato.",
-       "Sì, qualora fosse necessario.",
-       "Potrei lavorare anche il sabato."
+       "Se fosse necessario, potrei lavorare anche il sabato."
       ]
      },
      {
       "it": "Pur lavorando da casa, rispetto sempre lo stesso orario.",
-      "en": "Although I work from home, I always keep the same hours.",
-      "phrase": "pur lavorando da casa",
-      "trap": "lavorato",
-      "ask": "Come organizzi il telelavoro?",
-      "askEn": "How do you organise remote work?",
+      "en": "Even though I work from home, I always keep the same hours.",
+      "tense": [
+       [
+        "ger",
+        "lavorando"
+       ],
+       [
+        "pres",
+        "rispetto"
+       ]
+      ],
       "answers": [
-       "Pur lavorando da casa, rispetto sempre lo stesso orario.",
-       "Rispetto sempre lo stesso orario."
+       "Pur lavorando da casa, rispetto sempre lo stesso orario."
+      ]
+     },
+     {
+      "it": "Il progetto è stato approvato dal direttore.",
+      "en": "The project was approved by the director.",
+      "tense": [
+       [
+        "pass",
+        "è stato approvato"
+       ]
+      ],
+      "answers": [
+       "Il progetto è stato approvato dal direttore."
+      ],
+      "wrong": [
+       "Il progetto è stata approvata dal direttore.",
+       "Il progetto ha stato approvato dal direttore."
+      ]
+     },
+     {
+      "it": "Se mi avessero offerto la promozione, l'avrei accettata.",
+      "en": "If they'd offered me the promotion, I'd have accepted it.",
+      "tense": [
+       [
+        "congt",
+        "avessero offerto"
+       ],
+       [
+        "condp",
+        "l'avrei accettata"
+       ]
+      ],
+      "answers": [
+       "Se mi avessero offerto la promozione, l'avrei accettata."
       ]
      }
     ]

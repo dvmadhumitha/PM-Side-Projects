@@ -224,9 +224,17 @@
 
 .im-gr-options.two .im-option {
   justify-content: center;
-  padding: 10px 12px;
+  gap: 6px;
+  padding: 10px 8px;
   font-size: 18px;
   text-align: center;
+}
+
+/* the check or cross sits beside even the longest short answer, on one line */
+.im-gr-options.two .im-option svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
 }
 
 .im-gr-fb-more {

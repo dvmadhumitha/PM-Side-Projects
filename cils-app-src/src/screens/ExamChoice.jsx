@@ -21,6 +21,7 @@ import { IconPause, IconPlay } from '../shell/icons.jsx';
 import { clearResume, readResume, saveResume } from '../shell/resume.js';
 import Sheet from './Sheet.jsx';
 import TaskScreen from './TaskScreen.jsx';
+import TriesChip from './Tries.jsx';
 
 const LISTENS = 2;
 
@@ -243,6 +244,7 @@ export default function ExamChoice({ item, kind, photo, section, onClose, onNext
       title={item.title}
       onClose={onClose}
       closeLabel={closeLabel || 'Tutti gli esercizi'}
+      aside={<TriesChip id={item.id} title={item.title} onRestart={retry} />}
       footer={footer}
       strip={kind !== 'strutture'}
       timer={{ ...timer, resetKey: item.id, done: checked }}

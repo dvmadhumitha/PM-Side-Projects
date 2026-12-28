@@ -51,7 +51,18 @@
       "en": "See you at the university.",
       "sit": "iscrizione"
      }
-    ]
+    ],
+    "try": {
+     "q": "Vado ___ comune.",
+     "en": "I’m going to the town hall.",
+     "options": [
+      "al",
+      "allo",
+      "alla"
+     ],
+     "why": "*a* + *il* = *al*: due parole diventano una.",
+     "whyEn": "a + il = al: two words become one."
+    }
    },
    {
     "h": "Solo cinque si attaccano",
@@ -90,7 +101,18 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "«Sul» è ___ + il.",
+     "en": "«Sul» is ___ + il.",
+     "options": [
+      "su",
+      "si",
+      "se"
+     ],
+     "why": "*sul* = *su* + *il*.",
+     "whyEn": "sul = su + il."
+    }
    },
    {
     "h": "L’articolo decide la fine",
@@ -137,7 +159,18 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "Ci vediamo ___ stazione.",
+     "en": "See you at the station.",
+     "options": [
+      "alla",
+      "al",
+      "allo"
+     ],
+     "why": "*La stazione*: *a* + *la* = *alla*.",
+     "whyEn": "La stazione: a + la = alla."
+    }
    },
    {
     "h": "Di e in cambiano prima",
@@ -184,7 +217,18 @@
       "en": "The office’s number is on the website.",
       "sit": "iscrizione"
      }
-    ]
+    ],
+    "try": {
+     "q": "Il numero ___ dentista è sul sito.",
+     "en": "The dentist’s number is on the website.",
+     "options": [
+      "del",
+      "dil",
+      "nel"
+     ],
+     "why": "*di* + *il*: *di* diventa *de*, quindi *del*.",
+     "whyEn": "di + il: di becomes de, so del."
+    }
    },
    {
     "h": "Cosa vogliono dire",
@@ -245,7 +289,18 @@
       "en": "I read an article about work.",
       "sit": "lavoro"
      }
-    ]
+    ],
+    "try": {
+     "q": "Vorrei ___ pane, per favore.",
+     "en": "I’d like some bread, please.",
+     "options": [
+      "del",
+      "al",
+      "nel"
+     ],
+     "why": "Qui *del* vuol dire «un po’ di».",
+     "whyEn": "Here del means «some»."
+    }
    },
    {
     "h": "Si chiamano preposizioni articolate",
@@ -339,7 +394,19 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "Parlo ___ studenti.",
+     "en": "I’m talking to the students.",
+     "options": [
+      "agli",
+      "ai",
+      "alli"
+     ],
+     "why": "*Gli studenti*: *a* + *gli* = *agli*.",
+     "whyEn": "Gli studenti: a + gli = agli.",
+     "level": "A2"
+    }
    }
   ],
   "check": [
@@ -351,7 +418,8 @@
      "al",
      "nel"
     ],
-    "why": "Da + il: dal. From or at someone’s place.",
+    "why": "*da* + *il* = *dal*: dal dentista, da lui.",
+    "whyEn": "da + il = dal: to the dentist’s, to his place.",
     "sit": "dentista"
    },
    {
@@ -360,9 +428,10 @@
     "options": [
      "nella",
      "alla",
-     "sulla"
+     "della"
     ],
-    "why": "In + la: nella."
+    "why": "Dentro la borsa: *in* + *la* = *nella*.",
+    "whyEn": "Inside the bag: in + la = nella."
    },
    {
     "q": "Il tecnico arriva ___ tre.",
@@ -372,18 +441,20 @@
      "delle",
      "nelle"
     ],
-    "why": "Times take a: a + le tre, alle tre.",
+    "why": "Le ore vogliono *a*: *a* + *le* = *alle tre*.",
+    "whyEn": "Times take a: a + le = alle tre.",
     "sit": "riscaldamento"
    },
    {
     "q": "Ho chiamato la segreteria ___ università.",
-    "en": "I called the university office.",
+    "en": "I called the university’s office.",
     "options": [
      "dell’",
      "all’",
      "nell’"
     ],
-    "why": "Whose office? di + l’: dell’.",
+    "why": "Di chi è la segreteria? *di* + *l’* = *dell’*.",
+    "whyEn": "Whose office? di + l’ = dell’.",
     "sit": "iscrizione"
    },
    {
@@ -394,20 +465,22 @@
      "nel",
      "dal"
     ],
-    "why": "On: su + il, sul.",
+    "why": "Sopra: *su* + *il* = *sul*.",
+    "whyEn": "On top: su + il = sul.",
     "level": "A2"
    },
    {
     "q": "Torno ___ ufficio alle due.",
-    "en": "I’m going back to the office at two.",
+    "en": "I’ll be back in the office at two.",
     "options": [
      "in",
      "nell’",
-     "all’"
+     "dell’"
     ],
-    "why": "Some places take in with no article: in ufficio, in banca, in farmacia.",
-    "level": "A2",
-    "sit": "lavoro"
+    "why": "Alcuni posti vogliono *in* senza articolo: in ufficio, in banca, in farmacia.",
+    "whyEn": "Some places take in with no article: in ufficio, in banca, in farmacia.",
+    "sit": "lavoro",
+    "level": "A2"
    },
    {
     "q": "Abbiamo parlato ___ affitto per un’ora.",
@@ -417,9 +490,10 @@
      "all’",
      "nell’"
     ],
-    "why": "Parlare di: di + l’, dell’.",
-    "level": "B1",
-    "sit": "affitto"
+    "why": "*Parlare di*: *di* + *l’* = *dell’*.",
+    "whyEn": "Parlare di: di + l’ = dell’.",
+    "sit": "affitto",
+    "level": "B1"
    }
   ]
  },
@@ -438,7 +512,18 @@
       "type": "map"
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "Ieri sera ___ una pizza.",
+     "en": "Last night I had a pizza.",
+     "options": [
+      "ho mangiato",
+      "mangio",
+      "mangerò"
+     ],
+     "why": "*Ieri sera* è prima di adesso: un tempo passato.",
+     "whyEn": "Last night is before now: a past tense."
+    }
    },
    {
     "h": "Quando: prima, adesso, dopo",
@@ -465,7 +550,20 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "Fra un mese ___ l’esame.",
+     "en": "In a month I’ll take the exam.",
+     "options": [
+      "farò",
+      "ho fatto",
+      "facevo"
+     ],
+     "why": "*Fra un mese* è dopo adesso: futuro.",
+     "whyEn": "In a month is after now: futuro.",
+     "sit": "iscrizione",
+     "level": "A2"
+    }
    },
    {
     "h": "Quanto è sicuro: i modi",
@@ -499,7 +597,19 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "«Apri la finestra!» è ___ .",
+     "en": "«Open the window!» is ___ .",
+     "options": [
+      "un ordine",
+      "un fatto",
+      "un desiderio"
+     ],
+     "why": "Dici a qualcuno cosa fare: un ordine, l’imperativo.",
+     "whyEn": "You tell someone what to do: an order, the imperative.",
+     "level": "A2"
+    }
    }
   ],
   "check": [
@@ -511,18 +621,20 @@
      "vado",
      "andrò"
     ],
-    "why": "Ieri is before now: a past tense.",
+    "why": "*Ieri* è prima di adesso: un tempo passato.",
+    "whyEn": "Yesterday is before now: a past tense.",
     "sit": "dentista"
    },
    {
     "q": "Adesso ___ a casa.",
-    "en": "Right now I’m at home.",
+    "en": "I’m at home now.",
     "options": [
      "sono",
      "ero",
      "sarò"
     ],
-    "why": "Adesso is now: presente."
+    "why": "*Adesso*: presente.",
+    "whyEn": "Now: presente."
    },
    {
     "q": "Ieri ___ un caffè con Marco.",
@@ -532,7 +644,8 @@
      "prendo",
      "prenderò"
     ],
-    "why": "Ieri is before now: passato prossimo."
+    "why": "*Ieri*: passato prossimo.",
+    "whyEn": "Yesterday: passato prossimo."
    },
    {
     "q": "Domani il tecnico ___ il tubo.",
@@ -542,21 +655,23 @@
      "ha cambiato",
      "cambiava"
     ],
-    "why": "Domani is after now: futuro.",
-    "level": "A2",
-    "sit": "riscaldamento"
+    "why": "*Domani* è dopo adesso: futuro.",
+    "whyEn": "Tomorrow is after now: futuro.",
+    "sit": "riscaldamento",
+    "level": "A2"
    },
    {
-    "q": "Adesso ___ il modulo.",
+    "q": "In questo momento ___ il modulo.",
     "en": "Right now I’m filling in the form.",
     "options": [
      "sto compilando",
      "ho compilato",
      "compilerò"
     ],
-    "why": "Adesso, in this moment: sto + -ando.",
-    "level": "A2",
-    "sit": "iscrizione"
+    "why": "*In questo momento*: *sto* + -ando.",
+    "whyEn": "Right now: sto + -ando.",
+    "sit": "iscrizione",
+    "level": "A2"
    },
    {
     "q": "Penso che l’esame ___ difficile.",
@@ -564,11 +679,12 @@
     "options": [
      "sia",
      "è",
-     "sarà"
+     "era"
     ],
-    "why": "Penso che: it’s in your head, congiuntivo.",
-    "level": "B1",
-    "sit": "iscrizione"
+    "why": "*Penso che*: è nella tua testa, congiuntivo.",
+    "whyEn": "Penso che: it’s in your head, congiuntivo.",
+    "sit": "iscrizione",
+    "level": "B1"
    }
   ]
  },
@@ -598,11 +714,6 @@
       "result": "parl[[pres|o]]"
      },
      {
-      "type": "row",
-      "text": "-o · -i · -a · -iamo · -ate · -ano",
-      "key": "pres"
-     },
-     {
       "type": "analogy",
       "icon": "clock",
       "it": "Come un orologio: *adesso*, *di solito*, e anche *domani*.",
@@ -630,7 +741,19 @@
       "en": "I’m calling the university about the exam.",
       "sit": "iscrizione"
      }
-    ]
+    ],
+    "try": {
+     "q": "Domani ___ dal dentista.",
+     "en": "Tomorrow I’m going to the dentist.",
+     "options": [
+      "vado",
+      "andavo",
+      "sono andata"
+     ],
+     "why": "Il presente va bene anche per una cosa che succede fra poco.",
+     "whyEn": "The present also works for something that happens soon.",
+     "sit": "dentista"
+    }
    },
    {
     "h": "-are, -ere, -ire",
@@ -685,7 +808,18 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "Loro ___ in centro.",
+     "en": "They live in the centre.",
+     "options": [
+      "abitano",
+      "abita",
+      "abitate"
+     ],
+     "why": "Con *loro* la fine è -ano.",
+     "whyEn": "With loro the ending is -ano."
+    }
    }
   ],
   "check": [
@@ -697,18 +831,20 @@
      "lavora",
      "lavori"
     ],
-    "why": "Io: -o.",
+    "why": "Con *io* la fine è -o.",
+    "whyEn": "With io the ending is -o.",
     "sit": "lavoro"
    },
    {
     "q": "Noi ___ la segreteria domani.",
-    "en": "We’re calling the office tomorrow.",
+    "en": "We’ll call the office tomorrow.",
     "options": [
      "chiamiamo",
      "chiamate",
      "chiamano"
     ],
-    "why": "Noi: -iamo. Present can mean soon.",
+    "why": "Con *noi* la fine è -iamo. E il presente va bene anche per domani.",
+    "whyEn": "With noi: -iamo. And the present works for tomorrow too.",
     "sit": "iscrizione"
    },
    {
@@ -719,7 +855,8 @@
      "funziono",
      "funzionano"
     ],
-    "why": "Il riscaldamento is lui/lei: -a.",
+    "why": "*Il riscaldamento* è una cosa sola, come *lui*: -a.",
+    "whyEn": "Il riscaldamento is one thing, like lui: -a.",
     "sit": "riscaldamento"
    },
    {
@@ -730,7 +867,8 @@
      "scrive",
      "scrivo"
     ],
-    "why": "Tu: -i."
+    "why": "Con *tu* la fine è -i.",
+    "whyEn": "With tu the ending is -i."
    }
   ]
  },
@@ -738,7 +876,6 @@
   "title": "Sto facendo",
   "en": "I’m doing",
   "key": "ger",
-  "level": "A2",
   "cards": [
    {
     "h": "Sto facendo",
@@ -793,7 +930,19 @@
       "en": "I’m working, I’ll call you back.",
       "sit": "lavoro"
      }
-    ]
+    ],
+    "try": {
+     "q": "In questo momento l’idraulico ___ il tubo.",
+     "en": "Right now the plumber is changing the pipe.",
+     "options": [
+      "sta cambiando",
+      "cambiava",
+      "ha cambiato"
+     ],
+     "why": "Proprio adesso, mentre parli: *sta* + -ando.",
+     "whyEn": "Right now, as you speak: sta + -ando.",
+     "sit": "riscaldamento"
+    }
    },
    {
     "h": "Sto, stai, sta…",
@@ -822,19 +971,31 @@
       "en": "The neighbours are sleeping.",
       "sit": "affitto"
      }
-    ]
+    ],
+    "try": {
+     "q": "Ciao Marco! Che cosa ___ facendo?",
+     "en": "Hi Marco! What are you doing?",
+     "options": [
+      "stai",
+      "sta",
+      "stanno"
+     ],
+     "why": "Parli con Marco, quindi *tu*: *stai*.",
+     "whyEn": "You’re talking to Marco, so tu: stai."
+    }
    }
   ],
   "check": [
    {
-    "q": "Adesso il tecnico ___ la caldaia.",
+    "q": "In questo momento il tecnico ___ la caldaia.",
     "en": "Right now the technician is checking the boiler.",
     "options": [
      "sta controllando",
      "controllava",
      "ha controllato"
     ],
-    "why": "Right now: sta + -ando.",
+    "why": "In questo momento: *sta* + -ando.",
+    "whyEn": "Right now: sta + -ando.",
     "sit": "riscaldamento"
    },
    {
@@ -845,7 +1006,8 @@
      "mangiavo",
      "ho mangiato"
     ],
-    "why": "In this moment: sto + -ando."
+    "why": "Una cosa che succede adesso: *sto* + -ando.",
+    "whyEn": "Something happening now: sto + -ando."
    },
    {
     "q": "Noi ___ il modulo adesso.",
@@ -855,7 +1017,8 @@
      "stanno compilando",
      "stai compilando"
     ],
-    "why": "Noi: stiamo.",
+    "why": "Con *noi*: *stiamo*.",
+    "whyEn": "With noi: stiamo.",
     "sit": "iscrizione"
    }
   ]
@@ -866,31 +1029,58 @@
   "key": "pp",
   "cards": [
    {
-    "h": "Una storia, tanti tempi",
-    "en": "One story, many tenses",
-    "sub": "Ogni pezzo della storia ha il suo tempo.",
-    "subEn": "Each piece of the story has its tense.",
+    "h": "Una cosa finita",
+    "en": "Something finished",
+    "sub": "È successo ed è chiuso: ieri, stamattina, l’anno scorso.",
+    "subEn": "It happened and it’s over: yesterday, this morning, last year.",
     "blocks": [
      {
-      "type": "map"
+      "type": "timeline",
+      "key": "pp",
+      "points": [
+       [
+        12,
+        "l’anno scorso"
+       ],
+       [
+        56,
+        "ieri"
+       ],
+       [
+        81,
+        "stamattina"
+       ]
+      ],
+      "now": "adesso"
      }
     ],
     "ex": [
      {
-      "it": "Ieri mi **faceva** male un dente, così **sono andata** dal dentista.",
-      "en": "Yesterday a tooth was hurting, so I went to the dentist.",
-      "sit": "dentista"
+      "it": "Ieri **ho chiamato** l’università.",
+      "en": "Yesterday I called the university.",
+      "sit": "iscrizione"
      },
      {
-      "it": "Il riscaldamento non **funzionava**, così **ho chiamato** l’idraulico.",
-      "en": "The heating wasn’t working, so I called the plumber.",
-      "sit": "riscaldamento"
+      "it": "Stamattina **ho firmato** il contratto.",
+      "en": "This morning I signed the contract."
      }
-    ]
+    ],
+    "try": {
+     "q": "Ieri ___ l’università.",
+     "en": "Yesterday I called the university.",
+     "options": [
+      "ho chiamato",
+      "chiamo",
+      "chiamerò"
+     ],
+     "why": "*Ieri* è finito: passato prossimo.",
+     "whyEn": "Yesterday is over: passato prossimo.",
+     "sit": "iscrizione"
+    }
    },
    {
-    "h": "La foto si fa con due pezzi",
-    "en": "The photo is made of two pieces",
+    "h": "Due pezzi: ho + parlato",
+    "en": "Two pieces: ho + parlato",
     "sub": "Un aiutante (*ho* o *sono*) e il verbo che finisce in -to.",
     "subEn": "A helper (ho or sono) and the verb ending in -to.",
     "blocks": [
@@ -925,11 +1115,6 @@
         "fin[[pp|ito]]"
        ]
       ]
-     },
-     {
-      "type": "row",
-      "text": "A memoria: fatto · detto · preso · visto · scritto · messo",
-      "key": "pp"
      }
     ],
     "ex": [
@@ -944,33 +1129,40 @@
       "sit": "ristorante"
      },
      {
-      "it": "**Ho firmato** il contratto.",
-      "en": "I signed the contract.",
-      "sit": "affitto"
-     },
-     {
       "it": "**Ho finito** il turno alle sei.",
       "en": "I finished my shift at six.",
       "sit": "lavoro"
      }
-    ]
+    ],
+    "try": {
+     "q": "Ho ___ il contratto.",
+     "en": "I signed the contract.",
+     "options": [
+      "firmato",
+      "firmito",
+      "firmuto"
+     ],
+     "why": "*Firmare* finisce in -are: -are → -ato.",
+     "whyEn": "Firmare ends in -are: -are → -ato."
+    }
    },
    {
     "h": "Ho o sono?",
     "en": "Ho or sono?",
-    "sub": "*Sono* quando ti muovi o cambi stato, come passare da una porta. Per il resto, *ho*.",
-    "subEn": "Sono when you move or change state, like walking through a door. Otherwise, ho.",
+    "sub": "Se passi da una porta, cioè ti muovi o cambi stato: *sono*. Per il resto: *ho*.",
+    "subEn": "If you go through a door, moving or changing state: sono. Otherwise: ho.",
     "blocks": [
      {
-      "type": "analogy",
-      "icon": "door",
-      "it": "andare · venire · partire · arrivare · uscire · tornare · nascere · *mi sono…*",
-      "en": "go · come · leave · arrive · go out · come back · be born · reflexive verbs"
-     },
-     {
-      "type": "row",
-      "text": "Con sono, la fine segue chi parla: andato, andata.",
-      "key": "pp"
+      "type": "door",
+      "key": "pp",
+      "in": [
+       "sono",
+       "andato · venuto · partito · arrivato · uscito · tornato · nato · mi sono…"
+      ],
+      "out": [
+       "ho",
+       "mangiato · parlato · comprato · visto"
+      ]
      }
     ],
     "ex": [
@@ -980,77 +1172,204 @@
       "sit": "dentista"
      },
      {
-      "it": "L’idraulico **è arrivato** alle nove.",
-      "en": "The plumber arrived at nine.",
-      "sit": "riscaldamento"
-     },
-     {
       "it": "**Mi sono iscritta** all’esame.",
       "en": "I signed up for the exam.",
       "sit": "iscrizione"
-     },
-     {
-      "it": "**Siamo usciti** dal ristorante tardi.",
-      "en": "We left the restaurant late.",
-      "sit": "ristorante"
      }
-    ]
+    ],
+    "try": {
+     "q": "Ieri l’idraulico ___ alle nove.",
+     "en": "Yesterday the plumber arrived at nine.",
+     "options": [
+      "è arrivato",
+      "ha arrivato",
+      "arriva"
+     ],
+     "why": "*Arrivare* passa dalla porta: con *sono*.",
+     "whyEn": "Arrivare goes through the door: with sono.",
+     "sit": "riscaldamento"
+    }
+   },
+   {
+    "h": "Con sono, la fine cambia",
+    "en": "With sono, the ending changes",
+    "sub": "Segue chi lo fa: uno o più, uomo o donna.",
+    "subEn": "It follows who does it: one or more, man or woman.",
+    "blocks": [
+     {
+      "type": "agree",
+      "key": "pp",
+      "items": [
+       [
+        1,
+        "Marco",
+        "è andat",
+        "o"
+       ],
+       [
+        1,
+        "Sara",
+        "è andat",
+        "a"
+       ],
+       [
+        2,
+        "Marco e Luca",
+        "sono andat",
+        "i"
+       ],
+       [
+        2,
+        "Sara e Anna",
+        "sono andat",
+        "e"
+       ]
+      ],
+      "note": "Con *ho* resta -o: Sara ha mangiato."
+     }
+    ],
+    "ex": [
+     {
+      "it": "Sara **è andata** in comune.",
+      "en": "Sara went to the town hall."
+     }
+    ],
+    "try": {
+     "q": "Sara è ___ in comune.",
+     "en": "Sara went to the town hall.",
+     "options": [
+      "andata",
+      "andato",
+      "andati"
+     ],
+     "why": "Sara è una donna sola: *andata*.",
+     "whyEn": "Sara is one woman: andata."
+    }
+   },
+   {
+    "h": "A memoria",
+    "en": "By heart",
+    "sub": "Alcuni verbi fanno di testa loro.",
+    "subEn": "Some verbs go their own way.",
+    "blocks": [
+     {
+      "type": "pairs",
+      "p": "pp",
+      "cols": 2,
+      "rows": [
+       [
+        "fare",
+        "[[pp|fatto]]"
+       ],
+       [
+        "dire",
+        "[[pp|detto]]"
+       ],
+       [
+        "prendere",
+        "[[pp|preso]]"
+       ],
+       [
+        "vedere",
+        "[[pp|visto]]"
+       ],
+       [
+        "scrivere",
+        "[[pp|scritto]]"
+       ],
+       [
+        "mettere",
+        "[[pp|messo]]"
+       ]
+      ]
+     }
+    ],
+    "ex": [
+     {
+      "it": "**Ho preso** il treno delle otto.",
+      "en": "I took the eight o’clock train."
+     }
+    ],
+    "try": {
+     "q": "Che cosa hai ___ ieri?",
+     "en": "What did you do yesterday?",
+     "options": [
+      "fatto",
+      "fato",
+      "faciuto"
+     ],
+     "why": "*Fare* è da sapere a memoria: *fatto*.",
+     "whyEn": "Fare is one to learn by heart: fatto."
+    }
    }
   ],
   "check": [
    {
-    "q": "Ieri ___ l’università.",
-    "en": "Yesterday I called the university.",
+    "q": "Sabato scorso ___ un film.",
+    "en": "Last Saturday I watched a film.",
     "options": [
-     "ho chiamato",
-     "sono chiamata",
-     "chiamavo"
+     "ho visto",
+     "vedo",
+     "vedrò"
     ],
-    "why": "One finished fact: ho + chiamato.",
-    "sit": "iscrizione"
+    "why": "*Sabato scorso* è finito: passato prossimo. *Vedere* fa *visto*.",
+    "whyEn": "Last Saturday is over: passato prossimo. Vedere becomes visto."
    },
    {
-    "q": "L’idraulico ___ alle nove.",
-    "en": "The plumber arrived at nine.",
-    "options": [
-     "è arrivato",
-     "ha arrivato",
-     "arriva"
-    ],
-    "why": "Arrivare is a door you walk through: essere.",
-    "sit": "riscaldamento"
-   },
-   {
-    "q": "Il dentista mi ___ la carie.",
-    "en": "The dentist treated my cavity.",
+    "q": "Ieri il dentista mi ___ la carie.",
+    "en": "Yesterday the dentist treated my cavity.",
     "options": [
      "ha curato",
      "è curato",
-     "curava"
+     "cura"
     ],
-    "why": "Curare: no movement, avere.",
+    "why": "*Curare* non passa da una porta: con *ho*.",
+    "whyEn": "Curare doesn’t go through a door: with ho.",
     "sit": "dentista"
    },
    {
-    "q": "Ho ___ il contratto.",
-    "en": "I signed the contract.",
+    "q": "Abbiamo ___ due ore.",
+    "en": "We slept for two hours.",
     "options": [
-     "firmato",
-     "firmito",
-     "firmuto"
+     "dormito",
+     "dormato",
+     "dormuto"
     ],
-    "why": "-are → -ato.",
-    "sit": "affitto"
+    "why": "*Dormire* finisce in -ire: -ire → -ito.",
+    "whyEn": "Dormire ends in -ire: -ire → -ito."
    },
    {
-    "q": "Che cosa hai ___ ieri?",
-    "en": "What did you do yesterday?",
+    "q": "Ieri Sara ___ al mare.",
+    "en": "Yesterday Sara went to the seaside.",
     "options": [
-     "fatto",
-     "fato",
-     "faciuto"
+     "è andata",
+     "ha andato",
+     "va"
     ],
-    "why": "Fare is one to learn by heart: fatto."
+    "why": "*Andare* passa dalla porta: *è andata*, e la fine segue Sara.",
+    "whyEn": "Andare goes through the door: è andata, and the ending follows Sara."
+   },
+   {
+    "q": "Hai ___ la mail di Marco?",
+    "en": "Have you read Marco’s email?",
+    "options": [
+     "letto",
+     "leggiuto",
+     "leggito"
+    ],
+    "why": "*Leggere* è da sapere a memoria: *letto*.",
+    "whyEn": "Leggere is one to learn by heart: letto."
+   },
+   {
+    "q": "Marco e Luca sono ___ tardi.",
+    "en": "Marco and Luca came back late.",
+    "options": [
+     "tornati",
+     "tornato",
+     "tornate"
+    ],
+    "why": "Due uomini: la fine è -i, *tornati*.",
+    "whyEn": "Two men: the ending is -i, tornati."
    }
   ]
  },
@@ -1058,7 +1377,6 @@
   "title": "Imperfetto",
   "en": "The imperfect",
   "key": "imp",
-  "level": "A2",
   "cards": [
    {
     "h": "Il video: -vo, -vi, -va…",
@@ -1112,7 +1430,18 @@
       "en": "The restaurant was full.",
       "sit": "ristorante"
      }
-    ]
+    ],
+    "try": {
+     "q": "Da bambina io ___ in campagna.",
+     "en": "As a child I lived in the countryside.",
+     "options": [
+      "abitavo",
+      "abitava",
+      "abitavi"
+     ],
+     "why": "Con *io* la fine è -vo: *abitavo*.",
+     "whyEn": "With io the ending is -vo: abitavo."
+    }
    },
    {
     "h": "Com’era, cosa succedeva",
@@ -1143,19 +1472,31 @@
       "en": "I studied every evening for the exam.",
       "sit": "iscrizione"
      }
-    ]
+    ],
+    "try": {
+     "q": "Da bambini ogni estate ___ al mare.",
+     "en": "As children we went to the seaside every summer.",
+     "options": [
+      "andavamo",
+      "siamo andati",
+      "andremo"
+     ],
+     "why": "Un’abitudine del passato, *ogni estate*: imperfetto.",
+     "whyEn": "A habit in the past, every summer: imperfetto."
+    }
    }
   ],
   "check": [
    {
-    "q": "In casa ___ freddo.",
-    "en": "It was cold in the house.",
+    "q": "Ieri sera in casa ___ freddo.",
+    "en": "Last night it was cold in the house.",
     "options": [
      "faceva",
-     "ha fatto",
-     "fa"
+     "fa",
+     "farà"
     ],
-    "why": "A description: imperfetto.",
+    "why": "Com’era ieri sera: una descrizione, imperfetto.",
+    "whyEn": "How it was last night: a description, imperfetto.",
     "sit": "riscaldamento"
    },
    {
@@ -1163,32 +1504,35 @@
     "en": "As a child I went to the dentist every year.",
     "options": [
      "andavo",
-     "sono andata",
+     "andrò",
      "vado"
     ],
-    "why": "A habit in the past: imperfetto.",
+    "why": "Un’abitudine da bambina: imperfetto.",
+    "whyEn": "A childhood habit: imperfetto.",
     "sit": "dentista"
    },
    {
-    "q": "Il ristorante ___ pieno.",
-    "en": "The restaurant was full.",
+    "q": "Ieri sera il ristorante ___ pieno.",
+    "en": "Last night the restaurant was full.",
     "options": [
      "era",
-     "è stato",
-     "sarà"
+     "sarà",
+     "è"
     ],
-    "why": "How it was: imperfetto.",
+    "why": "Com’era ieri sera: imperfetto.",
+    "whyEn": "How it was last night: imperfetto.",
     "sit": "ristorante"
    },
    {
     "q": "Noi ___ ogni sera.",
-    "en": "We used to study every evening.",
+    "en": "We studied every evening.",
     "options": [
      "studiavamo",
      "studiavate",
      "studiavano"
     ],
-    "why": "Noi: -vamo.",
+    "why": "Con *noi*: -vamo.",
+    "whyEn": "With noi: -vamo.",
     "sit": "iscrizione"
    }
   ]
@@ -1197,7 +1541,6 @@
   "title": "Foto o video?",
   "en": "Photo or video?",
   "key": "pp",
-  "level": "A2",
   "cards": [
    {
     "h": "Foto o video?",
@@ -1225,7 +1568,18 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "«Da bambina andavo al mare.» È ___ .",
+     "en": "«As a child I used to go to the seaside.» It is ___ .",
+     "options": [
+      "un video",
+      "una foto",
+      "un ordine"
+     ],
+     "why": "Un’abitudine che andava avanti: un video, imperfetto.",
+     "whyEn": "A habit that went on: a video, imperfetto."
+    }
    },
    {
     "h": "Le parole segnale",
@@ -1267,7 +1621,18 @@
       "en": "While I was studying, the confirmation arrived.",
       "sit": "iscrizione"
      }
-    ]
+    ],
+    "try": {
+     "q": "Ieri sera, mentre ___ la cena, è suonato il telefono.",
+     "en": "Last night, while I was making dinner, the phone rang.",
+     "options": [
+      "preparavo",
+      "ho preparato",
+      "preparo"
+     ],
+     "why": "*Mentre*: il video che andava avanti, imperfetto.",
+     "whyEn": "Mentre: the video that was going on, imperfetto."
+    }
    }
   ],
   "check": [
@@ -1279,29 +1644,32 @@
      "ha curato",
      "cura"
     ],
-    "why": "Mentre: the video, imperfetto.",
+    "why": "*Mentre*: il video, imperfetto.",
+    "whyEn": "Mentre: the video, imperfetto.",
     "sit": "dentista"
    },
    {
-    "q": "Ieri ___ l’idraulico.",
-    "en": "Yesterday I called the plumber.",
+    "q": "Ieri alle tre ___ l’idraulico: è arrivato subito.",
+    "en": "Yesterday at three I called the plumber: he came straight away.",
     "options": [
      "ho chiamato",
      "chiamavo",
      "chiamo"
     ],
-    "why": "Ieri, one finished moment: the photo.",
+    "why": "Un momento chiuso, poi un altro: la foto, passato prossimo.",
+    "whyEn": "One finished moment, then another: the photo, passato prossimo.",
     "sit": "riscaldamento"
    },
    {
-    "q": "Mentre studiavo, ___ la conferma.",
-    "en": "While I was studying, the confirmation arrived.",
+    "q": "Mentre studiavo, all’improvviso ___ la conferma.",
+    "en": "While I was studying, the confirmation suddenly arrived.",
     "options": [
      "è arrivata",
      "arrivava",
      "arriva"
     ],
-    "why": "The event that breaks in: the photo.",
+    "why": "Quello che arriva all’improvviso è la foto: passato prossimo.",
+    "whyEn": "What breaks in suddenly is the photo: passato prossimo.",
     "sit": "iscrizione"
    },
    {
@@ -1312,7 +1680,8 @@
      "è stato",
      "è"
     ],
-    "why": "How it was: the video.",
+    "why": "Com’era il locale: il video, imperfetto.",
+    "whyEn": "How the place was: the video, imperfetto.",
     "sit": "ristorante"
    }
   ]
@@ -1321,13 +1690,49 @@
   "title": "Il trapassato",
   "en": "The pluperfect",
   "key": "trap",
-  "level": "B1",
   "cards": [
    {
     "h": "Il passato del passato",
     "en": "The past of the past",
     "sub": "Prima di un’altra cosa già passata.",
     "subEn": "Before something else that is already past.",
+    "blocks": [
+     {
+      "type": "analogy",
+      "icon": "rewind",
+      "it": "Un flashback nel film: torni ancora più indietro.",
+      "en": "A flashback in a film: you go back even further."
+     }
+    ],
+    "ex": [
+     {
+      "it": "Quando sono arrivata, il dentista **era già andato** via.",
+      "en": "When I arrived, the dentist had already left.",
+      "sit": "dentista"
+     },
+     {
+      "it": "Il tubo si era rotto perché **non avevo chiuso** l’acqua.",
+      "en": "The pipe broke because I hadn’t turned off the water.",
+      "sit": "riscaldamento"
+     }
+    ],
+    "try": {
+     "q": "Quando sono arrivata alla stazione, il treno ___ già partito.",
+     "en": "When I got to the station, the train had already left.",
+     "options": [
+      "era",
+      "è",
+      "sarà"
+     ],
+     "why": "Prima del mio arrivo, che è già passato: *era partito*.",
+     "whyEn": "Before my arrival, itself already past: era partito."
+    }
+   },
+   {
+    "h": "Avevo o ero + -to",
+    "en": "Avevo or ero + the -to form",
+    "sub": "Come il passato prossimo, ma l’aiutante va all’imperfetto.",
+    "subEn": "Like the passato prossimo, but the helper goes into the imperfetto.",
     "blocks": [
      {
       "type": "join",
@@ -1347,25 +1752,9 @@
       "type": "row",
       "text": "avevo, avevi, aveva… · ero, eri, era…",
       "key": "trap"
-     },
-     {
-      "type": "analogy",
-      "icon": "rewind",
-      "it": "Un flashback nel film: torni ancora più indietro.",
-      "en": "A flashback in a film: you go back even further."
      }
     ],
     "ex": [
-     {
-      "it": "Quando sono arrivata, il dentista **era già andato** via.",
-      "en": "When I arrived, the dentist had already left.",
-      "sit": "dentista"
-     },
-     {
-      "it": "Il tubo si era rotto perché **non avevo chiuso** l’acqua.",
-      "en": "The pipe broke because I hadn’t turned off the water.",
-      "sit": "riscaldamento"
-     },
      {
       "it": "**Avevo già pagato** l’iscrizione.",
       "en": "I had already paid the registration fee.",
@@ -1376,7 +1765,18 @@
       "en": "We had booked, but there was no table.",
       "sit": "ristorante"
      }
-    ]
+    ],
+    "try": {
+     "q": "Non avevo fame: ___ già mangiato.",
+     "en": "I wasn’t hungry: I had already eaten.",
+     "options": [
+      "avevo",
+      "ero",
+      "avrei"
+     ],
+     "why": "*Mangiare* prende *avere*: *avevo mangiato*.",
+     "whyEn": "Mangiare takes avere: avevo mangiato."
+    }
    }
   ],
   "check": [
@@ -1388,7 +1788,8 @@
      "è già andato",
      "andava"
     ],
-    "why": "Before another past moment: era + andato.",
+    "why": "Prima di un altro momento passato: *era* + *andato*.",
+    "whyEn": "Before another past moment: era + andato.",
     "sit": "dentista"
    },
    {
@@ -1399,18 +1800,20 @@
      "ha",
      "avrà"
     ],
-    "why": "Before my call: aveva + chiuso.",
+    "why": "Prima della mia telefonata: *aveva chiuso*.",
+    "whyEn": "Before my call: aveva chiuso.",
     "sit": "iscrizione"
    },
    {
-    "q": "Il tecnico mi ha detto che il tubo si ___ .",
-    "en": "The technician told me the pipe had broken.",
+    "q": "Il tecnico ha scoperto che il tubo si ___ la settimana prima.",
+    "en": "The technician found that the pipe had broken the week before.",
     "options": [
      "era rotto",
-     "è rotto",
-     "rompeva"
+     "rompe",
+     "romperà"
     ],
-    "why": "Before the telling: trapassato.",
+    "why": "Prima della scoperta, che è già passata: *si era rotto*.",
+    "whyEn": "Before the discovery, itself already past: si era rotto.",
     "sit": "riscaldamento"
    }
   ]
@@ -1419,7 +1822,6 @@
   "title": "Passato remoto",
   "en": "The past historic",
   "key": "pp",
-  "level": "B2",
   "cards": [
    {
     "h": "Il passato dei libri",
@@ -1455,7 +1857,8 @@
         "avere",
         "[[pp|ebbe]]"
        ]
-      ]
+      ],
+      "cols": 2
      },
      {
       "type": "analogy",
@@ -1473,7 +1876,18 @@
       "it": "Dante **nacque** a Firenze.",
       "en": "Dante was born in Florence."
      }
-    ]
+    ],
+    "try": {
+     "q": "«Ebbe» è il passato remoto di ___ .",
+     "en": "«Ebbe» is the passato remoto of ___ .",
+     "options": [
+      "avere",
+      "essere",
+      "andare"
+     ],
+     "why": "*ebbi, avesti, ebbe*: *avere*.",
+     "whyEn": "ebbi, avesti, ebbe: avere."
+    }
    }
   ],
   "check": [
@@ -1485,17 +1899,19 @@
      "nasceva",
      "nascerà"
     ],
-    "why": "A fact in a history book: passato remoto."
+    "why": "Un fatto in un libro di storia: passato remoto.",
+    "whyEn": "A fact in a history book: passato remoto."
    },
    {
     "q": "«Fu» è il passato remoto di ___ .",
-    "en": "“Fu” is the past historic of…",
+    "en": "«Fu» is the passato remoto of ___ .",
     "options": [
      "essere",
      "fare",
      "andare"
     ],
-    "why": "fui, fosti, fu: essere."
+    "why": "*fui, fosti, fu*: *essere*.",
+    "whyEn": "fui, fosti, fu: essere."
    }
   ]
  },
@@ -1503,7 +1919,6 @@
   "title": "Il futuro",
   "en": "The future",
   "key": "fut",
-  "level": "A2",
   "cards": [
    {
     "h": "Il futuro",
@@ -1558,7 +1973,19 @@
       "en": "The landlord will come by on Monday.",
       "sit": "affitto"
      }
-    ]
+    ],
+    "try": {
+     "q": "La settimana prossima ___ l’esame.",
+     "en": "Next week I’ll take the exam.",
+     "options": [
+      "farò",
+      "facevo",
+      "ho fatto"
+     ],
+     "why": "Fra una settimana: futuro. *Fare* fa *farò*.",
+     "whyEn": "In a week: futuro. Fare becomes farò.",
+     "sit": "iscrizione"
+    }
    },
    {
     "h": "Anche un’ipotesi",
@@ -1581,7 +2008,18 @@
       "en": "The restaurant is probably closed at this hour.",
       "sit": "ristorante"
      }
-    ]
+    ],
+    "try": {
+     "q": "Dov’è Marco? Non lo so, ___ in ufficio.",
+     "en": "Where’s Marco? I don’t know, he’ll be at the office.",
+     "options": [
+      "sarà",
+      "è stato",
+      "sarebbe"
+     ],
+     "why": "Non sei sicura di una cosa di adesso: futuro.",
+     "whyEn": "You’re not sure about something now: futuro."
+    }
    }
   ],
   "check": [
@@ -1593,19 +2031,20 @@
      "cambiava",
      "ha cambiato"
     ],
-    "why": "Domani: futuro, -are becomes -er.",
+    "why": "*Domani*: futuro. -are diventa -er: *cambierà*.",
+    "whyEn": "Tomorrow: futuro. -are becomes -er: cambierà.",
     "sit": "riscaldamento"
    },
    {
-    "q": "A giugno ___ l’esame.",
-    "en": "In June I’ll take the exam.",
+    "q": "L’anno prossimo ___ in Italia.",
+    "en": "Next year I’ll live in Italy.",
     "options": [
-     "farò",
-     "facevo",
-     "ho fatto"
+     "vivrò",
+     "vivevo",
+     "ho vissuto"
     ],
-    "why": "Fare: farò.",
-    "sit": "iscrizione"
+    "why": "*L’anno prossimo*: futuro. *Vivere* fa *vivrò*.",
+    "whyEn": "Next year: futuro. Vivere becomes vivrò."
    },
    {
     "q": "Che ore sono? ___ le otto.",
@@ -1615,7 +2054,8 @@
      "Sono state",
      "Erano"
     ],
-    "why": "A guess about now: futuro."
+    "why": "Un’ipotesi su adesso: futuro.",
+    "whyEn": "A guess about now: futuro."
    },
    {
     "q": "Noi ___ alle nove.",
@@ -1625,7 +2065,8 @@
      "arriverete",
      "arriveranno"
     ],
-    "why": "Noi: -emo."
+    "why": "Con *noi*: -emo.",
+    "whyEn": "With noi: -emo."
    }
   ]
  },
@@ -1633,7 +2074,6 @@
   "title": "Il condizionale",
   "en": "The conditional",
   "key": "cond",
-  "level": "A2",
   "cards": [
    {
     "h": "Il condizionale",
@@ -1688,7 +2128,18 @@
       "en": "I’d like to work part-time.",
       "sit": "lavoro"
      }
-    ]
+    ],
+    "try": {
+     "q": "Io ___ prenotare un tavolo per due.",
+     "en": "I’d like to book a table for two.",
+     "options": [
+      "vorrei",
+      "vorrebbe",
+      "vorremmo"
+     ],
+     "why": "Con *io* la fine è -ei: *vorrei*.",
+     "whyEn": "With io the ending is -ei: vorrei."
+    }
    },
    {
     "h": "Un consiglio, un desiderio",
@@ -1713,55 +2164,71 @@
       "sit": "riscaldamento"
      }
     ],
-    "level": "B1"
+    "level": "B1",
+    "try": {
+     "q": "Al posto tuo ___ un tecnico.",
+     "en": "If I were you, I’d call a technician.",
+     "options": [
+      "chiamerei",
+      "chiamo",
+      "chiamavo"
+     ],
+     "why": "*Al posto tuo*: un consiglio, condizionale.",
+     "whyEn": "In your place: advice, condizionale.",
+     "level": "B1"
+    }
    }
   ],
   "check": [
    {
-    "q": "___ un appuntamento per domani.",
+    "q": "Io ___ un appuntamento per domani.",
     "en": "I’d like an appointment for tomorrow.",
     "options": [
-     "Vorrei",
-     "Voglio",
-     "Volevo"
+     "vorrei",
+     "vorrebbe",
+     "vorresti"
     ],
-    "why": "Polite request: vorrei.",
+    "why": "Con *io*: *vorrei*.",
+    "whyEn": "With io: vorrei.",
     "sit": "dentista"
    },
    {
-    "q": "___ richiamarmi più tardi?",
+    "q": "Lei ___ richiamarmi più tardi?",
     "en": "Could you call me back later?",
     "options": [
-     "Potrebbe",
-     "Può",
-     "Poteva"
+     "potrebbe",
+     "potrei",
+     "potremmo"
     ],
-    "why": "More polite: potrebbe.",
+    "why": "Con *Lei*: *potrebbe*.",
+    "whyEn": "With Lei: potrebbe.",
     "sit": "iscrizione"
    },
    {
-    "q": "___ chiamare il padrone di casa.",
-    "en": "You should call the landlord.",
+    "q": "Se fossi in te, ___ dal dentista.",
+    "en": "If I were you, I’d go to the dentist.",
     "options": [
-     "Dovresti",
-     "Devi",
-     "Dovevi"
+     "andrei",
+     "vado",
+     "andavo"
     ],
-    "why": "Advice: dovresti.",
-    "level": "B1",
-    "sit": "affitto"
+    "why": "*Se fossi in te*: un consiglio, condizionale.",
+    "whyEn": "If I were you: advice, condizionale.",
+    "sit": "dentista",
+    "level": "B1"
    },
    {
-    "q": "Mi ___ lavorare part-time.",
-    "en": "I’d love to work part-time.",
+    "q": "Se potessi, mi ___ lavorare part-time.",
+    "en": "If I could, I’d like to work part-time.",
     "options": [
      "piacerebbe",
      "piace",
      "piaceva"
     ],
-    "why": "A wish: piacerebbe.",
-    "level": "B1",
-    "sit": "lavoro"
+    "why": "Un desiderio, *se potessi*: *piacerebbe*.",
+    "whyEn": "A wish, if I could: piacerebbe.",
+    "sit": "lavoro",
+    "level": "B1"
    }
   ]
  },
@@ -1769,7 +2236,6 @@
   "title": "Il congiuntivo",
   "en": "The subjunctive",
   "key": "cong",
-  "level": "B1",
   "cards": [
    {
     "h": "Il congiuntivo",
@@ -1822,7 +2288,18 @@
       "en": "I think the boss agrees.",
       "sit": "lavoro"
      }
-    ]
+    ],
+    "try": {
+     "q": "Spero che tu ___ bene.",
+     "en": "I hope you’re well.",
+     "options": [
+      "stia",
+      "stai",
+      "stavi"
+     ],
+     "why": "*Spero che*: congiuntivo. *Stare* fa *che tu stia*.",
+     "whyEn": "Spero che: congiuntivo. Stare becomes che tu stia."
+    }
    },
    {
     "h": "Le forme",
@@ -1861,7 +2338,18 @@
       ]
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "Penso che Anna ___ inglese.",
+     "en": "I think Anna speaks English.",
+     "options": [
+      "parli",
+      "parla",
+      "parlava"
+     ],
+     "why": "*Penso che* + un verbo in -are: la fine è -i, *che parli*.",
+     "whyEn": "Penso che + an -are verb: the ending is -i, che parli."
+    }
    },
    {
     "h": "Se avessi, farei",
@@ -1906,7 +2394,19 @@
       "sit": "affitto"
      }
     ],
-    "level": "B2"
+    "level": "B2",
+    "try": {
+     "q": "Se ___ ricca, comprerei una casa al mare.",
+     "en": "If I were rich, I’d buy a house by the sea.",
+     "options": [
+      "fossi",
+      "sarei",
+      "sono"
+     ],
+     "why": "*Se* + congiuntivo imperfetto: *se fossi*.",
+     "whyEn": "Se + congiuntivo imperfetto: se fossi.",
+     "level": "B2"
+    }
    }
   ],
   "check": [
@@ -1918,7 +2418,8 @@
      "fa",
      "farà"
     ],
-    "why": "Spero che: congiuntivo.",
+    "why": "*Spero che*: congiuntivo, *faccia*.",
+    "whyEn": "Spero che: congiuntivo, faccia.",
     "sit": "dentista"
    },
    {
@@ -1929,7 +2430,8 @@
      "è",
      "era"
     ],
-    "why": "Penso che: congiuntivo.",
+    "why": "*Penso che*: congiuntivo, *sia*.",
+    "whyEn": "Penso che: congiuntivo, sia.",
     "sit": "iscrizione"
    },
    {
@@ -1940,7 +2442,8 @@
      "viene",
      "verrà"
     ],
-    "why": "È importante che: congiuntivo.",
+    "why": "*È importante che*: congiuntivo, *venga*.",
+    "whyEn": "È importante che: congiuntivo, venga.",
     "sit": "riscaldamento"
    },
    {
@@ -1951,7 +2454,8 @@
      "sia",
      "fosse"
     ],
-    "why": "So che is a fact, not a thought: è.",
+    "why": "*So che* è un fatto, non un pensiero: *è*.",
+    "whyEn": "So che is a fact, not a thought: è.",
     "sit": "lavoro"
    },
    {
@@ -1962,9 +2466,10 @@
      "avrei",
      "ho"
     ],
-    "why": "Se + congiuntivo imperfetto, then condizionale.",
-    "level": "B2",
-    "sit": "dentista"
+    "why": "*Se* + congiuntivo imperfetto, poi il condizionale: *se avessi*.",
+    "whyEn": "Se + congiuntivo imperfetto, then the condizionale: se avessi.",
+    "sit": "dentista",
+    "level": "B2"
    }
   ]
  },
@@ -1972,13 +2477,65 @@
   "title": "L’imperativo",
   "en": "The imperative",
   "key": "imper",
-  "level": "A2",
   "cards": [
    {
     "h": "L’imperativo",
     "en": "The imperative",
-    "sub": "Per dire a qualcuno cosa fare.",
-    "subEn": "To tell someone what to do.",
+    "sub": "Per dire a qualcuno cosa fare. A un amico, con *tu*.",
+    "subEn": "To tell someone what to do. To a friend, with tu.",
+    "blocks": [
+     {
+      "type": "pairs",
+      "p": "imper",
+      "rows": [
+       [
+        "parlare",
+        "parl[[imper|a]]!"
+       ],
+       [
+        "prendere",
+        "prend[[imper|i]]!"
+       ],
+       [
+        "aprire",
+        "apr[[imper|i]]!"
+       ]
+      ]
+     },
+     {
+      "type": "analogy",
+      "icon": "hand",
+      "it": "Un cartello stradale: corto, diretto.",
+      "en": "A road sign: short and direct."
+     }
+    ],
+    "ex": [
+     {
+      "it": "**Chiudi** la porta, per favore.",
+      "en": "Close the door, please."
+     },
+     {
+      "it": "**Prendi** l’ombrello, piove!",
+      "en": "Take the umbrella, it’s raining!"
+     }
+    ],
+    "try": {
+     "q": "Marco, ___ la finestra, per favore!",
+     "en": "Marco, open the window, please!",
+     "options": [
+      "apri",
+      "apra",
+      "aprite"
+     ],
+     "why": "Parli a un amico, con *tu*: *apri*.",
+     "whyEn": "You’re talking to a friend, with tu: apri."
+    }
+   },
+   {
+    "h": "Con Lei la fine si scambia",
+    "en": "With Lei the ending swaps",
+    "sub": "-are prende -i; -ere e -ire prendono -a.",
+    "subEn": "-are takes -i; -ere and -ire take -a.",
     "blocks": [
      {
       "type": "compare",
@@ -1996,12 +2553,6 @@
         "it": "[[imper|Apra]] la bocca. [[imper|Si sieda]]."
        }
       ]
-     },
-     {
-      "type": "analogy",
-      "icon": "hand",
-      "it": "Un cartello stradale: corto, diretto. Con *Lei* la fine si scambia.",
-      "en": "A road sign: short and direct. With Lei the ending swaps."
      }
     ],
     "ex": [
@@ -2025,7 +2576,18 @@
       "en": "Sign here, please.",
       "sit": "affitto"
      }
-    ]
+    ],
+    "try": {
+     "q": "Signora, ___ qui, per favore.",
+     "en": "Madam, sign here, please.",
+     "options": [
+      "firmi",
+      "firma",
+      "firmate"
+     ],
+     "why": "Con *Lei* la fine si scambia: *firma* → *firmi*.",
+     "whyEn": "With Lei the ending swaps: firma → firmi."
+    }
    }
   ],
   "check": [
@@ -2037,28 +2599,31 @@
      "apri",
      "aprite"
     ],
-    "why": "Lei: the ending swaps, apri → apra.",
+    "why": "Con *Lei* la fine si scambia: *apri* → *apra*.",
+    "whyEn": "With Lei the ending swaps: apri → apra.",
     "sit": "dentista"
    },
    {
-    "q": "Marco, ___ qui!",
-    "en": "Marco, sit here!",
+    "q": "Dai Marco, ___ qui vicino a me!",
+    "en": "Come on Marco, sit here next to me!",
     "options": [
      "siediti",
      "si sieda",
      "sedete"
     ],
-    "why": "Tu: siediti."
+    "why": "A un amico, con *tu*: *siediti*.",
+    "whyEn": "To a friend, with tu: siediti."
    },
    {
-    "q": "___ il modulo qui, per favore.",
-    "en": "Fill in the form here, please.",
+    "q": "Signore, ___ il modulo qui, per favore.",
+    "en": "Sir, fill in the form here, please.",
     "options": [
-     "Compili",
-     "Compila",
-     "Compilate"
+     "compili",
+     "compila",
+     "compilate"
     ],
-    "why": "Lei: compila → compili.",
+    "why": "Con *Lei*: *compila* → *compili*.",
+    "whyEn": "With Lei: compila → compili.",
     "sit": "iscrizione"
    }
   ]
@@ -2089,7 +2654,18 @@
       "en": "Like a shortcut on your phone: small, but it takes you to the whole thing."
      }
     ],
-    "ex": []
+    "ex": [],
+    "try": {
+     "q": "La pizza? ___ prendo io.",
+     "en": "The pizza? I’ll have it.",
+     "options": [
+      "La",
+      "Lo",
+      "Le"
+     ],
+     "why": "*La pizza* è una, femminile: *la*.",
+     "whyEn": "La pizza is one, feminine: la."
+    }
    },
    {
     "h": "Che cosa? Chi?",
@@ -2142,7 +2718,19 @@
       "sit": "ristorante"
      }
     ],
-    "level": "A2"
+    "level": "A2",
+    "try": {
+     "q": "I moduli? ___ porto domani.",
+     "en": "The forms? I’ll bring them tomorrow.",
+     "options": [
+      "Li",
+      "Le",
+      "Lo"
+     ],
+     "why": "*I moduli*: maschile, più di uno: *li*.",
+     "whyEn": "I moduli: masculine, more than one: li.",
+     "level": "A2"
+    }
    },
    {
     "h": "A chi?",
@@ -2197,7 +2785,19 @@
       "sit": "ristorante"
      }
     ],
-    "level": "A2"
+    "level": "A2",
+    "try": {
+     "q": "Hai scritto a Sara? Sì, ___ ho scritto.",
+     "en": "Did you write to Sara? Yes, I wrote to her.",
+     "options": [
+      "le",
+      "la",
+      "gli"
+     ],
+     "why": "*A Sara*, cioè a lei: *le*.",
+     "whyEn": "To Sara, so to her: le.",
+     "level": "A2"
+    }
    },
    {
     "h": "Mi, ti, si: lo fai a te",
@@ -2233,7 +2833,18 @@
       "en": "I’m happy in this flat.",
       "sit": "affitto"
      }
-    ]
+    ],
+    "try": {
+     "q": "Io ___ alzo alle sette.",
+     "en": "I get up at seven.",
+     "options": [
+      "mi",
+      "ti",
+      "si"
+     ],
+     "why": "Con *io*: *mi alzo*.",
+     "whyEn": "With io: mi alzo."
+    }
    },
    {
     "h": "Ci e ne",
@@ -2271,7 +2882,19 @@
       "sit": "affitto"
      }
     ],
-    "level": "B1"
+    "level": "B1",
+    "try": {
+     "q": "Quanti figli hai? ___ ho due.",
+     "en": "How many children do you have? I have two.",
+     "options": [
+      "Ne",
+      "Ci",
+      "Li"
+     ],
+     "why": "Una parte, un numero: *ne*.",
+     "whyEn": "A part, a number: ne.",
+     "level": "B1"
+    }
    },
    {
     "h": "Due insieme",
@@ -2316,7 +2939,19 @@
       "sit": "ristorante"
      }
     ],
-    "level": "B1"
+    "level": "B1",
+    "try": {
+     "q": "Le chiavi a Marco? ___ do domani.",
+     "en": "The keys to Marco? I’ll give them to him tomorrow.",
+     "options": [
+      "Gliele",
+      "Gli le",
+      "Le gli"
+     ],
+     "why": "*gli* + *le* = *gliele*, una parola sola.",
+     "whyEn": "gli + le = gliele, one word.",
+     "level": "B1"
+    }
    }
   ],
   "check": [
@@ -2328,9 +2963,10 @@
      "gli",
      "ci"
     ],
-    "why": "What did you call? him, lo, which becomes l’ before ho.",
-    "level": "A2",
-    "sit": "riscaldamento"
+    "why": "Chi hai chiamato? Lui: *lo*, che davanti a *ho* diventa *l’*.",
+    "whyEn": "Who did you call? Him: lo, which becomes l’ before ho.",
+    "sit": "riscaldamento",
+    "level": "A2"
    },
    {
     "q": "La ricevuta? ___ porto io.",
@@ -2340,9 +2976,10 @@
      "Le",
      "Lo"
     ],
-    "why": "La ricevuta is feminine, one: la.",
-    "level": "A2",
-    "sit": "iscrizione"
+    "why": "*La ricevuta* è una, femminile: *la*.",
+    "whyEn": "La ricevuta is one, feminine: la.",
+    "sit": "iscrizione",
+    "level": "A2"
    },
    {
     "q": "Hai parlato al dentista? Sì, ___ ho parlato.",
@@ -2350,11 +2987,12 @@
     "options": [
      "gli",
      "lo",
-     "ci"
+     "la"
     ],
-    "why": "A chi? to him: gli.",
-    "level": "A2",
-    "sit": "dentista"
+    "why": "*A* chi? Al dentista, a lui: *gli*.",
+    "whyEn": "To whom? To the dentist, to him: gli.",
+    "sit": "dentista",
+    "level": "A2"
    },
    {
     "q": "Io ___ chiamo Madhu.",
@@ -2364,17 +3002,19 @@
      "ti",
      "si"
     ],
-    "why": "Chiamarsi: io mi chiamo."
+    "why": "Con *io*: *mi chiamo*.",
+    "whyEn": "With io: mi chiamo."
    },
    {
-    "q": "Come ___ chiami?",
-    "en": "What’s your name?",
+    "q": "Ciao! Come ___ chiami?",
+    "en": "Hi! What’s your name?",
     "options": [
      "ti",
-     "mi",
-     "si"
+     "si",
+     "vi"
     ],
-    "why": "Tu: ti chiami."
+    "why": "Con *tu*: *ti chiami*.",
+    "whyEn": "With tu: ti chiami."
    },
    {
     "q": "Signora, come ___ chiama?",
@@ -2382,9 +3022,10 @@
     "options": [
      "si",
      "ti",
-     "mi"
+     "vi"
     ],
-    "why": "Lei: si chiama."
+    "why": "Con *Lei*: *si chiama*.",
+    "whyEn": "With Lei: si chiama."
    },
    {
     "q": "Al comune? ___ vado lunedì.",
@@ -2394,21 +3035,23 @@
      "Ne",
      "Lo"
     ],
-    "why": "A place: ci.",
-    "level": "B1",
-    "sit": "comune"
+    "why": "Un posto: *ci*.",
+    "whyEn": "A place: ci.",
+    "sit": "comune",
+    "level": "B1"
    },
    {
     "q": "Quanti moduli? ___ compilo due.",
-    "en": "How many forms? I’m filling in two.",
+    "en": "How many forms? I’ll fill in two.",
     "options": [
      "Ne",
      "Ci",
      "Li"
     ],
-    "why": "A number of them: ne.",
-    "level": "B1",
-    "sit": "iscrizione"
+    "why": "Un numero di quelli: *ne*.",
+    "whyEn": "A number of them: ne.",
+    "sit": "iscrizione",
+    "level": "B1"
    },
    {
     "q": "Il modulo al professore? ___ mando domani.",
@@ -2418,9 +3061,328 @@
      "Gli lo",
      "Lo gli"
     ],
-    "why": "gli + lo: glielo, one word.",
-    "level": "B1",
-    "sit": "iscrizione"
+    "why": "*gli* + *lo* = *glielo*, una parola sola.",
+    "whyEn": "gli + lo = glielo, one word.",
+    "sit": "iscrizione",
+    "level": "B1"
+   }
+  ]
+ },
+ "prezzi": {
+  "title": "Prezzi",
+  "en": "Prices",
+  "key": "eur",
+  "cards": [
+   {
+    "h": "Prima gli euro, poi i centesimi",
+    "en": "Euros first, then the cents",
+    "sub": "La virgola li divide.",
+    "subEn": "The comma splits them.",
+    "blocks": [
+     {
+      "type": "tag",
+      "euro": "14",
+      "cents": "60",
+      "labels": true
+     }
+    ],
+    "ex": [
+     {
+      "it": "**€ 3,50** · tre euro e cinquanta",
+      "en": "€3.50: three euros fifty",
+      "say": "tre euro e cinquanta"
+     },
+     {
+      "it": "**€ 0,90** · novanta centesimi",
+      "en": "€0.90: ninety cents",
+      "say": "novanta centesimi"
+     }
+    ],
+    "try": {
+     "q": "«Due euro e quaranta» = ___",
+     "en": "«Two euros forty» = ___",
+     "options": [
+      "€ 2,40",
+      "€ 24,00",
+      "€ 2,04"
+     ],
+     "why": "Prima gli euro, 2. Dopo la virgola i centesimi, 40.",
+     "whyEn": "Euros first, 2. Cents after the comma, 40.",
+     "say": "due euro e quaranta"
+    }
+   },
+   {
+    "h": "Si legge con «e»",
+    "en": "Say it with «e»",
+    "sub": "Gli euro, *e*, i centesimi. *Centesimi* si può non dire.",
+    "subEn": "The euros, e, the cents. You can leave out centesimi.",
+    "blocks": [
+     {
+      "type": "tag",
+      "euro": "14",
+      "cents": "60",
+      "small": true
+     },
+     {
+      "type": "say",
+      "parts": [
+       [
+        "quattordici",
+        "e"
+       ],
+       [
+        "euro",
+        "e"
+       ],
+       [
+        "e",
+        "and"
+       ],
+       [
+        "sessanta",
+        "c"
+       ],
+       [
+        "centesimi",
+        "c opt"
+       ]
+      ]
+     }
+    ],
+    "ex": [
+     {
+      "it": "**€ 9,90** · nove euro e novanta",
+      "en": "€9.90: nine euros ninety",
+      "say": "nove euro e novanta"
+     },
+     {
+      "it": "**€ 1,20** · **un** euro e venti",
+      "en": "€1.20: un euro, never uno euro",
+      "say": "un euro e venti"
+     }
+    ],
+    "try": {
+     "q": "€ 12,50: dodici euro ___ cinquanta",
+     "en": "€12.50: twelve euros ___ fifty",
+     "options": [
+      "e",
+      "con",
+      "più"
+     ],
+     "why": "Tra gli euro e i centesimi c’è sempre *e*.",
+     "whyEn": "Between the euros and the cents there’s always e.",
+     "say": "dodici euro e cinquanta"
+    }
+   },
+   {
+    "h": "«Euro» non cambia",
+    "en": "«Euro» never changes",
+    "sub": "Un euro, due euro, cento euro. *Centesimo* invece sì.",
+    "subEn": "One euro, two euro, a hundred euro. Centesimo does change.",
+    "blocks": [
+     {
+      "type": "coins",
+      "top": [
+       [
+        "1€",
+        "un [[eur|euro]]"
+       ],
+       [
+        "2€",
+        "due [[eur|euro]]"
+       ],
+       [
+        "50€",
+        "cinquanta [[eur|euro]]"
+       ]
+      ],
+      "bottom": [
+       [
+        "1c",
+        "un centesim[[cent|o]]"
+       ],
+       [
+        "50c",
+        "cinquanta centesim[[cent|i]]"
+       ]
+      ]
+     }
+    ],
+    "ex": [],
+    "try": {
+     "q": "€ 0,50 = cinquanta ___",
+     "en": "€0.50 = fifty ___",
+     "options": [
+      "centesimi",
+      "centesimo",
+      "euro"
+     ],
+     "why": "Sotto un euro sono centesimi, e *cinquanta* vuole il plurale.",
+     "whyEn": "Under one euro it’s cents, and cinquanta needs the plural.",
+     "say": "cinquanta centesimi"
+    }
+   },
+   {
+    "h": "Le cifre grandi",
+    "en": "Big amounts",
+    "sub": "Il punto separa le migliaia. Si scrive tutto attaccato.",
+    "subEn": "The point marks the thousands. It’s written as one word.",
+    "blocks": [
+     {
+      "type": "build",
+      "show": [
+       "1",
+       ".",
+       "250 €"
+      ],
+      "parts": [
+       "mille",
+       "duecento",
+       "cinquanta"
+      ],
+      "result": "**milleduecentocinquanta** euro"
+     },
+     {
+      "type": "pairs",
+      "p": "mila",
+      "rows": [
+       [
+        "2.000 €",
+        "due[[mila|mila]] euro"
+       ]
+      ]
+     }
+    ],
+    "ex": [
+     {
+      "it": "L’affitto è di **seicentocinquanta** euro.",
+      "en": "The rent is 650 euros."
+     }
+    ],
+    "try": {
+     "q": "€ 1.200 = ___",
+     "en": "€1,200 = ___",
+     "options": [
+      "milleduecento euro",
+      "uno virgola duecento euro",
+      "centoventi euro"
+     ],
+     "why": "Il punto non è la virgola: 1.200 è mille più duecento.",
+     "whyEn": "The point isn’t a comma: 1,200 is a thousand plus two hundred.",
+     "say": "milleduecento euro"
+    }
+   },
+   {
+    "h": "Alla cassa",
+    "en": "At the till",
+    "sub": "Spesso «euro» non si dice.",
+    "subEn": "Often «euro» isn’t said.",
+    "blocks": [
+     {
+      "type": "till",
+      "items": [
+       [
+        "PANE",
+        "2,30"
+       ],
+       [
+        "LATTE",
+        "1,40"
+       ],
+       [
+        "MELE",
+        "3,20"
+       ]
+      ],
+      "total": "6,90",
+      "me": "Tu",
+      "them": "Alla cassa",
+      "ask": "Quant’è?",
+      "answer": "Sono sei ~~euro~~ e novanta.",
+      "answerSay": "Sono sei e novanta."
+     }
+    ],
+    "ex": [
+     {
+      "it": "Quanto costa? · **Due e cinquanta.**",
+      "en": "How much is it? Two fifty.",
+      "say": "Quanto costa? Due e cinquanta."
+     }
+    ],
+    "try": {
+     "q": "«Sono sette e cinquanta.» Paghi ___",
+     "en": "«That’s seven fifty.» You pay ___",
+     "options": [
+      "€ 7,50",
+      "€ 750",
+      "€ 7,05"
+     ],
+     "why": "Sette euro e cinquanta centesimi: € 7,50.",
+     "whyEn": "Seven euros and fifty cents: €7.50.",
+     "say": "sette e cinquanta"
+    }
+   }
+  ],
+  "check": [
+   {
+    "q": "€ 19,90 = diciannove euro e ___",
+    "en": "€19.90 = nineteen euros and ___",
+    "options": [
+     "novanta",
+     "nove",
+     "novecento"
+    ],
+    "why": "Dopo la virgola ci sono 90 centesimi: *novanta*.",
+    "whyEn": "After the comma there are 90 cents: novanta.",
+    "say": "diciannove euro e novanta"
+   },
+   {
+    "q": "€ 0,01 = un ___",
+    "en": "€0.01 = one ___",
+    "options": [
+     "centesimo",
+     "centesimi",
+     "euro"
+    ],
+    "why": "Uno solo: *centesimo*.",
+    "whyEn": "Just one: centesimo.",
+    "say": "un centesimo"
+   },
+   {
+    "q": "€ 21,00 = ___ euro",
+    "en": "€21 = ___ euros",
+    "options": [
+     "ventuno",
+     "ventiuno",
+     "venti e uno"
+    ],
+    "why": "*venti* + *uno*: la *i* cade, *ventuno*.",
+    "whyEn": "venti + uno: the i drops, ventuno.",
+    "say": "ventuno euro"
+   },
+   {
+    "q": "€ 1.500 = ___",
+    "en": "€1,500 = ___",
+    "options": [
+     "millecinquecento euro",
+     "uno virgola cinque euro",
+     "centocinquanta euro"
+    ],
+    "why": "Il punto separa le migliaia: mille più cinquecento.",
+    "whyEn": "The point marks the thousands: a thousand plus five hundred.",
+    "say": "millecinquecento euro"
+   },
+   {
+    "q": "«Sono quattro e cinque.» Paghi ___",
+    "en": "«That’s four oh five.» You pay ___",
+    "options": [
+     "€ 4,05",
+     "€ 4,50",
+     "€ 45,00"
+    ],
+    "why": "*Cinque* centesimi si scrive 05: € 4,05.",
+    "whyEn": "Five cents is written 05: €4.05.",
+    "say": "quattro e cinque"
    }
   ]
  }

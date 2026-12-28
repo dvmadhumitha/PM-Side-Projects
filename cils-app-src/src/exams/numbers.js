@@ -43,6 +43,28 @@ export const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giug
 export const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const price = (euro, cents) => `${euro === 1 ? 'un' : numberWords(euro)} euro${cents ? ` e ${numberWords(cents)}` : ''}`;
+
+// Every way a price is said, besides the full one: with «centesimi» at the end,
+// without «euro» as at the till («quattordici e sessanta», «uno e venti»), and
+// «ventun euro» as well as «ventuno euro».
+export function priceSayings(euro, cents) {
+  const head = euro === 1 ? 'un' : numberWords(euro);
+  const out = new Set([price(euro, cents)]);
+  if (cents) {
+    out.add(`${head} euro e ${numberWords(cents)} centesimi`);
+    out.add(`${euro === 1 ? 'uno' : numberWords(euro)} e ${numberWords(cents)}`);
+  }
+  if (euro > 20 && euro % 10 === 1) {
+    for (const way of [...out]) out.add(way.replace(numberWords(euro), numberWords(euro).slice(0, -1)));
+  }
+  return [...out];
+}
+
+// 1.250: Italian puts a point between the thousands.
+export const withPoint = (n) => (n >= 1000 ? `${Math.floor(n / 1000)}.${String(n % 1000).padStart(3, '0')}` : String(n));
+
+// Rents and bills, for prices with more than two figures.
+const BIG = [350, 420, 480, 550, 600, 650, 720, 800, 850, 950, 1100, 1200, 1250, 1350, 1500, 1800];
 const hour = (h, m) => `${h === 1 ? 'l’una' : `le ${numberWords(h)}`}${m ? ` e ${numberWords(m)}` : ''}`;
 const date = (d, m) => `${d === 1 ? 'il primo' : d === 8 || d === 11 ? `l’${numberWords(d)}` : `il ${numberWords(d)}`} ${MONTHS[m]}`;
 
@@ -65,9 +87,20 @@ export function makeItem(kind) {
 
 function build(kind) {
   if (kind === 'prezzi') {
+    // One in four is a rent or a bill: a big amount, no cents.
+    if (rnd(4) === 0) {
+      const euro = BIG[rnd(BIG.length)];
+      const shown = withPoint(euro);
+      return { show: `€ ${shown}`, words: price(euro, 0), say: priceSayings(euro, 0), accept: [...new Set([String(euro), shown, `${euro},00`, `${shown},00`])] };
+    }
     const euro = 1 + rnd(99);
     const cents = [0, 20, 50, 90, 25, 75][rnd(6)];
-    return { show: `€ ${euro},${two(cents)}`, words: price(euro, cents), accept: [`${euro},${two(cents)}`, `${euro}.${two(cents)}`, cents ? null : String(euro)].filter(Boolean) };
+    return {
+      show: `€ ${euro},${two(cents)}`,
+      words: price(euro, cents),
+      say: priceSayings(euro, cents),
+      accept: [`${euro},${two(cents)}`, `${euro}.${two(cents)}`, cents ? null : String(euro)].filter(Boolean),
+    };
   }
   if (kind === 'ore') {
     const h = 6 + rnd(18);
@@ -110,12 +143,15 @@ const heard = (text) =>
     .trim();
 
 // Said it right? Speech-to-text writes numbers as digits as often as words, so
-// both count, and a few extra words around the answer are forgiven.
+// both count, and a few extra words around the answer are forgiven. A price
+// counts in any of the ways people say it (see priceSayings).
 export function saidIt(said, item) {
   const mine = heard(said);
   if (!mine) return false;
-  const want = heard(item.words);
-  if (mine === want || mine.includes(want)) return true;
+  for (const way of [item.words, ...(item.say || [])]) {
+    const want = heard(way);
+    if (mine === want || mine.includes(want)) return true;
+  }
   return item.accept.some((a) => {
     const digits = heard(a);
     return mine === digits || mine.split(' ').includes(digits) || mine.replace(/\s/g, '') === digits.replace(/\s/g, '');

@@ -35,7 +35,7 @@ import {
   stagePhoto,
   wordChoices,
 } from '../exams/costruisci.js';
-import { markDone, useDone } from '../exams/progress.js';
+import { bestNow, markDone, useDone } from '../exams/progress.js';
 import { En } from '../shell/english.jsx';
 import { IconCheck, IconClose, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop from '../shell/ToolTop.jsx';
@@ -68,7 +68,8 @@ export function CostruisciHub({ exam, level, label, onOpen, onBack }) {
       </ToolTop>
       <div className="cos-stages">
         {STAGES.map((stage, i) => {
-          const rec = done[doneId(exam, level, stage.id)];
+          // The line shows your best since the last fresh start, and nothing after one.
+          const rec = bestNow(done[doneId(exam, level, stage.id)]);
           return (
             <button key={stage.id} type="button" className="cos-stage" onClick={() => onOpen(stage.id)}>
               <WholePhoto src={photo(stagePhoto(exam, stage.id))} />

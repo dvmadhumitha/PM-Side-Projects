@@ -2,7 +2,7 @@
 // its last ten attempts newest first, an older record without a history still
 // counts as one attempt, the best is the highest share and ties go to the
 // earliest, and "ricomincia da capo" keeps the history and nothing else.
-import { KEEP, bestOf, restarted, triesOf, withTry } from '../src/exams/tries.js';
+import { KEEP, bestNow, bestOf, currentTries, finished, restarted, shareOf, triesOf, withTry } from '../src/exams/tries.js';
 
 let failures = 0;
 const check = (ok, what) => {
@@ -50,6 +50,28 @@ const after = restarted(second);
 check(after && after.tries.length === 2, 'restarting keeps every attempt');
 check(after && after.score === undefined && after.ts === undefined, 'restarting clears the current run');
 check(restarted({}) === null, 'restarting a record with no history leaves nothing');
+
+// After a fresh start: the history stays, the ring and the line start empty,
+// and only what comes after counts towards the best.
+const fresh = restarted(second, 5000);
+check(fresh.since === 5000, 'a fresh start is dated');
+check(currentTries(fresh).length === 0 && bestNow(fresh) === null && !finished(fresh), 'after a fresh start nothing is current');
+const again = withTry(fresh, 2, 4, 6000);
+check(again.since === 5000, 'the next attempt keeps the date of the fresh start');
+check(again.tries.length === 3, 'the history keeps the attempts from before');
+check(currentTries(again).length === 1 && bestNow(again).ts === 6000, 'only the attempt after the fresh start is current');
+check(finished(again), 'finished once since the fresh start');
+check(bestOf(triesOf(again)).ts === 1000, 'the sheet still knows the best of all time');
+
+// A record from before histories brings its attempt along.
+const old = withTry({ score: 4, max: 4, ts: 10 }, 1, 4, 20);
+check(old.tries.length === 2 && old.tries[1].ts === 10, 'an old record joins the history');
+check(bestNow(old).ts === 10, 'and can still be the best');
+check(finished({ score: 1, max: 2, ts: 3 }), 'an old record counts as done');
+check(!finished(undefined) && !finished({ tries: [], since: 1 }), 'nothing saved, nothing done');
+
+// Shares.
+check(shareOf({ score: 3, max: 4 }) === 0.75 && shareOf({ score: 0, max: 0 }) === 0 && shareOf(null) === 0, 'shares from 0 to 1');
 
 if (failures) {
   console.error(`tries: ${failures} failure(s)`);

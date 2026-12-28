@@ -46,7 +46,7 @@ import { choiceLabel, markFor, resolveChoice } from '../exams/catalog.js';
 import { grammarCard } from '../data/grammar-map.js';
 import ExamPicker from '../exams/ExamPicker.jsx';
 import ExamGuide, { ExamRow } from '../exams/ExamGuide.jsx';
-import { useDone } from '../exams/progress.js';
+import { finished, useDone } from '../exams/progress.js';
 import { CostruisciDrill, CostruisciHub } from '../screens/Costruisci.jsx';
 import { STAGE_BY_ID as COSTRUISCI_STAGES, STAGES as COSTRUISCI_ORDER } from '../exams/costruisci.js';
 import Flashcards from '../screens/Flashcards.jsx';
@@ -57,6 +57,7 @@ import Phrases, { PhraseList, phraseGroup } from '../screens/Phrases.jsx';
 import { TenseCompare, tenseSituation } from '../screens/Tempi.jsx';
 import { Dizionario, Scopri, VisivoHome, VisivoRoom } from '../screens/ParoleTools.jsx';
 import NumeriHome, { NumeriDrill, NumeriTopic, SpeakNumbers, TOPIC_BY_ID } from '../screens/Numeri.jsx';
+import LessonTask from '../screens/Lesson.jsx';
 import Reading from '../screens/Reading.jsx';
 import { EXAMINER_GROUP_BY_ID, ExaminerGroup, ExaminerHome, OraleHub, OraleTop } from '../screens/Orale.jsx';
 import { VitaHome } from '../screens/Vita.jsx';
@@ -378,10 +379,10 @@ function ExamOggi({ spec, level, chip, onGo }) {
   const done = useDone();
   const resume = useResume();
   // Start from the first paper that still has an exercise to do.
-  const next = spec.papers.find((p) => exercisesFor(level, p.skill).some((x) => !done[x.id])) || spec.papers[0];
+  const next = spec.papers.find((p) => exercisesFor(level, p.skill).some((x) => !finished(done[x.id]))) || spec.papers[0];
   const nextItems = exercisesFor(level, next.skill);
-  const nextItem = nextItems.find((x) => !done[x.id]) || nextItems[0];
-  const nextDone = nextItems.filter((x) => done[x.id]).length;
+  const nextItem = nextItems.find((x) => !finished(done[x.id])) || nextItems[0];
+  const nextDone = nextItems.filter((x) => finished(done[x.id])).length;
   // A half-done exercise of another level stays saved, but is not offered here.
   const resumePaper = resume && spec.papers.find((p) => exercisesFor(level, p.skill).some((x) => x.id === resume.id));
   const ownResume = resumePaper ? resume : null;
@@ -417,13 +418,13 @@ function ExamOggi({ spec, level, chip, onGo }) {
       <div className="im-tile-row og-tiles">
         {spec.papers.map((p) => {
           const items = exercisesFor(level, p.skill);
-          const finished = items.filter((x) => done[x.id]).length;
+          const doneCount = items.filter((x) => finished(done[x.id])).length;
           return (
             <PhotoTile
               key={p.id}
               photo={p.photo}
               title={shortTitle(p)}
-              progress={items.length ? finished / items.length : null}
+              progress={items.length ? doneCount / items.length : null}
               onClick={() => onGo(paperGo(p))}
             />
           );
@@ -498,15 +499,15 @@ function ExamProve({ spec, level, chip, onGo }) {
         ? CONCETTI.map((c) => <ProveRow key={c.id} photo={c.photo} title={c.title} sub={c.sub} onClick={() => onGo(c.id)} />)
         : spec.papers.map((p) => {
             const items = exercisesFor(level, p.skill);
-            const finished = items.filter((x) => done[x.id]).length;
+            const doneCount = items.filter((x) => finished(done[x.id])).length;
             return (
               <ProveRow
                 key={p.id}
                 photo={p.photo}
                 title={shortTitle(p)}
                 sub={paperTime(p)}
-                progress={items.length ? finished / items.length : null}
-                label={`${p.title}, ${paperTime(p)}: ${finished} di ${items.length} esercizi fatti`}
+                progress={items.length ? doneCount / items.length : null}
+                label={`${p.title}, ${paperTime(p)}: ${doneCount} di ${items.length} esercizi fatti`}
                 onClick={() => onGo(paperGo(p))}
               />
             );
@@ -909,11 +910,28 @@ export default function App() {
     };
     screen = tools[route]();
   } else if (route.startsWith('ref-')) {
-    // Numeri: a drill (#ref-ascolta, #ref-leggi) or a topic (#ref-mesi).
+    // Basi: a drill (#ref-ascolta, #ref-leggi, #ref-ascolta-prezzi to start on
+    // prices, #ref-parla), a lesson (#ref-prezzi) or a topic (#ref-mesi).
     const id = route.slice(4);
+    const [mode, kind] = id.split('-');
     screen =
-      id === 'ascolta' || id === 'leggi' ? (
-        <NumeriDrill key={id} mode={id} onBack={() => up('ref')} />
+      mode === 'ascolta' || mode === 'leggi' ? (
+        <NumeriDrill key={id} mode={mode} kind={kind || 'numeri'} onBack={() => up('ref')} />
+      ) : id === 'parla' ? (
+        <SpeakNumbers key={id} onBack={() => up('ref')} />
+      ) : TOPIC_BY_ID[id] && TOPIC_BY_ID[id].lesson ? (
+        <>
+          <NumeriHome onGo={go} onBack={() => up('vocabolario')} />
+          <LessonTask
+            key={id}
+            lessonId={TOPIC_BY_ID[id].lesson}
+            title={TOPIC_BY_ID[id].title}
+            exam={current.exam}
+            level={current.level}
+            onPractice={() => go('ref-ascolta-prezzi')}
+            onClose={() => up('ref')}
+          />
+        </>
       ) : TOPIC_BY_ID[id] ? (
         <NumeriTopic key={id} id={id} onBack={() => up('ref')} />
       ) : (

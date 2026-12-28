@@ -1,7 +1,13 @@
 /*
- * Grammatica's step-by-step lessons (data/lessons.json): a few short cards that
- * start from the very beginning, one idea each, with a picture to hold on to;
- * then a short check, one question at a time.
+ * Grammatica's step-by-step lessons, and Basi's Prezzi (data/lessons.json):
+ * short cards that start from the very beginning, one idea each, with a
+ * picture to hold on to. Straight after a card comes one question on it
+ * ("Prova"), and at the end a short check of up to five.
+ *
+ * The bar at the top has a dash for every card and a dot for every question,
+ * green or red once answered. Tap one, or ‹, to look at it again: an answered
+ * question opens as it was, locked; Riprendi goes back to where you were.
+ * Every question counts in the score, which is saved with the attempts.
  *
  * Everything follows the exam and level chosen at the start:
  *   - a card, a row of a table or a question marked with a higher `level` waits;
@@ -11,16 +17,17 @@
  * Text in the data: [[key|text]] bold in a colour (see COLORS), **text** bold in
  * the lesson's colour, *text* italic, ~~text~~ struck through.
  */
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { speakLine, stopSpeech } from '../app.js';
-import { shuffle } from '../exams/costruisci.js';
-import { cardsFor, COLORS, LESSONS, pickExamples, plain, questionsFor, reached, TOKEN } from '../exams/lessons.js';
-
-export { LESSONS };
+import { COLORS, LESSONS, pickExamples, plain, reached, stepsFor, TOKEN } from '../exams/lessons.js';
 import { markDone } from '../exams/progress.js';
 import { useEnglish } from '../shell/english.jsx';
 import { IconBack, IconCheck, IconChevron, IconClose, IconSpeaker } from '../shell/icons.jsx';
 import TaskScreen from './TaskScreen.jsx';
+import TriesChip from './Tries.jsx';
+import { cardOver, screenOver, useFit } from '../shell/fit.js';
+
+export { LESSONS };
 
 const colorOf = (key) => COLORS[key] || '#1e6b4f';
 
@@ -172,6 +179,197 @@ function MapBlock({ level }) {
   );
 }
 
+/* A line from the past to now, with the finished moments ticked off. */
+function TimelineBlock({ block, k }) {
+  const color = colorOf(block.key || k);
+  return (
+    <div className="ls-line" aria-hidden="true">
+      <span className="ls-line-bar" />
+      {block.points.map(([x, label]) => (
+        <Fragment key={label}>
+          <span className="ls-line-lab" style={{ left: `${x}%`, color }}>
+            {label}
+          </span>
+          <span className="ls-line-dot" style={{ left: `${x}%`, background: color }}>
+            <IconCheck size={14} />
+          </span>
+        </Fragment>
+      ))}
+      <span className="ls-line-now" />
+      <span className="ls-line-nowl">{block.now}</span>
+    </div>
+  );
+}
+
+/* The door: verbs that walk through it take essere, the rest avere. */
+function DoorBlock({ block, k }) {
+  const color = colorOf(block.key || k);
+  return (
+    <div className="ls-door">
+      <svg width="104" height="132" viewBox="0 0 118 150" aria-hidden="true">
+        <rect x="14" y="8" width="70" height="136" rx="4" fill="#fbede6" stroke={color} strokeWidth="3" />
+        <path d="M14 8 L52 20 L52 150 L14 144 Z" fill="#c9603a" stroke="#8a3a22" strokeWidth="2.5" strokeLinejoin="round" />
+        <circle cx="44" cy="84" r="3" fill="#fbede6" />
+        <path d="M58 78 H108 M96 66 L108 78 L96 90" fill="none" stroke="#1c2b23" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="0" y="144" width="118" height="5" rx="2" fill="#d9d2c1" />
+      </svg>
+      <div>
+        <p className="ls-door-in">
+          <b style={{ color }}>{block.in[0]}</b>
+          {block.in[1]}
+        </p>
+        <p className="ls-door-out">
+          <b>{block.out[0]}</b>
+          {block.out[1]}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Person({ two }) {
+  const one = (x) => (
+    <Fragment key={x}>
+      <circle cx={x} cy="9" r="5.5" fill="currentColor" />
+      <path d={`M${x - 9} 27c0-6 4-10 9-10s9 4 9 10`} fill="currentColor" />
+    </Fragment>
+  );
+  return (
+    <svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true">
+      {two ? [one(10), one(22)] : one(14)}
+    </svg>
+  );
+}
+
+/* Who did it decides the ending: andato, andata, andati, andate. */
+function AgreeBlock({ block, k }) {
+  const color = colorOf(block.key || k);
+  return (
+    <>
+      <div className="ls-agree">
+        {block.items.map(([n, who, stem, end]) => (
+          <button key={who} type="button" onClick={() => say(`${who} ${stem}${end}`)}>
+            <Person two={n > 1} />
+            <small>{who}</small>
+            <span>
+              {stem}
+              <b style={{ color }}>{end}</b>
+            </span>
+          </button>
+        ))}
+      </div>
+      {block.note && (
+        <p className="ls-row" style={{ color }}>
+          <Rich text={block.note} k={k} />
+        </p>
+      )}
+    </>
+  );
+}
+
+/* A price tag: the euros green, the comma, the cents orange. */
+function TagBlock({ block }) {
+  return (
+    <div className="ls-tagwrap">
+      <div className={`ls-price${block.small ? ' sm' : ''}`}>
+        <small>€</small>
+        <span className="e">{block.euro}</span>
+        <span>,</span>
+        <span className="c">{block.cents}</span>
+      </div>
+      {block.labels && (
+        <div className="ls-under">
+          <span className="e">{block.euro} euro</span>
+          <span className="c">{block.cents} centesimi</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const COIN = {
+  '1€': { size: 52, outer: '#d9dcd8', inner: '#e5c25a' },
+  '2€': { size: 52, outer: '#e5c25a', inner: '#d9dcd8' },
+  '1c': { size: 40, outer: '#c98a54' },
+  '50c': { size: 46, outer: '#e5c25a' },
+};
+
+function Coin({ face }) {
+  if (face.endsWith('€') && !COIN[face]) {
+    // a banknote
+    return (
+      <svg width="74" height="48" viewBox="0 0 74 48" aria-hidden="true">
+        <rect x="1" y="1" width="72" height="46" rx="6" fill="#f2a65a" stroke="#00000022" strokeWidth="1.5" />
+        <rect x="7" y="7" width="60" height="34" rx="4" fill="none" stroke="#ffffff99" strokeWidth="1.5" />
+        <text x="37" y="31" textAnchor="middle" fontWeight="800" fontSize="17" fill="#5a2e0c">
+          {face.replace('€', ' €')}
+        </text>
+      </svg>
+    );
+  }
+  const c = COIN[face] || COIN['1c'];
+  const r = c.size / 2;
+  return (
+    <svg width={c.size} height={c.size} viewBox={`0 0 ${c.size} ${c.size}`} aria-hidden="true">
+      <circle cx={r} cy={r} r={r - 1.5} fill={c.outer} stroke="#00000022" strokeWidth="1.5" />
+      {c.inner && <circle cx={r} cy={r} r={r - 9} fill={c.inner} />}
+      <text x={r} y={r + 6} textAnchor="middle" fontWeight="800" fontSize={Math.round(c.size * 0.3)} fill="#3b2f12">
+        {face}
+      </text>
+    </svg>
+  );
+}
+
+/* Euro never changes; centesimo does. */
+function CoinsBlock({ block }) {
+  return (
+    <div className="ls-coins">
+      {[block.top, block.bottom].map((row, r) => (
+        <div key={r} className={`ls-coin-row${r ? ' low' : ''}`}>
+          {row.map(([face, label]) => (
+            <button key={face} type="button" className="ls-coin" onClick={() => say(label)}>
+              <Coin face={face} />
+              <span>
+                <Rich text={label} k="eur" />
+              </span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* The receipt and what is said at the till. */
+function TillBlock({ block, k }) {
+  return (
+    <div className="ls-till">
+      <div className="ls-receipt" aria-hidden="true">
+        {block.items.map(([what, price]) => (
+          <p key={what}>
+            <span>{what}</span>
+            <span>{price}</span>
+          </p>
+        ))}
+        <p className="tot">
+          <span>TOTALE</span>
+          <span>{block.total}</span>
+        </p>
+      </div>
+      <div className="ls-bubbles">
+        <button type="button" className="ls-bubble" onClick={() => say(block.ask)}>
+          <small>{block.me}</small>
+          {block.ask}
+        </button>
+        <button type="button" className="ls-bubble them" onClick={() => say(block.answerSay || block.answer)}>
+          <small>{block.them}</small>
+          <Rich text={block.answer} k={k} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Block({ block, k, level }) {
   const [showEn] = useEnglish();
   switch (block.type) {
@@ -212,7 +410,7 @@ function Block({ block, k, level }) {
       );
     case 'pairs':
       return (
-        <div className="ls-pairs">
+        <div className={`ls-pairs${block.cols === 2 ? ' two' : ''}`}>
           {block.rows
             .filter((row) => reached(row[2], level))
             .map(([left, right]) => (
@@ -362,6 +560,49 @@ function Block({ block, k, level }) {
           ))}
         </div>
       );
+    case 'timeline':
+      return <TimelineBlock block={block} k={k} />;
+    case 'door':
+      return <DoorBlock block={block} k={k} />;
+    case 'agree':
+      return <AgreeBlock block={block} k={k} />;
+    case 'tag':
+      return <TagBlock block={block} />;
+    case 'say':
+      return (
+        <div className="ls-say-row">
+          {block.parts.map(([text, kind], i) => (
+            <span key={i} className={`ls-word ${kind || ''}`}>
+              {text}
+            </span>
+          ))}
+        </div>
+      );
+    case 'coins':
+      return <CoinsBlock block={block} />;
+    case 'build':
+      return (
+        <div className="ls-build">
+          <p className="ls-build-n">
+            {block.show[0]}
+            <b>{block.show[1]}</b>
+            {block.show[2]}
+          </p>
+          <div className="ls-say-row">
+            {block.parts.map((part, i) => (
+              <Fragment key={part}>
+                {i > 0 && <span className="ls-word and">+</span>}
+                <span className="ls-word e">{part}</span>
+              </Fragment>
+            ))}
+          </div>
+          <p className="ls-build-r">
+            <Rich text={block.result} k={k} />
+          </p>
+        </div>
+      );
+    case 'till':
+      return <TillBlock block={block} k={k} />;
     case 'map':
       return <MapBlock level={level} />;
     default:
@@ -372,8 +613,11 @@ function Block({ block, k, level }) {
 function LessonCard({ card, k, exam, level }) {
   const [showEn] = useEnglish();
   const ex = pickExamples(card.ex || [], exam);
+  const ref = useRef(null);
+  const fit = useFit(ref, cardOver, 5, [showEn]);
+  const fits = [...Array(fit).keys()].map((i) => ` fit-${i + 1}`).join('');
   return (
-    <div className="gr-rule ls-card">
+    <div className={`gr-rule ls-card${fits}`} ref={ref}>
       <h2>{card.h}</h2>
       {showEn && <small className="im-en-line ls-h-en">{card.en}</small>}
       {card.sub && (
@@ -393,7 +637,7 @@ function LessonCard({ card, k, exam, level }) {
                 <Rich text={e.it} k={k} />
                 {showEn && <small className="im-en-line">{e.en}</small>}
               </span>
-              <button type="button" className="ls-say" onClick={() => say(e.it)} aria-label="Ascolta">
+              <button type="button" className="ls-say" onClick={() => say(e.say || e.it)} aria-label="Ascolta">
                 <IconSpeaker size={18} />
               </button>
             </li>
@@ -404,87 +648,73 @@ function LessonCard({ card, k, exam, level }) {
   );
 }
 
-/* ---------- the check: one question at a time ---------- */
+/* ---------- the steps: a dash for each card, a dot for each question ---------- */
 
-function Check({ lesson, k, questions, onRetry, onDone }) {
-  const [showEn] = useEnglish();
-  const [i, setI] = useState(0);
-  const [picked, setPicked] = useState(null);
-  const [misses, setMisses] = useState([]);
-  const [finished, setFinished] = useState(false);
-  const q = questions[i];
-  const options = useMemo(() => (q ? shuffle(q.options) : []), [q]);
-  const right = q && q.options[0];
+const rightOf = (q) => q.options[0];
+const isQuestion = (step) => step.kind !== 'card';
 
-  if (finished) {
-    const score = questions.length - misses.length;
-    return (
-      <div className="ls-end">
-        <p className="ls-score">
-          {score} <span>su {questions.length}</span>
-        </p>
-        {misses.length > 0 && (
-          <ul className="ls-ex ls-misses">
-            {misses.slice(0, 3).map((m) => {
-              const full = m.q.replace('___', m.options[0]);
-              return (
-                <li key={m.q}>
-                  <span>{full}</span>
-                  <button type="button" className="ls-say" onClick={() => say(full)} aria-label="Ascolta">
-                    <IconSpeaker size={18} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        <div className="ls-end-go">
-          <button type="button" className="pt-go cos-second" onClick={onRetry}>
-            Riprova
-          </button>
-          <button type="button" className="pt-go" onClick={onDone}>
-            Avanti
-          </button>
-        </div>
-      </div>
-    );
-  }
+function StepsBar({ steps, answers, at, view, onJump }) {
+  return (
+    <div className="ls-steps" role="group" aria-label="I passi della lezione">
+      {steps.map((step, i) => {
+        const q = isQuestion(step);
+        const a = answers[i];
+        let state = '';
+        if (q && a != null) state = a === rightOf(step.q) ? ' ok' : ' no';
+        else if (i === view) state = ' now';
+        else if (!q && i < at) state = ' seen';
+        if (q && a != null && i === view) state += ' look';
+        const first = step.kind === 'check' && steps[i - 1] && steps[i - 1].kind !== 'check';
+        return (
+          <Fragment key={i}>
+            {first && <span className="ls-steps-gap" aria-hidden="true" />}
+            <button
+              type="button"
+              className={`ls-step ${q ? 'q' : 'c'}${state}`}
+              disabled={i > at || i === view}
+              onClick={() => onJump(i)}
+              aria-label={q ? `Domanda ${i + 1}` : `Scheda ${i + 1}`}
+              aria-current={i === view ? 'step' : undefined}
+            />
+          </Fragment>
+        );
+      })}
+    </div>
+  );
+}
 
-  const pick = (option) => {
-    if (picked) return;
-    setPicked(option);
-    if (option === right) say(q.q.replace('___', right));
-    else setMisses((all) => [...all, q]);
-  };
-  const next = () => {
-    if (i + 1 < questions.length) {
-      setI(i + 1);
-      setPicked(null);
-    } else {
-      const score = questions.length - misses.length;
-      markDone(`lesson-${lesson}`, score, questions.length);
-      setFinished(true);
-    }
-  };
+// The question with its blank; once answered, the blank holds the right words.
+function Gap({ q, answered, k }) {
   const [before, after] = q.q.split('___');
   return (
-    <div className="ls-check">
-      <div className="im-fc-bar gr-rule-bar" aria-hidden="true">
-        <div style={{ width: `${((i + (picked ? 1 : 0)) / questions.length) * 100}%` }} />
-      </div>
-      <p className="ls-q">
-        {before}
-        <span className="ls-gap" style={{ borderColor: colorOf(k), color: picked ? colorOf(k) : undefined }}>
-          {picked ? right : '\u00a0'}
-        </span>
-        {after}
-      </p>
-      {showEn && <small className="im-en-line">{q.en}</small>}
+    <p className="ls-q">
+      {before}
+      <span className={`ls-gap${answered ? ' on' : ''}`} style={answered ? undefined : { borderColor: colorOf(k) }}>
+        {answered ? rightOf(q) : '\u00a0'}
+      </span>
+      {after}
+    </p>
+  );
+}
+
+// One question: pick, see right and wrong at once, and why when it was wrong.
+// An answered question shows as it was, and nothing can change it.
+function Question({ step, k, picked, onPick }) {
+  const [showEn] = useEnglish();
+  const { q, options } = step;
+  const answered = picked != null;
+  const ref = useRef(null);
+  const fit = useFit(ref, screenOver, 3, [showEn, answered]);
+  const fits = [...Array(fit).keys()].map((i) => ` fit-${i + 1}`).join('');
+  return (
+    <div className={`ls-check${fits}`} ref={ref}>
+      <Gap q={q} answered={answered} k={k} />
+      {showEn && <small className="im-en-line ls-q-en">{q.en}</small>}
       <div className="cos-options">
         {options.map((option) => {
-          const state = !picked ? '' : option === right ? 'right' : option === picked ? 'wrong' : 'faded';
+          const state = !answered ? '' : option === rightOf(q) ? 'right' : option === picked ? 'wrong' : 'faded';
           return (
-            <button key={option} type="button" className={`cos-option ${state}`} disabled={Boolean(picked)} onClick={() => pick(option)}>
+            <button key={option} type="button" className={`cos-option ${state}`} disabled={answered} onClick={() => onPick(option)}>
               <span>{option}</span>
               {state === 'right' && (
                 <span className="cos-mark ok">
@@ -500,45 +730,130 @@ function Check({ lesson, k, questions, onRetry, onDone }) {
           );
         })}
       </div>
-      {picked && picked !== right && <p className="ls-why">{q.why}</p>}
-      {picked && (
-        <button type="button" className="pt-go" onClick={next}>
-          Avanti
-        </button>
+      {answered && picked !== rightOf(q) && (
+        <p className="ls-why">
+          <Rich text={q.why} k={k} />
+          {showEn && q.whyEn && <small className="im-en-line">{q.whyEn}</small>}
+        </p>
       )}
     </div>
   );
 }
 
-/* ---------- the lesson: cards, then the check ---------- */
+// The sentence with the right words in it, for the list at the end.
+function Filled({ q }) {
+  const [before, after] = q.q.split('___');
+  return (
+    <>
+      {before}
+      <b>{rightOf(q)}</b>
+      {after}
+    </>
+  );
+}
 
-// `onPractice`, when the topic has exercises of its own: where Avanti goes after the check.
+/* ---------- the lesson ---------- */
+
+const fill = (q) => q.q.replace('___', rightOf(q));
+
+// `onPractice`, when the topic has exercises of its own: where the last button goes.
 export default function LessonTask({ lessonId, from = 0, title, exam, level, onPractice, onClose }) {
   const lesson = LESSONS[lessonId];
-  const cards = lesson ? cardsFor(lesson, level) : [];
-  const [index, setIndex] = useState(Math.min(from, Math.max(0, cards.length - 1)));
-  const [checking, setChecking] = useState(false);
   const [round, setRound] = useState(0);
-  const questions = useMemo(() => (lesson ? shuffle(questionsFor(lesson, exam, level)).slice(0, 5) : []), [lesson, exam, level, round]);
-  if (!lesson || !cards.length) return null;
-  const card = cards[index];
-  const k = lesson.key;
-  const practise = () => (questions.length ? setChecking(true) : onPractice ? onPractice() : onClose());
+  const plan = useMemo(() => (lesson ? stepsFor(lesson, exam, level, { from: round ? 0 : from }) : { steps: [], start: 0 }), [lesson, exam, level, from, round]);
+  const { steps, start } = plan;
+  const [answers, setAnswers] = useState({});
+  const [at, setAt] = useState(start); // the furthest step reached
+  const [view, setView] = useState(start); // the step on the screen
+  const saved = useRef(false);
+  useEffect(() => () => stopSpeech(), []);
+  const end = steps.length;
+  const counted = steps.map((s, i) => ({ s, i })).filter(({ s, i }) => isQuestion(s) && (i >= start || answers[i] != null));
+  const right = counted.filter(({ s, i }) => answers[i] === rightOf(s.q)).length;
+  const misses = counted.filter(({ s, i }) => answers[i] != null && answers[i] !== rightOf(s.q));
+  // The end lists every question to look at again that fits, never fewer than three:
+  // the dots reach the rest.
+  const list = useRef(null);
+  const cut = useFit(list, screenOver, Math.max(0, misses.length - 3), [view === end, misses.length]);
+  if (!lesson || !steps.length) return null;
 
-  if (checking) {
-    return (
-      <TaskScreen title={title} titleEn={lesson.en} strip={false} onClose={onClose} closeLabel="Torna alla lista">
-        <Check
-          key={round}
-          lesson={lessonId}
-          k={k}
-          questions={questions}
-          onRetry={() => setRound((r) => r + 1)}
-          onDone={() => (onPractice ? onPractice() : onClose())}
-        />
-      </TaskScreen>
+  const k = lesson.key;
+  const step = steps[view];
+
+  const go = (i) => {
+    stopSpeech();
+    setView(i);
+  };
+  const next = () => {
+    const n = view + 1;
+    if (n === end && !saved.current) {
+      saved.current = true;
+      markDone(`lesson-${lessonId}`, right, counted.length);
+    }
+    setAt(Math.max(at, n));
+    go(n);
+  };
+  const again = () => {
+    stopSpeech();
+    saved.current = false;
+    setRound((r) => r + 1);
+    setAnswers({});
+    setAt(0);
+    setView(0);
+  };
+  const pick = (option) => {
+    if (answers[view] != null) return;
+    setAnswers((all) => ({ ...all, [view]: option }));
+    if (option === rightOf(step.q)) {
+      stopSpeech();
+      speakLine(step.q.say || fill(step.q));
+    }
+  };
+
+  const back = (
+    <button type="button" className="fc3-arrow" disabled={view === 0} onClick={() => go(view - 1)} aria-label="Indietro">
+      <IconBack size={24} />
+    </button>
+  );
+  let footer;
+  if (view === end) {
+    footer = (
+      <div className="ls-end-go">
+        <button type="button" className="pt-go cos-second" onClick={again}>
+          Riprova
+        </button>
+        <button type="button" className="pt-go" onClick={() => (onPractice ? onPractice() : onClose())}>
+          {onPractice ? 'Esercitati' : 'Fine'}
+        </button>
+      </div>
+    );
+  } else if (view < at) {
+    footer = (
+      <div className="fc3-nav ls-nav three">
+        {back}
+        <button type="button" className="fc3-know go" onClick={() => go(at)}>
+          Riprendi
+        </button>
+        <button type="button" className="fc3-arrow" onClick={() => go(view + 1)} aria-label="Avanti">
+          <IconChevron size={24} />
+        </button>
+      </div>
+    );
+  } else {
+    const nextIsTry = steps[view + 1] && steps[view + 1].kind === 'try';
+    const ready = !isQuestion(step) || answers[view] != null;
+    footer = (
+      <div className="fc3-nav ls-nav">
+        {back}
+        {ready && (
+          <button type="button" className="fc3-know go" onClick={next}>
+            {!isQuestion(step) && nextIsTry ? 'Prova' : 'Avanti'}
+          </button>
+        )}
+      </div>
     );
   }
+
   return (
     <TaskScreen
       title={title}
@@ -546,32 +861,38 @@ export default function LessonTask({ lessonId, from = 0, title, exam, level, onP
       strip={false}
       onClose={onClose}
       closeLabel="Torna alla lista"
-      footer={
-        <div className="fc3-nav gr-rule-nav">
-          <button type="button" className="fc3-arrow" disabled={index === 0} onClick={() => setIndex(index - 1)} aria-label="Scheda precedente">
-            <IconBack size={24} />
-          </button>
-          <button type="button" className="fc3-know go" onClick={practise}>
-            Esercitati
-          </button>
-          <button
-            type="button"
-            className="fc3-arrow"
-            disabled={index >= cards.length - 1}
-            onClick={() => setIndex(index + 1)}
-            aria-label="Scheda successiva"
-          >
-            <IconChevron size={24} />
-          </button>
-        </div>
-      }
+      aside={<TriesChip id={`lesson-${lessonId}`} title={title} onRestart={again} />}
+      footer={footer}
     >
-      {cards.length > 1 && (
-        <div className="im-fc-bar gr-rule-bar" aria-hidden="true">
-          <div style={{ width: `${((index + 1) / cards.length) * 100}%` }} />
+      <StepsBar steps={steps} answers={answers} at={at} view={view} onJump={go} />
+      {view === end ? (
+        <div className="ls-end">
+          <p className="ls-score">
+            {right} <span>su {counted.length}</span>
+          </p>
+          {misses.length > 0 && (
+            <ul className="ls-misses" ref={list}>
+              {misses.slice(0, misses.length - cut).map(({ s, i }) => (
+                <li key={i}>
+                  <button type="button" onClick={() => go(i)}>
+                    <span className="t">
+                      <Filled q={s.q} />
+                      <small>
+                        <s>{answers[i]}</s>
+                      </small>
+                    </span>
+                    <IconChevron size={18} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+      ) : isQuestion(step) ? (
+        <Question key={`${round}-${view}`} step={step} k={k} picked={answers[view]} onPick={pick} />
+      ) : (
+        <LessonCard key={`${round}-${view}`} card={step.card} k={k} exam={exam} level={level} />
       )}
-      <LessonCard key={`${lessonId}-${index}`} card={card} k={k} exam={exam} level={level} />
     </TaskScreen>
   );
 }

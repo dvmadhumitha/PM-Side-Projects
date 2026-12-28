@@ -2,7 +2,7 @@
 // reads correctly, every drill item carries its kind and a written form, a
 // spoken answer is accepted whether it arrives as words or as digits, and the
 // hint gives a little more at each of its three steps.
-import { KINDS, hintAt, makeItem, numberWords, saidIt } from '../src/exams/numbers.js';
+import { KINDS, hintAt, makeItem, numberWords, priceSayings, saidIt, tidy, withPoint } from '../src/exams/numbers.js';
 
 let failures = 0;
 const check = (ok, what) => {
@@ -60,6 +60,34 @@ check(h3[0] === price.words, 'step 3 gives the whole answer');
 check(h1[1] && h2[1] && h3[1], 'every hint has its English');
 check(!h1[0].includes('sessanta'), 'step 1 does not give the answer away');
 check(!h2[0].includes('sessanta'), 'step 2 does not give the answer away');
+
+// Prices: every way they are said counts, and big amounts are written with a point.
+{
+  const item = (euro, cents) => ({ words: priceSayings(euro, cents)[0], say: priceSayings(euro, cents), accept: [] });
+  const fourteen = item(14, 60);
+  check(saidIt('quattordici euro e sessanta', fourteen), 'the full price counts');
+  check(saidIt('quattordici euro e sessanta centesimi', fourteen), 'with centesimi counts');
+  check(saidIt('sono quattordici e sessanta', fourteen), 'the short form at the till counts');
+  check(!saidIt('quattordici e sedici', fourteen), 'a wrong price does not count');
+  const one = item(1, 20);
+  check(one.words === 'un euro e venti', 'un euro, never uno euro');
+  check(saidIt('uno e venti', one), '«uno e venti» counts for € 1,20');
+  const twentyOne = item(21, 0);
+  check(saidIt('ventuno euro', twentyOne) && saidIt('ventun euro', twentyOne), 'ventuno euro and ventun euro both count');
+  check(!saidIt('ventun', item(21, 50)) && saidIt('ventun euro e cinquanta', item(21, 50)), 'ventun euro e cinquanta counts');
+  check(withPoint(1250) === '1.250' && withPoint(650) === '650' && withPoint(1005) === '1.005', 'thousands take a point');
+  let big = null;
+  for (let i = 0; i < 400 && !big; i += 1) {
+    const it = makeItem('prezzi');
+    if (/\./.test(it.show)) big = it;
+  }
+  check(big, 'some prices are rents or bills');
+  if (big) {
+    const n = big.show.replace(/[^0-9]/g, '');
+    check(big.accept.some((a) => tidy(a) === tidy(n)) && big.accept.some((a) => tidy(a) === tidy(big.show)), `${big.show}: typed with or without the point counts`);
+    check(saidIt(big.words, big) && /mila|mille/.test(big.words), `${big.show}: "${big.words}" counts`);
+  }
+}
 
 if (failures) {
   console.error(`numbers: ${failures} failure(s)`);

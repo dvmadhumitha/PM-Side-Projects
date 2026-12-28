@@ -21,7 +21,7 @@ import {
   stopSpeech,
 } from '../app.js';
 import { exercisesFor } from '../exams/bank.js';
-import { markDone, useDone } from '../exams/progress.js';
+import { bestNow, markDone, useDone } from '../exams/progress.js';
 import { IconCheck, IconChevron, IconPause, IconPlay } from '../shell/icons.jsx';
 import { examPace } from '../shell/timer.jsx';
 import { takeOpenRequest } from '../shell/resume.js';
@@ -328,7 +328,8 @@ export default function LevelPractice({ paper, level, route }) {
     <>
       <ul className="im-rows">
         {items.map((entry, i) => {
-          const record = done[entry.id];
+          // Your best since the last fresh start; nothing once it was started again.
+          const record = bestNow(done[entry.id]);
           return (
             <li key={entry.id}>
               <button type="button" className="im-row" onClick={() => setOpen(i)}>

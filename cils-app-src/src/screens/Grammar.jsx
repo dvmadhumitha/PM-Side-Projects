@@ -7,7 +7,10 @@
  *      one sentence at a time.
  * The rule, the exercises and the translation open as layers over the card,
  * so the phone's back button steps back through them. The rings and the
- * progress lines show the best score so far, from the progress report.
+ * progress lines show the best score so far on each part of a topic (its
+ * lesson's questions and each exercise set), averaged: since the last
+ * "ricomincia da capo" where there was one, and counting what the progress
+ * report remembers from before attempts were kept.
  * What goes where: data/grammar-map.js; the rules: data/grammar-rules.json.
  */
 import { Fragment, useMemo, useState } from 'react';
@@ -19,8 +22,8 @@ import { En, EnToggle, useEnglish } from '../shell/english.jsx';
 import { IconBack, IconChevron } from '../shell/icons.jsx';
 import { TopicTask } from './GrammarExercises.jsx';
 import LessonTask from './Lesson.jsx';
-import { LESSONS, questionsFor, reached } from '../exams/lessons.js';
-import { useDone } from '../exams/progress.js';
+import { LESSONS, reached, stepsFor } from '../exams/lessons.js';
+import { bestNow, shareOf, useDone } from '../exams/progress.js';
 import TaskScreen from './TaskScreen.jsx';
 import TranslationTask from './Traduci.jsx';
 
@@ -41,18 +44,22 @@ function bestScores() {
 
 const average = (values) => (values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : 0);
 
+// One exercise set's best (0 to 1): from its attempts, and, until it is
+// started again from nothing, from the progress report kept before them.
+const setShare = (done, best, id) => {
+  const rec = done[`set-${id}`];
+  const now = shareOf(bestNow(rec));
+  return rec && rec.since ? now : Math.max(now, best[id] || 0);
+};
+const lessonShare = (done, id) => shareOf(bestNow(done[`lesson-${id}`]));
+
 // A row of a card, ready to show: its exercises (as the exercise layer wants them), size and progress.
-// A lesson with no exercises of its own counts its check: its questions and its last score.
+// A lesson counts its questions (one after each card, then the check) and its best score.
 function prepareRow(row, best, done = {}, exam = 'cils', level = 'B2') {
+  const lesson = row.lesson && LESSONS[row.lesson];
+  const lessonQuestions = lesson ? stepsFor(lesson, exam, level).steps.filter((step) => step.kind !== 'card').length : 0;
   if (row.lesson && !(row.sets && row.sets.length)) {
-    const lesson = LESSONS[row.lesson];
-    const rec = done[`lesson-${row.lesson}`];
-    return {
-      ...row,
-      count: lesson ? Math.min(5, questionsFor(lesson, exam, level).length) : 0,
-      noun: 'domande',
-      progress: rec && rec.max ? rec.score / rec.max : 0,
-    };
+    return { ...row, count: lessonQuestions, noun: 'domande', progress: lessonShare(done, row.lesson) };
   }
   if (row.translation) {
     const set = TRANSLATION_BY_ID[row.translation];
@@ -61,16 +68,17 @@ function prepareRow(row, best, done = {}, exam = 'cils', level = 'B2') {
   const sets = row.sets.map((id) => SET_BY_ID[id]).filter(Boolean);
   const kinds = new Set(sets.map((set) => set.type));
   const noun = kinds.size === 1 && kinds.has('cloze') ? 'spazi' : kinds.size === 1 && kinds.has('match') ? 'coppie' : 'domande';
+  const parts = [...(row.lesson ? [lessonShare(done, row.lesson)] : []), ...sets.map((set) => setShare(done, best, set.id))];
   return {
     ...row,
     entry: { topic: row.title, sets },
-    count: sets.reduce((sum, set) => sum + countItems(set), 0),
+    count: sets.reduce((sum, set) => sum + countItems(set), 0) + lessonQuestions,
     noun,
-    progress: average(sets.map((set) => best[set.id] || 0)),
+    progress: average(parts),
   };
 }
 
-const cardProgress = (card, best) => average(card.rows.map((row) => prepareRow(row, best).progress));
+const cardProgress = (card, best, done) => average(card.rows.map((row) => prepareRow(row, best, done).progress));
 
 /* ---------- 1. the segments and their cards ---------- */
 
@@ -78,6 +86,7 @@ export function GrammarHome({ onOpen, onBack }) {
   const [segmentId, setSegmentId] = usePersistentState('gr_segment', GRAMMAR_SEGMENTS[0].id);
   const segment = GRAMMAR_SEGMENTS.find((item) => item.id === segmentId) || GRAMMAR_SEGMENTS[0];
   const best = useMemo(bestScores, []);
+  const done = useDone();
   return (
     <div className="im-page im-carte-page gr-home">
       <div className="fc3-top">
@@ -110,7 +119,7 @@ export function GrammarHome({ onOpen, onBack }) {
               <En it={card.title} />
               <em>{card.sample}</em>
               <span className="gr-bar" aria-hidden="true">
-                <i style={{ width: `${Math.round(cardProgress(card, best) * 100)}%` }} />
+                <i style={{ width: `${Math.round(cardProgress(card, best, done) * 100)}%` }} />
               </span>
             </span>
           </button>

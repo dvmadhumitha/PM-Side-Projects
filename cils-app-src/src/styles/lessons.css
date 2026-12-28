@@ -450,7 +450,28 @@
 .im-app .ls-end-go {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1;
   gap: 10px;
+  width: 100%;
+}
+
+.im-app .ls-end-go .pt-go {
+  width: 100%;
+  margin: 0;
+}
+
+/* six forms side by side, three rows of two */
+.im-app .ls-pairs.two {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 14px;
+}
+
+.im-app .ls-pairs.two .ls-pair {
+  grid-template-columns: minmax(0, auto) 20px 1fr;
+}
+
+.im-app .ls-pairs.two .ls-pair:nth-last-child(2) {
+  border-bottom: 0;
 }
 
 /* Grammatica's rows for a later level */
@@ -465,4 +486,639 @@
   background: #ebe6d8;
   color: #55635a;
   font: 800 12px/1 var(--font-ui);
+}
+
+/* ---------- the steps bar: a dash for each card, a dot for each question ---------- */
+
+.im-app .ls-steps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  margin: -1px 0 2px;
+}
+
+.im-app .ls-step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.im-app .ls-step:disabled {
+  cursor: default;
+}
+
+.im-app .ls-step::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  background: #e2ddd0;
+}
+
+.im-app .ls-step.c {
+  flex: 1 1 0;
+  min-width: 10px;
+}
+
+.im-app .ls-step.c::before {
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.im-app .ls-step.q {
+  width: 12px;
+}
+
+.im-app .ls-step.q::before {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.im-app .ls-step.seen::before {
+  background: #b9c9bf;
+}
+
+.im-app .ls-step.now::before {
+  background: var(--ink);
+}
+
+.im-app .ls-step.q.now::before {
+  background: #fff;
+  box-shadow: inset 0 0 0 2.5px var(--ink);
+}
+
+.im-app .ls-step.ok::before {
+  background: var(--green);
+}
+
+.im-app .ls-step.no::before {
+  background: var(--red, #c93030);
+}
+
+.im-app .ls-step.look::before {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+}
+
+.im-app .ls-steps-gap {
+  flex: none;
+  width: 6px;
+}
+
+/* the footer: ‹ and the main button, or ‹ Riprendi › when looking back */
+.im-app .ls-nav {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  flex: 1;
+  width: 100%;
+  margin-top: 0;
+}
+
+.im-app .ls-nav.three {
+  grid-template-columns: 52px 1fr 52px;
+}
+
+.im-app .ls-nav .fc3-know {
+  width: 100%;
+}
+
+/* the question */
+.im-app .ls-gap.on {
+  padding: 0 6px;
+  border-bottom-color: transparent;
+  border-radius: 8px;
+  background: var(--green-l, #eaf2ec);
+  color: var(--green-d, #175840);
+  font-weight: 700;
+}
+
+.im-app .ls-q-en {
+  margin-top: -8px;
+}
+
+.im-app .ls-why .im-en-line {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+/* the end: the questions to look at again */
+.im-app .ls-misses {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-app .ls-misses button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ebe6da;
+  border-radius: 14px;
+  background: #fff;
+  color: #b5ad9c;
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .ls-misses .t {
+  flex: 1;
+  min-width: 0;
+  font: 500 16.5px/1.3 var(--font-display);
+  color: var(--ink);
+}
+
+.im-app .ls-misses .t b {
+  color: var(--green-d, #175840);
+}
+
+.im-app .ls-misses .t small {
+  display: block;
+  margin-top: 3px;
+  font: 600 13.5px/1.2 var(--font-ui);
+  color: var(--red, #c93030);
+}
+
+/* ---------- the pictures on the cards ---------- */
+
+/* a line from the past to now */
+.im-app .ls-line {
+  position: relative;
+  height: 88px;
+  margin: 0 6px;
+}
+
+.im-app .ls-line-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: #d9d2c1;
+}
+
+.im-app .ls-line-now {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  width: 3px;
+  height: 27px;
+  background: var(--ink);
+}
+
+.im-app .ls-line-nowl {
+  position: absolute;
+  right: -6px;
+  top: 70px;
+  font: 700 11.5px/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.im-app .ls-line-dot {
+  position: absolute;
+  top: 37px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-left: -12px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.im-app .ls-line-lab {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f7ece6;
+  font: 600 13px/1 var(--font-ui);
+  white-space: nowrap;
+}
+
+/* the door */
+.im-app .ls-door {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.im-app .ls-door svg {
+  width: 100%;
+  height: auto;
+}
+
+.im-app .ls-door p {
+  margin: 0;
+  font: 600 15px/1.5 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-door b {
+  display: block;
+  margin-bottom: 2px;
+  font: 500 24px/1.1 var(--font-display);
+}
+
+.im-app .ls-door .ls-door-out {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #ddd5c4;
+  color: var(--muted);
+}
+
+.im-app .ls-door .ls-door-out b {
+  color: var(--ink);
+}
+
+/* who did it: andato, andata, andati, andate */
+.im-app .ls-agree {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.im-app .ls-agree button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: clamp(6px, 1.1dvh, 10px) 6px;
+  border: 1px solid #ebe6da;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.im-app .ls-agree small {
+  font: 600 13px/1.2 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .ls-agree span {
+  font: 500 19px/1.15 var(--font-display);
+}
+
+/* a price tag */
+.im-app .ls-tagwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.im-app .ls-price {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: clamp(8px, 1.5dvh, 14px) 26px clamp(8px, 1.5dvh, 14px) 44px;
+  border: 2px solid #e8d9ae;
+  border-radius: 12px 22px 22px 12px;
+  background: #fdf6e3;
+  font: 600 clamp(34px, 5.4dvh, 46px) / 1 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-price::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border: 2px solid #e8d9ae;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.im-app .ls-price small {
+  margin-right: 8px;
+  font: 600 0.56em/1 var(--font-ui);
+  color: var(--muted);
+}
+
+.im-app .ls-price .e,
+.im-app .ls-word.e,
+.im-app .ls-under .e {
+  color: var(--green);
+}
+
+.im-app .ls-price .c,
+.im-app .ls-word.c,
+.im-app .ls-under .c {
+  color: var(--terra, #c9603a);
+}
+
+.im-app .ls-price.sm {
+  padding: 7px 14px 7px 28px;
+  border-radius: 8px 14px 14px 8px;
+  font-size: 28px;
+}
+
+.im-app .ls-price.sm::before {
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+}
+
+.im-app .ls-under {
+  display: flex;
+  gap: 10px;
+  font: 700 13px/1 var(--font-ui);
+}
+
+.im-app .ls-under span {
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.im-app .ls-under .e {
+  background: var(--green-l, #eaf2ec);
+  color: var(--green-d, #175840);
+}
+
+.im-app .ls-under .c {
+  background: var(--terra-tint, #fbede6);
+  color: #a84a28;
+}
+
+/* words joined into what you say */
+.im-app .ls-say-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.im-app .ls-word {
+  flex: none;
+  padding: 7px 11px;
+  border: 1.5px solid #e0d9c9;
+  border-radius: 12px;
+  background: #fff;
+  font: 600 16px/1 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-word.e {
+  border-color: var(--green);
+  background: var(--green-ll, #f4f9f6);
+}
+
+.im-app .ls-word.c {
+  border-color: var(--terra, #c9603a);
+  background: #fff8f4;
+}
+
+.im-app .ls-word.opt {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.im-app .ls-word.and {
+  padding: 7px 1px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+
+/* coins and a note */
+.im-app .ls-coins {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.im-app .ls-coin-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.im-app .ls-coin-row.low {
+  grid-template-columns: 1fr 1fr;
+  padding-top: 8px;
+  border-top: 1px dashed #e2dccd;
+}
+
+.im-app .ls-coin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 14px/1.2 var(--font-ui);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* a big amount, built */
+.im-app .ls-build {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.im-app .ls-build-n {
+  margin: 0;
+  font: 600 clamp(32px, 5dvh, 40px) / 1 var(--font-ui);
+  color: var(--ink);
+}
+
+.im-app .ls-build-n b {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: #f6ead0;
+  color: #a07a2e;
+  font-weight: 800;
+}
+
+.im-app .ls-build-r {
+  margin: 0;
+  font: 500 19px/1.3 var(--font-display);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* the till */
+.im-app .ls-till {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.im-app .ls-receipt {
+  padding: 10px 12px 16px;
+  border: 1px solid #e6e0d2;
+  background: #fff;
+  font: 500 13px/1.75 ui-monospace, Menlo, monospace;
+  color: #3b463f;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 8px repeat-x;
+}
+
+.im-app .ls-receipt p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.im-app .ls-receipt .tot {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #b9b2a2;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.im-app .ls-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.im-app .ls-bubble {
+  padding: 9px 12px;
+  border: 1px solid #e6e0d2;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  font: 500 17px/1.25 var(--font-display);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.im-app .ls-bubble.them {
+  border-color: #cfe0d6;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--green-l, #eaf2ec);
+}
+
+.im-app .ls-bubble small {
+  display: block;
+  margin-bottom: 2px;
+  font: 700 11px/1 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.im-app .ls-bubble s {
+  color: var(--muted);
+}
+
+/* Grammatica's exercise sets: the questions to look at again, right and yours */
+.im-app .im-gr-misses {
+  margin-top: 12px;
+}
+
+.im-app .ls-misses .t small b.ok {
+  margin-right: 10px;
+  color: var(--green-d, #175840);
+}
+
+/* A lesson card fills what is left between the steps bar and the footer, and
+   with EN on the title's English line takes room above it. */
+.im-app .gr-rule.ls-card {
+  height: clamp(250px, calc(100dvh - 342px), 500px);
+}
+
+.im-app .im-task-inner:has(.im-task-en) .gr-rule.ls-card {
+  height: clamp(240px, calc(100dvh - 378px), 470px);
+}
+
+/* A card that does not fit gives way step by step (LessonCard's fit):
+   1 one example, 2 no English under examples and pictures, 3 no English under
+   the line under the title, 4 no examples, 5 everything a size smaller. */
+.im-app .ls-card.fit-1 .ls-ex li:nth-child(n + 2),
+.im-app .ls-card.fit-4 .ls-ex {
+  display: none;
+}
+
+.im-app .ls-card.fit-2 .ls-ex .im-en-line,
+.im-app .ls-card.fit-2 .ls-analogy .im-en-line,
+.im-app .ls-card.fit-3 .ls-sub .im-en-line {
+  display: none;
+}
+
+.im-app .ls-card.fit-5 {
+  gap: 8px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+
+.im-app .ls-card.fit-5 h2 {
+  font-size: 23px;
+}
+
+.im-app .ls-card.fit-5 .ls-sub,
+.im-app .ls-card.fit-5 .ls-analogy p {
+  font-size: 14px;
+}
+
+.im-app .ls-card.fit-5 .ls-pair {
+  padding: 5px 0;
+}
+
+.im-app .ls-card.fit-5 .ls-means {
+  gap: 4px;
+}
+
+.im-app .ls-card.fit-5 .ls-mean,
+.im-app .ls-card.fit-5 .ls-shape {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.im-app .ls-card.fit-5 .ls-chip {
+  height: 40px;
+  font-size: 19px;
+}
+
+/* A question that does not fit: a size smaller, then the English of the reason goes. */
+.im-app .ls-check.fit-1 {
+  gap: 10px;
+}
+
+.im-app .ls-check.fit-1 .ls-q {
+  font-size: 21px;
+}
+
+.im-app .ls-check.fit-1 .cos-option {
+  min-height: 46px;
+}
+
+.im-app .ls-check.fit-2 .ls-why .im-en-line,
+.im-app .ls-check.fit-3 .ls-q-en {
+  display: none;
 }

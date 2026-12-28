@@ -7,7 +7,9 @@
  * its own scoring.
  */
 import { useEffect, useState } from 'react';
-import { bestOf, restarted, triesOf, withTry } from './tries.js';
+import { bestNow, bestOf, finished, restarted, shareOf, triesOf, withTry } from './tries.js';
+
+export { bestNow, finished, shareOf };
 
 const KEY = 'lv_done';
 const EVENT = 'lv-done-change';

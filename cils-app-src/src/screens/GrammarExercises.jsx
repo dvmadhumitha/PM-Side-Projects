@@ -3,11 +3,14 @@
  * (choose the answer, fill the gaps, rewrite, match, find the error). Putting
  * words in order is Costruisci's, under Parole.
  * Choosing an answer goes one question at a time: right or wrong shows at once,
- * then Avanti, and the score at the end. The other kinds are checked as a whole
- * set. Answers are kept between visits under the same keys (ge_<set id>_a), and
- * each checked set is saved to the progress report.
+ * then Avanti, and the score at the end. A dot for each question shows how it
+ * went; tap one, or ‹, to look at an answered question again, locked. The other
+ * kinds are checked as a whole set. Answers are kept between visits under the
+ * same keys (ge_<set id>_a), and each checked set is saved to the progress
+ * report and to its attempts (set-<set id>).
  */
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { fitClasses, screenOver, useFit } from '../shell/fit.js';
 import { createPortal } from 'react-dom';
 import {
   At as recordAttempt,
@@ -20,8 +23,10 @@ import {
 import { matchesModelAnswer } from '../lib/answers.js';
 import { ScoreLine } from '../shell/celebrate.jsx';
 import { En } from '../shell/english.jsx';
-import { IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
+import { IconBack, IconCheck, IconChevron, IconClose } from '../shell/icons.jsx';
 import { examPace, useTimerDone } from '../shell/timer.jsx';
+import { markDone } from '../exams/progress.js';
+import TriesChip from './Tries.jsx';
 import TaskScreen from './TaskScreen.jsx';
 
 const PHOTO = `${import.meta.env.BASE_URL}img/scenes/classe.webp`;
@@ -75,7 +80,7 @@ function Explanation({ children }) {
  * step), so the exercise draws its buttons into the footer through a portal.
  */
 function ExerciseFrame(props) {
-  const { set, frame, answered, total, complete, checked, score, approximate, onCheck, onRetry, stepFooter, children } = props;
+  const { set, frame, answered, total, complete, checked, score, approximate, onCheck, onRetry, stepFooter, bar, looking, children } = props;
   const topRef = useRef(null);
   const scoreRef = useRef(null);
   useTimerDone(checked);
@@ -96,9 +101,10 @@ function ExerciseFrame(props) {
   const check = () => {
     onCheck();
     recordAttempt({ section: 'grammatica', taskId: set.id, score, max: total });
+    markDone(`set-${set.id}`, score, total);
   };
 
-  const footer = checked ? (
+  const footer = checked && !looking ? (
     <>
       <button type="button" className="im-btn secondary" onClick={onRetry}>
         Riprova
@@ -117,20 +123,24 @@ function ExerciseFrame(props) {
 
   return (
     <>
-      <div
-        ref={topRef}
-        className="im-gr-progress"
-        role="progressbar"
-        aria-label="Risposte date"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={Math.min(answered, total)}
-      >
-        <div style={{ width: `${total ? (Math.min(answered, total) / total) * 100 : 0}%` }} />
-      </div>
+      {bar ? (
+        <div ref={topRef}>{bar}</div>
+      ) : (
+        <div
+          ref={topRef}
+          className="im-gr-progress"
+          role="progressbar"
+          aria-label="Risposte date"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={Math.min(answered, total)}
+        >
+          <div style={{ width: `${total ? (Math.min(answered, total) / total) * 100 : 0}%` }} />
+        </div>
+      )}
       {/* One question at a time needs no instruction: the blank and the answers say it. */}
       {!stepFooter && <p className="im-gr-instruction">{set.instruction}</p>}
-      {checked && <ScoreLine ref={scoreRef} className="im-gr-score" score={score} total={total} approximate={approximate} />}
+      {checked && !looking && <ScoreLine ref={scoreRef} className="im-gr-score" score={score} total={total} approximate={approximate} />}
       {children}
       {frame.footerSlot && createPortal(footer, frame.footerSlot)}
     </>
@@ -141,32 +151,108 @@ function ExerciseFrame(props) {
 
 // "mcq" (complete or answer a sentence) and "error" (pick the corrected sentence),
 // one question at a time: the colours say right or wrong straight away, then Avanti.
+// A dot for each question; an answered one can be opened again, locked.
 function ChoiceExercise({ set, frame }) {
   const [answers, setAnswers] = usePersistentState(`ge_${set.id}_a`, {});
   const total = set.items.length;
   // Back on a set left half done: the first question without an answer.
-  const [index, setIndex] = useState(() => {
+  const firstOpen = () => {
     const open = set.items.findIndex((_, k) => answers[k] == null);
     return open === -1 ? total - 1 : open;
-  });
+  };
+  const [index, setIndex] = useState(firstOpen);
   const [checked, setChecked] = useState(false);
+  const [look, setLook] = useState(null); // after the check: the question opened again
   const findError = set.type === 'error';
   const answered = Object.keys(answers).length;
   const score = set.items.filter((item, i) => answers[i] === item.a).length;
-  const item = set.items[index];
-  const chosen = answers[index];
+  const at = checked && look !== null ? look : index;
+  const item = set.items[at];
+  const chosen = answers[at];
   const done = chosen != null;
   const right = done && chosen === item.a;
-  const last = index >= total - 1;
+  const last = at >= total - 1;
   const why = findError ? item.why : item.hint || item.explain;
   const mistakes = set.items.map((it, i) => ({ it, i })).filter(({ it, i }) => answers[i] !== it.a);
+  const open = set.items.findIndex((_, k) => answers[k] == null);
+  const furthest = open === -1 ? total - 1 : open;
+  const looking = checked && look !== null;
+  // Long answers or a long reason: the question gives way until it fits (round6.css).
+  const box = useRef(null);
+  const fit = useFit(box, screenOver, 4, [at, done, checked, look]);
+  // The result lists every question to look at again that fits, never fewer than
+  // three (the dots reach the rest); past three, the rows themselves get tighter.
+  const list = useRef(null);
+  const extra = Math.max(0, mistakes.length - 3);
+  const listFit = useFit(list, screenOver, extra + 3, [checked, look, mistakes.length]);
+  const shown = mistakes.slice(0, mistakes.length - Math.min(listFit, extra));
 
-  const stepFooter = (check) =>
-    done ? (
-      <button type="button" className="im-btn primary" onClick={last ? check : () => setIndex(index + 1)}>
-        {last ? 'Vedi il risultato' : 'Avanti'}
-      </button>
-    ) : null;
+  const go = (i) => (checked ? setLook(i) : setIndex(i));
+  const bar = (
+    <div className="ls-steps" role="group" aria-label="Le domande">
+      {set.items.map((it, i) => {
+        const a = answers[i];
+        let state = a == null ? (i === at && !(checked && look === null) ? ' now' : '') : a === it.a ? ' ok' : ' no';
+        if (a != null && i === at && (looking || !checked)) state += ' look';
+        const reachable = checked ? a != null : i <= furthest;
+        return (
+          <button
+            key={i}
+            type="button"
+            className={`ls-step q${state}`}
+            disabled={!reachable || (i === at && (looking || !checked))}
+            onClick={() => go(i)}
+            aria-label={`Domanda ${i + 1}`}
+          />
+        );
+      })}
+    </div>
+  );
+
+  const back = (
+    <button type="button" className="fc3-arrow" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Indietro">
+      <IconBack size={24} />
+    </button>
+  );
+  const ahead = (
+    <button type="button" className="fc3-arrow" disabled={at >= total - 1 || answers[at + 1] == null} onClick={() => go(at + 1)} aria-label="Avanti">
+      <IconChevron size={24} />
+    </button>
+  );
+  const stepFooter = (check) => {
+    if (looking) {
+      return (
+        <div className="fc3-nav ls-nav three">
+          {back}
+          <button type="button" className="fc3-know go" onClick={() => setLook(null)}>
+            Risultato
+          </button>
+          {ahead}
+        </div>
+      );
+    }
+    if (index < furthest) {
+      return (
+        <div className="fc3-nav ls-nav three">
+          {back}
+          <button type="button" className="fc3-know go" onClick={() => setIndex(furthest)}>
+            Riprendi
+          </button>
+          {ahead}
+        </div>
+      );
+    }
+    return (
+      <div className="fc3-nav ls-nav">
+        {back}
+        {done && (
+          <button type="button" className="fc3-know go" onClick={last ? check : () => setIndex(index + 1)}>
+            {last ? 'Vedi il risultato' : 'Avanti'}
+          </button>
+        )}
+      </div>
+    );
+  };
 
   return (
     <ExerciseFrame
@@ -176,28 +262,42 @@ function ChoiceExercise({ set, frame }) {
       total={total}
       complete={answered >= total}
       checked={checked}
+      looking={looking}
       score={score}
+      bar={bar}
       stepFooter={stepFooter}
-      onCheck={() => setChecked(true)}
+      onCheck={() => {
+        setChecked(true);
+        setLook(null);
+      }}
       onRetry={() => {
         setAnswers({});
         setIndex(0);
+        setLook(null);
         setChecked(false);
       }}
     >
-      {checked ? (
+      {checked && !looking ? (
         mistakes.length > 0 && (
-          <ul className="im-gr-review">
-            {mistakes.map(({ it, i }) => (
+          <ul className={`ls-misses im-gr-misses${fitClasses(Math.max(0, listFit - extra), 'gr-fit')}`} ref={list}>
+            {shown.map(({ it, i }) => (
               <li key={i}>
-                <span className="im-gr-review-q">{findError ? it.wrong : <Sentence text={it.q} />}</span>
-                <b>{it.opts[it.a]}</b>
+                <button type="button" onClick={() => setLook(i)}>
+                  <span className="t">
+                    {findError ? it.wrong : <Sentence text={it.q} />}
+                    <small>
+                      <b className="ok">{it.opts[it.a]}</b>
+                      {answers[i] != null && <s>{it.opts[answers[i]]}</s>}
+                    </small>
+                  </span>
+                  <IconChevron size={18} />
+                </button>
               </li>
             ))}
           </ul>
         )
       ) : (
-        <fieldset key={index} className="im-question im-gr-question im-gr-one">
+        <fieldset key={at} className={`im-question im-gr-question im-gr-one${fitClasses(fit, 'gr-fit')}`} ref={box}>
           <legend>
             <span className="im-gr-prompt">
               {findError && (
@@ -224,7 +324,7 @@ function ChoiceExercise({ set, frame }) {
                   className={`im-option${state}`}
                   aria-pressed={chosen === oi}
                   disabled={done}
-                  onClick={() => setAnswers((a) => ({ ...a, [index]: oi }))}
+                  onClick={() => setAnswers((a) => ({ ...a, [at]: oi }))}
                 >
                   <span>{option}</span>
                   {done && oi === item.a && <IconCheck size={20} />}
@@ -542,6 +642,8 @@ const EXERCISE = {
 // Also used by Grammatica's cards (screens/Grammar.jsx), with the card's photo.
 export function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onClose, photo = PHOTO }) {
   const [footerSlot, setFooterSlot] = useState(null);
+  // "Ricomincia da capo" from the attempts: the set's saved answers go too.
+  const [round, setRound] = useState(0);
   const set = entry.sets[setIndex] || entry.sets[0];
   const isLastSet = setIndex >= entry.sets.length - 1;
   const Exercise = EXERCISE[set.type];
@@ -559,6 +661,21 @@ export function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onC
       title={entry.topic}
       onClose={onClose}
       closeLabel="Tutti gli esercizi"
+      aside={
+        <TriesChip
+          key={set.id}
+          id={`set-${set.id}`}
+          title={entry.topic}
+          onRestart={() => {
+            try {
+              localStorage.removeItem(`ge_${set.id}_a`);
+            } catch {
+              /* nothing saved to clear */
+            }
+            setRound((r) => r + 1);
+          }}
+        />
+      }
       footer={<div className="im-gr-footer" ref={setFooterSlot} />}
       timer={{
         seconds: examPace('strutture', null, countItems(set)),
@@ -567,7 +684,7 @@ export function TopicTask({ entry, setIndex, onSelectSet, next, onOpenTopic, onC
       }}
     >
       {/* Keyed by set: each set has its own saved answers. */}
-      {Exercise && <Exercise key={set.id} set={set} frame={frame} />}
+      {Exercise && <Exercise key={`${set.id}-${round}`} set={set} frame={frame} />}
 
     </TaskScreen>
   );

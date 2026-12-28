@@ -5,7 +5,8 @@
  *                the eight topics as tiles
  *   NumeriDrill  a round of 8 in four views (Numeri, Prezzi, Ore, Date): the
  *                exam hides answers in numbers, so this is listening practice
- *   NumeriTopic  one topic (#ref-<id>): tap anything to hear it
+ *   NumeriTopic  one topic (#ref-<id>), each with its own picture: tap anything
+ *                to hear it. Prezzi (#ref-prezzi) is a lesson (Lesson.jsx).
  *
  * Replaces the long reference page (QuickReference in app.js), whose drill it keeps.
  */
@@ -15,6 +16,8 @@ import { En } from '../shell/english.jsx';
 import { KINDS, MONTHS, MONTHS_EN, ROUND, hintAt, makeItem, numberWords, rnd, saidIt, tidy, two } from '../exams/numbers.js';
 import { IconCheck, IconChevron, IconClock, IconClose, IconPlay, IconSpeaker } from '../shell/icons.jsx';
 import ToolTop, { Segments } from '../shell/ToolTop.jsx';
+import { markDone } from '../exams/progress.js';
+import TriesChip from './Tries.jsx';
 
 export { numberWords } from '../exams/numbers.js';
 
@@ -26,13 +29,14 @@ const say = (text) => {
   speakLine(text, { rate: 0.9 });
 };
 
-/* ---------- Italian number words ---------- */
+// The id a Basi drill keeps its attempts under: one per drill and kind.
+const drillId = (kind, mode) => `numeri-${kind}-${mode === 'leggi' ? 'leggi' : 'ascolta'}`;
 
 
-export function NumeriDrill({ mode, onBack }) {
+export function NumeriDrill({ mode, kind: firstKind = 'numeri', onBack }) {
   const listen = mode !== 'leggi';
-  const [kind, setKind] = useState('numeri');
-  const [item, setItem] = useState(() => makeItem('numeri'));
+  const [kind, setKind] = useState(firstKind);
+  const [item, setItem] = useState(() => makeItem(firstKind));
   const [answer, setAnswer] = useState('');
   const [state, setState] = useState('ask'); // ask, heard (Leggi e di': the answer was played), right, wrong, end
   const [done, setDone] = useState([]); // { item, ok }
@@ -51,7 +55,9 @@ export function NumeriDrill({ mode, onBack }) {
     setDone(next);
     setState(ok ? 'right' : 'wrong');
     if (next.length === ROUND) {
-      recordAttempt({ section: 'ascolto', taskId: `numeri-${kind}-${listen ? 'ascolta' : 'leggi'}`, score: next.filter((d) => d.ok).length, max: ROUND });
+      const score = next.filter((d) => d.ok).length;
+      recordAttempt({ section: 'ascolto', taskId: drillId(kind, mode), score, max: ROUND });
+      markDone(drillId(kind, mode), score, ROUND);
     }
   };
   const check = () => {
@@ -74,7 +80,9 @@ export function NumeriDrill({ mode, onBack }) {
 
   return (
     <div className="im-page pt">
-      <ToolTop title={listen ? 'Ascolta e scrivi' : 'Leggi e di’'} onBack={onBack} />
+      <ToolTop title={listen ? 'Ascolta e scrivi' : 'Leggi e di’'} onBack={onBack}>
+        <TriesChip id={drillId(kind, mode)} title={`${listen ? 'Ascolta e scrivi' : 'Leggi e di’'} · ${KINDS.find((k) => k.id === kind).label}`} onRestart={() => restart()} />
+      </ToolTop>
       <Segments items={KINDS} value={kind} onChange={restart} label="Che cosa" />
       <div className="pt-bar" aria-hidden="true">
         <i style={{ width: `${(done.length / ROUND) * 100}%` }} />
@@ -188,27 +196,44 @@ function ShowAnswer({ item, ok, plain }) {
 /* ---------- the topics ---------- */
 
 const LETTERS = [
-  ['A', 'a'], ['B', 'bi'], ['C', 'ci'], ['D', 'di'], ['E', 'e'], ['F', 'effe'], ['G', 'gi'], ['H', 'acca'], ['I', 'i'],
-  ['J', 'i lunga', true], ['K', 'cappa', true], ['L', 'elle'], ['M', 'emme'], ['N', 'enne'], ['O', 'o'], ['P', 'pi'],
-  ['Q', 'cu'], ['R', 'erre'], ['S', 'esse'], ['T', 'ti'], ['U', 'u'], ['V', 'vu'], ['W', 'doppia vu', true],
-  ['X', 'ics', true], ['Y', 'ipsilon', true], ['Z', 'zeta'],
+  ['A', 'a', 'Ancona'], ['B', 'bi', 'Bologna'], ['C', 'ci', 'Como'], ['D', 'di', 'Domodossola'], ['E', 'e', 'Empoli'], ['F', 'effe', 'Firenze'],
+  ['G', 'gi', 'Genova'], ['H', 'acca', 'hotel'], ['I', 'i', 'Imola'], ['J', 'i lunga', 'jolly', true], ['K', 'cappa', '', true], ['L', 'elle', 'Livorno'],
+  ['M', 'emme', 'Milano'], ['N', 'enne', 'Napoli'], ['O', 'o', 'Otranto'], ['P', 'pi', 'Palermo'], ['Q', 'cu', 'Quarto'], ['R', 'erre', 'Roma'],
+  ['S', 'esse', 'Savona'], ['T', 'ti', 'Torino'], ['U', 'u', 'Udine'], ['V', 'vu', 'Venezia'], ['W', 'doppia vu', 'Washington', true],
+  ['X', 'ics', '', true], ['Y', 'ipsilon', 'yacht', true], ['Z', 'zeta', 'Zara'],
 ];
-const NUMBERS = [...Array(21).keys(), 30, 40, 50, 60, 70, 80, 90, 100, 1000];
+const VOWELS = 'AEIOU';
 const ORDINALS = ['primo', 'secondo', 'terzo', 'quarto', 'quinto', 'sesto', 'settimo', 'ottavo', 'nono', 'decimo'];
+const ORDINALS_EN = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
+// Monday to Friday keep the name of their planet; the weekend has its own story.
 const DAYS = [
-  ['lunedì', 'Monday'], ['martedì', 'Tuesday'], ['mercoledì', 'Wednesday'], ['giovedì', 'Thursday'],
-  ['venerdì', 'Friday'], ['sabato', 'Saturday'], ['domenica', 'Sunday'],
+  ['lunedì', 'Monday', 'Luna', 'luna'], ['martedì', 'Tuesday', 'Marte', 'marte'], ['mercoledì', 'Wednesday', 'Mercurio', 'mercurio'],
+  ['giovedì', 'Thursday', 'Giove', 'giove'], ['venerdì', 'Friday', 'Venere', 'venere'],
 ];
+const WEEKEND = [
+  ['sabato', 'Saturday', 'shabbat'],
+  ['domenica', 'Sunday', 'il Signore'],
+];
+const SEASON_OF = ['inverno', 'inverno', 'primavera', 'primavera', 'primavera', 'estate', 'estate', 'estate', 'autunno', 'autunno', 'autunno', 'inverno'];
 const SEASONS = [
-  { it: 'primavera', en: 'spring', lines: [['fa bello', 'it’s nice'], ['piove', 'it’s raining'], ['è mite', 'it’s mild']] },
-  { it: 'estate', en: 'summer', lines: [['fa caldo', 'it’s hot'], ['c’è il sole', 'it’s sunny'], ['c’è afa', 'it’s muggy']] },
-  { it: 'autunno', en: 'autumn', lines: [['fa fresco', 'it’s cool'], ['c’è nebbia', 'it’s foggy'], ['è nuvoloso', 'it’s cloudy']] },
-  { it: 'inverno', en: 'winter', lines: [['fa freddo', 'it’s cold'], ['nevica', 'it’s snowing'], ['c’è vento', 'it’s windy']] },
+  { it: 'primavera', en: 'spring', color: '#4f9d5d', lines: [['fa bello', 'it’s nice'], ['piove', 'it’s raining']] },
+  { it: 'estate', en: 'summer', color: '#e0a526', lines: [['fa caldo', 'it’s hot'], ['c’è il sole', 'it’s sunny']] },
+  { it: 'autunno', en: 'autumn', color: '#c4652f', lines: [['fa fresco', 'it’s cool'], ['c’è nebbia', 'it’s foggy']] },
+  { it: 'inverno', en: 'winter', color: '#4c7fb8', lines: [['fa freddo', 'it’s cold'], ['nevica', 'it’s snowing']] },
 ];
+const SEASON_COLOR = Object.fromEntries(SEASONS.map((x) => [x.it, x.color]));
+const SEASON_EN = Object.fromEntries(SEASONS.map((x) => [x.it, x.en]));
+const RHYME = 'Trenta giorni ha novembre, con april, giugno e settembre; di ventotto ce n’è uno, tutti gli altri ne han trentuno.';
+// [masculine, feminine, English, colour]: the ending changes only for -o.
 const COLOURS = [
-  ['rosso', 'red', '#c8423b'], ['arancione', 'orange', '#e07b2a'], ['giallo', 'yellow', '#e9b824'], ['verde', 'green', '#2f8a4e'],
-  ['azzurro', 'light blue', '#4c9bd6'], ['blu', 'blue', '#22408f'], ['viola', 'purple', '#7d4a9e'], ['rosa', 'pink', '#e88aa8'],
-  ['marrone', 'brown', '#7a4b2a'], ['grigio', 'grey', '#8f9895'], ['nero', 'black', '#1d1f1e'], ['bianco', 'white', '#ffffff'],
+  ['rosso', 'rossa', 'red', '#c8423b'], ['arancione', 'arancione', 'orange', '#e07b2a'], ['giallo', 'gialla', 'yellow', '#e9b824'],
+  ['verde', 'verde', 'green', '#2f8a4e'], ['azzurro', 'azzurra', 'light blue', '#4c9bd6'], ['blu', 'blu', 'blue', '#22408f'],
+  ['viola', 'viola', 'purple', '#7d4a9e'], ['rosa', 'rosa', 'pink', '#e88aa8'], ['marrone', 'marrone', 'brown', '#7a4b2a'],
+  ['grigio', 'grigia', 'grey', '#8f9895'], ['nero', 'nera', 'black', '#1d1f1e'], ['bianco', 'bianca', 'white', '#ffffff'],
+];
+const THINGS = [
+  { id: 'm', label: 'un cappotto', say: 'un cappotto' },
+  { id: 'f', label: 'una borsa', say: 'una borsa' },
 ];
 // The clock's times. 8:30 answers a different question, so it brings its own.
 const TIMES = [
@@ -289,156 +314,425 @@ function OreTopic() {
 }
 
 export const TOPICS = [
-  { id: 'alfabeto', title: 'Alfabeto', mark: 'Abc' },
-  { id: 'numeri', title: 'Numeri', mark: '123' },
-  { id: 'ordinali', title: 'Ordinali', mark: '1°' },
-  { id: 'giorni', title: 'Giorni', mark: 'lun' },
-  { id: 'mesi', title: 'Mesi', mark: 'gen' },
-  { id: 'stagioni', title: 'Stagioni', mark: 'sun' },
+  { id: 'alfabeto', title: 'Alfabeto', mark: 'abc' },
+  { id: 'numeri', title: 'Numeri', mark: '47' },
+  { id: 'prezzi', title: 'Prezzi', mark: 'tag', lesson: 'prezzi' },
+  { id: 'ordinali', title: 'Ordinali', mark: 'house' },
+  { id: 'giorni', title: 'Giorni', mark: 'week' },
+  { id: 'mesi', title: 'Mesi', mark: 'wheel' },
+  { id: 'stagioni', title: 'Stagioni', mark: 'photos' },
   { id: 'colori', title: 'Colori', mark: 'dots' },
   { id: 'ore', title: 'Ore', mark: 'clock' },
 ];
 export const TOPIC_BY_ID = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
 
-/* `live` draws the mark once as the hub opens: the clock's hands settle, the
- * colours arrive one after another, the rest fade up. One pass, then still —
- * and nothing at all when the phone asks for less movement. */
+// One slice of a ring, for the year wheel.
+function slice(cx, cy, outer, inner, from, to) {
+  const at = (r, a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+  const [x0, y0] = at(outer, from);
+  const [x1, y1] = at(outer, to);
+  const [x2, y2] = at(inner, to);
+  const [x3, y3] = at(inner, from);
+  const f = (n) => n.toFixed(1);
+  return `M${f(x0)} ${f(y0)}A${outer} ${outer} 0 0 1 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${inner} ${inner} 0 0 0 ${f(x3)} ${f(y3)}Z`;
+}
+
+/* Each tile shows a little of what is inside. `live` draws it once as the hub
+ * opens: one pass, then still, and nothing when the phone asks for less movement. */
 function Mark({ mark, live = false }) {
   const on = live ? ' pt-live' : '';
   if (mark === 'clock')
     return (
       <span className={`pt-clock${on}`} aria-hidden="true">
-        <IconClock size={26} />
+        <IconClock size={30} />
       </span>
     );
   if (mark === 'dots')
     return (
-      <span className={`pt-dots${on}`} aria-hidden="true">
+      <span className={`pt-dots big${on}`} aria-hidden="true">
         <i style={{ background: '#c8423b' }} />
         <i style={{ background: '#e9b824' }} />
         <i style={{ background: '#2f8a4e' }} />
         <i style={{ background: '#22408f' }} />
       </span>
     );
-  if (mark === 'sun')
+  if (mark === 'abc')
     return (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      <span className={`pt-glyph pt-abc${on}`} aria-hidden="true">
+        <span>A</span>bc
+      </span>
+    );
+  if (mark === '47')
+    return (
+      <span className={`pt-glyph pt-47${on}`} aria-hidden="true">
+        <span className="t">4</span>
+        <span className="u">7</span>
+      </span>
+    );
+  if (mark === 'tag')
+    return (
+      <span className={`pt-minitag${on}`} aria-hidden="true">
+        <span className="e">2</span>,<span className="c">50</span>
+      </span>
+    );
+  if (mark === 'house')
+    return (
+      <svg className={on} width="44" height="50" viewBox="0 0 44 50" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="46" rx="4" fill="#e9dfc9" stroke="#c9b88f" strokeWidth="2" />
+        {[8, 19, 30].flatMap((y) => [7, 18].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="7" height="7" rx="1.5" fill="#cfe0ea" stroke="#b3a17b" strokeWidth="1.2" />))}
+        <rect x="12" y="38" width="10" height="10" rx="2" fill="#8a6a3d" />
+        <rect x="36" y="6" width="6" height="42" rx="2" fill="#e2ddd0" />
+        <rect x="36" y="17" width="6" height="11" rx="2" fill="#1e6b4f" />
+      </svg>
+    );
+  if (mark === 'week')
+    return (
+      <svg className={on} width="66" height="34" viewBox="0 0 66 34" aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <rect key={i} x={2 + i * 9} y="6" width="7" height="22" rx="3" fill={i > 4 ? '#e9a27f' : '#9cc7ad'} />
+        ))}
+      </svg>
+    );
+  if (mark === 'wheel')
+    return (
+      <svg className={on} width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        {SEASON_OF.map((season, i) => (
+          <path key={i} d={slice(24, 24, 22, 12, -105 + i * 30, -75 + i * 30)} fill={SEASON_COLOR[season]} stroke="#fff" strokeWidth="1.5" />
+        ))}
       </svg>
     );
   return <span className={`pt-glyph${on}`}>{mark}</span>;
 }
 
-// A word you can tap to hear, with its English underneath while EN is on.
-function Say({ it, en, className = '', children }) {
-  return (
-    <button type="button" className={`pt-say ${className}`} onClick={() => say(it)} aria-label={`Ascolta: ${it}`}>
-      {children || <b lang="it">{it}</b>}
-      {en && <En it={it} en={en} />}
+/* Numeri: a ten and a unit make the number, in their colours; 21 and 28 lose
+ * the ten's last vowel, and a compound ending in tre takes the accent. */
+function NumberBuilder() {
+  const [pick, setPick] = useState({ tens: 40, unit: 7 });
+  const n = pick.n !== undefined ? pick.n : pick.tens + (pick.unit || 0);
+  const compound = pick.n === undefined && pick.unit;
+  const choose = (next) => {
+    setPick(next);
+    const value = next.n !== undefined ? next.n : next.tens + (next.unit || 0);
+    say(numberWords(value));
+  };
+  const tensWord = compound ? numberWords(pick.tens) : '';
+  const drops = compound && (pick.unit === 1 || pick.unit === 8);
+  const unitWord = compound ? (pick.unit === 3 ? 'tré' : numberWords(pick.unit)) : '';
+  const tap = (value) => {
+    if (value < 10) choose(pick.n === undefined && pick.tens ? { tens: pick.tens, unit: value } : { n: value });
+    else if (value < 20 || value >= 100) choose({ n: value });
+    else choose({ tens: value, unit: 0 });
+  };
+  const on = (value) => (value < 10 ? (pick.n === undefined ? pick.unit === value && compound : pick.n === value) : value < 20 || value >= 100 ? pick.n === value : pick.n === undefined && pick.tens === value);
+  const cell = (value, kind) => (
+    <button key={value} type="button" className={`pt-ncell ${kind}${on(value) ? ' on' : ''}`} onClick={() => tap(value)}>
+      {value}
     </button>
+  );
+  return (
+    <>
+      <button type="button" className="pt-builder" onClick={() => say(numberWords(n))} aria-label={`Ascolta: ${numberWords(n)}`}>
+        <span className="pt-builder-row">
+          <b className="pt-builder-n">
+            {compound ? (
+              <>
+                <span className="t">{String(pick.tens)[0]}</span>
+                <span className="u">{pick.unit}</span>
+              </>
+            ) : (
+              n
+            )}
+          </b>
+          <span className="pt-builder-say">
+            <IconSpeaker size={20} />
+          </span>
+        </span>
+        <span className="pt-builder-w">
+          {compound ? (
+            <>
+              <span className="t">
+                {drops ? (
+                  <>
+                    {tensWord.slice(0, -1)}
+                    <s>{tensWord.slice(-1)}</s>
+                  </>
+                ) : (
+                  tensWord
+                )}
+              </span>
+              +<span className="u">{unitWord}</span>
+              <span className="r">= {numberWords(n)}</span>
+            </>
+          ) : (
+            <span className="r">{numberWords(n)}</span>
+          )}
+        </span>
+      </button>
+      <div className="pt-ngrid" role="group" aria-label="Numeri">
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((v) => cell(v, 'u'))}
+        <span className="pt-ngap" />
+        {[10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map((v) => cell(v, ''))}
+        <span className="pt-ngap" />
+        {[20, 30, 40, 50, 60, 70, 80, 90, 100, 1000].map((v) => cell(v, v < 100 ? 't' : ''))}
+      </div>
+    </>
+  );
+}
+
+/* Ordinali: a building from the ground floor up; the lift goes to the floor you
+ * tap, and that floor reads as you would say it: «il terzo piano», «l’ottavo piano». */
+const floorName = (k) => (k ? `${/^[aeiou]/.test(ORDINALS[k - 1]) ? 'l’' : 'il '}${ORDINALS[k - 1]} piano` : 'il piano terra');
+
+function Building() {
+  const [floor, setFloor] = useState(3);
+  const go = (k) => {
+    setFloor(k);
+    say(floorName(k));
+  };
+  const floors = [...Array(11).keys()].reverse();
+  return (
+    <div className="pt-house">
+      <div className="pt-house-b" aria-hidden="true">
+        {floors.map((k) => (
+          <span key={k} className={`pt-floor${k === floor ? ' on' : ''}`}>
+            {k === 0 ? <i className="door" /> : <i />}
+            <i />
+            {k ? <i /> : null}
+            <span className={`lift${k === floor ? ' here' : ''}`} />
+          </span>
+        ))}
+        <span className="pt-street" />
+      </div>
+      <div className="pt-house-l">
+        {floors.map((k) => (
+          <button key={k} type="button" className={`pt-flabel${k === floor ? ' on' : ''}`} onClick={() => go(k)}>
+            <span className="n">{k ? `${k}°` : 'T'}</span>
+            {k === floor ? (
+              <span className="pt-flabel-t">
+                <b lang="it">{floorName(k)}</b>
+                <En it={floorName(k)} en={k ? `the ${ORDINALS_EN[k - 1]} floor` : 'the ground floor'} />
+              </span>
+            ) : (
+              <b lang="it">{k ? ORDINALS[k - 1] : 'piano terra'}</b>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Planet({ kind }) {
+  if (kind === 'luna')
+    return (
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M18.5 4.5a10 10 0 1 0 5 16.2A9 9 0 0 1 18.5 4.5z" fill="#e8c95c" />
+      </svg>
+    );
+  const look = {
+    marte: ['#c8523b', '#9c3a28'],
+    mercurio: ['#a3aaa6', '#868e8a'],
+    giove: ['#e2b57e', '#b9814a'],
+    venere: ['#efd27a', '#f6e7b0'],
+  }[kind];
+  const r = kind === 'mercurio' ? 7.5 : kind === 'giove' ? 12 : 10;
+  return (
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <circle cx="14" cy="14" r={r} fill={look[0]} />
+      {kind === 'giove' && <rect x="2" y="12" width="24" height="3" fill={look[1]} />}
+      {kind === 'marte' && <circle cx="10.5" cy="11" r="2.2" fill={look[1]} />}
+      {kind === 'venere' && <circle cx="14" cy="14" r="6" fill={look[1]} />}
+      {kind === 'mercurio' && <circle cx="12" cy="12" r="1.6" fill={look[1]} />}
+    </svg>
+  );
+}
+
+/* Giorni: Monday to Friday with their planets, then the weekend. */
+function Week() {
+  const row = ([it, en, origin, planet]) => (
+    <button key={it} type="button" className="pt-day" onClick={() => say(it)} aria-label={`Ascolta: ${it}`}>
+      {planet ? <Planet kind={planet} /> : <span className="pt-day-dot" aria-hidden="true" />}
+      <span className="pt-day-t">
+        <b lang="it">{it}</b>
+        <En it={it} en={en} />
+      </span>
+      <small>{origin}</small>
+      <IconSpeaker size={18} />
+    </button>
+  );
+  return (
+    <div className="pt-days">
+      {DAYS.map(row)}
+      <div className="pt-weekend">
+        <small className="pt-weekend-t">il fine settimana</small>
+        {WEEKEND.map(([it, en, origin]) => row([it, en, origin, null]))}
+      </div>
+    </div>
+  );
+}
+
+/* Mesi: the year as a wheel in the colours of its seasons, and the rhyme. */
+function YearWheel() {
+  const [m, setM] = useState(new Date().getMonth());
+  const pickMonth = (i) => {
+    setM(i);
+    say(MONTHS[i]);
+  };
+  const season = SEASON_OF[m];
+  return (
+    <>
+      <div className="pt-wheel">
+        <svg viewBox="0 0 330 330" role="group" aria-label="I mesi">
+          {MONTHS.map((name, i) => {
+            const mid = ((-90 + i * 30) * Math.PI) / 180;
+            const dx = i === m ? 8 * Math.cos(mid) : 0;
+            const dy = i === m ? 8 * Math.sin(mid) : 0;
+            return (
+              <g key={name} role="button" tabIndex={0} aria-label={name} onClick={() => pickMonth(i)} onKeyDown={(e) => e.key === 'Enter' && pickMonth(i)}>
+                <path d={slice(165 + dx, 165 + dy, 152, 84, -105 + i * 30, -75 + i * 30)} fill={SEASON_COLOR[SEASON_OF[i]]} stroke="#f7f4ec" strokeWidth="3" opacity={i === m ? 1 : 0.86} />
+                <text x={165 + dx + 118 * Math.cos(mid)} y={165 + dy + 118 * Math.sin(mid) + 6} textAnchor="middle" className={`pt-wheel-m${i === m ? ' on' : ''}`}>
+                  {name.slice(0, 3)}
+                </text>
+              </g>
+            );
+          })}
+          <text x="165" y="168" textAnchor="middle" className="pt-wheel-c">
+            {MONTHS[m]}
+          </text>
+          <text x="165" y="194" textAnchor="middle" className="pt-wheel-s" style={{ fill: SEASON_COLOR[season] }}>
+            {season}
+          </text>
+        </svg>
+      </div>
+      <En it={MONTHS[m]} en={`${MONTHS_EN[m]} · ${SEASON_EN[season]}`} className="pt-wheel-en" />
+      <button type="button" className="pt-rhyme" onClick={() => say(RHYME)}>
+        <span lang="it">
+          <b>Trenta</b> giorni ha novembre,
+          <br />
+          con april, giugno e settembre;
+          <br />
+          di <b>ventotto</b> ce n’è uno,
+          <br />
+          tutti gli altri ne han <b>trentuno</b>.
+        </span>
+        <IconSpeaker size={18} />
+      </button>
+    </>
+  );
+}
+
+/* Stagioni: a photo for each, and two things to say about the weather. */
+function SeasonCards() {
+  return (
+    <div className="pt-seas">
+      {SEASONS.map((x) => (
+        <div key={x.it} className="pt-sea">
+          <button type="button" className="pt-sea-ph" onClick={() => say(x.it)} aria-label={`Ascolta: ${x.it}`}>
+            <img src={img(`cards/${x.it}.webp`)} alt="" />
+            <b lang="it">{x.it}</b>
+          </button>
+          {x.lines.map(([it, en]) => (
+            <button key={it} type="button" className="pt-sea-ln" onClick={() => say(it)}>
+              <span>
+                <b lang="it">{it}</b>
+                <En it={it} en={en} />
+              </span>
+              <IconSpeaker size={16} />
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* Colori: big swatches; with «una borsa» the endings that change stand out. */
+function Colours() {
+  const [thing, setThing] = useState('m');
+  const noun = THINGS.find((t) => t.id === thing);
+  return (
+    <>
+      <Segments items={THINGS} value={thing} onChange={setThing} label="Con che cosa" />
+      <div className="pt-cols">
+        {COLOURS.map(([m, f, en, hex]) => {
+          const word = thing === 'f' ? f : m;
+          const changed = thing === 'f' && f !== m;
+          return (
+            <button key={m} type="button" className="pt-col" onClick={() => say(`${noun.say} ${word}`)} aria-label={`Ascolta: ${noun.say} ${word}`}>
+              <i style={{ background: hex }} className={hex === '#ffffff' ? 'white' : ''} aria-hidden="true" />
+              <b lang="it">
+                {changed ? (
+                  <>
+                    {word.slice(0, -1)}
+                    <em>{word.slice(-1)}</em>
+                  </>
+                ) : (
+                  word
+                )}
+              </b>
+              <En it={word} en={en} />
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+/* Alfabeto: the vowels green, the five foreign letters dashed; a tap gives the
+ * letter's name and the city Italians spell it with on the phone. */
+function Alphabet() {
+  const [at, setAt] = useState('M');
+  const [letter, name, city] = LETTERS.find((l) => l[0] === at);
+  const line = city ? `${letter} come ${city}` : name;
+  const pickLetter = (l) => {
+    setAt(l[0]);
+    say(l[2] ? `${l[1]}, come ${l[2]}` : l[1]);
+  };
+  return (
+    <>
+      <button type="button" className="pt-spell" onClick={() => pickLetter(LETTERS.find((l) => l[0] === at))} aria-label={`Ascolta: ${name}`}>
+        <b className="pt-spell-l">{letter}</b>
+        <span className="pt-spell-t">
+          {name}
+          <small>{line}</small>
+        </span>
+        <span className="pt-builder-say">
+          <IconSpeaker size={20} />
+        </span>
+      </button>
+      <div className="pt-letters" role="group" aria-label="Lettere">
+        {LETTERS.map((l) => (
+          <button
+            key={l[0]}
+            type="button"
+            className={`pt-lt${VOWELS.includes(l[0]) ? ' v' : ''}${l[3] ? ' f' : ''}${l[0] === at ? ' on' : ''}`}
+            onClick={() => pickLetter(l)}
+            aria-label={`${l[0]}, ${l[1]}`}
+          >
+            {l[0]}
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
 
 export function NumeriTopic({ id, onBack }) {
   const topic = TOPIC_BY_ID[id];
-  const [number, setNumber] = useState(1);
   useEffect(() => () => stopSpeech(), []);
-  let body = null;
-  if (id === 'alfabeto') {
-    body = (
-      <div className="pt-grid five">
-        {LETTERS.map(([letter, name, foreign]) => (
-          <Say key={letter} it={name} className={`pt-letter${foreign ? ' foreign' : ''}`}>
-            <b>{letter}</b>
-            <small>{name}</small>
-          </Say>
-        ))}
-      </div>
-    );
-  } else if (id === 'numeri') {
-    body = (
-      <>
-        <button type="button" className="pt-number-now" onClick={() => say(numberWords(number))}>
-          <b>{number}</b>
-          <span>{numberWords(number)}</span>
-        </button>
-        <div className="pt-grid six">
-          {NUMBERS.map((n) => (
-            <button
-              key={n}
-              type="button"
-              className={`pt-say pt-num${n === number ? ' on' : ''}`}
-              onClick={() => {
-                setNumber(n);
-                say(numberWords(n));
-              }}
-            >
-              <b>{n}</b>
-            </button>
-          ))}
-        </div>
-      </>
-    );
-  } else if (id === 'ordinali') {
-    body = (
-      <div className="pt-grid two">
-        {ORDINALS.map((w, i) => (
-          <Say key={w} it={w} className="pt-ord">
-            <span className="pt-ord-n">{i + 1}°</span>
-            <b lang="it">{w}</b>
-          </Say>
-        ))}
-      </div>
-    );
-  } else if (id === 'giorni') {
-    body = (
-      <div className="pt-list">
-        {DAYS.map(([it, en]) => (
-          <Say key={it} it={it} en={en} className="pt-row">
-            <b lang="it">{it}</b>
-            <IconSpeaker size={18} />
-          </Say>
-        ))}
-      </div>
-    );
-  } else if (id === 'mesi') {
-    body = (
-      <div className="pt-grid three">
-        {MONTHS.map((m, i) => (
-          <Say key={m} it={m} en={MONTHS_EN[i]} className="pt-cell" />
-        ))}
-      </div>
-    );
-  } else if (id === 'stagioni') {
-    body = (
-      <div className="pt-grid two seasons">
-        {SEASONS.map((s) => (
-          <div key={s.it} className="pt-season">
-            <Say it={s.it} en={s.en} className="pt-season-name" />
-            {s.lines.map(([it, en]) => (
-              <Say key={it} it={it} en={en} className="pt-season-line" />
-            ))}
-          </div>
-        ))}
-      </div>
-    );
-  } else if (id === 'colori') {
-    body = (
-      <div className="pt-grid three">
-        {COLOURS.map(([it, en, hex]) => (
-          <Say key={it} it={it} en={en} className={`pt-colour-cell${it === 'bianco' || it === 'giallo' ? ' light' : ''}`}>
-            <i style={{ background: hex }} aria-hidden="true" />
-            <b lang="it">{it}</b>
-          </Say>
-        ))}
-      </div>
-    );
-  } else if (id === 'ore') {
-    body = <OreTopic />;
-  }
+  const body = {
+    alfabeto: <Alphabet />,
+    numeri: <NumberBuilder />,
+    ordinali: <Building />,
+    giorni: <Week />,
+    mesi: <YearWheel />,
+    stagioni: <SeasonCards />,
+    colori: <Colours />,
+    ore: <OreTopic />,
+  }[id];
   return (
-    <div className="im-page pt">
+    <div className={`im-page pt pt-${id}`}>
       <ToolTop title={topic ? topic.title : 'Numeri'} onBack={onBack} />
       {body}
     </div>
@@ -457,6 +751,7 @@ export function NumeriTopic({ id, onBack }) {
 
 const SPEAK_ROUND = 10;
 const HINT_STEPS = 3;
+const SPEAK_ID = 'numeri-parla';
 
 const KIND_NAME = {
   numeri: ['Numeri', 'Numbers'],
@@ -509,8 +804,11 @@ export function SpeakNumbers({ onBack }) {
       session.current = null;
     }
     setHearing(false);
-    setMarks((m) => [...m, { kind: item.kind, ok, hints: hint }]);
-    recordAttempt(ok);
+    setMarks((m) => {
+      const all = [...m, { kind: item.kind, ok, hints: hint }];
+      if (all.length === round.length) markDone(SPEAK_ID, all.filter((x) => x.ok).length, all.length);
+      return all;
+    });
   };
 
   const hear = () => {
@@ -567,7 +865,9 @@ export function SpeakNumbers({ onBack }) {
     const hard = byKind.filter((k) => k.ok < k.done);
     return (
       <div className="im-page pt sp">
-        <ToolTop title="Di’ i numeri" onBack={onBack} />
+        <ToolTop title="Di’ i numeri" onBack={onBack}>
+          <TriesChip id={SPEAK_ID} title="Di’ i numeri" onRestart={() => again(false)} />
+        </ToolTop>
         <p className="sp-score">
           {right} su {marks.length}
         </p>
@@ -606,7 +906,9 @@ export function SpeakNumbers({ onBack }) {
 
   return (
     <div className="im-page pt sp">
-      <ToolTop title="Di’ i numeri" onBack={onBack} />
+      <ToolTop title="Di’ i numeri" onBack={onBack}>
+          <TriesChip id={SPEAK_ID} title="Di’ i numeri" onRestart={() => again(false)} />
+        </ToolTop>
       <div className="sp-bar">
         <i style={{ width: `${(at / round.length) * 100}%` }} />
       </div>
@@ -701,15 +1003,26 @@ export default function NumeriHome({ onGo, onBack }) {
       </p>
       <Segments items={VIEWS} value={view} onChange={setView} label="Che cosa" />
       {view === 'impara' ? (
-        <div className="pt-topics">
-          {TOPICS.map((t, i) => (
-            <button key={t.id} type="button" className="pt-topic" onClick={() => onGo(`ref-${t.id}`)}>
-              <span className="pt-topic-mark" style={{ '--d': `${0.05 * i}s` }}>
-                <Mark mark={t.mark} live />
-              </span>
-              <b>{t.title}</b>
-            </button>
-          ))}
+        <div className="pt-topics three">
+          {TOPICS.map((t, i) =>
+            t.mark === 'photos' ? (
+              <button key={t.id} type="button" className="pt-topic photo" onClick={() => onGo(`ref-${t.id}`)}>
+                <span className="pt-mosaic" aria-hidden="true">
+                  {SEASONS.map((x) => (
+                    <img key={x.it} src={img(`cards/${x.it}.webp`)} alt="" />
+                  ))}
+                </span>
+                <b>{t.title}</b>
+              </button>
+            ) : (
+              <button key={t.id} type="button" className="pt-topic" onClick={() => onGo(`ref-${t.id}`)}>
+                <span className="pt-topic-mark" style={{ '--d': `${0.05 * i}s` }}>
+                  <Mark mark={t.mark} live />
+                </span>
+                <b>{t.title}</b>
+              </button>
+            ),
+          )}
         </div>
       ) : (
         <ul className="pv-rows pt-drills">

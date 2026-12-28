@@ -4,7 +4,7 @@
  * Kept apart from the screen so that the tests can read it in Node.
  */
 import LESSONS from '../data/lessons.json' with { type: 'json' };
-import { situationsFor } from './costruisci.js';
+import { shuffle, situationsFor } from './costruisci.js';
 
 export { LESSONS };
 
@@ -36,6 +36,10 @@ export const COLORS = {
   rif: '#1e6b4f',
   ci: '#8d6a1c',
   comb: '#7b4f8e',
+  // prices
+  eur: '#1e6b4f',
+  cent: '#c9603a',
+  mila: '#a07a2e',
 };
 
 export const TOKEN = /\[\[([a-z]+)\|([^\]]+)\]\]|\*\*([^*]+)\*\*|~~([^~]+)~~|\*([^*]+)\*/g;
@@ -63,3 +67,28 @@ export function questionsFor(lesson, exam, level) {
   return lesson.check.filter((q) => reached(q.level, level) && (!q.sit || mine.has(q.sit)));
 }
 
+
+/*
+ * The steps of a lesson for one exam and level: each card, then its question
+ * ("Prova") when the card has one for this level and exam, then a check of up
+ * to `size` questions. Options are shuffled here once, so a question looked at
+ * again shows them in the same order. `from` opens on a later card: `start` is
+ * where that card sits among the steps.
+ */
+export function stepsFor(lesson, exam, level, { from = 0, size = 5, random = Math.random } = {}) {
+  const mine = new Set(situationsFor(exam));
+  const fits = (q) => reached(q.level, level) && (!q.sit || mine.has(q.sit));
+  const cards = cardsFor(lesson, level);
+  const first = Math.min(Math.max(0, from), Math.max(0, cards.length - 1));
+  const steps = [];
+  let start = 0;
+  cards.forEach((card, n) => {
+    if (n === first) start = steps.length;
+    steps.push({ kind: 'card', card, n });
+    if (card.try && fits(card.try)) steps.push({ kind: 'try', q: card.try, options: shuffle(card.try.options, random) });
+  });
+  for (const q of shuffle(questionsFor(lesson, exam, level), random).slice(0, size)) {
+    steps.push({ kind: 'check', q, options: shuffle(q.options, random) });
+  }
+  return { steps, start };
+}

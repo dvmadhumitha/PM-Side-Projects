@@ -5,7 +5,7 @@
 // cards and a check for each lesson that is meant for it.
 import { readFileSync } from 'node:fs';
 import { EXAMS } from '../src/exams/catalog.js';
-import { cardsFor, COLORS, LESSONS, LEVELS, pickExamples, plain, questionsFor, reached } from '../src/exams/lessons.js';
+import { cardsFor, COLORS, LESSONS, LEVELS, pickExamples, plain, questionsFor, reached, stepsFor } from '../src/exams/lessons.js';
 
 const cos = JSON.parse(readFileSync(new URL('../src/data/costruisci.json', import.meta.url), 'utf8'));
 const SITS = new Set(Object.keys(cos.situations));
@@ -52,17 +52,42 @@ for (const [id, lesson] of Object.entries(LESSONS)) {
       if (block.type === 'pairs') block.rows.forEach((row) => marks(row[1], where));
       if (block.type === 'compare') block.items.forEach((item) => marks(item.it, where));
       if (block.type === 'table') block.rows.forEach((row) => check(row.cells.length === block.head.length, `${where}: row ${row.p} has ${row.cells.length} cells`));
+      if (block.type === 'timeline') check(block.points.length && block.points.every(([x, label]) => x >= 0 && x <= 90 && label) && block.now, `${where}: a timeline needs points and now`);
+      if (block.type === 'door') check(block.in.length === 2 && block.out.length === 2, `${where}: a door needs what goes in and what stays out`);
+      if (block.type === 'agree') {
+        check(block.items.length === 4 && block.items.every((item) => item.length === 4), `${where}: four people, each with who, the stem and the ending`);
+        if (block.note) marks(block.note, where);
+      }
+      if (block.type === 'tag') check(/^\d+$/.test(block.euro) && /^\d\d$/.test(block.cents), `${where}: a tag needs euros and two digits of cents`);
+      if (block.type === 'say') check(block.parts.length > 1, `${where}: words to join`);
+      if (block.type === 'coins') [...block.top, ...block.bottom].forEach(([face, label]) => { check(face, `${where}: a coin needs a face`); marks(label, where); });
+      if (block.type === 'build') {
+        check(block.show.length === 3 && block.parts.length > 1, `${where}: a big amount needs its digits and its parts`);
+        marks(block.result, where);
+        check(plain(block.result).replace(/ euro$/, '') === block.parts.join(''), `${where}: the parts must make the word`);
+      }
+      if (block.type === 'till') {
+        check(block.items.length && block.total && block.ask && block.answer && block.answerSay, `${where}: a till needs items, a total and what is said`);
+        marks(block.answer, where);
+      }
     }
   }
-  for (const q of lesson.check) {
+  const asked = new Set();
+  for (const q of [...lesson.cards.map((card) => card.try).filter(Boolean), ...lesson.check]) {
     questions += 1;
     const where = `${id}: "${q.q}"`;
     check(q.q.split('___').length === 2, `${where}: needs exactly one blank`);
     check(q.options.length === 3 && new Set(q.options).size === 3, `${where}: needs three different answers`);
-    check(q.en && q.why, `${where}: needs its English and the reason`);
+    check(q.en && q.why && q.whyEn, `${where}: needs its English, the reason in Italian and the reason in English`);
+    check(!/\b(the|is|with|and|of)\b/.test(plain(q.why)), `${where}: the reason should be in Italian: "${q.why}"`);
+    marks(q.why, where);
     check(!q.sit || SITS.has(q.sit), `${where}: unknown situation ${q.sit}`);
     check(!q.level || LEVELS.includes(q.level), `${where}: unknown level ${q.level}`);
+    check(!asked.has(q.q), `${where}: asked twice in the same lesson`);
+    asked.add(q.q);
   }
+  // Every card says one thing and then asks about it.
+  for (const [k, card] of lesson.cards.entries()) check(card.try, `${id} card ${k + 1} "${card.h}": no question after it`);
 }
 
 // Every exam at every level: each lesson meant for that level has cards, at
@@ -75,6 +100,14 @@ for (const exam of exams) {
       views += 1;
       const cards = cardsFor(lesson, level);
       check(cards.length > 0, `${exam} ${level} ${id}: no cards`);
+      // The steps: each card, its question when there is one, then a check of up to five, none twice.
+      const { steps } = stepsFor(lesson, exam, level);
+      const qs = steps.filter((s) => s.kind !== 'card');
+      check(steps[0].kind === 'card', `${exam} ${level} ${id}: should start with a card`);
+      check(steps.filter((s) => s.kind === 'check').length <= 5, `${exam} ${level} ${id}: more than five in the check`);
+      check(new Set(qs.map((s) => s.q.q)).size === qs.length, `${exam} ${level} ${id}: a question comes twice`);
+      check(qs.every((s) => s.options.length === 3 && s.options.includes(s.q.options[0])), `${exam} ${level} ${id}: shuffled options lost the answer`);
+      steps.forEach((s, i) => s.kind === 'try' && check(steps[i - 1].kind === 'card', `${exam} ${level} ${id}: a question without its card`));
       check(questionsFor(lesson, exam, level).length >= 2, `${exam} ${level} ${id}: fewer than two questions`);
       for (const card of cards) {
         const ex = pickExamples(card.ex, exam);

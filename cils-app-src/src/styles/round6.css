@@ -120,8 +120,10 @@
   padding: calc(16px + env(safe-area-inset-top)) var(--im-gutter) calc(112px + env(safe-area-inset-bottom));
 }
 
+/* Room for the footer, its tab-bar offset and the fade above it (100 + 58 + 18):
+   content may run down to where the fade starts, no further. */
 .im-app .im-task.with-footer .im-task-inner {
-  padding-bottom: calc(186px + env(safe-area-inset-bottom));
+  padding-bottom: calc(176px + env(safe-area-inset-bottom));
 }
 
 .im-app .im-task-top {
@@ -1220,4 +1222,54 @@
 /* a card without a photo starts with its title */
 .im-app .og-card > .og-card-title:first-child {
   margin-top: 2px;
+}
+
+/* A grammar question that does not fit gives way (GrammarExercises, useFit):
+   1 a tighter sentence card, 2 shorter answers, 3 a thinner photo band,
+   4 the reason a size smaller and no English line. */
+.im-app .im-gr-one.gr-fit-1 {
+  gap: 10px;
+}
+
+.im-app .im-gr-one.gr-fit-1 .im-gr-prompt {
+  padding: 12px 14px;
+  font-size: 20px;
+}
+
+.im-app .im-gr-one.gr-fit-2 .im-option {
+  min-height: 44px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.im-app .im-gr-one.gr-fit-2 .im-gr-options {
+  gap: 8px;
+}
+
+.im-app .im-task:has(.gr-fit-3) .im-task-strip {
+  height: 48px;
+}
+
+.im-app .im-gr-one.gr-fit-4 .im-gr-why {
+  font-size: 13.5px;
+}
+
+.im-app .im-gr-one.gr-fit-4 legend .im-en-line {
+  display: none;
+}
+
+/* the thinner band keeps its title inside */
+.im-app .im-task:has(.gr-fit-3) .im-task-strip h1 {
+  bottom: 12px;
+  font-size: 22px;
+}
+
+/* The result's list, once down to three rows: 1 tighter rows, 2 a size smaller,
+   3 the thinner band (above). */
+.im-app .im-gr-misses.gr-fit-1 button {
+  padding: 7px 10px;
+}
+
+.im-app .im-gr-misses.gr-fit-2 .t {
+  font-size: 15px;
 }
